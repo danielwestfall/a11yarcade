@@ -32,13 +32,31 @@ import CoachFeedbackCard from './CoachFeedbackCard';
 import ThemeMascotBanner from './ThemeMascotBanner';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 
-const HotPotatoMode = lazy(() => import('./HotPotatoMode'));
-const GrandPrixMode = lazy(() => import('./GrandPrixMode'));
-const HighRollerMode = lazy(() => import('./HighRollerMode'));
-const FlawFinderMode = lazy(() => import('./FlawFinderMode'));
-const SaboteurMode = lazy(() => import('./SaboteurMode'));
-const BoundaryBrawlMode = lazy(() => import('./BoundaryBrawlMode'));
-const BossRaidMode = lazy(() => import('./BossRaidMode'));
+const MODE_LOADERS = {
+  HOT_POTATO: () => import('./HotPotatoMode'),
+  GRAND_PRIX: () => import('./GrandPrixMode'),
+  HIGH_ROLLER: () => import('./HighRollerMode'),
+  FLAW_FINDER: () => import('./FlawFinderMode'),
+  SABOTEUR: () => import('./SaboteurMode'),
+  BOUNDARY_BRAWL: () => import('./BoundaryBrawlMode'),
+  BOSS_RAID: () => import('./BossRaidMode')
+};
+
+const HotPotatoMode = lazy(MODE_LOADERS.HOT_POTATO);
+const GrandPrixMode = lazy(MODE_LOADERS.GRAND_PRIX);
+const HighRollerMode = lazy(MODE_LOADERS.HIGH_ROLLER);
+const FlawFinderMode = lazy(MODE_LOADERS.FLAW_FINDER);
+const SaboteurMode = lazy(MODE_LOADERS.SABOTEUR);
+const BoundaryBrawlMode = lazy(MODE_LOADERS.BOUNDARY_BRAWL);
+const BossRaidMode = lazy(MODE_LOADERS.BOSS_RAID);
+
+// Fires strictly AFTER its preceding lazy cabinet sibling has resolved Suspense & attached socket listeners
+function CabinetMountedSignal({ onMounted }) {
+  useEffect(() => {
+    onMounted();
+  }, [onMounted]);
+  return null;
+}
 import TauntNotificationToast from './TauntNotificationToast';
 import TauntTriggerButton from './TauntTriggerButton';
 import CelebrationBroadcastOverlay from './CelebrationBroadcastOverlay';
@@ -673,12 +691,31 @@ export default function LiveMode() {
     });
   };
 
+  // Preload active lazy game-mode chunk while in Lobby so Host & Player mount without missing start events
+  useEffect(() => {
+    const loader = MODE_LOADERS[gameMode];
+    if (loader) {
+      loader().catch(() => {});
+    }
+  }, [gameMode]);
+
+  const pendingHostStartRef = useRef(false);
+
+  const flushPendingHostStart = React.useCallback(() => {
+    if (pendingHostStartRef.current && socket) {
+      pendingHostStartRef.current = false;
+      socket.emit('start-game');
+    }
+  }, [socket]);
+
   // Host Action: Start Game
   const handleHostStartGame = () => {
     if (!socket) return;
     soundManager.playClick();
     if (gameMode !== 'CLASSIC') {
+      pendingHostStartRef.current = true;
       setHostGameState('IN_GAME');
+      return;
     }
     socket.emit('start-game');
   };
@@ -1605,10 +1642,9 @@ export default function LiveMode() {
                     maxLength={4}
                     className="input-field"
                     style={{ textAlign: 'center', fontSize: '1.3rem', letterSpacing: '0.3em', fontWeight: 800 }}
-                    placeholder="1234"
+                    placeholder="Optional (e.g. 1234)"
                     value={userPasscode}
                     onChange={(e) => setUserPasscode(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                    required
                   />
                   <p style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '0.35rem' }}>
                     Protects your weekly score & study history! Creates your passcode if new, or unlocks stats if returning.
@@ -2739,6 +2775,7 @@ export default function LiveMode() {
                 roomPin={roomPin}
                 onLeave={handleReturnToLobby}
               />
+              <CabinetMountedSignal onMounted={flushPendingHostStart} />
             </Suspense>
           </ErrorBoundary>
         </div>
@@ -3128,10 +3165,9 @@ export default function LiveMode() {
                 maxLength={4}
                 className="input-field"
                 style={{ textAlign: 'center', fontSize: '1.4rem', letterSpacing: '0.3em', fontWeight: 800 }}
-                placeholder="1234"
+                placeholder="Optional (e.g. 1234)"
                 value={userPasscode}
                 onChange={(e) => setUserPasscode(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                required
               />
               <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
                 Protects your weekly score & study history! Creates your PIN if new, or unlocks your rank if returning.
