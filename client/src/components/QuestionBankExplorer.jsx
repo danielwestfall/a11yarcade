@@ -23,7 +23,7 @@ const SHAPE_CONFIG = {
   square: { icon: '■', color: '#10b981', label: 'Emerald Square' }
 };
 
-export default function QuestionBankExplorer() {
+export default function QuestionBankExplorer({ onNavigate }) {
   const [selectedTrack, setSelectedTrack] = useState('all'); // 'all', 'cpacc', 'was', 'ads'
   const [searchTerm, setSearchTerm] = useState('');
   const [domainFilter, setDomainFilter] = useState('all');
@@ -135,6 +135,8 @@ export default function QuestionBankExplorer() {
                     soundManager.playClick();
                     setSelectedTrack(t.id);
                     setDomainFilter('all');
+                    setSectionFilter('all');
+                    setSubjectFilter('all');
                   }}
                   style={{
                     padding: '0.35rem 0.85rem',
@@ -164,7 +166,7 @@ export default function QuestionBankExplorer() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
             <span style={{ padding: '0.2rem 0.6rem', border: '1px solid #38bdf8', color: '#7dd3fc', fontFamily: "'Space Mono', monospace", fontSize: '0.75rem', borderRadius: '4px', background: 'rgba(56, 189, 248, 0.1)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <Layers size={13} />
-              <span>[{selectedTrack === 'was' ? 'IAAP WAS CURRICULUM ARCHIVE' : selectedTrack === 'cpacc' ? 'IAAP CPACC BOK ARCHIVE' : selectedTrack === 'ads' ? 'IAAP ADS DOCUMENT ARCHIVE (COMING SOON)' : 'DIGITAL ACCESSIBILITY IAAP ARCHIVE (CPACC · WAS · ADS)'}]</span>
+              <span>[{selectedTrack === 'was' ? 'IAAP WAS CURRICULUM ARCHIVE' : selectedTrack === 'cpacc' ? 'IAAP CPACC BOK ARCHIVE' : selectedTrack === 'ads' ? 'IAAP ADS DOCUMENT ARCHIVE' : 'DIGITAL ACCESSIBILITY IAAP ARCHIVE (CPACC · WAS · ADS)'}]</span>
             </span>
             <span style={{ padding: '0.2rem 0.6rem', border: '1px solid #10b981', color: '#6ee7b7', fontFamily: "'Space Mono', monospace", fontSize: '0.75rem', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.1)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <Award size={13} />
@@ -194,15 +196,15 @@ export default function QuestionBankExplorer() {
               ? 'The complete tactical syllabus adapted from the IAAP Certified Professional in Accessibility Core Competencies (CPACC) Body of Knowledge. Browse, filter, expand rationales, and master all three accredited domains.'
               : selectedTrack === 'ads'
               ? 'Accessible document remediation syllabus covering PDF/UA, Microsoft Word, Excel, PowerPoint, tagged tables, reading orders, and digital publishing standards.'
-              : 'The comprehensive digital accessibility syllabus covering foundational concepts from IAAP CPACC, deep technical code-level remediation from IAAP WAS, and upcoming IAAP ADS (Accessible Document Specialist). Browse, filter by domain, inspect citations, and test your readiness.'}
+              : 'The comprehensive digital accessibility syllabus covering foundational concepts from IAAP CPACC, deep technical code-level remediation from IAAP WAS, and document remediation from IAAP ADS (Accessible Document Specialist). Browse, filter by domain, inspect citations, and test your readiness.'}
           </p>
 
           {/* Diagnostic Metrics Bar */}
           <div style={{ marginTop: '1.25rem' }}>
             <ThemeMascotBanner
               pose="academy"
-              contextBadge="[1,179 VERIFIED DRILLS]"
-              customMessage="Browse all 1,179 CPACC, WAS, and ADS questions! Expand any item to inspect my visual scene diagnostic and official BoK rationale."
+              contextBadge={`[${COMBINED_QUESTIONS.length.toLocaleString()} VERIFIED DRILLS]`}
+              customMessage={`Browse all ${COMBINED_QUESTIONS.length.toLocaleString()} CPACC, WAS, and ADS questions! Expand any item to inspect my visual scene diagnostic and official BoK rationale.`}
             />
           </div>
           <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.5rem', fontSize: '0.85rem', fontFamily: "'Space Mono', monospace" }}>
@@ -210,18 +212,17 @@ export default function QuestionBankExplorer() {
               <span style={{ color: '#94a3b8' }}>Total Active Syllabus: </span>
               <strong style={{ color: '#38bdf8' }}>{activePool.length} Verified Questions</strong>
             </div>
-            <div>
-              <span style={{ color: '#94a3b8' }}>Domain 1: </span>
-              <strong style={{ color: '#38bdf8' }}>{d1Count} Drills ({activePool.length ? Math.round((d1Count / activePool.length) * 100) : 0}%)</strong>
-            </div>
-            <div>
-              <span style={{ color: '#94a3b8' }}>Domain 2: </span>
-              <strong style={{ color: '#10b981' }}>{d2Count} Drills ({activePool.length ? Math.round((d2Count / activePool.length) * 100) : 0}%)</strong>
-            </div>
-            <div>
-              <span style={{ color: '#94a3b8' }}>Domain 3: </span>
-              <strong style={{ color: '#f59e0b' }}>{d3Count} Drills ({activePool.length ? Math.round((d3Count / activePool.length) * 100) : 0}%)</strong>
-            </div>
+            {Object.entries(currentDomainMeta).map(([domId, meta]) => {
+              const domCount = activePool.filter(q => q.domain === parseInt(domId, 10)).length;
+              return (
+                <div key={domId}>
+                  <span style={{ color: '#94a3b8' }}>Domain {domId}: </span>
+                  <strong style={{ color: meta.accent }}>
+                    {domCount} Drills ({activePool.length ? Math.round((domCount / activePool.length) * 100) : 0}%)
+                  </strong>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -390,9 +391,10 @@ export default function QuestionBankExplorer() {
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               {[
                 { id: 'all', label: `All Domains (${activePool.length})` },
-                { id: '1', label: `${currentDomainMeta[1].title} (${d1Count})` },
-                { id: '2', label: `${currentDomainMeta[2].title} (${d2Count})` },
-                { id: '3', label: `${currentDomainMeta[3].title} (${d3Count})` }
+                ...Object.entries(currentDomainMeta).map(([domId, meta]) => {
+                  const domCount = activePool.filter(q => q.domain === parseInt(domId, 10)).length;
+                  return { id: String(domId), label: `${meta.title} (${domCount})` };
+                })
               ].map(d => (
                 <button
                   key={d.id}
@@ -534,7 +536,13 @@ export default function QuestionBankExplorer() {
             <button
               type="button"
               className="btn-primary"
-              onClick={() => { soundManager.playClick(); setSearchTerm(''); setDomainFilter('all'); }}
+              onClick={() => {
+                soundManager.playClick();
+                setSearchTerm('');
+                setDomainFilter('all');
+                setSectionFilter('all');
+                setSubjectFilter('all');
+              }}
               style={{ padding: '0.5rem 1.25rem', fontSize: '0.85rem', fontFamily: "'Space Mono', monospace" }}
             >
               [ RESET ALL FILTERS ]
@@ -545,7 +553,9 @@ export default function QuestionBankExplorer() {
             {filteredQuestions.map((q, idx) => {
               const isExpanded = expandedIds.has(q.id);
               const domainMeta = currentDomainMeta[q.domain] || currentDomainMeta[1];
-              const isWas = (q.certification || '').toUpperCase() === 'WAS' || (q.id && q.id.startsWith('was-'));
+              const certCode = (q.certification || (q.id?.startsWith('was-') ? 'WAS' : q.id?.startsWith('ads-') ? 'ADS' : 'CPACC')).toUpperCase();
+              const isWas = certCode === 'WAS';
+              const isAds = certCode === 'ADS';
 
               return (
                 <article
@@ -591,18 +601,18 @@ export default function QuestionBankExplorer() {
                         <span style={{
                           fontSize: '0.75rem',
                           fontWeight: 800,
-                          background: isWas ? 'rgba(16, 185, 129, 0.15)' : 'rgba(56, 189, 248, 0.15)',
-                          color: isWas ? '#6ee7b7' : '#7dd3fc',
+                          background: isAds ? 'rgba(245, 158, 11, 0.15)' : isWas ? 'rgba(16, 185, 129, 0.15)' : 'rgba(56, 189, 248, 0.15)',
+                          color: isAds ? '#fcd34d' : isWas ? '#6ee7b7' : '#7dd3fc',
                           padding: '0.2rem 0.55rem',
                           borderRadius: '4px',
-                          border: `1px solid ${isWas ? '#10b981' : '#38bdf8'}`,
+                          border: `1px solid ${isAds ? '#f59e0b' : isWas ? '#10b981' : '#38bdf8'}`,
                           fontFamily: "'Space Mono', monospace",
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '0.25rem'
                         }}>
-                          {isWas ? <Code size={12} /> : <Award size={12} />}
-                          <span>[{isWas ? 'IAAP WAS' : 'IAAP CPACC'}]</span>
+                          {isWas ? <Code size={12} /> : isAds ? <BookOpen size={12} /> : <Award size={12} />}
+                          <span>[IAAP {certCode}]</span>
                         </span>
 
                         <span style={{ fontSize: '0.75rem', fontWeight: 800, background: domainMeta.bg, color: domainMeta.accent, padding: '0.2rem 0.65rem', borderRadius: '4px', fontFamily: "'Space Mono', monospace" }}>
@@ -777,8 +787,11 @@ export default function QuestionBankExplorer() {
             className="btn-primary arcade-btn-secondary"
             onClick={() => {
               soundManager.playClick();
-              window.location.hash = '#solo';
-              window.location.reload();
+              if (typeof onNavigate === 'function') {
+                onNavigate('SOLO_HUB');
+              } else {
+                window.location.hash = '#solo';
+              }
             }}
             style={{
               padding: '0.65rem 1.75rem',

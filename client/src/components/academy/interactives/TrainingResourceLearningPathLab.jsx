@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   FileSpreadsheet
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const RESOURCE_COLLECTIONS = [
@@ -47,8 +47,7 @@ const RESOURCE_COLLECTIONS = [
 
 export default function TrainingResourceLearningPathLab() {
   const [activeCollectionId, setActiveCollectionId] = useState('templates');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [visitedCount, setVisitedCount] = useState(1);
+  const [visitedIds, setVisitedIds] = useState(() => new Set(['templates']));
   const [completed, setCompleted] = useState(false);
 
   const activeCollection = RESOURCE_COLLECTIONS.find(c => c.id === activeCollectionId) || RESOURCE_COLLECTIONS[0];
@@ -56,19 +55,20 @@ export default function TrainingResourceLearningPathLab() {
   const handleSelectCollection = (id) => {
     soundManager.playClick();
     setActiveCollectionId(id);
-    const newCount = visitedCount + 1;
-    setVisitedCount(newCount);
-    if (newCount >= RESOURCE_COLLECTIONS.length && !completed) {
+    const nextVisited = new Set(visitedIds);
+    nextVisited.add(id);
+    setVisitedIds(nextVisited);
+    if (nextVisited.size >= RESOURCE_COLLECTIONS.length && !completed) {
       setCompleted(true);
       soundManager.playCorrect();
-      confetti({ particleCount: 35, spread: 60 });
+      fireConfetti({ particleCount: 35, spread: 60 });
     }
   };
 
   return (
     <section aria-label="Digital Accessibility Resource Hub Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <FolderKanban size={20} aria-hidden="true" />
           Curating Digital Accessibility Resources & Knowledge Bases
@@ -103,9 +103,9 @@ export default function TrainingResourceLearningPathLab() {
                 minHeight: '44px',
                 padding: '0.75rem',
                 borderRadius: '6px',
-                border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--arcade-border)',
+                border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--border-color)',
                 background: isSelected ? 'rgba(245, 158, 11, 0.15)' : 'var(--bg-surface-elevated)',
-                color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-main)',
+                color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-primary)',
                 fontWeight: 700,
                 fontSize: '0.85rem',
                 textAlign: 'left',
@@ -123,17 +123,17 @@ export default function TrainingResourceLearningPathLab() {
       </div>
 
       {/* Collection Detail Viewer */}
-      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h4 style={{ margin: 0, color: 'var(--arcade-yellow)', fontSize: '1rem' }}>{activeCollection.name}</h4>
           <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem', borderRadius: '4px', background: 'rgba(245, 158, 11, 0.2)', color: 'var(--arcade-yellow)' }}>
             Active Repository
           </span>
         </div>
-        <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+        <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
           {activeCollection.desc}
         </p>
-        <div style={{ padding: '0.75rem', borderRadius: '4px', background: 'var(--arcade-surface)', border: '1px solid var(--arcade-border)', fontSize: '0.85rem' }}>
+        <div style={{ padding: '0.75rem', borderRadius: '4px', background: 'var(--bg-surface)', border: '1px solid var(--border-color)', fontSize: '0.85rem' }}>
           <strong style={{ color: 'var(--arcade-green)' }}>Strategic Business Impact:</strong> {activeCollection.impact}
         </div>
       </div>
@@ -154,7 +154,7 @@ export default function TrainingResourceLearningPathLab() {
           }}
         >
           <CheckCircle2 size={24} style={{ color: 'var(--arcade-green)' }} aria-hidden="true" />
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)' }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             <strong>Knowledge Architecture Mastered!</strong> Standardizing pre-tested templates and mobilizing localized departmental champions creates an organizational self-healing mechanism for digital accessibility.
           </p>
         </div>

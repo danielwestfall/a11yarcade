@@ -98,11 +98,11 @@ export default function LearningModulesAcademy() {
           return false;
         }
       } else if (interactiveFilter === 'decision') {
-        if (!['model-classifier', 'alt-text-decision-tree', 'universal-design-sorter', 'issue-severity-triage-lab', 'a11y-maturity-model-auditor', 'disability-etiquette-lab', 'wcag-em-audit-planner-lab', 'udl-course-designer-lab', 'vpat-procurement-auditor-lab', 'global-legal-compass-lab', 'uncrpd-treaty-explorer-lab', 'demographics-census-lab', 'accommodations-vs-universal-design-lab', 'wcag-pour-principles-lab', 'ict-standards-procurement-lab', 'accessibility-supported-baseline-lab', 'end-user-impact-scenarios-lab', 'a11y-training-curriculum-lab', 'training-resource-learning-path-lab', 'document-policy-governance-lab', 'document-regulations-procurement-lab'].includes(mod.interactiveType)) {
+        if (!['model-classifier', 'alt-text-decision-tree', 'universal-design-sorter', 'issue-severity-triage-lab', 'a11y-maturity-model-auditor', 'disability-etiquette-lab', 'wcag-em-audit-planner-lab', 'udl-course-designer-lab', 'vpat-procurement-auditor-lab', 'global-legal-compass-lab', 'uncrpd-treaty-explorer-lab', 'demographics-census-lab', 'accommodations-vs-universal-design-lab', 'wcag-pour-principles-lab', 'ict-standards-procurement-lab', 'accessibility-supported-baseline-lab', 'end-user-impact-scenarios-lab', 'a11y-training-curriculum-lab', 'training-resource-learning-path-lab', 'document-policy-governance-lab', 'document-regulations-procurement-lab', 'a11y-laws-regulations-lab', 'business-case-curb-cut-lab'].includes(mod.interactiveType)) {
           return false;
         }
       } else if (interactiveFilter === 'pdf') {
-        if (!['pdf-tag-tree-fixer', 'plain-language-links-fixer', 'ocr-document-remediator', 'authoring-format-remediator', 'automated-testing-limitations-lab', 'acrobat-tags-table-editor-lab', 'manual-document-audit-protocol-lab', 'export-architecture-lab', 'document-screen-reader-testing-lab', 'authoring-reference-guide-lab', 'enterprise-remediation-workflow-lab', 'document-production-plan-lab', 'automated-pipeline-ingestion-lab', 'complex-document-escalation-lab'].includes(mod.interactiveType)) {
+        if (!['pdf-tag-tree-fixer', 'plain-language-links-fixer', 'ocr-document-remediator', 'authoring-format-remediator', 'automated-testing-limitations-lab', 'acrobat-tags-table-editor-lab', 'manual-document-audit-protocol-lab', 'export-architecture-lab', 'document-screen-reader-testing-lab', 'authoring-reference-guide-lab', 'enterprise-remediation-workflow-lab', 'document-production-plan-lab', 'automated-pipeline-ingestion-lab', 'complex-document-escalation-lab', 'pac-automated-audit-lab'].includes(mod.interactiveType)) {
           return false;
         }
       }
@@ -186,7 +186,34 @@ export default function LearningModulesAcademy() {
       case 'wcag-pour-principles-lab':
         return <Compass size={14} color="var(--arcade-green)" />;
       case 'ict-standards-procurement-lab':
+      case 'document-regulations-procurement-lab':
         return <Server size={14} color="var(--arcade-cyan)" />;
+      case 'a11y-laws-regulations-lab':
+      case 'document-policy-governance-lab':
+        return <Scale size={14} color="var(--arcade-cyan)" />;
+      case 'business-case-curb-cut-lab':
+      case 'enterprise-remediation-workflow-lab':
+      case 'document-production-plan-lab':
+        return <Briefcase size={14} color="var(--arcade-purple)" />;
+      case 'pac-automated-audit-lab':
+      case 'automated-pipeline-ingestion-lab':
+      case 'deep-web-audit-tooling-lab':
+        return <FileSearch size={14} color="var(--arcade-amber)" />;
+      case 'accessibility-supported-baseline-lab':
+      case 'a11y-qa-regression-matrix-lab':
+      case 'code-remediation-architect-lab':
+        return <Code size={14} color="var(--arcade-green)" />;
+      case 'screen-reader-speech-testing-lab':
+      case 'document-screen-reader-testing-lab':
+      case 'platform-at-compatibility-lab':
+        return <Eye size={14} color="var(--arcade-cyan)" />;
+      case 'end-user-impact-scenarios-lab':
+      case 'a11y-training-curriculum-lab':
+      case 'training-resource-learning-path-lab':
+        return <Users size={14} color="var(--arcade-purple)" />;
+      case 'authoring-reference-guide-lab':
+      case 'complex-document-escalation-lab':
+        return <FileText size={14} color="var(--arcade-amber)" />;
       default:
         return <FlaskConical size={14} color="var(--arcade-cyan)" />;
     }
@@ -298,6 +325,12 @@ export default function LearningModulesAcademy() {
         return 'Document Policy Governance Lab';
       case 'document-regulations-procurement-lab':
         return 'Document Software Procurement Lab';
+      case 'a11y-laws-regulations-lab':
+        return 'Accessibility Laws & Regulations Lab';
+      case 'business-case-curb-cut-lab':
+        return 'Curb-Cut Effect & Business Case Lab';
+      case 'pac-automated-audit-lab':
+        return 'PAC 2024 PDF/UA Automated Audit Lab';
       default:
         return 'Interactive Lab';
     }

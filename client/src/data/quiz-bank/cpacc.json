@@ -35,8 +35,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One A, Social Model; Domain One B-C, barriers and solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -71,8 +70,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One A, Social Model",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -118,8 +116,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Low Vision; solutions and assistive technologies",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -165,8 +162,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One C, Visual Disabilities and Assistive Technologies",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -219,8 +215,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -255,8 +250,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -302,8 +296,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, WCAG Principles; Perceivable",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -338,8 +331,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, WCAG Principles; Perceivable",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -391,8 +383,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, CRPD; Article 9 Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -427,8 +418,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A-C, International, Regional and National Instruments",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -482,8 +472,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One C, individual strategies for permanent, temporary and episodic disabilities; Mobility and muscle fatigue",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -512,8 +501,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One C, permanent, temporary and episodic disabilities and individual strategies",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -559,8 +547,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -589,8 +576,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -636,8 +622,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Principles for the Built Environment; Domain Two E, Equitable Use",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -666,8 +651,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D-E, Built Environment and Equitable Use",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -713,8 +697,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility; Domain Two A, Accessibility, Usability and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -743,8 +726,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A-B, Accessibility, Usability and Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -790,14 +772,12 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three D, Procurement Laws and Domain Three F, Purchasing Processes and Public Procurement",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "was-bok-2024-10",
         "locator": "Domain Three C, Procurement Process",
-        "role": "support",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/IAAP_WAS_BOK_2024_v23%201.docx"
+        "role": "support"
       }
     ],
     "tags": [
@@ -826,8 +806,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three D and F, Procurement and Purchasing Processes",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -873,8 +852,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Auditory Disabilities; Barriers and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -909,8 +887,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Auditory Disabilities; Barriers and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -962,8 +939,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Mobility and Dexterity; Assistive Technologies in ICT",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -998,8 +974,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Mobility and Dexterity; Digital Barriers and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -1052,8 +1027,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B, Cognitive Disabilities; Barriers and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -1088,8 +1062,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B, Cognitive Disabilities; Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1136,8 +1109,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Seizure Disabilities; Barriers and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -1172,8 +1144,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Seizure Disabilities",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -1225,8 +1196,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, Apply Accessibility Principles; Operable",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -1261,8 +1231,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, Operable",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -1315,8 +1284,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two E, Seven Principles of Universal Design; Tolerance for Error",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1344,8 +1312,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two E, Seven Principles of Universal Design; Tolerance for Error",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1391,8 +1358,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two F, Principles of Universal Design for Learning; Multiple Means of Engagement",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1421,8 +1387,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two F, Principles of Universal Design for Learning",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1468,8 +1433,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two E, Seven Principles of Universal Design; Perceptible Information",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1497,8 +1461,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two E, Seven Principles of Universal Design; Perceptible Information",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1544,8 +1507,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three E, Applying Accessibility Standards and Regulations to ICT",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1575,8 +1537,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three C and E, National Instruments and Applying ICT Standards",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1624,8 +1585,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three F, Integrating ICT Accessibility Across the Organization; Initiate, Plan, Implement, Sustain",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1654,8 +1614,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three F, Integrating ICT Accessibility Across the Organization",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1701,8 +1660,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Deaf-Blindness; Barriers, Solutions and Assistive Technologies",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1731,8 +1689,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Deaf-Blindness; Solutions and Assistive Technologies",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1778,8 +1735,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Speech and Language Disabilities; Assistive Technologies and Etiquette",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1808,8 +1764,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Speech and Language Disabilities; Assistive Technologies and Etiquette",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1856,8 +1811,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Psychological Disabilities; Barriers and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -1892,8 +1846,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Psychological Disabilities; Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -1939,8 +1892,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One C, Individual Strategies for Permanent, Temporary and Episodic Disabilities",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -1975,8 +1927,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One C, Permanent, Temporary and Episodic Disabilities; Assistive Strategies",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2022,8 +1973,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two F, Principles of Universal Design for Learning; Multiple Means of Action and Expression",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2051,8 +2001,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two F, Principles of Universal Design for Learning",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2098,8 +2047,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two E, Seven Principles of Universal Design; Simple and Intuitive Use",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2127,8 +2075,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two E, Seven Principles of Universal Design; Simple and Intuitive Use",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2174,8 +2121,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, WCAG Principles; Understandable",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -2210,8 +2156,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, WCAG Understandable",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -2264,8 +2209,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, Perceivable; Text Alternatives",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -2300,8 +2244,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, Perceivable; Text Alternatives",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -2353,8 +2296,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions on Disability Rights",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -2389,8 +2331,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A-C, International, Regional and National Instruments",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -2444,8 +2385,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three B, Regional Instruments on Human and Disability Rights",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2474,8 +2414,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three B-C, Regional and National Instruments",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2523,8 +2462,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Color Vision Deficiency; Domain Two C, Use of Color",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -2559,8 +2497,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B, Color Vision Deficiency; Domain Two C, Use of Color",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -2612,8 +2549,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Central Auditory Processing Disorder; Barriers and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2660,8 +2596,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Auditory Disabilities and Central Auditory Processing Disorder",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2707,8 +2642,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Mobility and Flexibility; Muscle Fatigue and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -2761,8 +2695,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Manual Dexterity, Muscle Fatigue and Assistive Technologies",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2809,8 +2742,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Speech and Language Disabilities; Aphasia and Solutions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2839,8 +2771,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B-C, Aphasia; Disability Etiquette",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2887,8 +2818,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D-E, Built Environment and Seven Principles; Size and Space for Approach and Use",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2935,8 +2865,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two E, Seven Principles; Size and Space for Approach and Use",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -2982,8 +2911,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D-E, Built Environment and Seven Principles; Low Physical Effort",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -3011,8 +2939,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two E, Seven Principles; Low Physical Effort",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -3058,8 +2985,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, Perceivable; Reflow and Low Vision",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -3112,8 +3038,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One B and Domain Two C, Low Vision and Reflow",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -3166,8 +3091,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, WCAG 2.2 principles and criteria",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -3202,8 +3126,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two C, WCAG 2.2 principles and criteria",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wcag-22",
@@ -3256,8 +3179,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three F, Integrating ICT Accessibility Across the Organization; Evaluating for Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -3286,8 +3208,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three F, Integrating ICT Accessibility Across the Organization; Evaluating for Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -3330,8 +3251,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Models of Disability",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Models of Disability"
       }
     ],
     "status": "draft"
@@ -3351,8 +3271,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette"
       }
     ],
     "status": "draft"
@@ -3390,8 +3309,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Hearing Disabilities; Captions and Assistive Technologies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Hearing Disabilities; Captions and Assistive Technologies"
       },
       {
         "source_id": "wcag-22",
@@ -3416,8 +3334,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Low Vision; Screen Magnification",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Low Vision; Screen Magnification"
       }
     ],
     "status": "draft"
@@ -3455,8 +3372,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Speech Disabilities and Communication Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Speech Disabilities and Communication Barriers"
       }
     ],
     "status": "draft"
@@ -3476,8 +3392,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette and Assistive Devices",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette and Assistive Devices"
       }
     ],
     "status": "draft"
@@ -3515,8 +3430,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section A: Accommodations and Universal Design",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section A: Accommodations and Universal Design"
       }
     ],
     "status": "draft"
@@ -3554,8 +3468,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Principles",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Principles"
       },
       {
         "source_id": "wcag-22",
@@ -3598,8 +3511,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Principles",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Principles"
       },
       {
         "source_id": "wcag-22",
@@ -3642,8 +3554,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment"
       }
     ],
     "status": "draft"
@@ -3681,8 +3592,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section F: Universal Design for Learning",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section F: Universal Design for Learning"
       }
     ],
     "status": "draft"
@@ -3702,8 +3612,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section F: Universal Design for Learning",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section F: Universal Design for Learning"
       }
     ],
     "status": "draft"
@@ -3741,8 +3650,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Policies and Management Strategies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Policies and Management Strategies"
       }
     ],
     "status": "draft"
@@ -3780,8 +3688,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section D: Disability Demographics and Statistics",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section D: Disability Demographics and Statistics"
       }
     ],
     "status": "draft"
@@ -3819,8 +3726,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Mental Health Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Mental Health Disabilities and Barriers"
       }
     ],
     "status": "draft"
@@ -3858,8 +3764,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Neurodiversity and Cognitive/Sensory Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Neurodiversity and Cognitive/Sensory Barriers"
       }
     ],
     "status": "draft"
@@ -3879,8 +3784,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies and Digital Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies and Digital Accessibility"
       },
       {
         "source_id": "wcag-22",
@@ -3923,8 +3827,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Disability Categories and Interacting Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Disability Categories and Interacting Barriers"
       }
     ],
     "status": "draft"
@@ -3962,8 +3865,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette"
       }
     ],
     "status": "draft"
@@ -4001,8 +3903,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Models of Disability and Person-Environment Interaction",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Models of Disability and Person-Environment Interaction"
       }
     ],
     "status": "draft"
@@ -4040,8 +3941,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Principles of Universal Design",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Principles of Universal Design"
       }
     ],
     "status": "draft"
@@ -4061,8 +3961,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Principle 2, Flexibility in Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Principle 2, Flexibility in Use"
       }
     ],
     "status": "draft"
@@ -4100,8 +3999,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Principle 3, Simple and Intuitive Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Principle 3, Simple and Intuitive Use"
       }
     ],
     "status": "draft"
@@ -4139,8 +4037,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Principle 4, Perceptible Information",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Principle 4, Perceptible Information"
       }
     ],
     "status": "draft"
@@ -4178,8 +4075,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Principle 6, Low Physical Effort",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Principle 6, Low Physical Effort"
       }
     ],
     "status": "draft"
@@ -4217,8 +4113,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Principle 7, Size and Space for Approach and Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Principle 7, Size and Space for Approach and Use"
       }
     ],
     "status": "draft"
@@ -4238,8 +4133,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: Applying Accessibility Principles to Digital Content",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: Applying Accessibility Principles to Digital Content"
       }
     ],
     "status": "draft"
@@ -4277,8 +4171,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section B: United States Disability Laws and the ADA",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section B: United States Disability Laws and the ADA"
       }
     ],
     "status": "draft"
@@ -4298,8 +4191,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section B: International Accessibility Laws and Policies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section B: International Accessibility Laws and Policies"
       }
     ],
     "status": "draft"
@@ -4337,8 +4229,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section E: Accessibility Evaluation and Conformance",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section E: Accessibility Evaluation and Conformance"
       },
       {
         "source_id": "wcag-em",
@@ -4363,8 +4254,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section E: Accessibility Evaluation and User Involvement",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section E: Accessibility Evaluation and User Involvement"
       },
       {
         "source_id": "wai-involving-users",
@@ -4407,8 +4297,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Models of Disability",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Models of Disability"
       }
     ],
     "status": "draft"
@@ -4428,8 +4317,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Human Rights Model of Disability",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Human Rights Model of Disability"
       }
     ],
     "status": "draft"
@@ -4467,8 +4355,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Biopsychosocial and Interactional Models",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Biopsychosocial and Interactional Models"
       }
     ],
     "status": "draft"
@@ -4506,8 +4393,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Medical Model of Disability",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Medical Model of Disability"
       }
     ],
     "status": "draft"
@@ -4527,8 +4413,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Attitudinal Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Attitudinal Barriers"
       }
     ],
     "status": "draft"
@@ -4566,8 +4451,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Environmental, Institutional, and Technological Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Environmental, Institutional, and Technological Barriers"
       }
     ],
     "status": "draft"
@@ -4605,8 +4489,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Blindness; Screen Readers and Text Alternatives",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Blindness; Screen Readers and Text Alternatives"
       },
       {
         "source_id": "wcag-22",
@@ -4649,8 +4532,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Deafness and Captioning",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Deafness and Captioning"
       }
     ],
     "status": "draft"
@@ -4688,8 +4570,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Perceptible Information",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Perceptible Information"
       }
     ],
     "status": "draft"
@@ -4727,8 +4608,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Flexibility in Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Flexibility in Use"
       }
     ],
     "status": "draft"
@@ -4748,8 +4628,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Simple and Intuitive Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Simple and Intuitive Use"
       }
     ],
     "status": "draft"
@@ -4769,8 +4648,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Success Criteria",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Success Criteria"
       },
       {
         "source_id": "wcag-22",
@@ -4813,8 +4691,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Error Identification and Suggestions",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Error Identification and Suggestions"
       },
       {
         "source_id": "wcag-22",
@@ -4857,8 +4734,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Keyboard Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Keyboard Accessibility"
       },
       {
         "source_id": "wcag-22",
@@ -4883,8 +4759,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG 2.2 Accessibility Requirements",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG 2.2 Accessibility Requirements"
       },
       {
         "source_id": "wcag-22",
@@ -4927,8 +4802,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section A: International Declarations and Conventions",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section A: International Declarations and Conventions"
       },
       {
         "source_id": "crpd-text",
@@ -4953,8 +4827,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section A: CRPD",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section A: CRPD"
       },
       {
         "source_id": "crpd-text",
@@ -4997,8 +4870,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section B: Accessibility Laws and Policies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section B: Accessibility Laws and Policies"
       }
     ],
     "status": "draft"
@@ -5036,8 +4908,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section F: Managing Accessibility and Ongoing Monitoring",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section F: Managing Accessibility and Ongoing Monitoring"
       }
     ],
     "status": "draft"
@@ -5057,8 +4928,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section F: Organizational Accessibility Capacity and Training",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section F: Organizational Accessibility Capacity and Training"
       }
     ],
     "status": "draft"
@@ -5096,8 +4966,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Hearing and Situational Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Hearing and Situational Barriers"
       }
     ],
     "status": "draft"
@@ -5117,8 +4986,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Alternative Input and Switch Access",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Alternative Input and Switch Access"
       }
     ],
     "status": "draft"
@@ -5156,8 +5024,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Learning Disabilities and Assistive Technologies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Learning Disabilities and Assistive Technologies"
       }
     ],
     "status": "draft"
@@ -5195,8 +5062,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive and Language-Related Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive and Language-Related Barriers"
       }
     ],
     "status": "draft"
@@ -5216,8 +5082,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and E: Deafness, Culture, and Etiquette",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and E: Deafness, Culture, and Etiquette"
       }
     ],
     "status": "draft"
@@ -5255,8 +5120,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Color-Vision Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Color-Vision Disabilities and Barriers"
       },
       {
         "source_id": "wcag-22",
@@ -5299,8 +5163,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Seizure Disorders and Sensory Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Seizure Disorders and Sensory Barriers"
       },
       {
         "source_id": "wcag-22",
@@ -5325,8 +5188,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Temporary and Situational Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Temporary and Situational Disabilities"
       }
     ],
     "status": "draft"
@@ -5346,8 +5208,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Equitable Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Equitable Use"
       }
     ],
     "status": "draft"
@@ -5385,8 +5246,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section D: Accessible Built Environments and Communication",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section D: Accessible Built Environments and Communication"
       }
     ],
     "status": "draft"
@@ -5424,8 +5284,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Size and Space for Approach and Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Size and Space for Approach and Use"
       }
     ],
     "status": "draft"
@@ -5445,8 +5304,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Low Physical Effort",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Low Physical Effort"
       }
     ],
     "status": "draft"
@@ -5484,8 +5342,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG 2.2 Success Criteria",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG 2.2 Success Criteria"
       },
       {
         "source_id": "wcag-22",
@@ -5528,8 +5385,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG 2.5.3 Label in Name",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG 2.5.3 Label in Name"
       },
       {
         "source_id": "wcag-22",
@@ -5554,8 +5410,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Status Messages",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Status Messages"
       },
       {
         "source_id": "wcag-22",
@@ -5598,8 +5453,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section B: U.S. Accessibility Laws, Section 508",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section B: U.S. Accessibility Laws, Section 508"
       }
     ],
     "status": "draft"
@@ -5619,8 +5473,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section B: Laws, Regulations, and Standards",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section B: Laws, Regulations, and Standards"
       }
     ],
     "status": "draft"
@@ -5658,8 +5511,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section E: Accessibility Evaluation Methodology",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section E: Accessibility Evaluation Methodology"
       },
       {
         "source_id": "wcag-em",
@@ -5684,8 +5536,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section E: Accessibility Conformance Reports",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section E: Accessibility Conformance Reports"
       },
       {
         "source_id": "iti-acr-vpat",
@@ -5728,8 +5579,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Multiple and Interacting Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Multiple and Interacting Disabilities"
       }
     ],
     "status": "draft"
@@ -5749,8 +5599,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Situational Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Situational Disabilities"
       }
     ],
     "status": "draft"
@@ -5788,8 +5637,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section D: Disability Demographics and Aging",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section D: Disability Demographics and Aging"
       }
     ],
     "status": "draft"
@@ -5827,8 +5675,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette and Communication",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette and Communication"
       }
     ],
     "status": "draft"
@@ -5866,8 +5713,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive and Language-Related Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive and Language-Related Barriers"
       }
     ],
     "status": "draft"
@@ -5887,8 +5733,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies and Alternative Formats",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies and Alternative Formats"
       }
     ],
     "status": "draft"
@@ -5926,8 +5771,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Communication Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Communication Disabilities and Barriers"
       }
     ],
     "status": "draft"
@@ -5965,8 +5809,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section B: Benefits of Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section B: Benefits of Accessibility"
       }
     ],
     "status": "draft"
@@ -6004,8 +5847,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Sections D and E: Built Environment; Universal Design",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Sections D and E: Built Environment; Universal Design"
       }
     ],
     "status": "draft"
@@ -6025,8 +5867,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Success Criteria",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Success Criteria"
       },
       {
         "source_id": "wcag-22",
@@ -6069,8 +5910,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG 1.3.4 Orientation",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG 1.3.4 Orientation"
       },
       {
         "source_id": "wcag-22",
@@ -6113,8 +5953,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Pointer Gestures",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Pointer Gestures"
       },
       {
         "source_id": "wcag-22",
@@ -6139,8 +5978,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Language Requirements",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Language Requirements"
       },
       {
         "source_id": "wcag-22",
@@ -6183,8 +6021,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Target Size",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Target Size"
       },
       {
         "source_id": "wcag-22",
@@ -6227,8 +6064,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Perceptible Information",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Perceptible Information"
       }
     ],
     "status": "draft"
@@ -6266,8 +6102,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section B: International Accessibility Laws and Policies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section B: International Accessibility Laws and Policies"
       }
     ],
     "status": "draft"
@@ -6305,8 +6140,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section F: Accessibility Training and Organizational Processes",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section F: Accessibility Training and Organizational Processes"
       }
     ],
     "status": "draft"
@@ -6344,8 +6178,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Management and Remediation Planning",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Management and Remediation Planning"
       }
     ],
     "status": "draft"
@@ -6365,8 +6198,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Remediation and Accountability",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Remediation and Accountability"
       }
     ],
     "status": "draft"
@@ -6404,8 +6236,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Feedback and Organizational Management",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Feedback and Organizational Management"
       }
     ],
     "status": "draft"
@@ -6425,8 +6256,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive Disabilities and Neurodiversity",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive Disabilities and Neurodiversity"
       }
     ],
     "status": "draft"
@@ -6464,8 +6294,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive Barriers and Memory",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive Barriers and Memory"
       }
     ],
     "status": "draft"
@@ -6503,8 +6332,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Low Vision and Screen Magnification",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Low Vision and Screen Magnification"
       },
       {
         "source_id": "wcag-22",
@@ -6547,8 +6375,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies and Augmentative/Alternative Communication",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies and Augmentative/Alternative Communication"
       }
     ],
     "status": "draft"
@@ -6568,8 +6395,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Physical and Environmental Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Physical and Environmental Barriers"
       }
     ],
     "status": "draft"
@@ -6607,8 +6433,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette and Language",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette and Language"
       }
     ],
     "status": "draft"
@@ -6646,8 +6471,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Deafness and Captioning",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Deafness and Captioning"
       },
       {
         "source_id": "wcag-22",
@@ -6672,8 +6496,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section A: Universal Design and Accommodations",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section A: Universal Design and Accommodations"
       }
     ],
     "status": "draft"
@@ -6711,8 +6534,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment"
       }
     ],
     "status": "draft"
@@ -6750,8 +6572,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Simple and Intuitive Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Simple and Intuitive Use"
       }
     ],
     "status": "draft"
@@ -6789,8 +6610,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Equitable Use and Flexibility in Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Equitable Use and Flexibility in Use"
       }
     ],
     "status": "draft"
@@ -6828,8 +6648,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Contrast Requirements",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Contrast Requirements"
       },
       {
         "source_id": "wcag-22",
@@ -6854,8 +6673,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Information and Relationships",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Information and Relationships"
       },
       {
         "source_id": "wcag-22",
@@ -6898,8 +6716,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG 3.2.6 Consistent Help",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG 3.2.6 Consistent Help"
       },
       {
         "source_id": "wcag-22",
@@ -6924,8 +6741,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Tolerance for Error",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Tolerance for Error"
       }
     ],
     "status": "draft"
@@ -6945,8 +6761,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section A: United Nations Convention on the Rights of Persons with Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section A: United Nations Convention on the Rights of Persons with Disabilities"
       },
       {
         "source_id": "crpd-text",
@@ -6989,8 +6804,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Standards, Policies, and Organizational Strategy",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Standards, Policies, and Organizational Strategy"
       }
     ],
     "status": "draft"
@@ -7028,8 +6842,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section E: Accessibility Evaluation Planning",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section E: Accessibility Evaluation Planning"
       },
       {
         "source_id": "wcag-em",
@@ -7072,8 +6885,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Governance and Accountability",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Governance and Accountability"
       }
     ],
     "status": "draft"
@@ -7111,8 +6923,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Models of Disability",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Models of Disability"
       }
     ],
     "status": "draft"
@@ -7132,8 +6943,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Disability Categories and Intersecting Factors",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Disability Categories and Intersecting Factors"
       }
     ],
     "status": "draft"
@@ -7171,8 +6981,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Vision Disabilities and Digital Access",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Vision Disabilities and Digital Access"
       }
     ],
     "status": "draft"
@@ -7192,8 +7001,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Physical and Motor Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Physical and Motor Disabilities"
       }
     ],
     "status": "draft"
@@ -7231,8 +7039,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Learning and Cognitive Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Learning and Cognitive Disabilities"
       }
     ],
     "status": "draft"
@@ -7270,8 +7077,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette and Service Animals",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette and Service Animals"
       }
     ],
     "status": "draft"
@@ -7291,8 +7097,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette"
       }
     ],
     "status": "draft"
@@ -7330,8 +7135,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Tolerance for Error",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Tolerance for Error"
       }
     ],
     "status": "draft"
@@ -7369,8 +7173,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section D: Built Environment Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section D: Built Environment Accessibility"
       }
     ],
     "status": "draft"
@@ -7390,8 +7193,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Navigable Requirements",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Navigable Requirements"
       },
       {
         "source_id": "wcag-22",
@@ -7434,8 +7236,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Link Purpose",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Link Purpose"
       },
       {
         "source_id": "wcag-22",
@@ -7478,8 +7279,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Focus Order",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Focus Order"
       },
       {
         "source_id": "wcag-22",
@@ -7504,8 +7304,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Timing Adjustable",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Timing Adjustable"
       },
       {
         "source_id": "wcag-22",
@@ -7548,8 +7347,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Labels or Instructions",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Labels or Instructions"
       },
       {
         "source_id": "wcag-22",
@@ -7574,8 +7372,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Animation from Interactions",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Animation from Interactions"
       },
       {
         "source_id": "wcag-22",
@@ -7618,8 +7415,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Policies and Measurement",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Policies and Measurement"
       }
     ],
     "status": "draft"
@@ -7639,8 +7435,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section E: Accessibility Evaluation Methods",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section E: Accessibility Evaluation Methods"
       },
       {
         "source_id": "wcag-em",
@@ -7683,8 +7478,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Involving People with Disabilities in Accessibility Work",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Involving People with Disabilities in Accessibility Work"
       },
       {
         "source_id": "wai-involving-users",
@@ -7727,8 +7521,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Procurement and Accessibility Conformance Reports",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Procurement and Accessibility Conformance Reports"
       },
       {
         "source_id": "iti-acr-vpat",
@@ -7753,8 +7546,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Procurement and Vendor Management",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Procurement and Vendor Management"
       }
     ],
     "status": "draft"
@@ -7774,8 +7566,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Blindness and Assistive Technology",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Blindness and Assistive Technology"
       }
     ],
     "status": "draft"
@@ -7813,8 +7604,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Hearing Disabilities and Communication Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Hearing Disabilities and Communication Barriers"
       }
     ],
     "status": "draft"
@@ -7852,8 +7642,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Physical Disabilities, Pain, and Fatigue",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Physical Disabilities, Pain, and Fatigue"
       }
     ],
     "status": "draft"
@@ -7873,8 +7662,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies and Voice Recognition",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies and Voice Recognition"
       }
     ],
     "status": "draft"
@@ -7912,8 +7700,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Physical and Motor Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Physical and Motor Disabilities"
       }
     ],
     "status": "draft"
@@ -7933,8 +7720,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Speech Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Speech Disabilities"
       }
     ],
     "status": "draft"
@@ -7972,8 +7758,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette and Communication",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette and Communication"
       }
     ],
     "status": "draft"
@@ -8011,8 +7796,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section A: Accommodations and Universal Design",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section A: Accommodations and Universal Design"
       }
     ],
     "status": "draft"
@@ -8050,8 +7834,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Flexibility in Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Flexibility in Use"
       }
     ],
     "status": "draft"
@@ -8089,8 +7872,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Tolerance for Error",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Tolerance for Error"
       }
     ],
     "status": "draft"
@@ -8110,8 +7892,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Name, Role, Value",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Name, Role, Value"
       },
       {
         "source_id": "wcag-22",
@@ -8154,8 +7935,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Captions",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Captions"
       },
       {
         "source_id": "wcag-22",
@@ -8198,8 +7978,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Contrast (Minimum)",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Contrast (Minimum)"
       },
       {
         "source_id": "wcag-22",
@@ -8224,8 +8003,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Robustness",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Robustness"
       },
       {
         "source_id": "wcag-22",
@@ -8268,8 +8046,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Consistent Identification",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Consistent Identification"
       },
       {
         "source_id": "wcag-22",
@@ -8294,8 +8071,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Governance",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Governance"
       }
     ],
     "status": "draft"
@@ -8333,8 +8109,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section B: Accessibility Laws and Policies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section B: Accessibility Laws and Policies"
       }
     ],
     "status": "draft"
@@ -8372,8 +8147,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Statements and Feedback Processes",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Statements and Feedback Processes"
       }
     ],
     "status": "draft"
@@ -8411,8 +8185,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Evaluation and Reporting",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Evaluation and Reporting"
       },
       {
         "source_id": "wcag-em",
@@ -8455,8 +8228,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Models of Disability and Person-Environment Interaction",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Models of Disability and Person-Environment Interaction"
       }
     ],
     "status": "draft"
@@ -8494,8 +8266,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Screen Readers and Accessible Names",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Screen Readers and Accessible Names"
       },
       {
         "source_id": "wcag-22",
@@ -8520,8 +8291,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette"
       }
     ],
     "status": "draft"
@@ -8559,8 +8329,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Physical and Motor Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Physical and Motor Disabilities"
       }
     ],
     "status": "draft"
@@ -8598,8 +8367,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive Disabilities and Barriers"
       }
     ],
     "status": "draft"
@@ -8619,8 +8387,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies"
       }
     ],
     "status": "draft"
@@ -8658,8 +8425,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Communication Disabilities and Assistive Technologies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Communication Disabilities and Assistive Technologies"
       }
     ],
     "status": "draft"
@@ -8679,8 +8445,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies and Braille",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies and Braille"
       }
     ],
     "status": "draft"
@@ -8718,8 +8483,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section B: Benefits of Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section B: Benefits of Accessibility"
       }
     ],
     "status": "draft"
@@ -8739,8 +8503,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment"
       }
     ],
     "status": "draft"
@@ -8778,8 +8541,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Equitable Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Equitable Use"
       }
     ],
     "status": "draft"
@@ -8799,8 +8561,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Size and Space for Approach and Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Size and Space for Approach and Use"
       }
     ],
     "status": "draft"
@@ -8838,8 +8599,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Reflow",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Reflow"
       },
       {
         "source_id": "wcag-22",
@@ -8864,8 +8624,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Focus Visible",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Focus Visible"
       },
       {
         "source_id": "wcag-22",
@@ -8908,8 +8667,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Error Prevention",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Error Prevention"
       },
       {
         "source_id": "wcag-22",
@@ -8934,8 +8692,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Page Titled",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Page Titled"
       },
       {
         "source_id": "wcag-22",
@@ -8978,8 +8735,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Organizational Accessibility Management",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Organizational Accessibility Management"
       }
     ],
     "status": "draft"
@@ -8999,8 +8755,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Evaluation and Reporting",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Evaluation and Reporting"
       },
       {
         "source_id": "wcag-em",
@@ -9043,8 +8798,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Organizational Strategy and Capacity",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Organizational Strategy and Capacity"
       }
     ],
     "status": "draft"
@@ -9082,8 +8836,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section A: Social and Human Rights Models",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section A: Social and Human Rights Models"
       }
     ],
     "status": "draft"
@@ -9103,8 +8856,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Vision Disabilities and Situational Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Vision Disabilities and Situational Barriers"
       }
     ],
     "status": "draft"
@@ -9142,8 +8894,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Sensory Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Sensory Disabilities and Barriers"
       },
       {
         "source_id": "wcag-22",
@@ -9186,8 +8937,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive Disabilities and Barriers"
       }
     ],
     "status": "draft"
@@ -9225,8 +8975,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies for Hearing Disabilities",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies for Hearing Disabilities"
       }
     ],
     "status": "draft"
@@ -9246,8 +8995,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive and Language-Related Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive and Language-Related Barriers"
       }
     ],
     "status": "draft"
@@ -9285,8 +9033,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Mental Health Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Mental Health Disabilities and Barriers"
       }
     ],
     "status": "draft"
@@ -9306,8 +9053,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette and Communication",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette and Communication"
       }
     ],
     "status": "draft"
@@ -9345,8 +9091,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Audio Description",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Audio Description"
       },
       {
         "source_id": "wcag-22",
@@ -9371,8 +9116,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Low Physical Effort",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Low Physical Effort"
       }
     ],
     "status": "draft"
@@ -9410,8 +9154,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Keyboard Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Keyboard Accessibility"
       },
       {
         "source_id": "wcag-22",
@@ -9436,8 +9179,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Seizure and Physical Reactions",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Seizure and Physical Reactions"
       },
       {
         "source_id": "wcag-22",
@@ -9480,8 +9222,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Flexibility in Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Flexibility in Use"
       }
     ],
     "status": "draft"
@@ -9519,8 +9260,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Pointer Cancellation",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Pointer Cancellation"
       },
       {
         "source_id": "wcag-22",
@@ -9545,8 +9285,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Link Purpose",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Link Purpose"
       },
       {
         "source_id": "wcag-22",
@@ -9571,8 +9310,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Governance and Organizational Strategy",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Governance and Organizational Strategy"
       }
     ],
     "status": "draft"
@@ -9610,8 +9348,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Involving Users in Accessibility Work",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Involving Users in Accessibility Work"
       },
       {
         "source_id": "wai-involving-users",
@@ -9654,8 +9391,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Remediation and Monitoring",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Remediation and Monitoring"
       }
     ],
     "status": "draft"
@@ -9693,8 +9429,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Low Vision and Digital Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Low Vision and Digital Accessibility"
       },
       {
         "source_id": "wcag-22",
@@ -9719,8 +9454,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Mental Health Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Mental Health Disabilities and Barriers"
       }
     ],
     "status": "draft"
@@ -9758,8 +9492,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Hearing Disabilities and Environmental Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Hearing Disabilities and Environmental Barriers"
       }
     ],
     "status": "draft"
@@ -9797,8 +9530,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive Disabilities and Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive Disabilities and Barriers"
       },
       {
         "source_id": "wcag-22",
@@ -9841,8 +9573,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies and Keyboard Access",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies and Keyboard Access"
       },
       {
         "source_id": "wcag-22",
@@ -9867,8 +9598,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Captions and Assistive Technologies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Captions and Assistive Technologies"
       }
     ],
     "status": "draft"
@@ -9906,8 +9636,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette and Communication",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette and Communication"
       }
     ],
     "status": "draft"
@@ -9927,8 +9656,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies and Adaptive Strategies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies and Adaptive Strategies"
       }
     ],
     "status": "draft"
@@ -9966,8 +9694,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Sections A and B: Universal Design and Benefits of Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Sections A and B: Universal Design and Benefits of Accessibility"
       }
     ],
     "status": "draft"
@@ -9987,8 +9714,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Perceptible Information",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Perceptible Information"
       }
     ],
     "status": "draft"
@@ -10026,8 +9752,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Audio-only Alternatives",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Audio-only Alternatives"
       },
       {
         "source_id": "wcag-22",
@@ -10052,8 +9777,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Sensory Characteristics",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Sensory Characteristics"
       },
       {
         "source_id": "wcag-22",
@@ -10096,8 +9820,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Consistent Navigation",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Consistent Navigation"
       },
       {
         "source_id": "wcag-22",
@@ -10122,8 +9845,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Meaningful Sequence",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Meaningful Sequence"
       },
       {
         "source_id": "wcag-22",
@@ -10166,8 +9888,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Tolerance for Error",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Tolerance for Error"
       }
     ],
     "status": "draft"
@@ -10187,8 +9908,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Simple and Intuitive Use",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Simple and Intuitive Use"
       }
     ],
     "status": "draft"
@@ -10226,8 +9946,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Program Measurement",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Program Measurement"
       }
     ],
     "status": "draft"
@@ -10265,8 +9984,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Evaluation Sampling",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Evaluation Sampling"
       },
       {
         "source_id": "wcag-em",
@@ -10291,8 +10009,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Remediation Management",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Remediation Management"
       }
     ],
     "status": "draft"
@@ -10312,8 +10029,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section E: Disability Etiquette",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section E: Disability Etiquette"
       }
     ],
     "status": "draft"
@@ -10351,8 +10067,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Communication Disabilities and Assistive Technologies",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Communication Disabilities and Assistive Technologies"
       }
     ],
     "status": "draft"
@@ -10390,8 +10105,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section C: Assistive Technologies and Braille Displays",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section C: Assistive Technologies and Braille Displays"
       }
     ],
     "status": "draft"
@@ -10429,8 +10143,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive Disabilities and Neurodiversity",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive Disabilities and Neurodiversity"
       }
     ],
     "status": "draft"
@@ -10450,8 +10163,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Temporary Disabilities and Functional Limitations",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Temporary Disabilities and Functional Limitations"
       }
     ],
     "status": "draft"
@@ -10489,8 +10201,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Sections B and C: Low Vision and Digital Content",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Sections B and C: Low Vision and Digital Content"
       }
     ],
     "status": "draft"
@@ -10510,8 +10221,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 1, Section B: Cognitive Disabilities and Communication Barriers",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 1, Section B: Cognitive Disabilities and Communication Barriers"
       }
     ],
     "status": "draft"
@@ -10549,8 +10259,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Perceptible Information",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Perceptible Information"
       }
     ],
     "status": "draft"
@@ -10570,8 +10279,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Dragging Movements",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Dragging Movements"
       },
       {
         "source_id": "wcag-22",
@@ -10614,8 +10322,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Focus Visible",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Focus Visible"
       },
       {
         "source_id": "wcag-22",
@@ -10640,8 +10347,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Identify Input Purpose",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Identify Input Purpose"
       },
       {
         "source_id": "wcag-22",
@@ -10684,8 +10390,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section E: Tolerance for Error",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section E: Tolerance for Error"
       }
     ],
     "status": "draft"
@@ -10723,8 +10428,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section A: CRPD and Accessibility",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section A: CRPD and Accessibility"
       },
       {
         "source_id": "crpd-text",
@@ -10749,8 +10453,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: User Involvement in Accessibility Evaluation",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: User Involvement in Accessibility Evaluation"
       },
       {
         "source_id": "wai-involving-users",
@@ -10793,8 +10496,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Policies and Continuous Improvement",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Policies and Continuous Improvement"
       }
     ],
     "status": "draft"
@@ -10832,8 +10534,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Issue Prioritization and Remediation",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Issue Prioritization and Remediation"
       }
     ],
     "status": "draft"
@@ -10853,8 +10554,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 3, Section D: Accessibility Remediation and Verification",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 3, Section D: Accessibility Remediation and Verification"
       }
     ],
     "status": "draft"
@@ -10892,8 +10592,7 @@
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
-        "locator": "Domain 2, Section C: WCAG Status Messages",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "locator": "Domain 2, Section C: WCAG Status Messages"
       },
       {
         "source_id": "wcag-22",
@@ -10920,8 +10619,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -10974,8 +10672,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11028,8 +10725,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11064,8 +10760,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11118,8 +10813,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11172,8 +10866,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11226,8 +10919,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11262,8 +10954,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11316,8 +11007,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11370,8 +11060,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11424,8 +11113,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11460,8 +11148,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11514,8 +11201,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11568,8 +11254,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11622,8 +11307,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11658,8 +11342,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11712,8 +11395,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11766,8 +11448,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11820,8 +11501,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11856,8 +11536,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11910,8 +11589,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -11964,8 +11642,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12018,8 +11695,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12054,8 +11730,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12108,8 +11783,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12162,8 +11836,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12216,8 +11889,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12252,8 +11924,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12306,8 +11977,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12360,8 +12030,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12414,8 +12083,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12450,8 +12118,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two B, Benefits of Accessibility",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-people-use-web",
@@ -12504,8 +12171,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12558,8 +12224,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12612,8 +12277,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12648,8 +12312,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12702,8 +12365,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12756,8 +12418,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12810,8 +12471,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12846,8 +12506,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12900,8 +12559,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -12954,8 +12612,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -13008,8 +12665,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -13044,8 +12700,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -13098,8 +12753,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -13152,8 +12806,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two A, Individualized Accommodations and Universal Design",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "wai-involving-users",
@@ -13206,8 +12859,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13254,8 +12906,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13302,8 +12953,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13332,8 +12982,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13380,8 +13029,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13428,8 +13076,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13476,8 +13123,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13506,8 +13152,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13554,8 +13199,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13602,8 +13246,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13650,8 +13293,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13680,8 +13322,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13728,8 +13369,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Two D, Accessibility Principles for the Built Environment",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       }
     ],
     "tags": [
@@ -13776,8 +13416,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -13830,8 +13469,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -13884,8 +13522,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -13920,8 +13557,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -13974,8 +13610,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -14028,8 +13663,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -14082,8 +13716,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -14118,8 +13751,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -14172,8 +13804,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -14226,8 +13857,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -14280,8 +13910,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",
@@ -14316,8 +13945,7 @@
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain Three A, International Declarations and Conventions",
-        "role": "scope",
-        "url": "file:///C:/Users/clean/OneDrive/Documents/GitHub/quiz_game/resources/CPACCBoKmsft.docx"
+        "role": "scope"
       },
       {
         "source_id": "crpd-text",

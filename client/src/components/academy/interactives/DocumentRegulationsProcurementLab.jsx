@@ -10,7 +10,7 @@ import {
   Scale,
   Award
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const PROCUREMENT_CANDIDATES = [
@@ -46,7 +46,7 @@ export default function DocumentRegulationsProcurementLab() {
     setProcurementEvaluated(true);
     if (activeVendor.compliant && requireIndemnification) {
       soundManager.playCorrect();
-      confetti({ particleCount: 45, spread: 60 });
+      fireConfetti({ particleCount: 45, spread: 60 });
     } else {
       soundManager.playIncorrect();
     }
@@ -57,7 +57,7 @@ export default function DocumentRegulationsProcurementLab() {
   return (
     <section aria-label="Document Software Procurement & Regulations Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <FileBadge size={20} aria-hidden="true" />
           Consulting on Global Standards, PDF/UA & ICT Procurement
@@ -68,7 +68,7 @@ export default function DocumentRegulationsProcurementLab() {
       </div>
 
       {/* Vendor Selector */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 1: Evaluate Software RFP Candidates
         </legend>
@@ -88,9 +88,9 @@ export default function DocumentRegulationsProcurementLab() {
                   minHeight: '44px',
                   padding: '0.75rem',
                   borderRadius: '6px',
-                  border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--arcade-border)',
+                  border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--border-color)',
                   background: isSelected ? 'rgba(245, 158, 11, 0.15)' : 'var(--bg-surface-elevated)',
-                  color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-main)',
+                  color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-primary)',
                   fontWeight: 700,
                   fontSize: '0.85rem',
                   textAlign: 'left',
@@ -109,14 +109,14 @@ export default function DocumentRegulationsProcurementLab() {
       </fieldset>
 
       {/* Vendor Details */}
-      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)', fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <div>
           <strong style={{ color: 'var(--arcade-yellow)' }}>ATAG Part A (Authoring UI): </strong>
-          <span style={{ color: 'var(--text-main)' }}>{activeVendor.atagPartA}</span>
+          <span style={{ color: 'var(--text-primary)' }}>{activeVendor.atagPartA}</span>
         </div>
         <div>
           <strong style={{ color: 'var(--arcade-yellow)' }}>ATAG Part B (Accessible Output): </strong>
-          <span style={{ color: 'var(--text-main)' }}>{activeVendor.atagPartB}</span>
+          <span style={{ color: 'var(--text-primary)' }}>{activeVendor.atagPartB}</span>
         </div>
         <div>
           <strong style={{ color: 'var(--arcade-yellow)' }}>ACR / VPAT Remarks: </strong>
@@ -125,7 +125,7 @@ export default function DocumentRegulationsProcurementLab() {
       </div>
 
       {/* Contract Terms */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 2: Procurement Contractual Risk Mitigation
         </legend>
@@ -141,7 +141,7 @@ export default function DocumentRegulationsProcurementLab() {
             }}
             style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
           />
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+          <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             <strong>Include Mandatory Remediation SLA & Legal Indemnification Clause:</strong> Vendor must repair verified accessibility defects within 30 days and indemnify buyer against non-compliance claims.
           </span>
         </label>
@@ -193,7 +193,7 @@ export default function DocumentRegulationsProcurementLab() {
               {isApproved ? 'PROCUREMENT APPROVED: FULL ATAG & PDF/UA COMPLIANCE' : 'PROCUREMENT REJECTED: CRITICAL RISK EXPOSURE'}
             </h4>
           </div>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
             {isApproved
               ? 'Excellent procurement decision! Selecting software that satisfies both ATAG 2.0 Part A and Part B, backed by binding remediation SLAs and indemnification, ensures compliance while empowering disabled authors to create accessible content.'
               : 'Procurement hazard: Procuring tools with fraudulent VPAT claims (100% "Supports" without remarks) or lacking contractual remediation warranties directly violates ICT procurement standards (Section 508 / EN 301 549).'}

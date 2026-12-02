@@ -15,7 +15,7 @@ import {
   Building2,
   ArrowRight
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const CASES = [
@@ -226,7 +226,7 @@ export default function AccommodationsVsUniversalDesignLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === SCENARIOS.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -306,7 +306,7 @@ export default function AccommodationsVsUniversalDesignLab() {
       {/* Case Study Comparison Bench */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -397,7 +397,7 @@ export default function AccommodationsVsUniversalDesignLab() {
       {/* Case Solver Challenges */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',

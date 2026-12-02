@@ -1,51 +1,49 @@
-import React, { useEffect, useState } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import { fireConfetti } from '../utils/confetti';
 
 export default function CelebrationBroadcastOverlay({ eventData, onDismiss }) {
-  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const dismissRef = useRef(onDismiss);
+  useEffect(() => {
+    dismissRef.current = onDismiss;
+  }, [onDismiss]);
 
   useEffect(() => {
     if (!eventData) return;
-    setVisible(true);
 
-    // Play sound on receiver
     if (eventData.soundId) {
       soundManager.playSoundById(eventData.soundId);
     }
 
-    // Trigger colorful confetti shower unless reduced motion is preferred
-    const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-      (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    fireConfetti({
+      particleCount: 60,
+      spread: 80,
+      origin: { y: 0.25 },
+      colors: ['#f59e0b', '#ec4899', '#38bdf8', '#10b981', '#ffffff']
+    });
+  }, [eventData]);
 
-    if (!isReducedMotion) {
-      try {
-        confetti({
-          particleCount: 60,
-          spread: 80,
-          origin: { y: 0.25 },
-          colors: ['#f59e0b', '#ec4899', '#38bdf8', '#10b981', '#ffffff']
-        });
-      } catch {}
-    }
-
+  useEffect(() => {
+    if (!eventData || paused) return undefined;
     const timer = setTimeout(() => {
-      setVisible(false);
-      setTimeout(() => {
-        if (onDismiss) onDismiss();
-      }, 300);
-    }, 4000);
-
+      if (dismissRef.current) dismissRef.current();
+    }, 4300);
     return () => clearTimeout(timer);
-  }, [eventData, onDismiss]);
+  }, [eventData, paused]);
 
-  if (!eventData || !visible) return null;
+  if (!eventData) return null;
 
   return (
     <div
       role="status"
       aria-live="polite"
       aria-atomic="true"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
       style={{
         position: 'fixed',
         top: '20px',
@@ -54,31 +52,54 @@ export default function CelebrationBroadcastOverlay({ eventData, onDismiss }) {
         zIndex: 10000,
         maxWidth: '94vw',
         width: '560px',
-        background: 'radial-gradient(ellipse at center, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%)',
-        border: '3px solid #f59e0b',
+        background: 'var(--bg-surface-elevated)',
+        border: '3px solid var(--arcade-amber)',
         borderRadius: '14px',
-        padding: '1.25rem 1.5rem',
-        boxShadow: '0 0 40px rgba(245, 158, 11, 0.5), 0 10px 40px rgba(0, 0, 0, 0.9)',
+        padding: '1.15rem 1.4rem',
+        boxShadow: '0 0 32px rgba(245, 158, 11, 0.35), 0 10px 36px rgba(0, 0, 0, 0.45)',
         textAlign: 'center',
         animation: 'slideDownBounce 0.35s ease-out forwards',
-        color: '#ffffff'
+        color: 'var(--text-primary)'
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.65rem', marginBottom: '0.35rem' }}>
-        <span style={{ fontSize: '2.4rem' }} role="img" aria-hidden="true">
-          {eventData.icon || '🎉'}
-        </span>
-        <div style={{ textAlign: 'left' }}>
-          <div style={{ fontSize: '0.75rem', fontFamily: "'Space Mono', monospace", color: '#f59e0b', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-            🏆 PODIUM CHAMPION CELEBRATION
-          </div>
-          <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ffffff', fontFamily: "'Space Grotesk', sans-serif" }}>
-            {eventData.nickname} FIRED {eventData.soundName.toUpperCase()}!
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.65rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flex: 1, justifyContent: 'center' }}>
+          <span style={{ fontSize: '2.2rem', flexShrink: 0 }} aria-hidden="true">
+            {eventData.icon || '🎉'}
+          </span>
+          <div style={{ textAlign: 'left' }}>
+            <div style={{ fontSize: '0.75rem', fontFamily: "'Space Mono', monospace", color: 'var(--arcade-amber)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              🏆 PODIUM CHAMPION CELEBRATION
+            </div>
+            <div style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-primary)', fontFamily: "'Space Grotesk', sans-serif" }}>
+              {eventData.nickname} FIRED {String(eventData.soundName || 'CELEBRATION').toUpperCase()}!
+            </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onDismiss && onDismiss()}
+          aria-label="Dismiss celebration broadcast"
+          style={{
+            background: 'transparent',
+            border: '1px solid var(--border-color)',
+            borderRadius: '8px',
+            color: 'var(--text-primary)',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minWidth: '44px',
+            minHeight: '44px',
+            flexShrink: 0
+          }}
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
       </div>
 
-      <div style={{ fontSize: '0.88rem', color: '#cbd5e1', fontStyle: 'italic', marginTop: '0.25rem' }}>
+      <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', fontStyle: 'italic', marginTop: '0.35rem' }}>
         Live sound effect & confetti broadcast to all arcade participants!
       </div>
     </div>

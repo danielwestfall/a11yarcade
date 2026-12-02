@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useState, useRef, useEffect } from 'react';
+import { fireConfetti } from '../utils/confetti';
 import { Volume2, Award, Sparkles } from 'lucide-react';
 import { SOUNDBOARD_EFFECTS } from '../utils/taunts';
 import { soundManager } from '../utils/sound';
@@ -7,6 +7,13 @@ import { soundManager } from '../utils/sound';
 export default function WinnerCelebrationSoundboard({ socket, isWinner = true, onTriggerLocal }) {
   const [activeEffect, setActiveEffect] = useState(null);
   const [cooldown, setCooldown] = useState(false);
+  const cooldownTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+    };
+  }, []);
 
   const handlePlayEffect = (effect) => {
     if (cooldown) return;
@@ -19,18 +26,11 @@ export default function WinnerCelebrationSoundboard({ socket, isWinner = true, o
     soundManager.playSoundById(effect.id);
 
     // Burst confetti locally unless reduced motion is preferred
-    const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-      (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-    if (!isReducedMotion) {
-      try {
-        confetti({
-          particleCount: 50,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      } catch {}
-    }
+    fireConfetti({
+      particleCount: 50,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
 
     // Emit to room if connected via socket
     if (socket) {
@@ -50,7 +50,8 @@ export default function WinnerCelebrationSoundboard({ socket, isWinner = true, o
     }
 
     // Cooldown 1.2s to prevent spamming
-    setTimeout(() => {
+    if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+    cooldownTimerRef.current = setTimeout(() => {
       setCooldown(false);
       setActiveEffect(null);
     }, 1200);

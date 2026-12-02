@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useState, useEffect, useCallback } from 'react';
+import { fireConfetti } from '../utils/confetti';
+import policyFlawsData from '../data/policy_flaws.json';
 import {
   Crosshair,
   Clock,
@@ -26,9 +27,16 @@ const AI_SNIPERS = [
 ];
 
 export default function SoloFlawFinder({ onBack }) {
-  const [scenarios, setScenarios] = useState([]);
+  const [scenarios] = useState(() => {
+    const arr = Array.isArray(policyFlawsData) ? [...policyFlawsData] : [];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr.slice(0, 5);
+  });
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [stage, setStage] = useState('LOADING'); // 'LOADING', 'SNIPING', 'HEATMAP', 'PODIUM'
+  const [stage, setStage] = useState('SNIPING'); // 'SNIPING', 'HEATMAP', 'PODIUM'
   const [selectedSentenceId, setSelectedSentenceId] = useState(null);
   const [isLocked, setIsLocked] = useState(false);
   const [timerLeft, setTimerLeft] = useState(30);
@@ -48,68 +56,23 @@ export default function SoloFlawFinder({ onBack }) {
   const [userOutcome, setUserOutcome] = useState(null);
   const [aiPicks, setAiPicks] = useState([]);
 
-  // Fetch scenarios from server /api/flaws or fallback
+  // Timer countdown during SNIPING stage (single timeout per second — no interval churn)
   useEffect(() => {
-    async function loadScenarios() {
-      try {
-        const res = await fetch('/api/flaws');
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            setScenarios(data.sort(() => 0.5 - Math.random()).slice(0, 5));
-            setStage('SNIPING');
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn('Failed to fetch /api/flaws, using local fallback:', err);
-      }
-
-      // Hardcoded fallback if server offline
-      setScenarios([
-        {
-          id: 'flaw-fb-1',
-          title: 'Public University Web Accessibility Statement',
-          domain: 3,
-          domainName: 'Legal Mandates & Standards',
-          topic: 'ADA Title II & Section 504 Undue Burden',
-          context: 'A state university published this accessibility roadmap on its public portal.',
-          sentences: [
-            { id: 's1', text: 'Apex State University provides equal digital educational opportunities in accordance with Title II of the ADA and Section 504 of the Rehabilitation Act.', isFlaw: false },
-            { id: 's2', text: 'All online course materials and departmental portals adhere to WCAG 2.1 Level AA criteria.', isFlaw: false },
-            { id: 's3', text: 'Whenever digital course content cannot be rendered accessible without an undue burden, the university automatically excuses the instructor from providing any alternative auxiliary aids or accommodations.', isFlaw: true, explanation: 'Undue burden excuses the specific modification, but DOES NOT relieve the legal obligation to provide alternative auxiliary aids.' },
-            { id: 's4', text: 'Students experiencing barriers can submit an inquiry through the Office of Disability Services.', isFlaw: false },
-            { id: 's5', text: 'The university conducts bi-annual automated and manual screen reader audits.', isFlaw: false }
-          ],
-          flawSummary: 'An undue burden defense relieves an entity from the specific cost-prohibitive modification, but DOES NOT excuse them from providing alternative auxiliary aids ensuring equal access.',
-          cpaccRef: 'CPACC BoK Domain 3: Section 504 Alternative Access Obligations'
-        }
-      ]);
-      setStage('SNIPING');
-    }
-
-    loadScenarios();
-  }, []);
-
-  // Timer countdown during SNIPING stage
-  useEffect(() => {
-    if (stage !== 'SNIPING' || isLocked) return;
+    if (stage !== 'SNIPING' || isLocked) return undefined;
 
     if (timerLeft <= 0) {
-      handleLockInSnipe(null); // Timeout misfire
-      return;
+      handleLockInSnipe(null);
+      return undefined;
     }
 
-    const interval = setInterval(() => {
-      setTimerLeft((t) => {
-        if (t <= 5 && t > 1) {
-          soundManager.playTick(2);
-        }
-        return t - 1;
-      });
+    const tick = setTimeout(() => {
+      if (timerLeft <= 5 && timerLeft > 1) {
+        soundManager.playTick(2);
+      }
+      setTimerLeft((t) => Math.max(0, t - 1));
     }, 1000);
 
-    return () => clearInterval(interval);
+    return () => clearTimeout(tick);
   }, [stage, isLocked, timerLeft]);
 
   // Lock in player snipe & simulate AI peers
@@ -215,11 +178,7 @@ export default function SoloFlawFinder({ onBack }) {
     if (currentIndex >= scenarios.length - 1) {
       setStage('PODIUM');
       soundManager.playFanfare();
-      const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!isReducedMotion && typeof confetti === 'function') {
-        confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-      }
+      fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
     } else {
       setCurrentIndex(prev => prev + 1);
       setSelectedSentenceId(null);
@@ -230,9 +189,12 @@ export default function SoloFlawFinder({ onBack }) {
     }
   };
 
-  // Keyboard navigation
+  // Keyboard navigation (guarded against modifier combos, form controls & open modals)
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       if (stage !== 'SNIPING' || isLocked) return;
       const current = scenarios[currentIndex];
       if (!current) return;
@@ -241,8 +203,9 @@ export default function SoloFlawFinder({ onBack }) {
       if (num >= 1 && num <= current.sentences.length) {
         setSelectedSentenceId(current.sentences[num - 1].id);
         soundManager.playClick();
-      } else if (e.key === 'Enter' || e.key === ' ') {
+      } else if ((e.key === 'Enter' || e.key === ' ') && !['BUTTON', 'A'].includes(e.target?.tagName)) {
         if (selectedSentenceId) {
+          e.preventDefault();
           handleLockInSnipe();
         }
       }

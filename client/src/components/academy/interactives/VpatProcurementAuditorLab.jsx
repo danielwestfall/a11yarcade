@@ -13,7 +13,7 @@ import {
   Award,
   Scale
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const VENDORS = [
@@ -91,7 +91,7 @@ export default function VpatProcurementAuditorLab() {
     if (selectedVendorId === 'vendor-b' && allClausesActive) {
       setAwardDecision('SUCCESS');
       soundManager.playCorrect();
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+      fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
     } else if (selectedVendorId === 'vendor-a') {
       setAwardDecision('FAIL_GREENWASH');
       soundManager.playIncorrect();

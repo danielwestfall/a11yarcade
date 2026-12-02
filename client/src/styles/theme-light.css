@@ -43,7 +43,7 @@ body.light-mode .arcade-cabinet-card,
 body.light-mode .cadet-card,
 body.light-mode .marquee-hero-card {
   background: #ffffff;
-  border-color: #cbd5e1;
+  border-color: var(--border-color);
   color: #090d16;
   box-shadow: 4px 4px 0px 0px #cbd5e1;
 }
@@ -214,7 +214,7 @@ body.light-mode .arcade-btn-secondary * {
 
 body.light-mode .arcade-dock {
   background: #ffffff;
-  border-top: 2px solid #cbd5e1;
+  border-top: 2px solid var(--border-color);
   box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
 }
 
@@ -248,7 +248,7 @@ body.light-mode .explanation-box p {
 
 body.light-mode .coach-feedback-card {
   background: #f8fafc !important;
-  border-color: #cbd5e1 !important;
+  border-color: var(--border-color) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
 }
 
@@ -274,7 +274,7 @@ body.light-mode .coach-feedback-card .coach-attribution-box {
 
 body.light-mode .coach-feedback-card button {
   background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
+  border-color: var(--border-color) !important;
   color: #090d16 !important;
 }
 
@@ -288,7 +288,7 @@ body.light-mode .coach-feedback-card button:hover {
 
 body.light-mode .mode-tabs {
   background: #ffffff;
-  border-color: #cbd5e1;
+  border-color: var(--border-color);
 }
 
 body.light-mode .mode-tab {
@@ -319,7 +319,7 @@ body.light-mode .brand-badge {
 
 body.light-mode .a11y-pill-btn {
   background: #f1f5f9;
-  border-color: #cbd5e1;
+  border-color: var(--border-color);
   color: #090d16;
   box-shadow: 0 3px 0 0 #94a3b8;
 }
@@ -463,7 +463,7 @@ body.light-mode [style*="color: rgb(249, 168, 212)"]:not(.badge-dark-bg):not(.ba
 
 body.light-mode .badge-dark-bg {
   background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
+  border-color: var(--border-color) !important;
   color: #090d16 !important;
 }
 body.light-mode .badge-dark-bg * {
@@ -603,19 +603,19 @@ body.light-mode .answer-btn {
 }
 
 body.light-mode .answer-btn.circle {
-  background-color: #b45309 !important; /* 5.25:1 contrast against white text */
+  background-color: #78350f !important; /* 9.07:1 AAA contrast against white text */
 }
 
 body.light-mode .answer-btn.square {
-  background-color: #047857 !important; /* 6.2:1 contrast against white text */
+  background-color: #065f46 !important; /* 7.68:1 AAA contrast against white text */
 }
 
 body.light-mode .answer-btn.triangle {
-  background-color: #dc2626 !important; /* 4.8:1 contrast against white text */
+  background-color: #991b1b !important; /* 8.31:1 AAA contrast against white text */
 }
 
 body.light-mode .answer-btn.diamond {
-  background-color: #0284c7 !important; /* 4.6:1 contrast against white text */
+  background-color: #075985 !important; /* 7.60:1 AAA contrast against white text */
 }
 
 

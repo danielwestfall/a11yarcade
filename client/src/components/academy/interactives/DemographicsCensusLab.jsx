@@ -16,7 +16,7 @@ import {
   Sliders,
   AlertTriangle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const AGE_BRACKETS = [
@@ -239,7 +239,7 @@ export default function DemographicsCensusLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === SCENARIOS.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -317,19 +317,19 @@ export default function DemographicsCensusLab() {
 
       {/* Global Key Stats Bar */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
-        <div style={{ background: 'var(--card-bg)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+        <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
           <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>WHO Global Benchmark</span>
           <span style={{ fontSize: '1.4rem', fontWeight: 900, color: '#38bdf8' }}>16% · 1.3 Billion</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>1 in 6 people globally experience significant disability</span>
         </div>
 
-        <div style={{ background: 'var(--card-bg)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+        <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
           <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>Acquired vs Congenital</span>
           <span style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--arcade-green)' }}>&gt; 70% Acquired</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Most limitations occur in working adulthood or later life</span>
         </div>
 
-        <div style={{ background: 'var(--card-bg)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+        <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.85rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
           <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700 }}>Age 75+ Prevalence</span>
           <span style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--arcade-yellow)' }}>49% Affected</span>
           <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Nearly half of all seniors experience functional impairments</span>
@@ -339,7 +339,7 @@ export default function DemographicsCensusLab() {
       {/* Aging Population & Functional Impairment Simulator */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -391,7 +391,7 @@ export default function DemographicsCensusLab() {
                   fontSize: '0.82rem',
                   fontWeight: isSelected ? 700 : 500,
                   borderRadius: '6px',
-                  background: isSelected ? 'var(--card-bg)' : 'transparent',
+                  background: isSelected ? 'var(--bg-surface-elevated)' : 'transparent',
                   border: isSelected ? '1px solid #38bdf8' : '1px solid var(--border-color)',
                   color: isSelected ? '#38bdf8' : 'var(--text-secondary)',
                   cursor: 'pointer'
@@ -457,7 +457,7 @@ export default function DemographicsCensusLab() {
       {/* Microsoft Persona Spectrum Matrix */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -517,7 +517,7 @@ export default function DemographicsCensusLab() {
       {/* Case Solver Challenges */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',

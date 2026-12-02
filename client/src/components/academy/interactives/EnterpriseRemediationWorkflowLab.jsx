@@ -11,7 +11,7 @@ import {
   Split,
   FileCheck
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 export default function EnterpriseRemediationWorkflowLab() {
@@ -25,7 +25,7 @@ export default function EnterpriseRemediationWorkflowLab() {
     setWorkflowExecuted(true);
     if (isValidWorkflow) {
       soundManager.playCorrect();
-      confetti({ particleCount: 45, spread: 65 });
+      fireConfetti({ particleCount: 45, spread: 65 });
     } else {
       soundManager.playIncorrect();
     }
@@ -46,7 +46,7 @@ export default function EnterpriseRemediationWorkflowLab() {
   return (
     <section aria-label="Enterprise Document Remediation Workflow Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Workflow size={20} aria-hidden="true" />
           Enterprise Document Ingestion, Remediation & Approvals
@@ -57,7 +57,7 @@ export default function EnterpriseRemediationWorkflowLab() {
       </div>
 
       {/* Step 1: Ingestion Triage */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 1: Document Ingestion Triage
         </legend>
@@ -74,7 +74,7 @@ export default function EnterpriseRemediationWorkflowLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               <strong>Original Source Document Available:</strong> Editable Word (.docx) or InDesign (.indd) package is located in corporate document repository.
             </span>
           </label>
@@ -82,7 +82,7 @@ export default function EnterpriseRemediationWorkflowLab() {
       </fieldset>
 
       {/* Step 2: Routing Decision */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 2: Remediation Routing Route
         </legend>
@@ -98,9 +98,9 @@ export default function EnterpriseRemediationWorkflowLab() {
               minHeight: '44px',
               padding: '0.75rem 1rem',
               borderRadius: '6px',
-              border: remediationPath === 'source' ? '2px solid var(--arcade-green)' : '1px solid var(--arcade-border)',
+              border: remediationPath === 'source' ? '2px solid var(--arcade-green)' : '1px solid var(--border-color)',
               background: remediationPath === 'source' ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-surface-elevated)',
-              color: remediationPath === 'source' ? 'var(--arcade-green)' : 'var(--text-main)',
+              color: remediationPath === 'source' ? 'var(--arcade-green)' : 'var(--text-primary)',
               fontWeight: 700,
               fontSize: '0.85rem',
               cursor: 'pointer'
@@ -121,9 +121,9 @@ export default function EnterpriseRemediationWorkflowLab() {
               minHeight: '44px',
               padding: '0.75rem 1rem',
               borderRadius: '6px',
-              border: remediationPath === 'acrobat-only' ? '2px solid #ef4444' : '1px solid var(--arcade-border)',
+              border: remediationPath === 'acrobat-only' ? '2px solid #ef4444' : '1px solid var(--border-color)',
               background: remediationPath === 'acrobat-only' ? 'rgba(239, 68, 68, 0.15)' : 'var(--bg-surface-elevated)',
-              color: remediationPath === 'acrobat-only' ? '#ef4444' : 'var(--text-main)',
+              color: remediationPath === 'acrobat-only' ? '#ef4444' : 'var(--text-primary)',
               fontWeight: 700,
               fontSize: '0.85rem',
               cursor: 'pointer'
@@ -136,7 +136,7 @@ export default function EnterpriseRemediationWorkflowLab() {
       </fieldset>
 
       {/* Step 3: Verification Gate */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 3: Quality Gate Signoff
         </legend>
@@ -152,7 +152,7 @@ export default function EnterpriseRemediationWorkflowLab() {
             }}
             style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
           />
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+          <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             <strong>PAC & Screen Reader Verification:</strong> Require passing PAC report (ISO 14289-1) and manual NVDA reading verification before publishing to public portal.
           </span>
         </label>
@@ -188,7 +188,7 @@ export default function EnterpriseRemediationWorkflowLab() {
             minHeight: '44px',
             padding: '0.75rem 1rem',
             borderRadius: '6px',
-            border: '1px solid var(--arcade-border)',
+            border: '1px solid var(--border-color)',
             background: 'transparent',
             color: 'var(--text-muted)',
             fontWeight: 600,
@@ -225,7 +225,7 @@ export default function EnterpriseRemediationWorkflowLab() {
               {isValidWorkflow ? 'ENTERPRISE WORKFLOW SIGNED OFF & APPROVED' : 'WORKFLOW BLOCKED: HIGH-RISK PROCESS FAILURE'}
             </h4>
           </div>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
             {isValidWorkflow
               ? 'Exemplary workflow integrity! Fixing headings and tables in the native source document ensures future document revisions inherit full accessibility, while PAC verification guarantees zero PDF/UA syntax errors.'
               : 'Workflow rejected: Applying tags solely inside Acrobat when the source Word/InDesign document exists guarantees that future document updates will completely wipe out remediation work. Always remediate at the source whenever the source file is available.'}

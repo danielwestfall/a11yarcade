@@ -8,7 +8,15 @@ export default function TauntTriggerButton({ socket, onTauntSent }) {
   const [showPicker, setShowPicker] = useState(false);
   const [lastSentText, setLastSentText] = useState(null);
 
-  const handleSendTaunt = (tauntObj) => {
+  const cooldownTimerRef = React.useRef(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+    };
+  }, []);
+
+  const handleSendTaunt = React.useCallback((tauntObj) => {
     if (cooldown || !socket) return;
 
     soundManager.playClick();
@@ -28,16 +36,18 @@ export default function TauntTriggerButton({ socket, onTauntSent }) {
     setShowPicker(false);
     if (onTauntSent) onTauntSent(taunt);
 
-    // 2.5s cooldown
-    setTimeout(() => {
+    if (cooldownTimerRef.current) clearTimeout(cooldownTimerRef.current);
+    cooldownTimerRef.current = setTimeout(() => {
       setCooldown(false);
       setLastSentText(null);
     }, 2500);
-  };
+  }, [cooldown, socket, onTauntSent]);
 
   React.useEffect(() => {
     const handleKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       if (e.key === 't' || e.key === 'T') {
         e.preventDefault();
         handleSendTaunt(null);
@@ -45,7 +55,7 @@ export default function TauntTriggerButton({ socket, onTauntSent }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [cooldown, socket]);
+  }, [handleSendTaunt]);
 
   return (
     <div

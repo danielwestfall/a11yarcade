@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FileText, CheckCircle2, AlertTriangle, RefreshCw, Sparkles, Layers, ShieldCheck, ArrowRight } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const INITIAL_NODES = [
@@ -75,7 +75,7 @@ export default function PdfTagTreeFixer() {
     const newRemediated = updated.filter(n => n.isRemediated).length;
     if (newRemediated === updated.length) {
       soundManager.playFanfare?.();
-      confetti({
+      fireConfetti({
         particleCount: 70,
         spread: 60,
         origin: { y: 0.6 }
@@ -153,10 +153,10 @@ export default function PdfTagTreeFixer() {
           {/* Decorative Swoosh */}
           <div style={{ height: '24px', background: 'linear-gradient(90deg, #38bdf8 0%, #c084fc 100%)', borderRadius: '4px', opacity: 0.8 }} />
 
-          {/* H1 */}
-          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, margin: 0, color: '#090d16' }}>
+          {/* Simulated H1 preview (uses h3 in DOM so modal heading hierarchy stays valid) */}
+          <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: 0, color: '#090d16' }}>
             Annual Accessibility Report
-          </h1>
+          </h3>
 
           {/* H4 vs H2 */}
           <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#1e293b', borderBottom: '2px solid #e2e8f0', paddingBottom: '0.25rem' }}>
@@ -175,9 +175,19 @@ export default function PdfTagTreeFixer() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
               <thead>
                 <tr style={{ background: nodes.find(n => n.id === 'node-table')?.isRemediated ? '#e0f2fe' : '#f8fafc', borderBottom: '2px solid #cbd5e1' }}>
-                  <td style={{ padding: '0.4rem', fontWeight: 800 }}>Department</td>
-                  <td style={{ padding: '0.4rem', fontWeight: 800 }}>Violations</td>
-                  <td style={{ padding: '0.4rem', fontWeight: 800 }}>Status</td>
+                  {nodes.find(n => n.id === 'node-table')?.isRemediated ? (
+                    <>
+                      <th scope="col" style={{ padding: '0.4rem', fontWeight: 800, textAlign: 'left' }}>Department</th>
+                      <th scope="col" style={{ padding: '0.4rem', fontWeight: 800, textAlign: 'left' }}>Violations</th>
+                      <th scope="col" style={{ padding: '0.4rem', fontWeight: 800, textAlign: 'left' }}>Status</th>
+                    </>
+                  ) : (
+                    <>
+                      <td style={{ padding: '0.4rem', fontWeight: 800 }}>Department</td>
+                      <td style={{ padding: '0.4rem', fontWeight: 800 }}>Violations</td>
+                      <td style={{ padding: '0.4rem', fontWeight: 800 }}>Status</td>
+                    </>
+                  )}
                 </tr>
               </thead>
               <tbody>

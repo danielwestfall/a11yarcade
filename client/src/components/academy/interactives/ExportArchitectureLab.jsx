@@ -16,7 +16,7 @@ import {
   AlignLeft,
   FileCheck
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const ARCHITECTURE_MODES = [
@@ -214,7 +214,7 @@ export default function ExportArchitectureLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === SCENARIOS.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -334,7 +334,7 @@ export default function ExportArchitectureLab() {
                   fontSize: '0.82rem',
                   fontWeight: isSelected ? 700 : 500,
                   borderRadius: '6px',
-                  background: isSelected ? 'var(--card-bg)' : 'transparent',
+                  background: isSelected ? 'var(--bg-surface-elevated)' : 'transparent',
                   border: isSelected ? '1px solid var(--arcade-amber)' : '1px solid var(--border-color)',
                   color: isSelected ? 'var(--arcade-amber)' : 'var(--text-secondary)',
                   cursor: 'pointer'
@@ -351,7 +351,7 @@ export default function ExportArchitectureLab() {
       {/* Overview Card */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -390,7 +390,7 @@ export default function ExportArchitectureLab() {
       {/* Interactive Workbench Canvas */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -478,7 +478,7 @@ export default function ExportArchitectureLab() {
           {activeModeId === 'story-threading' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-                <div style={{ background: 'var(--card-bg)', padding: '0.85rem', borderRadius: '6px', border: isThreaded ? '2px solid var(--arcade-green)' : '1px solid var(--border-color)', position: 'relative' }}>
+                <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.85rem', borderRadius: '6px', border: isThreaded ? '2px solid var(--arcade-green)' : '1px solid var(--border-color)', position: 'relative' }}>
                   <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.4rem', borderRadius: '3px', background: isThreaded ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)', color: isThreaded ? 'var(--arcade-green)' : '#ef4444', fontWeight: 700 }}>
                     {isThreaded ? 'Story Sequence: Step 1' : 'Frame 1 (Z-Order #3)'}
                   </span>
@@ -487,7 +487,7 @@ export default function ExportArchitectureLab() {
                   </p>
                 </div>
 
-                <div style={{ background: 'var(--card-bg)', padding: '0.85rem', borderRadius: '6px', border: isThreaded ? '2px solid var(--arcade-green)' : '1px solid var(--border-color)', position: 'relative' }}>
+                <div style={{ background: 'var(--bg-surface-elevated)', padding: '0.85rem', borderRadius: '6px', border: isThreaded ? '2px solid var(--arcade-green)' : '1px solid var(--border-color)', position: 'relative' }}>
                   <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.4rem', borderRadius: '3px', background: isThreaded ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)', color: isThreaded ? 'var(--arcade-green)' : '#ef4444', fontWeight: 700 }}>
                     {isThreaded ? 'Story Sequence: Step 2' : 'Frame 2 (Z-Order #1)'}
                   </span>
@@ -523,7 +523,7 @@ export default function ExportArchitectureLab() {
                     key={idx}
                     style={{
                       padding: '0.5rem 0.85rem',
-                      background: 'var(--card-bg)',
+                      background: 'var(--bg-surface-elevated)',
                       border: '1px solid var(--border-color)',
                       borderRadius: '4px',
                       fontSize: '0.8rem',
@@ -561,7 +561,7 @@ export default function ExportArchitectureLab() {
                   { style: 'Body_Copy_Editorial', tag: '<P>', status: '✓ Standard paragraph' },
                   { style: 'Callout_Sidebar_Quote', tag: '<Blockquote>', status: '✓ Semantic citation' }
                 ].map((row, i) => (
-                  <div key={i} style={{ background: 'var(--card-bg)', padding: '0.75rem', borderRadius: '4px', border: '1px solid var(--border-color)', fontSize: '0.8rem' }}>
+                  <div key={i} style={{ background: 'var(--bg-surface-elevated)', padding: '0.75rem', borderRadius: '4px', border: '1px solid var(--border-color)', fontSize: '0.8rem' }}>
                     <div style={{ fontWeight: 700, color: 'var(--arcade-amber)' }}>{row.style}</div>
                     <div style={{ margin: '0.2rem 0', color: 'var(--arcade-green)', fontWeight: 600 }}>Maps to: <code>{row.tag}</code></div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{row.status}</div>
@@ -577,7 +577,7 @@ export default function ExportArchitectureLab() {
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                 Demonstrating inline anchoring of charts and figures:
               </div>
-              <div style={{ background: 'var(--card-bg)', padding: '1rem', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '0.85rem', lineHeight: 1.5 }}>
+              <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '6px', border: '1px solid var(--border-color)', fontSize: '0.85rem', lineHeight: 1.5 }}>
                 <p style={{ margin: 0 }}>
                   As demonstrated in the quarterly performance chart below, customer satisfaction increased by 24% after the release of the updated screen reader audio interface:
                 </p>
@@ -602,7 +602,7 @@ export default function ExportArchitectureLab() {
       {/* Case Solver Bench */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',

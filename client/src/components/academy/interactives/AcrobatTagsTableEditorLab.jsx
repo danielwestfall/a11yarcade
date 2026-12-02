@@ -13,7 +13,7 @@ import {
   Check,
   Tag
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 export default function AcrobatTagsTableEditorLab() {
@@ -46,7 +46,7 @@ export default function AcrobatTagsTableEditorLab() {
   const checkAll = (t, f, l) => {
     if (t && f && l) {
       soundManager.playCorrect();
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+      fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
     }
   };
 
@@ -56,7 +56,7 @@ export default function AcrobatTagsTableEditorLab() {
     setFooterArtifacted(true);
     setLinkObjrFixed(true);
     soundManager.playCorrect();
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
   const handleReset = () => {

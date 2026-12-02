@@ -13,7 +13,7 @@ import {
   HelpCircle,
   Check
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const DEFECTS = [
@@ -77,7 +77,7 @@ export default function AutomatedTestingLimitationsLab() {
       const updated = { ...prev, [id]: true };
       if (Object.values(updated).filter(Boolean).length === DEFECTS.length) {
         soundManager.playCorrect();
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
       }
       return updated;
     });
@@ -92,7 +92,7 @@ export default function AutomatedTestingLimitationsLab() {
       'image-contrast': true
     });
     soundManager.playCorrect();
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
   const handleReset = () => {

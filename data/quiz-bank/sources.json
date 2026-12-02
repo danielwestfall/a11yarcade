@@ -4,7 +4,7 @@
     "title": "IAAP CPACC Body of Knowledge",
     "type": "certification_bok",
     "version": "V3 (August 2024)",
-    "url": "../../resources/CPACCBoKmsft.docx",
+    "url": "resources/CPACCBoKmsft.docx",
     "source_role": "scope"
   },
   {
@@ -12,7 +12,7 @@
     "title": "IAAP Web Accessibility Specialist Body of Knowledge",
     "type": "certification_bok",
     "version": "October 2024",
-    "url": "../../resources/IAAP_WAS_BOK_2024_v23 1.docx",
+    "url": "resources/IAAP_WAS_BOK_2024_v23 1.docx",
     "source_role": "scope"
   },
   {
@@ -84,7 +84,7 @@
     "title": "IAAP Accessible Document Specialist Body of Knowledge",
     "type": "certification_bok",
     "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
-    "url": "../../resources/ADSBoK.pdf",
+    "url": "resources/ADSBoK.pdf",
     "source_role": "scope"
   }
 ]

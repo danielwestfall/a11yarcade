@@ -11,7 +11,7 @@ import {
   Sliders,
   Laptop
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const BASELINE_PRESETS = [
@@ -78,7 +78,7 @@ export default function AccessibilitySupportedBaselineLab() {
     setTested(true);
     if (isConforming) {
       soundManager.playCorrect();
-      confetti({ particleCount: 45, spread: 60, origin: { y: 0.85 } });
+      fireConfetti({ particleCount: 45, spread: 60, origin: { y: 0.85 } });
     } else {
       soundManager.playIncorrect();
     }
@@ -98,7 +98,7 @@ export default function AccessibilitySupportedBaselineLab() {
   return (
     <section aria-label="Accessibility Supported Baseline Simulator" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Header Info */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-cyan)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Layers size={20} aria-hidden="true" />
           Accessibility-Supported Technologies & Conformance Baselines
@@ -109,7 +109,7 @@ export default function AccessibilitySupportedBaselineLab() {
       </div>
 
       {/* Target Baseline Selector */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-cyan)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 1: Select Target Conformance Baseline
         </legend>
@@ -125,9 +125,9 @@ export default function AccessibilitySupportedBaselineLab() {
                   minHeight: '44px',
                   padding: '0.75rem',
                   borderRadius: '6px',
-                  border: isSelected ? '2px solid var(--arcade-cyan)' : '1px solid var(--arcade-border)',
+                  border: isSelected ? '2px solid var(--arcade-cyan)' : '1px solid var(--border-color)',
                   background: isSelected ? 'rgba(56, 189, 248, 0.12)' : 'var(--bg-surface-elevated)',
-                  color: isSelected ? 'var(--arcade-cyan)' : 'var(--text-main)',
+                  color: isSelected ? 'var(--arcade-cyan)' : 'var(--text-primary)',
                   textAlign: 'left',
                   cursor: 'pointer',
                   display: 'flex',
@@ -145,8 +145,8 @@ export default function AccessibilitySupportedBaselineLab() {
       </fieldset>
 
       {/* Baseline Details */}
-      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
-        <h4 style={{ margin: '0 0 0.75rem 0', color: 'var(--text-main)', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+        <h4 style={{ margin: '0 0 0.75rem 0', color: 'var(--text-primary)', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <Laptop size={16} aria-hidden="true" />
           Active Environment Profile: <span style={{ color: 'var(--arcade-cyan)' }}>{currentPreset.name}</span>
         </h4>
@@ -168,7 +168,7 @@ export default function AccessibilitySupportedBaselineLab() {
       </div>
 
       {/* Remediation / Architecture Controls */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-cyan)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 2: Architecture Mitigation Strategies
         </legend>
@@ -185,7 +185,7 @@ export default function AccessibilitySupportedBaselineLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-cyan)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               Inject W3C accessibility polyfills (e.g. <code>inert</code> polyfill & dialog focus trap shim)
             </span>
           </label>
@@ -202,7 +202,7 @@ export default function AccessibilitySupportedBaselineLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-cyan)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               Implement progressive enhancement semantic fallback (clean HTML markup rendering when modern JS/CSS fails)
             </span>
           </label>
@@ -239,7 +239,7 @@ export default function AccessibilitySupportedBaselineLab() {
             minHeight: '44px',
             padding: '0.75rem 1rem',
             borderRadius: '6px',
-            border: '1px solid var(--arcade-border)',
+            border: '1px solid var(--border-color)',
             background: 'transparent',
             color: 'var(--text-muted)',
             fontWeight: 600,
@@ -276,7 +276,7 @@ export default function AccessibilitySupportedBaselineLab() {
               {isConforming ? 'CONFORMANCE AUDIT PASSED (Accessibility Supported)' : 'CONFORMANCE FAILURE (Requirement 4 Violation)'}
             </h4>
           </div>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
             {isConforming
               ? 'Excellent architectural posture! By pairing progressive enhancement semantic fallbacks with standard polyfills, all core interactions are accessibility-supported across every browser and assistive technology combinations in the declared baseline.'
               : 'Conformance failed: Relying on unsupported browser capabilities without polyfills or progressive fallbacks breaks accessibility for users on older screen readers or legacy browser engines within the specified baseline. WCAG Requirement 4 requires relying only on technologies supported by the actual baseline user agents.'}

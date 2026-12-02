@@ -14,7 +14,7 @@ import {
   Award,
   BookOpen
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const UDL_PILLARS = [
@@ -99,7 +99,7 @@ export default function UdlCourseDesignerLab() {
     const total = [...Object.values(e), ...Object.values(r), ...Object.values(x)].filter(Boolean).length;
     if (total === 9) {
       soundManager.playCorrect();
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+      fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
     }
   };
 
@@ -109,7 +109,7 @@ export default function UdlCourseDesignerLab() {
     setRepresentationChoices({ multimodalMedia: true, scaffoldedGlossary: true, customizableDisplay: true });
     setExpressionChoices({ multiFormatSubmissions: true, assistiveTechSupport: true, executiveScaffolding: true });
     soundManager.playCorrect();
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
   const handleReset = () => {

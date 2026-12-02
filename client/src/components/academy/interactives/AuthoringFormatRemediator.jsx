@@ -13,7 +13,7 @@ import {
   ArrowRight,
   Download
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 export default function AuthoringFormatRemediator() {
@@ -55,7 +55,7 @@ export default function AuthoringFormatRemediator() {
   const checkCompletion = (h, t, i, a) => {
     if (h && t && i && a) {
       soundManager.playCorrect();
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+      fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
     }
   };
 
@@ -66,7 +66,7 @@ export default function AuthoringFormatRemediator() {
     setIndesignTagsFixed(true);
     setAltTextFixed(true);
     soundManager.playCorrect();
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
   const handleReset = () => {
@@ -294,7 +294,7 @@ export default function AuthoringFormatRemediator() {
           disabled={!isAllFixed}
           onClick={() => {
             soundManager.playCorrect();
-            confetti({ particleCount: 30, spread: 50, origin: { y: 0.7 } });
+            fireConfetti({ particleCount: 30, spread: 50, origin: { y: 0.7 } });
           }}
           className="primary-btn"
           style={{ padding: '0.5rem 1rem', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}

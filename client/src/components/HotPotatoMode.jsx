@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../utils/confetti';
 import {
   Users,
   Play,
@@ -50,6 +50,7 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
   const [players, setPlayers] = useState([]);
   const [slotSpinning, setSlotSpinning] = useState(false);
   const [displayDelegateNames, setDisplayDelegateNames] = useState({ a: '???', b: '???' });
+  const slotIntervalRef = useRef(null);
 
   // Player State
   const [selectedChoice, setSelectedChoice] = useState(null);
@@ -143,7 +144,8 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
       soundManager.playSlotSpin();
 
       let ticks = 0;
-      const interval = setInterval(() => {
+      if (slotIntervalRef.current) clearInterval(slotIntervalRef.current);
+      slotIntervalRef.current = setInterval(() => {
         ticks++;
         const currentList = playersRef.current.length > 0 ? playersRef.current : [data.delegateA, data.delegateB].filter(Boolean);
         const randA = currentList[Math.floor(Math.random() * currentList.length)]?.nickname || '???';
@@ -151,7 +153,8 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
         setDisplayDelegateNames({ a: randA, b: randB });
 
         if (ticks >= 12) {
-          clearInterval(interval);
+          clearInterval(slotIntervalRef.current);
+          slotIntervalRef.current = null;
           setSlotSpinning(false);
           setDisplayDelegateNames({
             a: data.delegateA?.nickname || 'None',
@@ -173,8 +176,7 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
       if (data.outcomeType === 'NEITHER_CORRECT') {
         soundManager.playCoinShower();
         setLiveAnnouncement(`Total Backfire! Social dividend of ${data.dividendPerSpectator} points awarded to spectators!`);
-        // Trigger small gold confetti
-        confetti({
+        fireConfetti({
           particleCount: 80,
           spread: 60,
           colors: ['#f59e0b', '#fbbf24', '#fef08a']
@@ -194,7 +196,7 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
       setLeaderboard(allPlayers);
       setGameState('PODIUM');
       soundManager.playFanfare();
-      confetti({ particleCount: 150, spread: 90 });
+      fireConfetti({ particleCount: 150, spread: 90 });
     };
 
     socket.on('player-list-update', handlePlayerList);
@@ -206,6 +208,10 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
     socket.on('game-finished', handleGameFinished);
 
     return () => {
+      if (slotIntervalRef.current) {
+        clearInterval(slotIntervalRef.current);
+        slotIntervalRef.current = null;
+      }
       socket.off('player-list-update', handlePlayerList);
       socket.off('hp-teaser', handleTeaser);
       socket.off('timer-tick', handleTimerTick);
@@ -221,11 +227,15 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
     if (gameState !== 'TEASER' || !isHotSeat) return;
 
     const handleTeaserKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       const key = e.key.toUpperCase();
       if (key === 'T') {
+        e.preventDefault();
         handleChooseAction('TAKE');
       } else if (key === 'P') {
+        e.preventDefault();
         handleChooseAction('PASS');
       }
     };
@@ -245,7 +255,9 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
     if (!canAnswer) return;
 
     const handleKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       const key = e.key.toUpperCase();
       let choiceId = null;
       if (key === '1' || key === 'A') choiceId = 'A';
@@ -254,6 +266,7 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
       if (key === '4' || key === 'D') choiceId = 'D';
 
       if (choiceId) {
+        e.preventDefault();
         handleAnswerSubmit(choiceId);
       }
     };

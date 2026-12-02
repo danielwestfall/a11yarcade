@@ -13,7 +13,7 @@ import {
   ChevronRight,
   Info
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const STEPS = [
@@ -81,7 +81,7 @@ export default function WcagEmAuditPlannerLab() {
     soundManager.playClick();
     setStatementGenerated(true);
     soundManager.playCorrect();
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
   const handleReset = () => {

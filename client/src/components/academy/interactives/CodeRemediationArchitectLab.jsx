@@ -10,7 +10,7 @@ import {
   Building,
   Zap
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const STRATEGIES = [
@@ -61,7 +61,7 @@ export default function CodeRemediationArchitectLab() {
     setCalculated(true);
     if (activeStrategy.recommended && dodPolicyEnforced) {
       soundManager.playCorrect();
-      confetti({ particleCount: 50, spread: 70 });
+      fireConfetti({ particleCount: 50, spread: 70 });
     } else {
       soundManager.playIncorrect();
     }
@@ -72,7 +72,7 @@ export default function CodeRemediationArchitectLab() {
   return (
     <section aria-label="Enterprise Code Remediation Architecture Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-green)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Wrench size={20} aria-hidden="true" />
           Architecting Enterprise Code Remediation Strategies
@@ -83,7 +83,7 @@ export default function CodeRemediationArchitectLab() {
       </div>
 
       {/* Strategy Selector */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-green)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 1: Choose Enterprise Remediation Architecture
         </legend>
@@ -99,9 +99,9 @@ export default function CodeRemediationArchitectLab() {
                   minHeight: '44px',
                   padding: '0.75rem',
                   borderRadius: '6px',
-                  border: isSelected ? '2px solid var(--arcade-green)' : '1px solid var(--arcade-border)',
+                  border: isSelected ? '2px solid var(--arcade-green)' : '1px solid var(--border-color)',
                   background: isSelected ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-surface-elevated)',
-                  color: isSelected ? 'var(--arcade-green)' : 'var(--text-main)',
+                  color: isSelected ? 'var(--arcade-green)' : 'var(--text-primary)',
                   fontWeight: 700,
                   fontSize: '0.85rem',
                   textAlign: 'left',
@@ -123,19 +123,19 @@ export default function CodeRemediationArchitectLab() {
       </fieldset>
 
       {/* Architecture Metrics Table */}
-      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', fontSize: '0.85rem' }}>
+      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)', fontSize: '0.85rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
           <div>
             <span style={{ color: 'var(--text-muted)' }}>Estimated 3-Year Cost:</span>
-            <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{activeStrategy.cost}</div>
+            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{activeStrategy.cost}</div>
           </div>
           <div>
             <span style={{ color: 'var(--text-muted)' }}>Organizational Scalability:</span>
-            <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{activeStrategy.scalability}</div>
+            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{activeStrategy.scalability}</div>
           </div>
           <div>
             <span style={{ color: 'var(--text-muted)' }}>Technical Sustainability:</span>
-            <div style={{ fontWeight: 700, color: 'var(--text-main)' }}>{activeStrategy.sustainability}</div>
+            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{activeStrategy.sustainability}</div>
           </div>
           <div>
             <span style={{ color: 'var(--text-muted)' }}>Legal Risk Exposure:</span>
@@ -147,7 +147,7 @@ export default function CodeRemediationArchitectLab() {
       </div>
 
       {/* Definition of Done Check */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-green)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 2: Agile Sprint Governance
         </legend>
@@ -163,7 +163,7 @@ export default function CodeRemediationArchitectLab() {
             }}
             style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-green)' }}
           />
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+          <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             <strong>Sprint Definition of Done (DoD) Gate:</strong> Block pull requests from merging to production if they introduce automated or keyboard accessibility regressions.
           </span>
         </label>
@@ -215,7 +215,7 @@ export default function CodeRemediationArchitectLab() {
               {isOptimal ? 'STRATEGIC ARCHITECTURE APPROVED: MAXIMAL SUSTAINABILITY' : 'ARCHITECTURAL DEFECT DETECTED: UNSUSTAINABLE STRATEGY'}
             </h4>
           </div>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
             {isOptimal
               ? 'Exemplary architectural leadership! Investing in the core Design System components solves accessibility once for all consumers, while an enforced Sprint Definition of Done prevents future regressions from creeping back into codebases.'
               : 'Architectural warning: Relying on overlays or scattered ad-hoc fixes wastes engineering resources and exposes the company to severe legal liability. The only robust path is source code remediation inside shared design system component libraries.'}

@@ -21,12 +21,9 @@ export default function ThemeMascotBanner({
   const themeIcon = THEME_ICONS[skin] || THEME_ICONS.arcade;
 
   const [pepIdx, setPepIdx] = useState(0);
-  const [imgSrc, setImgSrc] = useState(mascot.images[pose] || mascot.images.hero);
-
-  // Sync image source when skin or pose changes
-  React.useEffect(() => {
-    setImgSrc(mascot.images[pose] || mascot.images.hero);
-  }, [skin, pose, mascot]);
+  const [failedSrc, setFailedSrc] = useState(null);
+  const preferredSrc = mascot.images[pose] || mascot.images.hero;
+  const imgSrc = failedSrc === preferredSrc ? mascot.images.hero : preferredSrc;
 
   const handleCyclePepTalk = () => {
     soundManager.playClick();
@@ -45,14 +42,14 @@ export default function ThemeMascotBanner({
       style={{
         display: 'flex',
         alignItems: 'center',
+        flexWrap: 'wrap',
         gap: compact ? '0.85rem' : '1.15rem',
         padding: compact ? '0.75rem 1rem' : '1rem 1.25rem',
         background: 'var(--bg-surface-elevated)',
         border: mascot.borderStyle,
         borderRadius: mascot.borderRadius,
         boxShadow: mascot.shadow,
-        position: 'relative',
-        overflow: 'hidden'
+        position: 'relative'
       }}
     >
       {/* Mascot Portrait Frame */}
@@ -76,8 +73,8 @@ export default function ThemeMascotBanner({
           height={compact ? 136 : 176}
           {...(isLcp ? { fetchPriority: 'high' } : { loading: 'lazy' })}
           onError={() => {
-            if (imgSrc !== mascot.images.hero) {
-              setImgSrc(mascot.images.hero);
+            if (preferredSrc !== mascot.images.hero) {
+              setFailedSrc(preferredSrc);
             }
           }}
           style={{
@@ -90,7 +87,7 @@ export default function ThemeMascotBanner({
       </div>
 
       {/* Mascot Dialogue & Identity */}
-      <div style={{ flex: 1, minWidth: '220px' }}>
+      <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
         <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.4rem' }}>
           <span
             className="mascot-role-badge"
@@ -146,8 +143,8 @@ export default function ThemeMascotBanner({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
-              minHeight: '30px',
-              padding: '0.2rem 0.65rem',
+              minHeight: '44px',
+              padding: '0.35rem 0.85rem',
               fontSize: '0.74rem',
               fontWeight: 800,
               fontFamily: "'Space Mono', monospace",

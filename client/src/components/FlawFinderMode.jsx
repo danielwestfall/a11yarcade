@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../utils/confetti';
 import {
   Crosshair,
   Flame,
@@ -106,11 +106,7 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
       setStage('PODIUM');
       soundManager.playFanfare();
 
-      const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!isReducedMotion && typeof confetti === 'function') {
-        confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-      }
+      fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
     };
 
     socket.on('ff-round-started', handleRoundStarted);
@@ -163,6 +159,9 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
   // Keyboard navigation shortcuts
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       if (stage !== 'SNIPING' || role !== 'PLAYER' || isSnipeLocked) return;
       if (!currentScenario?.sentences) return;
 
@@ -173,7 +172,9 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
           handleSelectSentence(target.id);
         }
       } else if (e.key === 'Enter' || e.key === ' ') {
+        if (['BUTTON', 'A'].includes(e.target?.tagName)) return;
         if (selectedSentenceId && !isSnipeLocked) {
+          e.preventDefault();
           handleLockInSnipe();
         }
       }

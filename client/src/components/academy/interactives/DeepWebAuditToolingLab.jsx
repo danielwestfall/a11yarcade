@@ -10,7 +10,7 @@ import {
   ChevronRight,
   Info
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const TREE_NODES = [
@@ -79,14 +79,14 @@ export default function DeepWebAuditToolingLab() {
     if (newCount >= TREE_NODES.length && !inspectedAll) {
       setInspectedAll(true);
       soundManager.playCorrect();
-      confetti({ particleCount: 35, spread: 60 });
+      fireConfetti({ particleCount: 35, spread: 60 });
     }
   };
 
   return (
     <section aria-label="DevTools Accessibility Tree Inspector Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-cyan)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Code2 size={20} aria-hidden="true" />
           Browser DevTools, Accessibility Trees & DOM Inspection
@@ -99,7 +99,7 @@ export default function DeepWebAuditToolingLab() {
       {/* Main Grid: Node Selector & Inspector Panel */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
         {/* Left: DOM Nodes Tree View */}
-        <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--arcade-cyan)', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
             <Layers size={14} aria-hidden="true" />
             Accessibility Tree Elements
@@ -118,9 +118,9 @@ export default function DeepWebAuditToolingLab() {
                     minHeight: '44px',
                     padding: '0.75rem',
                     borderRadius: '6px',
-                    border: isSelected ? '2px solid var(--arcade-cyan)' : '1px solid var(--arcade-border)',
-                    background: isSelected ? 'rgba(56, 189, 248, 0.15)' : 'var(--arcade-surface)',
-                    color: isSelected ? 'var(--arcade-cyan)' : 'var(--text-main)',
+                    border: isSelected ? '2px solid var(--arcade-cyan)' : '1px solid var(--border-color)',
+                    background: isSelected ? 'rgba(56, 189, 248, 0.15)' : 'var(--bg-surface)',
+                    color: isSelected ? 'var(--arcade-cyan)' : 'var(--text-primary)',
                     textAlign: 'left',
                     cursor: 'pointer',
                     display: 'flex',
@@ -137,7 +137,7 @@ export default function DeepWebAuditToolingLab() {
         </div>
 
         {/* Right: Computed Accessibility Properties Panel */}
-        <div style={{ background: '#020617', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div style={{ background: '#020617', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--arcade-green)' }}>
               Computed Accessibility Properties
@@ -156,14 +156,14 @@ export default function DeepWebAuditToolingLab() {
             </div>
             <div>
               <span style={{ color: 'var(--text-muted)' }}>Name Source: </span>
-              <span style={{ color: 'var(--text-main)' }}>{activeNode.nameSource}</span>
+              <span style={{ color: 'var(--text-primary)' }}>{activeNode.nameSource}</span>
             </div>
           </div>
 
           {/* Raw HTML Snippet */}
           <div>
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Source HTML:</span>
-            <pre style={{ margin: '0.25rem 0 0 0', padding: '0.5rem', background: '#090d16', borderRadius: '4px', border: '1px solid var(--arcade-border)', color: '#38bdf8', fontSize: '0.75rem', overflowX: 'auto', fontFamily: 'monospace' }}>
+            <pre style={{ margin: '0.25rem 0 0 0', padding: '0.5rem', background: '#090d16', borderRadius: '4px', border: '1px solid var(--border-color)', color: '#38bdf8', fontSize: '0.75rem', overflowX: 'auto', fontFamily: 'monospace' }}>
               {activeNode.html}
             </pre>
           </div>
@@ -173,7 +173,7 @@ export default function DeepWebAuditToolingLab() {
             <strong style={{ color: activeNode.status === 'PASS' ? 'var(--arcade-green)' : '#f59e0b' }}>
               [{activeNode.status}]:
             </strong>{' '}
-            <span style={{ color: 'var(--text-main)' }}>{activeNode.statusMsg}</span>
+            <span style={{ color: 'var(--text-primary)' }}>{activeNode.statusMsg}</span>
           </div>
         </div>
       </div>

@@ -39,8 +39,8 @@ async function runSectionAndSubjectTests() {
   if (audit.critical.length !== 0) {
     throw new Error(`Expected 0 critical sections after update, got ${audit.critical.length}`);
   }
-  if (audit.healthy.length !== 35) {
-    throw new Error(`Expected all 35 sections to be healthy (>= 10 Qs), got ${audit.healthy.length}`);
+  if (audit.healthy.length !== audit.totalSections) {
+    throw new Error(`Expected all ${audit.totalSections} sections to be healthy (>= 10 Qs), got ${audit.healthy.length}`);
   }
 
   // Test 3: Subjects Endpoint

@@ -14,7 +14,7 @@ import {
   Award,
   ArrowRight
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const TREATIES = [
@@ -282,7 +282,7 @@ export default function UnCrpdTreatyExplorerLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === SCENARIOS.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -322,7 +322,7 @@ export default function UnCrpdTreatyExplorerLab() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: 'var(--arcade-blue)'
+              color: 'var(--arcade-cyan)'
             }}
           >
             <Globe size={22} />
@@ -399,9 +399,9 @@ export default function UnCrpdTreatyExplorerLab() {
                   fontSize: '0.82rem',
                   fontWeight: isSelected ? 700 : 500,
                   borderRadius: '6px',
-                  background: isSelected ? 'var(--card-bg)' : 'transparent',
-                  border: isSelected ? '1px solid var(--accent-color)' : '1px solid var(--border-color)',
-                  color: isSelected ? 'var(--accent-color)' : 'var(--text-secondary)',
+                  background: isSelected ? 'var(--bg-surface-elevated)' : 'transparent',
+                  border: isSelected ? '1px solid var(--arcade-cyan)' : '1px solid var(--border-color)',
+                  color: isSelected ? 'var(--arcade-cyan)' : 'var(--text-secondary)',
                   cursor: 'pointer'
                 }}
               >
@@ -416,7 +416,7 @@ export default function UnCrpdTreatyExplorerLab() {
       {/* Selected Treaty Card */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -434,7 +434,7 @@ export default function UnCrpdTreatyExplorerLab() {
               <span
                 style={{
                   background: 'rgba(59, 130, 246, 0.15)',
-                  color: 'var(--arcade-blue)',
+                  color: 'var(--arcade-cyan)',
                   fontSize: '0.7rem',
                   padding: '0.2rem 0.5rem',
                   borderRadius: '4px',
@@ -450,7 +450,7 @@ export default function UnCrpdTreatyExplorerLab() {
           </div>
         </div>
 
-        <div style={{ background: 'var(--bg-secondary)', padding: '0.85rem', borderRadius: '6px', borderLeft: '4px solid var(--arcade-blue)', fontSize: '0.85rem', lineHeight: 1.5, color: 'var(--text-primary)' }}>
+        <div style={{ background: 'var(--bg-secondary)', padding: '0.85rem', borderRadius: '6px', borderLeft: '4px solid var(--arcade-cyan)', fontSize: '0.85rem', lineHeight: 1.5, color: 'var(--text-primary)' }}>
           <strong>Core Mandate:</strong> {activeTreaty.coreMandate}
         </div>
 
@@ -471,7 +471,7 @@ export default function UnCrpdTreatyExplorerLab() {
                   lineHeight: 1.45
                 }}
               >
-                <div style={{ fontWeight: 700, color: 'var(--accent-color)', marginBottom: '0.25rem' }}>
+                <div style={{ fontWeight: 700, color: 'var(--arcade-cyan)', marginBottom: '0.25rem' }}>
                   {c.clause}
                 </div>
                 <div style={{ color: 'var(--text-secondary)' }}>
@@ -493,7 +493,7 @@ export default function UnCrpdTreatyExplorerLab() {
       {/* Interactive Case Solver Bench */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -519,7 +519,7 @@ export default function UnCrpdTreatyExplorerLab() {
               fontSize: '0.75rem',
               fontWeight: 600,
               background: 'rgba(59, 130, 246, 0.15)',
-              color: 'var(--arcade-blue)'
+              color: 'var(--arcade-cyan)'
             }}
           >
             {currentScenario.category}
@@ -540,7 +540,7 @@ export default function UnCrpdTreatyExplorerLab() {
           <div style={{ marginBottom: '0.65rem' }}>
             <strong>Factual Scenario:</strong> {currentScenario.scenario}
           </div>
-          <div style={{ fontWeight: 700, color: 'var(--accent-color)' }}>
+          <div style={{ fontWeight: 700, color: 'var(--arcade-cyan)' }}>
             {currentScenario.question}
           </div>
         </div>

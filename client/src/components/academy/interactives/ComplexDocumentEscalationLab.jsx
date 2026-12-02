@@ -9,7 +9,7 @@ import {
   SlidersHorizontal,
   Table
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const COMPLEX_CHALLENGES = [
@@ -55,7 +55,7 @@ export default function ComplexDocumentEscalationLab() {
     if (newCount >= COMPLEX_CHALLENGES.length && !completedAll) {
       setCompletedAll(true);
       soundManager.playCorrect();
-      confetti({ particleCount: 35, spread: 60 });
+      fireConfetti({ particleCount: 35, spread: 60 });
     }
   };
 
@@ -70,7 +70,7 @@ export default function ComplexDocumentEscalationLab() {
   return (
     <section aria-label="Complex Document Remediation Escalation Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <PieChart size={20} aria-hidden="true" />
           Complex Formats: MathML, LaTeX, Data Visualizations & Forms
@@ -106,9 +106,9 @@ export default function ComplexDocumentEscalationLab() {
                 minHeight: '44px',
                 padding: '0.75rem',
                 borderRadius: '6px',
-                border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--arcade-border)',
+                border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--border-color)',
                 background: isSelected ? 'rgba(245, 158, 11, 0.15)' : 'var(--bg-surface-elevated)',
-                color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-main)',
+                color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-primary)',
                 fontWeight: 700,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
@@ -126,7 +126,7 @@ export default function ComplexDocumentEscalationLab() {
       </div>
 
       {/* Interactive Pattern Comparison Console */}
-      <div style={{ background: '#020617', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <div style={{ background: '#020617', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--arcade-yellow)' }}>
             Architecture Pattern Evaluation: {activeChallenge.name}
@@ -167,7 +167,7 @@ export default function ComplexDocumentEscalationLab() {
           <strong style={{ fontSize: '0.85rem', color: useAccessiblePattern ? 'var(--arcade-green)' : '#ef4444' }}>
             {useAccessiblePattern ? 'Recommended Industry Pattern:' : 'Inaccessible Anti-Pattern:'}
           </strong>
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+          <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
             {useAccessiblePattern ? activeChallenge.goodPractice : activeChallenge.badPractice}
           </span>
         </div>

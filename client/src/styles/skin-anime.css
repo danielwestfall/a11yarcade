@@ -28,7 +28,7 @@ body.skin-anime .arcade-cabinet-card,
 body.skin-anime .cadet-card,
 body.skin-anime .marquee-hero-card,
 body.skin-anime .arcade-dock,
-body.skin-anime header.a11y-header,
+body.skin-anime header.header-nav,
 body.skin-anime .coach-feedback-card,
 body.skin-anime .modal-content {
   border-width: 3.5px !important;
@@ -148,7 +148,7 @@ body.skin-anime:not(.light-mode):not(.high-contrast) .arcade-cabinet-card,
 body.skin-anime:not(.light-mode):not(.high-contrast) .cadet-card,
 body.skin-anime:not(.light-mode):not(.high-contrast) .marquee-hero-card,
 body.skin-anime:not(.light-mode):not(.high-contrast) .arcade-dock,
-body.skin-anime:not(.light-mode):not(.high-contrast) header.a11y-header {
+body.skin-anime:not(.light-mode):not(.high-contrast) header.header-nav {
   background: #121827 !important;
   border: 3.5px solid #38bdf8 !important;
   box-shadow: 6px 6px 0px 0px #000000 !important;
@@ -222,17 +222,17 @@ body.skin-anime.light-mode {
   --border-bright: #000000;
   --focus-ring: #1d4ed8;
 
-  --arcade-cyan: #1d4ed8; /* 8.1:1 AAA */
-  --arcade-green: #047857; /* 7.1:1 AAA */
-  --arcade-crimson: #b91c1c; /* 7.6:1 AAA */
-  --arcade-amber: #78350f; /* 9.2:1 AAA */
-  --arcade-purple: #581c87; /* 11.2:1 AAA */
+  --arcade-cyan: #1e3a8a; /* 10.3:1 AAA on #faf7f0 */
+  --arcade-green: #064e3b; /* 9.1:1 AAA on #faf7f0 */
+  --arcade-crimson: #991b1b; /* 7.8:1 AAA on #faf7f0 */
+  --arcade-amber: #78350f; /* 8.5:1 AAA on #faf7f0 */
+  --arcade-purple: #581c87; /* 10.5:1 AAA on #faf7f0 */
   --arcade-gold: #78350f;
 
-  --color-triangle: #b91c1c;
-  --color-diamond: #1d4ed8;
+  --color-triangle: #991b1b;
+  --color-diamond: #1e3a8a;
   --color-circle: #78350f;
-  --color-square: #047857;
+  --color-square: #064e3b;
 
   --shadow-card: 4px 4px 0px 0px #111827;
   --shadow-cabinet: 6px 6px 0px 0px #111827;
@@ -267,7 +267,7 @@ body.skin-anime.light-mode .arcade-cabinet-card,
 body.skin-anime.light-mode .cadet-card,
 body.skin-anime.light-mode .marquee-hero-card,
 body.skin-anime.light-mode .arcade-dock,
-body.skin-anime.light-mode header.a11y-header {
+body.skin-anime.light-mode header.header-nav {
   background: #ffffff !important;
   border: 3.5px solid #111827 !important;
   color: #09090b !important;
@@ -389,7 +389,7 @@ body.skin-anime.high-contrast .arcade-cabinet-card,
 body.skin-anime.high-contrast .cadet-card,
 body.skin-anime.high-contrast .marquee-hero-card,
 body.skin-anime.high-contrast .arcade-dock,
-body.skin-anime.high-contrast header.a11y-header {
+body.skin-anime.high-contrast header.header-nav {
   border: 3.5px solid #ffffff !important;
   box-shadow: 6px 6px 0px 0px #ffffff !important;
   background: #000000 !important;
@@ -400,29 +400,29 @@ body.skin-anime.high-contrast button {
   box-shadow: 5px 5px 0px 0px #ffffff !important;
 }
 
-/* Universal Light Mode Card Header & Badge Contrast Overrides */
-body.light-mode .arcade-cabinet-card div[style*="background: #0b1326"],
-body.light-mode .card div[style*="background: #0b1326"],
-body.light-mode span[style*="background: #0b1326"],
-body.light-mode div[style*="background: #060e20"],
-body.light-mode span[style*="background: #060e20"],
-body.light-mode div[style*="background: rgb(11, 19, 38)"] {
+/* Anime Light Mode Card Header & Badge Contrast Overrides (scoped to skin-anime) */
+body.skin-anime.light-mode .arcade-cabinet-card div[style*="background: #0b1326"],
+body.skin-anime.light-mode .card div[style*="background: #0b1326"],
+body.skin-anime.light-mode span[style*="background: #0b1326"],
+body.skin-anime.light-mode div[style*="background: #060e20"],
+body.skin-anime.light-mode span[style*="background: #060e20"],
+body.skin-anime.light-mode div[style*="background: rgb(11, 19, 38)"] {
   background-color: var(--bg-surface-elevated) !important;
   color: var(--text-primary) !important;
   border-color: var(--border-color) !important;
 }
 
-body.light-mode .arcade-cabinet-card h3,
-body.light-mode .arcade-cabinet-card h2,
-body.light-mode .card h3,
-body.light-mode .marquee-hero-card h1,
-body.light-mode .marquee-hero-card h2 {
+body.skin-anime.light-mode .arcade-cabinet-card h3,
+body.skin-anime.light-mode .arcade-cabinet-card h2,
+body.skin-anime.light-mode .card h3,
+body.skin-anime.light-mode .marquee-hero-card h1,
+body.skin-anime.light-mode .marquee-hero-card h2 {
   color: var(--text-primary) !important;
 }
 
-body.light-mode .arcade-cabinet-card p,
-body.light-mode .card p,
-body.light-mode .marquee-hero-card p {
+body.skin-anime.light-mode .arcade-cabinet-card p,
+body.skin-anime.light-mode .card p,
+body.skin-anime.light-mode .marquee-hero-card p {
   color: var(--text-secondary) !important;
 }
 

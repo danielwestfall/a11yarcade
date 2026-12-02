@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../utils/confetti';
 import {
   Shield,
   Heart,
@@ -118,7 +118,7 @@ export default function BossRaidMode({ socket, role, roomPin, onLeave }) {
       setGameResult(data);
       if (data.won) {
         soundManager.playVictoryFanfare();
-        confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
         setLiveAnnouncement('VICTORY! The Enterprise Monolith has been dismantled!');
       } else {
         soundManager.playIncorrect();

@@ -569,7 +569,7 @@ export const CPACC_MODULES = [
           }
         ],
         "answer": "B",
-        "explanation": "High screen magnification (400%�800%) creates a narrow keyhole viewport where distant toast alerts and wide multi-column gaps fall outside the visible area, rather than inverting CSS color tokens, stripping semantic heading tags, or disabling mouse pointer tracking."
+        "explanation": "High screen magnification (400%–800%) creates a narrow keyhole viewport where distant toast alerts and wide multi-column gaps fall outside the visible area, rather than inverting CSS color tokens, stripping semantic heading tags, or disabling mouse pointer tracking."
       }
     ]
   },
@@ -653,7 +653,7 @@ export const CPACC_MODULES = [
           }
         ],
         "answer": "B",
-        "explanation": "Search engine crawlers rely on the same machine-readable text semantics as screen readers�heading hierarchies, image alt attributes, descriptive link text, and video transcripts�rather than giving automatic ranking boosts to sites with third-party accessibility overlay widgets."
+        "explanation": "Search engine crawlers rely on the same machine-readable text semantics as screen readers—heading hierarchies, image alt attributes, descriptive link text, and video transcripts—rather than giving automatic ranking boosts to sites with third-party accessibility overlay widgets."
       },
       {
         "id": "kc-cpacc-biz-3",
@@ -1360,7 +1360,11 @@ export const CPACC_MODULES = [
         "answer": "D",
         "explanation": "UN CRPD Article 21(a) explicitly prohibits charging persons with disabilities extra fees for accessible formats of public information, requiring information to be provided in accessible formats \"in a timely manner and without additional cost\"."
       }
-    ]
+    ],
+    "badge": "International Rights",
+    "difficulty": "Intermediate",
+    "estimatedMinutes": 22,
+    "examTips": "International treaties like the UN CRPD set the constitutional mandate that directs national laws like the European Accessibility Act and Section 508. • Charging extra fees for accessible formats (braille, transcripts, large print) is explicitly prohibited under Article 21. • Authorized entities can legally share accessible books across borders between Marrakesh Treaty contracting parties without paying copyright royalties."
   },
   {
     "id": "mod-cpacc-demographics",
@@ -1451,7 +1455,7 @@ export const CPACC_MODULES = [
           }
         ],
         "answer": "D",
-        "explanation": "Epidemiological census data show that over 70%�80% of disabilities are acquired during working adulthood or later life through chronic health conditions, injury, and aging, rather than being predominantly congenital at birth or disappearing upon retirement."
+        "explanation": "Epidemiological census data show that over 70%–80% of disabilities are acquired during working adulthood or later life through chronic health conditions, injury, and aging, rather than being predominantly congenital at birth or disappearing upon retirement."
       },
       {
         "id": "kc-cpacc-demo-3",
@@ -1477,7 +1481,11 @@ export const CPACC_MODULES = [
         "answer": "D",
         "explanation": "Microsoft's Inclusive Design Persona Spectrum maps functional one-arm constraints across Permanent (one arm), Temporary (arm in a cast), and Situational (new parent holding a crying baby)."
       }
-    ]
+    ],
+    "badge": "Global Census",
+    "difficulty": "Intermediate",
+    "estimatedMinutes": 22,
+    "examTips": "Never treat accessibility as an edge-case for a 1% minority; 1 in 6 people globally have a significant disability. • Most people with acquired limitations do not identify as \"disabled\"; they simply need scalable text, high contrast, and forgiving click targets. • Designing for accessibility expands your customer base exponentially by capturing temporary and situational needs."
   },
   {
     "id": "mod-cpacc-accommodations-ud",
@@ -1594,7 +1602,11 @@ export const CPACC_MODULES = [
         "answer": "B",
         "explanation": "An employer can only deny a reasonable accommodation under the ADA if it can demonstrate that providing it would impose an \"undue hardship\"—defined as an action requiring significant difficulty or expense when assessed against the employer's overall budget and operational resources."
       }
-    ]
+    ],
+    "badge": "Universal Design",
+    "difficulty": "Intermediate",
+    "estimatedMinutes": 22,
+    "examTips": "Proactive universal design eliminates the need for 80% of individual accommodation requests by making standard tools accessible by default. • Over 50% of workplace accommodations cost $0 (flexible hours, telework, quiet desk, existing software feature toggles). • Accommodations can never be denied on financial grounds unless the cost constitutes an undue hardship on the entire organization."
   },
   {
     "id": "mod-cpacc-pour-principles",
@@ -1711,7 +1723,11 @@ export const CPACC_MODULES = [
         "answer": "D",
         "explanation": "Principle 4 (Robust) mandates that content can be reliably interpreted by user agents and assistive technologies; WCAG 4.1.2 (Name, Role, Value) requires custom widgets to expose their role and state programmatically."
       }
-    ]
+    ],
+    "badge": "WCAG POUR",
+    "difficulty": "Intermediate",
+    "estimatedMinutes": 24,
+    "examTips": "Every accessibility failure maps directly back to a breakdown in one of the 4 POUR principles. • Under WCAG2ICT, closed kiosks fulfill Principle 1 by providing speech output via a headphone jack because users cannot connect personal screen readers. • Principle 4 (Robust) requires code to work with future assistive technologies by adhering strictly to standard platform accessibility APIs."
   },
   {
     "id": "mod-cpacc-ict-procurement",
@@ -1828,6 +1844,10 @@ export const CPACC_MODULES = [
         "answer": "C",
         "explanation": "RTT transmits characters as they are being typed in real-time without buffering, enabling immediate two-way conversational flow, life-saving 911 responsiveness, and full communication parity for deaf and speech-disabled individuals."
       }
-    ]
+    ],
+    "badge": "ICT Procurement",
+    "difficulty": "Intermediate",
+    "estimatedMinutes": 24,
+    "examTips": "WCAG 2.1 AA applies not just to websites, but across PDFs, native mobile apps, desktop software, and closed self-service hardware. • Closed products must provide built-in speech synthesis and an audio jack because users cannot run personal screen readers on them. • Never accept a vendor VPAT at face value without an enforceable contractual remediation SLA in the Master Services Agreement."
   }
 ];

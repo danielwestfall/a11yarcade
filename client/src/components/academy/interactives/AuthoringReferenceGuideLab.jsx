@@ -11,7 +11,7 @@ import {
   Type,
   Table as TableIcon
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const GUIDE_RULES = [
@@ -72,7 +72,7 @@ export default function AuthoringReferenceGuideLab() {
     soundManager.playAuditPing();
     setGuideExported(true);
     soundManager.playCorrect();
-    confetti({ particleCount: 40, spread: 60 });
+    fireConfetti({ particleCount: 40, spread: 60 });
   };
 
   const enabledCount = Object.values(activeRules).filter(Boolean).length;
@@ -80,7 +80,7 @@ export default function AuthoringReferenceGuideLab() {
   return (
     <section aria-label="Authoring Reference Guide Builder Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <BookOpen size={20} aria-hidden="true" />
           Authoring Reference Guides & Style Manuals
@@ -91,7 +91,7 @@ export default function AuthoringReferenceGuideLab() {
       </div>
 
       {/* Checklist Rules Grid */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Configure Enterprise Document Style Guide Rules
         </legend>
@@ -110,7 +110,7 @@ export default function AuthoringReferenceGuideLab() {
                   padding: '0.75rem',
                   borderRadius: '6px',
                   background: isChecked ? 'rgba(245, 158, 11, 0.08)' : 'var(--bg-surface-elevated)',
-                  border: isChecked ? '1px solid var(--arcade-yellow)' : '1px solid var(--arcade-border)',
+                  border: isChecked ? '1px solid var(--arcade-yellow)' : '1px solid var(--border-color)',
                   cursor: 'pointer',
                   minHeight: '44px',
                   userSelect: 'none'
@@ -125,7 +125,7 @@ export default function AuthoringReferenceGuideLab() {
                 />
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <strong style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>{rule.title}</strong>
+                    <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>{rule.title}</strong>
                     <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>({rule.category})</span>
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{rule.instruction}</div>
@@ -181,7 +181,7 @@ export default function AuthoringReferenceGuideLab() {
           }}
         >
           <CheckCircle2 size={24} style={{ color: 'var(--arcade-green)' }} aria-hidden="true" />
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)' }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             <strong>Enterprise Style Guide Published!</strong> Document creators receive direct instructions to use native heading styles, repeat table header rows, mark decorative flourishes as artifacts, and apply brand-approved contrast pairings.
           </p>
         </div>

@@ -1,5 +1,6 @@
 import fs from 'fs';
-import { LEARNING_MODULES, ACADEMY_TRACKS } from '../client/src/data/learningModulesData.js';
+import path from 'path';
+import { LEARNING_MODULES } from '../client/src/data/learningModulesData.js';
 
 console.log('====================================================');
 console.log('  PHASE 1: CONTENT & PEDAGOGICAL FORENSIC AUDIT');
@@ -15,8 +16,8 @@ tax.certifications.forEach(c => {
       sectionMap.set(s.id, {
         certId: c.id,
         domainId: d.id,
-        sectionTitle: s.title,
-        domainTitle: d.title
+        sectionTitle: s.label || s.title,
+        domainTitle: d.label || d.title
       });
     });
   });
@@ -58,6 +59,20 @@ LEARNING_MODULES.forEach((mod, idx) => {
   // Interactive Lab type
   if (!mod.interactiveType) {
     issues.push(`Mod #${modNum} (${modId}): Missing interactiveType`);
+  }
+
+  // Standardized metadata schema
+  if (!mod.badge || typeof mod.badge !== 'string') {
+    issues.push(`Mod #${modNum} (${modId}): Missing badge`);
+  }
+  if (!mod.difficulty || typeof mod.difficulty !== 'string') {
+    issues.push(`Mod #${modNum} (${modId}): Missing difficulty`);
+  }
+  if (typeof mod.estimatedMinutes !== 'number' || mod.estimatedMinutes <= 0) {
+    issues.push(`Mod #${modNum} (${modId}): Missing or invalid estimatedMinutes`);
+  }
+  if (typeof mod.examTips !== 'string' || mod.examTips.trim().length < 10) {
+    issues.push(`Mod #${modNum} (${modId}): Missing or empty examTips`);
   }
 
   // Questions / Knowledge Checks
@@ -356,6 +371,94 @@ if (modAcrobat) {
   issues.push('Module mod-ads-acrobat-touchup not found!');
 }
 
+// 3. Encoding, CSS Token, Lab Registration & Quiz-Bank Parity Checks
+if (allText.includes('\uFFFD')) {
+  issues.push('Detected U+FFFD replacement character (mojibake) inside LEARNING_MODULES content.');
+} else {
+  passedChecks.push('Zero U+FFFD mojibake characters across all 55 Academy modules.');
+}
+
+// Check undefined CSS variables in interactive labs
+const cssDir = path.join('client', 'src', 'styles');
+const definedCssVars = new Set();
+for (const file of fs.readdirSync(cssDir).filter(f => f.endsWith('.css'))) {
+  const cssText = fs.readFileSync(path.join(cssDir, file), 'utf8');
+  for (const m of cssText.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)) {
+    definedCssVars.add(m[1]);
+  }
+}
+const labsDir = path.join('client', 'src', 'components', 'academy', 'interactives');
+const undefVarHits = [];
+for (const file of fs.readdirSync(labsDir).filter(f => f.endsWith('.jsx'))) {
+  const src = fs.readFileSync(path.join(labsDir, file), 'utf8');
+  for (const m of src.matchAll(/var\(\s*(--[a-zA-Z0-9_-]+)\s*(?:,[^)]+)?\)/g)) {
+    if (!definedCssVars.has(m[1])) {
+      undefVarHits.push(`${file}: ${m[1]}`);
+    }
+  }
+}
+if (undefVarHits.length === 0) {
+  passedChecks.push('Zero undefined CSS custom properties across all interactive Academy labs.');
+} else {
+  issues.push(`Undefined CSS variables in interactive labs (${undefVarHits.length}): ${undefVarHits.slice(0, 10).join(', ')}`);
+}
+
+// Check interactive labs are registered in LearningModulesAcademy.jsx
+const academyPageSrc = fs.readFileSync(path.join('client', 'src', 'components', 'academy', 'LearningModulesAcademy.jsx'), 'utf8');
+const unmappedLabs = [];
+for (const mod of LEARNING_MODULES) {
+  if (mod.interactiveType && !academyPageSrc.includes(`'${mod.interactiveType}'`)) {
+    unmappedLabs.push(mod.interactiveType);
+  }
+}
+if (unmappedLabs.length === 0) {
+  passedChecks.push('All Academy module interactiveType values are registered in LearningModulesAcademy.');
+} else {
+  issues.push(`Unregistered interactiveType values in LearningModulesAcademy.jsx: ${unmappedLabs.join(', ')}`);
+}
+
+// Check client/server quiz-bank parity and zero file:// URLs
+const bankChecks = [
+  ['cpacc.json', 'data/quiz-bank/cpacc.json', 'client/src/data/quiz-bank/cpacc.json'],
+  ['was.json', 'data/quiz-bank/was.json', 'client/src/data/quiz-bank/was.json'],
+];
+let parityOk = true;
+for (const [label, serverPath, clientPath] of bankChecks) {
+  const sRaw = fs.readFileSync(serverPath, 'utf8');
+  const cRaw = fs.readFileSync(clientPath, 'utf8');
+  if (sRaw.includes('file://') || cRaw.includes('file://')) {
+    issues.push(`Leaked file:// URL detected in ${label}`);
+    parityOk = false;
+  }
+  const sLen = JSON.parse(sRaw).length;
+  const cLen = JSON.parse(cRaw).length;
+  if (sLen !== cLen) {
+    issues.push(`Quiz bank count mismatch for ${label}: server=${sLen}, client=${cLen}`);
+    parityOk = false;
+  }
+}
+const adsServerRaw = fs.readFileSync('data/quiz-bank/ads.json', 'utf8');
+const adsClientCount = ['ads-1.json', 'ads-2.json']
+  .reduce((sum, f) => {
+    const raw = fs.readFileSync(path.join('client/src/data/quiz-bank', f), 'utf8');
+    if (raw.includes('file://')) {
+      issues.push(`Leaked file:// URL detected in ${f}`);
+      parityOk = false;
+    }
+    return sum + JSON.parse(raw).length;
+  }, 0);
+if (adsServerRaw.includes('file://')) {
+  issues.push('Leaked file:// URL detected in data/quiz-bank/ads.json');
+  parityOk = false;
+}
+if (JSON.parse(adsServerRaw).length !== adsClientCount) {
+  issues.push(`ADS quiz bank mismatch: server=${JSON.parse(adsServerRaw).length}, client=${adsClientCount}`);
+  parityOk = false;
+}
+if (parityOk) {
+  passedChecks.push('Client & server quiz banks (CPACC, WAS, ADS) are in 100% parity with zero file:// URLs.');
+}
+
 console.log('\n--- PASSED CHECKS ---');
 passedChecks.forEach(p => console.log('  [PASS] ' + p));
 
@@ -364,4 +467,5 @@ if (issues.length === 0) {
   console.log('  NONE! Perfect pedagogical and content compliance.');
 } else {
   issues.forEach(i => console.log('  [FAIL] ' + i));
+  process.exitCode = 1;
 }

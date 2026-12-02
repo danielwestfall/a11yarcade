@@ -395,7 +395,7 @@ export const WAS_MODULES = [
           },
           {
             "id": "D",
-            "text": "44�44 CSS pixels (required for Level AA interactive controls on mobile touchscreen viewports)"
+            "text": "44×44 CSS pixels (required for Level AA interactive controls on mobile touchscreen viewports)"
           }
         ],
         "answer": "A",
@@ -1238,7 +1238,11 @@ export const WAS_MODULES = [
         "answer": "C",
         "explanation": "On macOS, Safari and native desktop applications expose accessibility tree semantics to VoiceOver through Apple's NSAccessibility API (and UIAccessibility on iOS/iPadOS)."
       }
-    ]
+    ],
+    "badge": "AT Interoperability",
+    "difficulty": "Advanced",
+    "estimatedMinutes": 25,
+    "examTips": "Always test with standard pairings: NVDA with Firefox, JAWS with Chrome or Edge, VoiceOver with Safari on macOS/iOS, and TalkBack with Chrome on Android. • When building composite interactive widgets (grids, tabs, toolbars), manage roving tabIndex and widget roles to trigger automatic switch from Browse Mode to Focus Mode. • Never re-create aria-live container elements in the DOM; keep the container static and mutate only its inner text to prevent duplicate speech announcements in WebKit."
   },
   {
     "id": "mod-was-strategies",
@@ -1355,7 +1359,11 @@ export const WAS_MODULES = [
         "answer": "C",
         "explanation": "Adding type=\"button\" prevents a <button> inside a <form> from acting as type=\"submit\" and triggering an unexpected page reload, rather than changing its accessibility tree role, hiding it from search crawlers, or applying mobile browser touch styling."
       }
-    ]
+    ],
+    "badge": "Adaptive Strategies",
+    "difficulty": "Advanced",
+    "estimatedMinutes": 26,
+    "examTips": "Always ensure the accessible name of an interactive element starts with or contains its visible text label (WCAG 2.5.3). • Provide visible Skip Links on the first keyboard stop to prevent switch and keyboard users from suffering extreme linear scanning fatigue. • Add border: 1px solid transparent to all flat button designs so they render with crisp visible borders in forced-colors mode."
   },
   {
     "id": "mod-was-access-supported",

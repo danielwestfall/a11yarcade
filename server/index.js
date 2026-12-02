@@ -18,16 +18,177 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // Allow non-browser requests (tests/health checks) and any origin when ALLOWED_ORIGINS is not configured
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origin not allowed by CORS'));
+  },
+  methods: ['GET', 'POST']
+};
+
+app.use(cors(corsOptions));
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  next();
+});
+app.use(express.json({ limit: '100kb' }));
+app.use((err, req, res, next) => {
+  if (err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({ success: false, error: 'Malformed JSON payload.' });
+  }
+  return next(err);
+});
 
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
-  cors: {
-    origin: '*',
-    methods: ['GET', 'POST']
-  }
+  cors: corsOptions
 });
+
+const VALID_GAME_MODES = new Set([
+  'CLASSIC',
+  'HOT_POTATO',
+  'GRAND_PRIX',
+  'HIGH_ROLLER',
+  'FLAW_FINDER',
+  'SABOTEUR',
+  'BOUNDARY_BRAWL',
+  'BOSS_RAID'
+]);
+
+const MAX_ROOMS = 250;
+const ROOM_IDLE_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+function safeAck(callback, payload) {
+  if (typeof callback === 'function') {
+    try {
+      callback(payload);
+    } catch (e) {
+      console.error('Socket ack error:', e.message);
+    }
+  }
+}
+
+function shuffleFisherYates(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function sanitizeAvatar(avatar, fallback = '🐱') {
+  if (typeof avatar !== 'string') return fallback;
+  const trimmed = avatar.trim();
+  if (!trimmed || trimmed.length > 16) return fallback;
+  return trimmed;
+}
+
+function sanitizePlayerPublic(p) {
+  if (!p) return null;
+  return {
+    id: p.id,
+    nickname: p.nickname,
+    avatar: p.avatar,
+    score: p.score || 0,
+    streak: p.streak || 0,
+    chips: p.chips ?? 1000,
+    distance: p.distance || 0,
+    gear: p.currentGear || p.gear || 1,
+    inPit: Boolean(p.inPit),
+    pitTimeLeft: p.pitTimeLeft || 0,
+    finished: Boolean(p.finished),
+    finishRank: p.finishRank || null,
+    isFrozen: Boolean(p.isFrozen),
+    patchesApplied: p.patchesApplied || 0,
+    cardsPlaced: p.cardsPlaced || 0,
+    damageDealt: p.damageDealt || 0,
+    nodesCompleted: p.nodesCompleted || 0
+  };
+}
+
+function sanitizePlayerList(room) {
+  return Array.from(room.players.values()).map(sanitizePlayerPublic);
+}
+
+// Lightweight sliding-window rate limiter for PIN auth & profile lookups
+const authRateBuckets = new Map();
+function checkAuthRateLimit(key, maxAttempts = 20, windowMs = 5 * 60 * 1000) {
+  const now = Date.now();
+  const bucket = authRateBuckets.get(key) || [];
+  const fresh = bucket.filter((ts) => now - ts < windowMs);
+  if (fresh.length >= maxAttempts) {
+    authRateBuckets.set(key, fresh);
+    return false;
+  }
+  fresh.push(now);
+  authRateBuckets.set(key, fresh);
+  return true;
+}
+
+function clearRoomTimers(room) {
+  if (!room) return;
+  if (room.timer) {
+    clearInterval(room.timer);
+    room.timer = null;
+  }
+  if (room.saboteur?.standupTimer) {
+    clearInterval(room.saboteur.standupTimer);
+    room.saboteur.standupTimer = null;
+  }
+  if (room.saboteur?.standupResumeTimeout) {
+    clearTimeout(room.saboteur.standupResumeTimeout);
+    room.saboteur.standupResumeTimeout = null;
+  }
+  if (room.boundaryBrawl?.activeChallenge?.timer) {
+    clearInterval(room.boundaryBrawl.activeChallenge.timer);
+    room.boundaryBrawl.activeChallenge.timer = null;
+  }
+  if (room.grandPrix?.pitTimers) {
+    for (const timer of room.grandPrix.pitTimers.values()) {
+      clearInterval(timer);
+    }
+    room.grandPrix.pitTimers.clear();
+  }
+}
+
+// Load Taxonomy early so normalizeQuestion can resolve domainName labels
+const taxonomyPath = path.join(__dirname, '..', 'data', 'quiz-bank', 'taxonomy.json');
+let taxonomyData = null;
+const domainLabelById = new Map();
+try {
+  if (fs.existsSync(taxonomyPath)) {
+    taxonomyData = JSON.parse(fs.readFileSync(taxonomyPath, 'utf8'));
+    (taxonomyData?.certifications || []).forEach((cert) => {
+      (cert.domains || []).forEach((dom) => {
+        if (dom.id && dom.label) {
+          domainLabelById.set(dom.id.toUpperCase(), dom.label);
+        }
+      });
+    });
+  }
+} catch (err) {
+  console.error('Failed to load taxonomy.json:', err.message);
+}
+
+function pickValidCitationUrl(raw) {
+  if (Array.isArray(raw?.source_refs)) {
+    const valid = raw.source_refs.find((r) => typeof r?.url === 'string' && /^https?:\/\//i.test(r.url.trim()));
+    if (valid) return valid.url.trim();
+  }
+  const fallback = raw?.citationUrl || raw?.url || null;
+  return typeof fallback === 'string' && /^https?:\/\//i.test(fallback.trim()) ? fallback.trim() : null;
+}
 
 // Maps legacy question IDs to appropriate taxonomy section IDs
 function mapLegacySection(q) {
@@ -48,12 +209,18 @@ function mapLegacySection(q) {
     const num = parseInt(q.id.replace('cpacc-d3-', ''), 10);
     if (num <= 5) return 'CPACC-D3-D'; // Laws & Regulations
     return 'CPACC-D3-F'; // Integrating ICT Accessibility
+  } else if (q.id.startsWith('cpacc-bonus')) {
+    if (q.domain === 1) return 'CPACC-D1-B';
+    if (q.domain === 3) return 'CPACC-D3-E';
+    return 'CPACC-D2-C';
   } else if (q.id.startsWith('was-d1')) {
     return 'WAS-D1-B'; // Semantic HTML & Custom Controls
   } else if (q.id.startsWith('was-d2')) {
     return 'WAS-D2-B'; // Guidelines, Conformance & WCAG-EM
   } else if (q.id.startsWith('was-d3')) {
     return 'WAS-D3-A'; // Severity & Prioritization
+  } else if (q.id.startsWith('ads-')) {
+    return q.section_id || 'ADS-D1-A';
   }
   return 'UNKNOWN';
 }
@@ -62,7 +229,7 @@ function mapLegacySection(q) {
 function normalizeQuestion(raw, defaultCert = 'CPACC') {
   if (!raw) return null;
 
-  const cert = raw.certification_id || (raw.id?.startsWith('was-') ? 'WAS' : defaultCert);
+  const cert = raw.certification_id || (raw.id?.startsWith('was-') ? 'WAS' : raw.id?.startsWith('ads-') ? 'ADS' : defaultCert);
   const sectionId = mapLegacySection(raw);
 
   let domainNum = 1;
@@ -72,6 +239,9 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
     const match = raw.domain_id.match(/-D(\d)/i);
     if (match) domainNum = parseInt(match[1], 10);
   }
+
+  const resolvedDomainId = raw.domain_id || `${cert}-D${domainNum}`;
+  const resolvedDomainName = raw.domainName || domainLabelById.get(resolvedDomainId.toUpperCase()) || `${cert} Domain ${domainNum}`;
 
   // Tags / Subject derivation
   let tags = [];
@@ -83,16 +253,19 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
 
   // Already normalized legacy arcade format
   if (raw.question && Array.isArray(raw.choices)) {
+    const legacyCitation = raw.citation || raw.cpaccRef || raw.wasRef || `${cert} Body of Knowledge`;
     return {
       ...raw,
       domain: domainNum,
-      domain_id: raw.domain_id || `${cert}-D${domainNum}`,
+      domain_id: resolvedDomainId,
+      domainName: resolvedDomainName,
       section_id: sectionId,
       concept_id: raw.concept_id || '',
       tags,
       certification: cert,
-      citation: raw.citation || raw.cpaccRef || raw.wasRef || `${cert} Body of Knowledge`,
-      citationUrl: raw.source_refs?.[0]?.url || raw.citationUrl || raw.url || null
+      citation: legacyCitation,
+      cpaccRef: raw.cpaccRef || legacyCitation,
+      citationUrl: pickValidCitationUrl(raw)
     };
   }
 
@@ -108,12 +281,16 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
       { id: 'B', text: 'False', shape: 'square', isCorrect: !isAnswerTrue }
     ];
   } else if (Array.isArray(raw.options)) {
-    choices = raw.options.map((opt, idx) => ({
-      id: opt.id,
-      text: opt.text,
-      shape: shapes[idx % shapes.length],
-      isCorrect: opt.id === raw.answer
-    }));
+    const normalizedAnswer = typeof raw.answer === 'string' ? raw.answer.toUpperCase() : raw.answer;
+    choices = raw.options.map((opt, idx) => {
+      const optId = typeof opt.id === 'string' ? opt.id.toUpperCase() : opt.id;
+      return {
+        id: optId,
+        text: opt.text,
+        shape: shapes[idx % shapes.length],
+        isCorrect: optId === normalizedAnswer
+      };
+    });
   } else if (Array.isArray(raw.choices)) {
     choices = raw.choices.map((c, idx) => ({
       ...c,
@@ -128,7 +305,7 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
                    raw.wasRef ||
                    `${cert} Body of Knowledge`;
 
-  const citationUrl = raw.source_refs?.[0]?.url || raw.citationUrl || raw.url || null;
+  const citationUrl = pickValidCitationUrl(raw);
 
   const topic = raw.topic ||
                 (raw.concept_id ? raw.concept_id.replace(/^([a-z0-9]+-)+/i, '').replace(/-/g, ' ').toUpperCase() : '') ||
@@ -137,13 +314,14 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
 
   const correctAnswer = typeof raw.answer === 'boolean'
     ? (raw.answer ? 'A' : 'B')
-    : (raw.answer || choices.find(c => c.isCorrect)?.id || 'A');
+    : (typeof raw.answer === 'string' ? raw.answer.toUpperCase() : (choices.find(c => c.isCorrect)?.id || 'A'));
 
   return {
     id: raw.id,
     question: questionText,
     domain: domainNum,
-    domain_id: raw.domain_id || `${cert}-D${domainNum}`,
+    domain_id: resolvedDomainId,
+    domainName: resolvedDomainName,
     section_id: sectionId,
     concept_id: raw.concept_id || '',
     tags,
@@ -154,18 +332,20 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
     correctAnswer,
     explanation: raw.explanation || 'Refer to the official IAAP Body of Knowledge.',
     citation,
+    cpaccRef: citation,
     citationUrl,
     funNote: raw.funNote || ''
   };
 }
 
-// Load Question Banks (CPACC & WAS)
+// Load Question Banks (CPACC, WAS & ADS)
 let questionBank = [];
 const cpaccPath = path.join(__dirname, '..', 'data', 'questions.json');
 const cpaccAltPath = path.join(__dirname, '..', 'data', 'questions_cpacc.json');
 const qbCpaccPath = path.join(__dirname, '..', 'data', 'quiz-bank', 'cpacc.json');
 const wasPath = path.join(__dirname, '..', 'data', 'questions_was.json');
 const qbWasPath = path.join(__dirname, '..', 'data', 'quiz-bank', 'was.json');
+const qbAdsPath = path.join(__dirname, '..', 'data', 'quiz-bank', 'ads.json');
 
 try {
   const bankMap = new Map();
@@ -188,19 +368,21 @@ try {
     }
   };
 
-  // Load CPACC banks
+  // Load structured banks first so remediated IDs take precedence over any legacy duplicates
+  loadAndIngest(qbCpaccPath, 'CPACC');
   loadAndIngest(cpaccPath, 'CPACC');
   loadAndIngest(cpaccAltPath, 'CPACC');
-  loadAndIngest(qbCpaccPath, 'CPACC');
 
-  // Load WAS banks
-  loadAndIngest(wasPath, 'WAS');
   loadAndIngest(qbWasPath, 'WAS');
+  loadAndIngest(wasPath, 'WAS');
+
+  loadAndIngest(qbAdsPath, 'ADS');
 
   questionBank = Array.from(bankMap.values());
   const cpaccTotal = questionBank.filter(q => q.certification === 'CPACC').length;
   const wasTotal = questionBank.filter(q => q.certification === 'WAS').length;
-  console.log(`Loaded ${questionBank.length} questions total (${cpaccTotal} CPACC, ${wasTotal} WAS).`);
+  const adsTotal = questionBank.filter(q => q.certification === 'ADS').length;
+  console.log(`Loaded ${questionBank.length} questions total (${cpaccTotal} CPACC, ${wasTotal} WAS, ${adsTotal} ADS).`);
 } catch (err) {
   console.error('Failed to load question banks:', err.message);
 }
@@ -240,7 +422,17 @@ try {
 
 // REST Endpoints
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', uptime: process.uptime() });
+  res.json({
+    status: 'ok',
+    uptime: process.uptime(),
+    activeRooms: rooms.size,
+    questionCounts: {
+      total: questionBank.length,
+      cpacc: questionBank.filter((q) => q.certification === 'CPACC').length,
+      was: questionBank.filter((q) => q.certification === 'WAS').length,
+      ads: questionBank.filter((q) => q.certification === 'ADS').length
+    }
+  });
 });
 
 app.get('/api/flaws', (req, res) => {
@@ -254,17 +446,6 @@ app.get('/api/boundary-cards', (req, res) => {
 app.get('/api/boss-raids', (req, res) => {
   res.json(bossRaidsBank);
 });
-
-// Load Taxonomy for Sections & Domains
-const taxonomyPath = path.join(__dirname, '..', 'data', 'quiz-bank', 'taxonomy.json');
-let taxonomyData = null;
-try {
-  if (fs.existsSync(taxonomyPath)) {
-    taxonomyData = JSON.parse(fs.readFileSync(taxonomyPath, 'utf8'));
-  }
-} catch (err) {
-  console.error('Failed to load taxonomy.json:', err.message);
-}
 
 // Taxonomy Endpoint (with real-time section question counts & health indicators)
 app.get('/api/taxonomy', (req, res) => {
@@ -414,8 +595,8 @@ app.get('/api/questions', (req, res) => {
   }
 
   if (limit) {
-    const lim = parseInt(limit, 10);
-    filtered = filtered.sort(() => 0.5 - Math.random()).slice(0, lim);
+    const lim = Math.min(200, Math.max(1, parseInt(limit, 10) || 10));
+    filtered = shuffleFisherYates(filtered).slice(0, lim);
   }
   res.json(filtered);
 });
@@ -436,12 +617,23 @@ app.get('/api/domains', (req, res) => {
       { id: 2, name: 'Domain 2: Accessibility & Universal Design (WCAG)' },
       { id: 3, name: 'Domain 3: Standards, Laws & Management Strategies' }
     ]);
+  } else if (track === 'ads') {
+    res.json([
+      { id: 'all', name: 'All ADS Domains (Accessible Document Specialist)' },
+      { id: 1, name: 'Domain 1: Creating Electronic Documents (25%)' },
+      { id: 2, name: 'Domain 2: Remediating Electronic Documents (25%)' },
+      { id: 3, name: 'Domain 3: Auditing & Testing Document Accessibility (25%)' },
+      { id: 4, name: 'Domain 4: Document Accessibility Planning & Training (15%)' },
+      { id: 5, name: 'Domain 5: Policy Promotion, Advocacy & Advising (10%)' }
+    ]);
   } else {
     res.json([
-      { id: 'all', name: 'All Domains (Dual CPACC & WAS Exam Pool)' },
-      { id: 1, name: 'Domain 1: Disabilities / Creating Accessible Web Solutions' },
-      { id: 2, name: 'Domain 2: Universal Design / Identifying Accessibility Issues' },
-      { id: 3, name: 'Domain 3: Standards, Laws & Remediation Strategies' }
+      { id: 'all', name: 'All Domains (IAAP CPACC · WAS · ADS Suite)' },
+      { id: 1, name: 'Domain 1: Disabilities · Web Solutions · Document Creation' },
+      { id: 2, name: 'Domain 2: Universal Design · Auditing · Document Remediation' },
+      { id: 3, name: 'Domain 3: Standards & Laws · Remediation · Document Auditing' },
+      { id: 4, name: 'Domain 4: Document Planning & Training (ADS)' },
+      { id: 5, name: 'Domain 5: Policy Promotion, Advocacy & Advising (ADS)' }
     ]);
   }
 });
@@ -463,9 +655,13 @@ app.get('/api/study/missed', (req, res) => {
   res.json({ missed });
 });
 
-// Option B: 4-digit PIN Authentication & Profiles
+// 4-digit PIN Authentication & Profiles (rate-limited)
 app.post('/api/user/auth', (req, res) => {
   const { nickname, pin, avatar } = req.body || {};
+  const rateKey = `auth:${req.ip}:${String(nickname || '').trim().toLowerCase()}`;
+  if (!checkAuthRateLimit(rateKey, 20, 5 * 60 * 1000)) {
+    return res.status(429).json({ success: false, error: 'Too many passcode attempts. Please wait a few minutes.' });
+  }
   const result = gameStorage.registerOrVerifyUser({ nickname, pin, avatar });
   if (!result.success) {
     return res.status(400).json(result);
@@ -473,8 +669,25 @@ app.post('/api/user/auth', (req, res) => {
   res.json(result);
 });
 
+app.post('/api/user/profile', (req, res) => {
+  const { nickname, pin } = req.body || {};
+  const rateKey = `profile:${req.ip}:${String(nickname || '').trim().toLowerCase()}`;
+  if (!checkAuthRateLimit(rateKey, 20, 5 * 60 * 1000)) {
+    return res.status(429).json({ success: false, error: 'Too many profile lookup attempts. Please wait.' });
+  }
+  const profile = gameStorage.getUserProfile(nickname, pin);
+  if (!profile) {
+    return res.status(404).json({ success: false, error: 'User profile not found or PIN incorrect.' });
+  }
+  res.json({ success: true, profile });
+});
+
 app.get('/api/user/profile', (req, res) => {
   const { nickname, pin } = req.query || {};
+  const rateKey = `profile:${req.ip}:${String(nickname || '').trim().toLowerCase()}`;
+  if (!checkAuthRateLimit(rateKey, 20, 5 * 60 * 1000)) {
+    return res.status(429).json({ success: false, error: 'Too many profile lookup attempts. Please wait.' });
+  }
   const profile = gameStorage.getUserProfile(nickname, pin);
   if (!profile) {
     return res.status(404).json({ success: false, error: 'User profile not found or PIN incorrect.' });
@@ -487,12 +700,29 @@ const rooms = new Map();
 
 function generatePin() {
   const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let pin = '';
-  for (let i = 0; i < 4; i++) {
-    pin += letters.charAt(Math.floor(Math.random() * letters.length));
+  for (let attempt = 0; attempt < 200; attempt++) {
+    let pin = '';
+    for (let i = 0; i < 4; i++) {
+      pin += letters.charAt(Math.floor(Math.random() * letters.length));
+    }
+    if (!rooms.has(pin)) return pin;
   }
-  return rooms.has(pin) ? generatePin() : pin;
+  throw new Error('Unable to allocate unique room PIN');
 }
+
+// Periodically evict stale rooms to prevent unbounded memory growth
+const roomSweeperInterval = setInterval(() => {
+  const now = Date.now();
+  for (const [pin, room] of rooms.entries()) {
+    if (now - (room.lastActivityAt || now) > ROOM_IDLE_TTL_MS) {
+      clearRoomTimers(room);
+      io.to(pin).emit('host-disconnected');
+      rooms.delete(pin);
+      console.log(`Evicted idle room ${pin} after TTL expiration.`);
+    }
+  }
+}, 15 * 60 * 1000);
+roomSweeperInterval.unref();
 
 function sanitizeQuestionForPlayers(q) {
   return {
@@ -514,14 +744,56 @@ function sanitizeQuestionForPlayers(q) {
 io.on('connection', (socket) => {
   console.log(`Socket connected: ${socket.id}`);
 
+  // Helper: cleanly detach socket from any previous room before creating/joining a new one
+  function detachSocketFromPreviousRoom(sock) {
+    const prevPin = sock.data.roomPin;
+    if (!prevPin) return;
+    const prevRoom = rooms.get(prevPin);
+    if (prevRoom) {
+      if (sock.data.isHost && prevRoom.hostSocketId === sock.id) {
+        clearRoomTimers(prevRoom);
+        io.to(prevPin).emit('host-disconnected');
+        rooms.delete(prevPin);
+      } else if (prevRoom.players.has(sock.id)) {
+        const pitT = prevRoom.grandPrix?.pitTimers?.get(sock.id);
+        if (pitT) {
+          clearInterval(pitT);
+          prevRoom.grandPrix.pitTimers.delete(sock.id);
+        }
+        prevRoom.players.delete(sock.id);
+        prevRoom.answersThisRound.delete(sock.id);
+        io.to(prevPin).emit('player-list-update', sanitizePlayerList(prevRoom));
+      }
+    }
+    sock.leave(prevPin);
+    sock.data.roomPin = null;
+    sock.data.isHost = false;
+    sock.data.isPlayer = false;
+  }
+
   // ==========================================
   // 1. Room Creation (Multi-Mode)
   // ==========================================
-  socket.on('create-room', (settings = {}, callback) => {
-    const pin = generatePin();
-    const gameMode = settings.gameMode || 'CLASSIC'; // 'CLASSIC' | 'HOT_POTATO' | 'GRAND_PRIX'
-    const timeLimit = typeof settings.timeLimit === 'number' ? settings.timeLimit : (gameMode === 'HOT_POTATO' ? 20 : 20);
-    const questionCount = settings.questionCount || 10;
+  socket.on('create-room', (rawSettings, callback) => {
+    const settings = rawSettings && typeof rawSettings === 'object' ? rawSettings : {};
+    detachSocketFromPreviousRoom(socket);
+
+    if (rooms.size >= MAX_ROOMS) {
+      return safeAck(callback, { success: false, error: 'Server room capacity reached. Please try again shortly.' });
+    }
+
+    let pin;
+    try {
+      pin = generatePin();
+    } catch {
+      return safeAck(callback, { success: false, error: 'Unable to generate a room PIN right now.' });
+    }
+
+    const requestedMode = typeof settings.gameMode === 'string' ? settings.gameMode.toUpperCase() : 'CLASSIC';
+    const gameMode = VALID_GAME_MODES.has(requestedMode) ? requestedMode : 'CLASSIC';
+    const rawTime = typeof settings.timeLimit === 'number' && Number.isFinite(settings.timeLimit) ? Math.round(settings.timeLimit) : 20;
+    const timeLimit = Math.min(600, Math.max(0, rawTime));
+    const questionCount = Math.min(100, Math.max(1, parseInt(settings.questionCount, 10) || 10));
     const selectedDomain = settings.domain || 'all';
     const certTrack = (settings.certTrack || settings.track || 'all').toLowerCase();
 
@@ -558,22 +830,49 @@ io.on('connection', (socket) => {
 
     let poolWarning = null;
     let chosenQuestions = [];
+    let effectivePool = pool;
     if (pool.length === 0) {
       poolWarning = 'No questions matched the selected section/subject filter. Falling back to active track pool.';
       let fallbackPool = questionBank.filter(q => certTrack === 'all' || q.certification?.toLowerCase() === certTrack);
-      chosenQuestions = fallbackPool.sort(() => 0.5 - Math.random()).slice(0, questionCount);
+      if (fallbackPool.length === 0) fallbackPool = [...questionBank];
+      effectivePool = fallbackPool;
+      chosenQuestions = shuffleFisherYates(fallbackPool).slice(0, questionCount);
     } else {
       if (pool.length < questionCount) {
         poolWarning = `Selected section(s)/subject(s) only contain ${pool.length} question(s). Round size adjusted to ${pool.length}.`;
       }
-      chosenQuestions = pool.sort(() => 0.5 - Math.random()).slice(0, questionCount);
+      chosenQuestions = shuffleFisherYates(pool).slice(0, questionCount);
     }
 
     const hostParticipates = Boolean(settings.hostParticipates);
+    let hostNick = (settings.hostNickname || 'Host (Player)').trim().slice(0, 18);
+    if (hostParticipates) {
+      if (!gameStorage.isSafeNickname(hostNick)) {
+        hostNick = 'Host (Player)';
+      }
+      const hostPin = settings.hostPin || settings.userPin;
+      if (gameStorage.isUserRegistered(hostNick)) {
+        if (!hostPin) {
+          return safeAck(callback, {
+            success: false,
+            error: `Nickname '${hostNick}' is registered. Provide your 4-digit PIN or choose another host nickname.`
+          });
+        }
+        const authResult = gameStorage.registerOrVerifyUser({
+          nickname: hostNick,
+          pin: hostPin,
+          avatar: settings.hostAvatar || '👑'
+        });
+        if (!authResult.success) {
+          return safeAck(callback, { success: false, error: authResult.error });
+        }
+      }
+    }
 
     const room = {
       pin,
       hostSocketId: socket.id,
+      lastActivityAt: Date.now(),
       gameMode,
       settings: {
         gameMode,
@@ -585,7 +884,7 @@ io.on('connection', (socket) => {
         subjects: selectedSubjects,
         poolWarning,
         blunderPenalty: settings.blunderPenalty !== false, // for Hot Potato
-        targetDistance: settings.targetDistance || 100,    // for Grand Prix
+        targetDistance: Math.min(500, Math.max(50, parseInt(settings.targetDistance, 10) || 100)),
         hostParticipates
       },
       status: 'LOBBY',
@@ -609,8 +908,9 @@ io.on('connection', (socket) => {
 
       // Grand Prix State
       grandPrix: {
-        targetDistance: settings.targetDistance || 100,
-        questionPool: pool,
+        targetDistance: Math.min(500, Math.max(50, parseInt(settings.targetDistance, 10) || 100)),
+        questionPool: effectivePool,
+        pitTimers: new Map(),
         finishedCount: 0,
         podium: []
       },
@@ -628,12 +928,12 @@ io.on('connection', (socket) => {
       flawFinder: {
         currentScenarioIndex: 0,
         scenarios: (function() {
-          let pool = [...policyFlawsBank];
+          let fPool = [...policyFlawsBank];
           if (selectedDomain !== 'all') {
-            const filtered = pool.filter(f => f.domain === parseInt(selectedDomain, 10));
-            if (filtered.length > 0) pool = filtered;
+            const filtered = fPool.filter(f => f.domain === parseInt(selectedDomain, 10));
+            if (filtered.length > 0) fPool = filtered;
           }
-          return pool.sort(() => 0.5 - Math.random()).slice(0, Math.min(pool.length, questionCount || 5));
+          return shuffleFisherYates(fPool).slice(0, Math.min(fPool.length, questionCount || 5));
         })(),
         submissions: new Map(),
         stage: 'FF_SNIPING'
@@ -646,8 +946,10 @@ io.on('connection', (socket) => {
         totalTime: typeof settings.timeLimit === 'number' && settings.timeLimit > 30 ? settings.timeLimit : 180,
         saboteurId: null,
         activeStandup: null,
+        standupTimer: null,
+        standupResumeTimeout: null,
         terminalLogs: [],
-        questionPool: pool,
+        questionPool: effectivePool,
         subsystems: [
           { id: 'auth', name: 'Authentication & SSO (WCAG 3.3.8)', progress: 0 },
           { id: 'nav', name: 'Keyboard Landmarks & Focus (WCAG 2.4.7)', progress: 0 },
@@ -662,12 +964,12 @@ io.on('connection', (socket) => {
         timeLeft: typeof settings.timeLimit === 'number' && settings.timeLimit > 20 ? settings.timeLimit : 75,
         totalTime: typeof settings.timeLimit === 'number' && settings.timeLimit > 20 ? settings.timeLimit : 75,
         cards: (function() {
-          let pool = [...boundaryCardsBank];
+          let cPool = [...boundaryCardsBank];
           if (selectedDomain !== 'all') {
-            const filtered = pool.filter(c => c.domain === parseInt(selectedDomain, 10));
-            if (filtered.length > 0) pool = filtered;
+            const filtered = cPool.filter(c => c.domain === parseInt(selectedDomain, 10));
+            if (filtered.length > 0) cPool = filtered;
           }
-          return pool.sort(() => 0.5 - Math.random()).slice(0, Math.min(pool.length, questionCount || 6));
+          return shuffleFisherYates(cPool).slice(0, Math.min(cPool.length, questionCount || 6));
         })(),
         placements: new Map(),
         activeChallenge: null,
@@ -690,6 +992,7 @@ io.on('connection', (socket) => {
           return s;
         })() : {},
         completedNodeIds: new Set(),
+        capstoneAttemptedBy: new Set(),
         activeBuffs: [],
         activeNode: null,
         activeQuestion: null,
@@ -703,8 +1006,8 @@ io.on('connection', (socket) => {
     if (hostParticipates) {
       const hostPlayer = {
         id: socket.id,
-        nickname: (settings.hostNickname || 'Host (Player)').trim().slice(0, 18),
-        avatar: settings.hostAvatar || '👑',
+        nickname: hostNick,
+        avatar: sanitizeAvatar(settings.hostAvatar, '👑'),
         score: 0,
         streak: 0,
         answers: {},
@@ -714,7 +1017,6 @@ io.on('connection', (socket) => {
         gear: 1,
         inPit: false,
         pitTimeLeft: 0,
-        pitTimer: null,
         questionsAnswered: 0,
         answeredQuestionIds: [],
         currentQuestion: null,
@@ -742,63 +1044,76 @@ io.on('connection', (socket) => {
     socket.data.isHost = true;
     socket.data.roomPin = pin;
 
-    console.log(`Room created: ${pin} (Mode: ${gameMode}, HostPlaying: ${hostParticipates}) by host ${socket.id}`);
+    console.log(`Room created: ${pin} (Mode: ${gameMode}, Track: ${certTrack}, HostPlaying: ${hostParticipates}) by host ${socket.id}`);
 
+    const publicPlayers = sanitizePlayerList(room);
     if (hostParticipates) {
-      io.to(pin).emit('player-list-update', Array.from(room.players.values()));
+      io.to(pin).emit('player-list-update', publicPlayers);
     }
 
-    if (callback) {
-      callback({
-        success: true,
-        pin,
-        gameMode,
-        questionCount: chosenQuestions.length,
-        settings: room.settings,
-        players: Array.from(room.players.values())
-      });
-    }
+    safeAck(callback, {
+      success: true,
+      pin,
+      gameMode,
+      questionCount: chosenQuestions.length,
+      settings: room.settings,
+      players: publicPlayers
+    });
   });
 
   // ==========================================
   // 2. Player Join
   // ==========================================
-  socket.on('join-room', ({ pin, nickname, avatar, userPin }, callback) => {
-    const cleanPin = (pin || '').trim().toUpperCase();
+  socket.on('join-room', (rawPayload, callback) => {
+    const { pin, nickname, avatar, userPin } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
+    const cleanPin = String(pin || '').trim().toUpperCase();
     const room = rooms.get(cleanPin);
 
     if (!room) {
-      return callback && callback({ success: false, error: 'Room not found. Check the PIN code!' });
+      return safeAck(callback, { success: false, error: 'Room not found. Check the PIN code!' });
     }
 
-    const cleanNick = (nickname || 'Anonymous Player').trim().slice(0, 18);
+    room.lastActivityAt = Date.now();
+    const cleanNick = String(nickname || 'Anonymous Player').trim().slice(0, 18);
+    if (!gameStorage.isSafeNickname(cleanNick)) {
+      return safeAck(callback, { success: false, error: 'Please choose a valid nickname.' });
+    }
+    const safeAvatar = sanitizeAvatar(avatar, '🐱');
 
-    // Finding 2: If nickname is registered in DB, require valid userPin
+    // If nickname is registered in DB, require valid userPin
     const isRegistered = gameStorage.isUserRegistered(cleanNick);
     if (isRegistered && !userPin) {
-      return callback && callback({ success: false, error: `Nickname '${cleanNick}' is registered. 4-digit PIN required.` });
+      return safeAck(callback, { success: false, error: `Nickname '${cleanNick}' is registered. 4-digit PIN required.` });
     }
 
-    // Option B: Check Passcode verification if userPin provided
+    // Check Passcode verification if userPin provided (rate-limited)
     if (userPin) {
-      const authResult = gameStorage.registerOrVerifyUser({ nickname: cleanNick, pin: userPin, avatar });
+      const rateKey = `join:${socket.handshake.address}:${cleanNick.toLowerCase()}`;
+      if (!checkAuthRateLimit(rateKey, 20, 5 * 60 * 1000)) {
+        return safeAck(callback, { success: false, error: 'Too many passcode attempts. Please wait a few minutes.' });
+      }
+      const authResult = gameStorage.registerOrVerifyUser({ nickname: cleanNick, pin: userPin, avatar: safeAvatar });
       if (!authResult.success) {
-        return callback && callback({ success: false, error: authResult.error });
+        return safeAck(callback, { success: false, error: authResult.error });
       }
     }
 
-    // Finding 1: Check if player is reconnecting with an existing session in this active room
+    // Check if player is reconnecting with an existing session in this active room
     const reconnectedEntry = room.disconnectedPlayers?.get(cleanNick.toLowerCase());
-    const isReconnecting = userPin && reconnectedEntry;
+    const isReconnecting = Boolean(userPin && reconnectedEntry);
 
     if (room.status !== 'LOBBY' && !isReconnecting) {
-      return callback && callback({ success: false, error: 'Game is already in progress!' });
+      return safeAck(callback, { success: false, error: 'Game is already in progress!' });
+    }
+
+    if (socket.data.roomPin && socket.data.roomPin !== cleanPin) {
+      detachSocketFromPreviousRoom(socket);
     }
 
     if (isReconnecting) {
       const restoredPlayer = reconnectedEntry.player;
       restoredPlayer.id = socket.id;
-      if (avatar) restoredPlayer.avatar = avatar;
+      if (avatar) restoredPlayer.avatar = safeAvatar;
 
       room.players.set(socket.id, restoredPlayer);
       room.disconnectedPlayers.delete(cleanNick.toLowerCase());
@@ -809,19 +1124,18 @@ io.on('connection', (socket) => {
 
       console.log(`Player ${cleanNick} reconnected to room ${cleanPin} (Mode: ${room.gameMode})`);
 
-      io.to(cleanPin).emit('player-list-update', Array.from(room.players.values()));
+      const publicPlayers = sanitizePlayerList(room);
+      io.to(cleanPin).emit('player-list-update', publicPlayers);
 
-      if (callback) {
-        callback({
-          success: true,
-          pin: cleanPin,
-          reconnected: true,
-          gameMode: room.gameMode,
-          status: room.status,
-          player: restoredPlayer,
-          players: Array.from(room.players.values())
-        });
-      }
+      safeAck(callback, {
+        success: true,
+        pin: cleanPin,
+        reconnected: true,
+        gameMode: room.gameMode,
+        status: room.status,
+        player: sanitizePlayerPublic(restoredPlayer),
+        players: publicPlayers
+      });
 
       // Re-emit active question if in classic mode
       if (room.gameMode === 'CLASSIC' && room.status === 'QUESTION') {
@@ -858,10 +1172,24 @@ io.on('connection', (socket) => {
               branchName: room.bossRaid.activeNode.branchName
             },
             question: {
-              stem: room.bossRaid.activeQuestion.stem,
+              stem: room.bossRaid.activeQuestion.question || room.bossRaid.activeQuestion.stem,
               choices: sanitizedChoices
             },
             timeLeft: room.bossRaid.combatTimeLeft || 45
+          });
+        } else if (room.bossRaid.stage === 'CAPSTONE' && room.bossRaid.scenario?.capstone) {
+          socket.emit('boss-capstone-activated', {
+            title: room.bossRaid.scenario.capstone.title,
+            question: {
+              stem: room.bossRaid.scenario.capstone.question,
+              choices: room.bossRaid.scenario.capstone.choices.map(c => ({
+                id: c.id,
+                text: c.text,
+                shape: c.shape
+              }))
+            },
+            bossHp: room.bossRaid.bossHp,
+            teamHp: room.bossRaid.teamHp
           });
         }
       }
@@ -878,7 +1206,7 @@ io.on('connection', (socket) => {
     const player = {
       id: socket.id,
       nickname: finalNick,
-      avatar: avatar || '🐱',
+      avatar: safeAvatar,
       score: 0,
       streak: 0,
       answers: {},
@@ -890,7 +1218,6 @@ io.on('connection', (socket) => {
       gear: 1,
       inPit: false,
       pitTimeLeft: 0,
-      pitTimer: null,
       questionsAnswered: 0,
       answeredQuestionIds: [],
       currentQuestion: null,
@@ -923,42 +1250,52 @@ io.on('connection', (socket) => {
 
     console.log(`Player ${finalNick} joined room ${cleanPin} (${room.gameMode})`);
 
-    if (callback) {
-      callback({
-        success: true,
-        player,
-        gameMode: room.gameMode,
-        roomSettings: room.settings
-      });
-    }
+    safeAck(callback, {
+      success: true,
+      player: sanitizePlayerPublic(player),
+      gameMode: room.gameMode,
+      roomSettings: room.settings
+    });
 
-    // Broadcast updated player list
-    io.to(cleanPin).emit('player-list-update', Array.from(room.players.values()));
+    // Broadcast sanitized public player list
+    io.to(cleanPin).emit('player-list-update', sanitizePlayerList(room));
   });
 
   // Change Game Mode (Host switches arcade cabinet in Lobby)
-  socket.on('change-game-mode', ({ gameMode }, callback) => {
+  socket.on('change-game-mode', (rawPayload, callback) => {
+    const { gameMode } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.hostSocketId !== socket.id || room.status !== 'LOBBY') return;
-    room.gameMode = gameMode;
-    room.settings.gameMode = gameMode;
-    io.to(pin).emit('game-mode-changed', { gameMode });
-    console.log(`Host changed room ${pin} game mode to ${gameMode}`);
-    if (callback) callback({ success: true, gameMode });
+    const nextMode = typeof gameMode === 'string' ? gameMode.toUpperCase() : '';
+    if (!VALID_GAME_MODES.has(nextMode)) {
+      return safeAck(callback, { success: false, error: 'Invalid game mode.' });
+    }
+    room.gameMode = nextMode;
+    room.settings.gameMode = nextMode;
+    room.lastActivityAt = Date.now();
+    io.to(pin).emit('game-mode-changed', { gameMode: nextMode });
+    console.log(`Host changed room ${pin} game mode to ${nextMode}`);
+    safeAck(callback, { success: true, gameMode: nextMode });
   });
 
   // Update Room Settings (Host updates curriculum, time, question count, or tracks on the fly)
-  socket.on('update-room-settings', (newSettings = {}, callback) => {
+  socket.on('update-room-settings', (rawSettings, callback) => {
+    const newSettings = rawSettings && typeof rawSettings === 'object' ? rawSettings : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.hostSocketId !== socket.id) {
-      return callback && callback({ success: false, error: 'Unauthorized or room not found' });
+      return safeAck(callback, { success: false, error: 'Unauthorized or room not found' });
     }
 
-    const gameMode = newSettings.gameMode || room.gameMode || 'CLASSIC';
-    const timeLimit = typeof newSettings.timeLimit === 'number' ? newSettings.timeLimit : (room.settings.timeLimit ?? 20);
-    const questionCount = newSettings.questionCount || room.settings.questionCount || 10;
+    room.lastActivityAt = Date.now();
+    const requestedMode = typeof newSettings.gameMode === 'string' ? newSettings.gameMode.toUpperCase() : room.gameMode;
+    const gameMode = VALID_GAME_MODES.has(requestedMode) ? requestedMode : (room.gameMode || 'CLASSIC');
+    const rawTime = typeof newSettings.timeLimit === 'number' && Number.isFinite(newSettings.timeLimit)
+      ? Math.round(newSettings.timeLimit)
+      : (room.settings.timeLimit ?? 20);
+    const timeLimit = Math.min(600, Math.max(0, rawTime));
+    const questionCount = Math.min(100, Math.max(1, parseInt(newSettings.questionCount, 10) || room.settings.questionCount || 10));
     const selectedDomain = newSettings.domain !== undefined ? newSettings.domain : (room.settings.domain || 'all');
     const certTrack = (newSettings.certTrack || newSettings.track || room.settings.certTrack || 'all').toLowerCase();
 
@@ -994,15 +1331,18 @@ io.on('connection', (socket) => {
 
     let poolWarning = null;
     let chosenQuestions = [];
+    let effectivePool = pool;
     if (pool.length === 0) {
       poolWarning = 'No questions matched the selected section/subject filter. Falling back to active track pool.';
       let fallbackPool = questionBank.filter(q => certTrack === 'all' || q.certification?.toLowerCase() === certTrack);
-      chosenQuestions = fallbackPool.sort(() => 0.5 - Math.random()).slice(0, questionCount);
+      if (fallbackPool.length === 0) fallbackPool = [...questionBank];
+      effectivePool = fallbackPool;
+      chosenQuestions = shuffleFisherYates(fallbackPool).slice(0, questionCount);
     } else {
       if (pool.length < questionCount) {
         poolWarning = `Selected section(s)/subject(s) only contain ${pool.length} question(s). Round size adjusted to ${pool.length}.`;
       }
-      chosenQuestions = pool.sort(() => 0.5 - Math.random()).slice(0, questionCount);
+      chosenQuestions = shuffleFisherYates(pool).slice(0, questionCount);
     }
 
     room.gameMode = gameMode;
@@ -1021,10 +1361,28 @@ io.on('connection', (socket) => {
     };
 
     if (room.grandPrix) {
-      room.grandPrix.questionPool = pool;
+      room.grandPrix.questionPool = effectivePool;
     }
     if (room.saboteur) {
-      room.saboteur.questionPool = pool;
+      room.saboteur.questionPool = effectivePool;
+    }
+    if (room.status === 'LOBBY') {
+      if (room.flawFinder) {
+        let fPool = [...policyFlawsBank];
+        if (selectedDomain !== 'all') {
+          const filtered = fPool.filter(f => f.domain === parseInt(selectedDomain, 10));
+          if (filtered.length > 0) fPool = filtered;
+        }
+        room.flawFinder.scenarios = shuffleFisherYates(fPool).slice(0, Math.min(fPool.length, questionCount || 5));
+      }
+      if (room.boundaryBrawl) {
+        let cPool = [...boundaryCardsBank];
+        if (selectedDomain !== 'all') {
+          const filtered = cPool.filter(c => c.domain === parseInt(selectedDomain, 10));
+          if (filtered.length > 0) cPool = filtered;
+        }
+        room.boundaryBrawl.cards = shuffleFisherYates(cPool).slice(0, Math.min(cPool.length, questionCount || 6));
+      }
     }
 
     io.to(pin).emit('room-settings-updated', {
@@ -1035,13 +1393,11 @@ io.on('connection', (socket) => {
 
     console.log(`Host updated settings for room ${pin}: Mode=${gameMode}, Track=${certTrack}, QCount=${chosenQuestions.length}, Time=${timeLimit}`);
 
-    if (callback) {
-      callback({
-        success: true,
-        settings: room.settings,
-        questionCount: chosenQuestions.length
-      });
-    }
+    safeAck(callback, {
+      success: true,
+      settings: room.settings,
+      questionCount: chosenQuestions.length
+    });
   });
 
   // Return to Lobby (Host halts active match and brings squad back to Lobby to reconfigure/restart)
@@ -1049,33 +1405,44 @@ io.on('connection', (socket) => {
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.hostSocketId !== socket.id) {
-      return callback && callback({ success: false, error: 'Unauthorized or room not found' });
+      return safeAck(callback, { success: false, error: 'Unauthorized or room not found' });
     }
 
-    if (room.timer) clearInterval(room.timer);
-    if (room.saboteur?.standupTimer) clearInterval(room.saboteur.standupTimer);
-    if (room.boundaryBrawl?.activeChallenge?.timer) clearInterval(room.boundaryBrawl.activeChallenge.timer);
+    clearRoomTimers(room);
+    room.lastActivityAt = Date.now();
     for (const p of room.players.values()) {
-      if (p.pitTimer) clearInterval(p.pitTimer);
       p.score = 0;
       p.streak = 0;
       p.answers = {};
       p.distance = 0;
       p.gear = 1;
+      p.currentGear = 1;
       p.inPit = false;
+      p.pitTimeLeft = 0;
+      p.questionsAnswered = 0;
+      p.answeredQuestionIds = [];
+      p.currentQuestion = null;
       p.finished = false;
       p.finishRank = null;
       p.chips = 1000;
+      p.currentWager = 100;
       p.ap = 0;
       p.isSaboteur = false;
       p.isFrozen = false;
+      p.patchesApplied = 0;
+      p.recentAnswers = [];
+      p.currentSabQuestion = null;
       p.cardsPlaced = 0;
+      p.challengesInitiated = 0;
+      p.challengesWon = 0;
       p.damageDealt = 0;
+      p.nodesCompleted = 0;
     }
 
     room.status = 'LOBBY';
     room.currentQuestionIndex = -1;
     room.answersThisRound.clear();
+    room.disconnectedPlayers.clear();
     room.timeLeft = room.settings.timeLimit;
 
     if (room.hotPotato) {
@@ -1085,6 +1452,10 @@ io.on('connection', (socket) => {
       room.hotPotato.action = null;
       room.hotPotato.submissions.clear();
       room.hotPotato.jackpotPot = 0;
+    }
+    if (room.grandPrix) {
+      room.grandPrix.finishedCount = 0;
+      room.grandPrix.podium = [];
     }
     if (room.highRoller) {
       room.highRoller.currentQuestionIndex = 0;
@@ -1103,7 +1474,7 @@ io.on('connection', (socket) => {
       room.saboteur.saboteurId = null;
       room.saboteur.activeStandup = null;
       room.saboteur.terminalLogs = [];
-      room.saboteur.subsystems.forEach(s => s.progress = 0);
+      room.saboteur.subsystems.forEach(s => { s.progress = 0; });
     }
     if (room.boundaryBrawl) {
       room.boundaryBrawl.stage = 'BB_SCRAMBLE';
@@ -1115,7 +1486,18 @@ io.on('connection', (socket) => {
       room.bossRaid.stage = 'TECH_TREE';
       room.bossRaid.bossHp = room.bossRaid.maxBossHp;
       room.bossRaid.teamHp = room.bossRaid.maxTeamHp;
+      if (room.bossRaid.scenario?.shields) {
+        const freshShields = {};
+        Object.keys(room.bossRaid.scenario.shields).forEach((k) => {
+          freshShields[k] = {
+            ...room.bossRaid.scenario.shields[k],
+            hp: room.bossRaid.scenario.shields[k].maxHp
+          };
+        });
+        room.bossRaid.shields = freshShields;
+      }
       room.bossRaid.completedNodeIds.clear();
+      if (room.bossRaid.capstoneAttemptedBy) room.bossRaid.capstoneAttemptedBy.clear();
       room.bossRaid.activeBuffs = [];
       room.bossRaid.activeNode = null;
       room.bossRaid.activeQuestion = null;
@@ -1124,15 +1506,16 @@ io.on('connection', (socket) => {
       room.bossRaid.logs = [];
     }
 
+    const publicPlayers = sanitizePlayerList(room);
     io.to(pin).emit('room-returned-to-lobby', {
       settings: room.settings,
       gameMode: room.gameMode,
-      players: Array.from(room.players.values())
+      players: publicPlayers
     });
-    io.to(pin).emit('player-list-update', Array.from(room.players.values()));
+    io.to(pin).emit('player-list-update', publicPlayers);
 
     console.log(`Host returned room ${pin} to LOBBY.`);
-    if (callback) callback({ success: true });
+    safeAck(callback, { success: true });
   });
 
   // Stop Hosting (Host cleanly shuts down room and disconnects players)
@@ -1140,24 +1523,19 @@ io.on('connection', (socket) => {
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.hostSocketId !== socket.id) {
-      return callback && callback({ success: false, error: 'Unauthorized or room not found' });
+      return safeAck(callback, { success: false, error: 'Unauthorized or room not found' });
     }
 
-    if (room.timer) clearInterval(room.timer);
-    if (room.saboteur?.standupTimer) clearInterval(room.saboteur.standupTimer);
-    if (room.boundaryBrawl?.activeChallenge?.timer) clearInterval(room.boundaryBrawl.activeChallenge.timer);
-    for (const p of room.players.values()) {
-      if (p.pitTimer) clearInterval(p.pitTimer);
-    }
-
+    clearRoomTimers(room);
     io.to(pin).emit('host-disconnected');
     rooms.delete(pin);
     socket.leave(pin);
     socket.data.isHost = false;
+    socket.data.isPlayer = false;
     socket.data.roomPin = null;
 
     console.log(`Host explicitly stopped hosting room ${pin}. Room deleted.`);
-    if (callback) callback({ success: true });
+    safeAck(callback, { success: true });
   });
 
   // ==========================================
@@ -1166,7 +1544,8 @@ io.on('connection', (socket) => {
   socket.on('start-game', () => {
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
-    if (!room || room.hostSocketId !== socket.id) return;
+    if (!room || room.hostSocketId !== socket.id || room.status !== 'LOBBY') return;
+    room.lastActivityAt = Date.now();
 
     if (room.gameMode === 'HOT_POTATO') {
       room.currentQuestionIndex = 0;
@@ -1234,22 +1613,23 @@ io.on('connection', (socket) => {
     }
   }
 
-  socket.on('submit-answer', ({ choiceId }, callback) => {
+  socket.on('submit-answer', (rawPayload, callback) => {
+    const { choiceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.status !== 'QUESTION') {
-      return callback && callback({ success: false, error: 'Not currently accepting answers' });
+      return safeAck(callback, { success: false, error: 'Not currently accepting answers' });
     }
 
     const player = room.players.get(socket.id);
     if (!player) return;
-    if (room.answersThisRound.has(socket.id)) {
-      return callback && callback({ success: false, error: 'Already answered this round!' });
-    }
-
     const q = room.questions[room.currentQuestionIndex];
+    if (!q) return;
+    if (room.answersThisRound.has(socket.id) || Object.hasOwn(player.answers, q.id)) {
+      return safeAck(callback, { success: false, error: 'Already answered this round!' });
+    }
     const correctChoice = q.choices.find(c => c.isCorrect);
-    const isCorrect = correctChoice && correctChoice.id === choiceId;
+    const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
 
     let points = 0;
     if (isCorrect) {
@@ -1312,7 +1692,7 @@ io.on('connection', (socket) => {
 
     const distribution = { A: 0, B: 0, C: 0, D: 0 };
     for (const ans of room.answersThisRound.values()) {
-      if (distribution[ans.choiceId] !== undefined) {
+      if (Object.hasOwn(distribution, ans.choiceId)) {
         distribution[ans.choiceId] += 1;
       }
     }
@@ -1394,17 +1774,18 @@ io.on('connection', (socket) => {
     }, 1000);
   }
 
-  socket.on('hp-choose-action', ({ action }, callback) => {
+  socket.on('hp-choose-action', (rawPayload, callback) => {
+    const { action } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.status !== 'HP_TEASER') return;
     if (room.hotPotato.hotSeatPlayer?.id !== socket.id) {
-      return callback && callback({ success: false, error: 'Only the active player can choose Take or Pass!' });
+      return safeAck(callback, { success: false, error: 'Only the active player can choose Take or Pass!' });
     }
 
     if (room.timer) clearInterval(room.timer);
     handleHotPotatoAction(room, socket.id, action);
-    if (callback) callback({ success: true, action });
+    safeAck(callback, { success: true, action });
   });
 
   function handleHotPotatoAction(room, activePlayerId, action) {
@@ -1436,7 +1817,7 @@ io.on('connection', (socket) => {
       room.timeLeft = 45;
 
       const candidates = Array.from(room.players.values()).filter(p => p.id !== activePlayerId);
-      const shuffled = [...candidates].sort(() => 0.5 - Math.random());
+      const shuffled = shuffleFisherYates(candidates);
       const delegateA = shuffled[0] || (room.players.get(activePlayerId) ? room.hotPotato.hotSeatPlayer : null);
       const delegateB = shuffled[1] || null;
 
@@ -1508,11 +1889,13 @@ io.on('connection', (socket) => {
     }
   };
 
-  socket.on('hp-submit-answer', ({ choiceId }, callback) => {
+  socket.on('hp-submit-answer', (rawPayload, callback) => {
+    const { choiceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     handleHpSubmitAnswer(socket, choiceId, callback);
   });
 
-  socket.on('hp-submit-delegate-answer', ({ choiceId }, callback) => {
+  socket.on('hp-submit-delegate-answer', (rawPayload, callback) => {
+    const { choiceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     handleHpSubmitAnswer(socket, choiceId, callback);
   });
 
@@ -1661,7 +2044,8 @@ io.on('connection', (socket) => {
     broadcastGrandPrixTelemetry(room, '🚦 The green flag has dropped! Choose your starting Gear!');
   }
 
-  socket.on('gp-select-gear', ({ gear }, callback) => {
+  socket.on('gp-select-gear', (rawPayload, callback) => {
+    const { gear } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.status !== 'GP_RACING') return;
@@ -1670,40 +2054,49 @@ io.on('connection', (socket) => {
     if (!player || player.finished) return;
 
     if (player.inPit) {
-      return callback && callback({ success: false, error: `In Pit Stop! Wait ${player.pitTimeLeft}s` });
+      return safeAck(callback, { success: false, error: `In Pit Stop! Wait ${player.pitTimeLeft}s` });
     }
 
-    // Check Hairpin Turn (Meter 25 to 35): 3rd Gear is locked
-    if (player.distance >= 25 && player.distance < 35 && gear === 3) {
-      return callback && callback({ success: false, error: '⚠️ Hairpin Turn! 3rd Gear is locked out (Max 2nd Gear).' });
+    if (player.currentQuestion) {
+      return safeAck(callback, { success: false, error: 'Finish or Pit Stop your active question before shifting gears!' });
     }
 
     const gearNum = Math.min(3, Math.max(1, parseInt(gear, 10) || 1));
+
+    // Check Hairpin Turn (Meter 25 to 35): 3rd Gear is locked
+    if (player.distance >= 25 && player.distance < 35 && gearNum === 3) {
+      return safeAck(callback, { success: false, error: '⚠️ Hairpin Turn! 3rd Gear is locked out (Max 2nd Gear).' });
+    }
+
     const difficultyTarget = gearNum === 1 ? 'easy' : gearNum === 2 ? 'medium' : 'hard';
+    const gpPool = (room.grandPrix.questionPool && room.grandPrix.questionPool.length > 0)
+      ? room.grandPrix.questionPool
+      : questionBank;
 
     // Find question matching difficulty not yet answered by this player
-    let candidateQuestions = room.grandPrix.questionPool.filter(
+    let candidateQuestions = gpPool.filter(
       q => q.difficulty === difficultyTarget && !player.answeredQuestionIds.includes(q.id)
     );
 
     // Fallback if difficulty exhausted
     if (candidateQuestions.length === 0) {
-      candidateQuestions = room.grandPrix.questionPool.filter(
+      candidateQuestions = gpPool.filter(
         q => !player.answeredQuestionIds.includes(q.id)
       );
     }
     // Loop over if all exhausted
     if (candidateQuestions.length === 0) {
-      candidateQuestions = room.grandPrix.questionPool;
+      candidateQuestions = gpPool;
     }
 
     const chosenQuestion = candidateQuestions[Math.floor(Math.random() * candidateQuestions.length)];
+    if (!chosenQuestion) {
+      return safeAck(callback, { success: false, error: 'No questions available for this race.' });
+    }
     player.currentQuestion = chosenQuestion;
     player.currentGear = gearNum;
 
-    if (callback) {
-      callback({ success: true, gear: gearNum });
-    }
+    safeAck(callback, { success: true, gear: gearNum });
 
     socket.emit('gp-question-served', {
       question: sanitizeQuestionForPlayers(chosenQuestion),
@@ -1713,7 +2106,8 @@ io.on('connection', (socket) => {
     });
   });
 
-  socket.on('gp-submit-answer', ({ choiceId }, callback) => {
+  socket.on('gp-submit-answer', (rawPayload, callback) => {
+    const { choiceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.status !== 'GP_RACING') return;
@@ -1723,7 +2117,7 @@ io.on('connection', (socket) => {
 
     const q = player.currentQuestion;
     const correctChoice = q.choices.find(c => c.isCorrect);
-    const isCorrect = correctChoice && correctChoice.id === choiceId;
+    const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
 
     // Gear distance matrix:
     // Gear 1: +10 / -10
@@ -1771,9 +2165,10 @@ io.on('connection', (socket) => {
     player.currentQuestion = null;
 
     // Build ticker commentary
+    const gearOrdinal = player.currentGear === 1 ? '1st' : player.currentGear === 2 ? '2nd' : '3rd';
     let commentary = '';
     if (isCorrect) {
-      commentary = `🏎️ ${player.nickname} hit ${player.currentGear}st/nd/rd Gear (+${delta}m)!`;
+      commentary = `🏎️ ${player.nickname} hit ${gearOrdinal} Gear (+${delta}m)!`;
       if (slipstreamTriggered) commentary += ` 🌪️ Slipstream boost applied!`;
       if (driftTriggered) commentary += ` ⚡ +10m Drift streak boost!`;
     } else {
@@ -1797,19 +2192,17 @@ io.on('connection', (socket) => {
       commentary = `🏁 ${player.nickname} crossed the finish line in P${player.finishRank}!`;
     }
 
-    if (callback) {
-      callback({
-        success: true,
-        isCorrect,
-        delta,
-        newDistance: player.distance,
-        streak: player.streak,
-        explanation: q.explanation,
-        funNote: q.funNote,
-        correctChoiceId: correctChoice.id,
-        finished: player.finished
-      });
-    }
+    safeAck(callback, {
+      success: true,
+      isCorrect,
+      delta,
+      newDistance: player.distance,
+      streak: player.streak,
+      explanation: q.explanation,
+      funNote: q.funNote,
+      correctChoiceId: correctChoice?.id ?? null,
+      finished: player.finished
+    });
 
     broadcastGrandPrixTelemetry(room, commentary);
 
@@ -1828,7 +2221,7 @@ io.on('connection', (socket) => {
     if (!player || player.finished) return;
 
     if (player.distance >= 80) {
-      return callback && callback({ success: false, error: 'Pit Lane is closed on the Final Straightaway (80m+)!' });
+      return safeAck(callback, { success: false, error: 'Pit Lane is closed on the Final Straightaway (80m+)!' });
     }
 
     // Freeze times: Gear 1 = 5s, Gear 2 = 10s, Gear 3 = 20s
@@ -1837,23 +2230,30 @@ io.on('connection', (socket) => {
     player.pitTimeLeft = freezeTime;
     player.currentQuestion = null;
 
-    if (player.pitTimer) clearInterval(player.pitTimer);
-    player.pitTimer = setInterval(() => {
+    if (!room.grandPrix.pitTimers) room.grandPrix.pitTimers = new Map();
+    const existingPitTimer = room.grandPrix.pitTimers.get(socket.id);
+    if (existingPitTimer) clearInterval(existingPitTimer);
+
+    const pitInterval = setInterval(() => {
+      if (room.status !== 'GP_RACING' || !room.players.has(socket.id)) {
+        clearInterval(pitInterval);
+        room.grandPrix.pitTimers.delete(socket.id);
+        return;
+      }
       player.pitTimeLeft -= 1;
       socket.emit('gp-pit-tick', { pitTimeLeft: player.pitTimeLeft });
 
       if (player.pitTimeLeft <= 0) {
-        clearInterval(player.pitTimer);
+        clearInterval(pitInterval);
+        room.grandPrix.pitTimers.delete(socket.id);
         player.inPit = false;
-        player.pitTimer = null;
         socket.emit('gp-pit-complete');
         broadcastGrandPrixTelemetry(room, `🔧 ${player.nickname} exited the Pit Lane and is back on track!`);
       }
     }, 1000);
+    room.grandPrix.pitTimers.set(socket.id, pitInterval);
 
-    if (callback) {
-      callback({ success: true, freezeTime });
-    }
+    safeAck(callback, { success: true, freezeTime });
 
     broadcastGrandPrixTelemetry(room, `🔧 ${player.nickname} pulled into the Pit Lane (Frozen for ${freezeTime}s)!`);
   });
@@ -1884,6 +2284,8 @@ io.on('connection', (socket) => {
   }
 
   function finishGrandPrixRace(room) {
+    if (room.status === 'GP_PODIUM') return;
+    clearRoomTimers(room);
     room.status = 'GP_PODIUM';
     const ranked = Array.from(room.players.values())
       .sort((a, b) => {
@@ -2044,7 +2446,8 @@ io.on('connection', (socket) => {
     }
   }
 
-  socket.on('hr-submit-answer', ({ choiceId }, callback) => {
+  socket.on('hr-submit-answer', (rawPayload, callback) => {
+    const { choiceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'HIGH_ROLLER' || room.status !== 'HR_QUESTION') return;
@@ -2052,7 +2455,12 @@ io.on('connection', (socket) => {
     const player = room.players.get(socket.id);
     if (!player) return;
 
+    if (room.highRoller.submissions.has(socket.id)) {
+      return safeAck(callback, { success: false, error: 'Already submitted your answer for this round!' });
+    }
+
     const q = room.questions[room.currentQuestionIndex];
+    if (!q) return;
     const choice = q.choices.find(c => c.id === choiceId);
     const isCorrect = choice ? choice.isCorrect : false;
 
@@ -2062,7 +2470,7 @@ io.on('connection', (socket) => {
       submittedAt: Date.now()
     });
 
-    if (callback) callback({ success: true, choiceId });
+    safeAck(callback, { success: true, choiceId });
 
     io.to(room.pin).emit('answer-submitted-count', {
       answeredCount: room.highRoller.submissions.size,
@@ -2085,7 +2493,7 @@ io.on('connection', (socket) => {
     // Distribution
     const distribution = { A: 0, B: 0, C: 0, D: 0 };
     room.highRoller.submissions.forEach(sub => {
-      if (distribution[sub.choiceId] !== undefined) {
+      if (Object.hasOwn(distribution, sub.choiceId)) {
         distribution[sub.choiceId] += 1;
       }
     });
@@ -2255,20 +2663,29 @@ io.on('connection', (socket) => {
     }
   }
 
-  socket.on('ff-submit-snipe', ({ sentenceId }, callback) => {
+  socket.on('ff-submit-snipe', (rawPayload, callback) => {
+    const { sentenceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
-    if (!room || room.gameMode !== 'FLAW_FINDER' || room.status !== 'FF_SNIPING') return;
+    if (!room || room.gameMode !== 'FLAW_FINDER' || room.status !== 'FF_SNIPING') {
+      return safeAck(callback, { success: false, error: 'Round is not currently accepting snipes.' });
+    }
 
     const player = room.players.get(socket.id);
-    if (!player) return;
+    if (!player) {
+      return safeAck(callback, { success: false, error: 'Player not found in room.' });
+    }
+
+    if (room.flawFinder.submissions.has(socket.id)) {
+      return safeAck(callback, { success: false, error: 'You have already locked in your snipe for this policy!' });
+    }
 
     const s = room.flawFinder.scenarios[room.flawFinder.currentScenarioIndex];
     if (!s) return;
 
     const targetSentence = s.sentences.find(sent => sent.id === sentenceId);
     if (!targetSentence) {
-      return callback && callback({ success: false, error: 'Invalid sentence ID' });
+      return safeAck(callback, { success: false, error: 'Invalid sentence ID' });
     }
 
     const isFlaw = !!targetSentence.isFlaw;
@@ -2278,9 +2695,8 @@ io.on('connection', (socket) => {
       timeRemaining: room.timeLeft
     });
 
-    if (callback) {
-      callback({ success: true, sentenceId, isFlaw });
-    }
+    // Never reveal isFlaw while round is still open (anti-cheat)
+    safeAck(callback, { success: true, sentenceId, locked: true });
 
     io.to(room.pin).emit('ff-snipe-count', {
       snipesLocked: room.flawFinder.submissions.size,
@@ -2505,8 +2921,23 @@ io.on('connection', (socket) => {
     const player = room.players.get(socket.id);
     if (!player || player.isFrozen) return;
 
-    const pool = room.saboteur.questionPool || questionBank;
+    if (player.currentSabQuestion) {
+      const activeQ = player.currentSabQuestion;
+      const apReward = activeQ.difficulty === 'hard' ? 3 : activeQ.difficulty === 'medium' ? 2 : 1;
+      const payload = {
+        question: sanitizeQuestionForPlayers(activeQ),
+        apReward,
+        currentAP: player.ap
+      };
+      safeAck(callback, payload);
+      return;
+    }
+
+    const pool = (room.saboteur.questionPool && room.saboteur.questionPool.length > 0)
+      ? room.saboteur.questionPool
+      : questionBank;
     const randomQ = pool[Math.floor(Math.random() * pool.length)];
+    if (!randomQ) return;
     player.currentSabQuestion = randomQ;
 
     const apReward = randomQ.difficulty === 'hard' ? 3 : randomQ.difficulty === 'medium' ? 2 : 1;
@@ -2517,11 +2948,12 @@ io.on('connection', (socket) => {
       currentAP: player.ap
     };
 
-    if (callback) callback(payload);
+    safeAck(callback, payload);
     socket.emit('sab-question-served', payload);
   });
 
-  socket.on('sab-submit-answer', ({ choiceId }, callback) => {
+  socket.on('sab-submit-answer', (rawPayload, callback) => {
+    const { choiceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'SABOTEUR' || room.status !== 'SAB_DRILL') return;
@@ -2531,7 +2963,7 @@ io.on('connection', (socket) => {
 
     const q = player.currentSabQuestion;
     const correctChoice = q.choices.find(c => c.isCorrect);
-    const isCorrect = (correctChoice && correctChoice.id === choiceId);
+    const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
 
     const apReward = q.difficulty === 'hard' ? 3 : q.difficulty === 'medium' ? 2 : 1;
     const points = q.difficulty === 'hard' ? 250 : q.difficulty === 'medium' ? 150 : 100;
@@ -2561,7 +2993,8 @@ io.on('connection', (socket) => {
     if (callback) callback(res);
   });
 
-  socket.on('sab-apply-patch', ({ subsystemId, isSabotage }, callback) => {
+  socket.on('sab-apply-patch', (rawPayload, callback) => {
+    const { subsystemId, isSabotage } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'SABOTEUR' || room.status !== 'SAB_DRILL') return;
@@ -2570,7 +3003,7 @@ io.on('connection', (socket) => {
     if (!player || player.isFrozen) return;
 
     if (player.ap < 2) {
-      return callback && callback({ success: false, error: 'Insufficient AP! Need 2 AP to apply a patch.' });
+      return safeAck(callback, { success: false, error: 'Insufficient AP! Need 2 AP to apply a patch.' });
     }
 
     player.ap -= 2;
@@ -2586,8 +3019,9 @@ io.on('connection', (socket) => {
         type: 'glitch',
         timestamp: Date.now()
       });
+      if (room.saboteur.terminalLogs.length > 50) room.saboteur.terminalLogs = room.saboteur.terminalLogs.slice(-50);
 
-      if (callback) callback({ success: true, action: 'SABOTAGE', remainingAP: player.ap });
+      safeAck(callback, { success: true, action: 'SABOTAGE', remainingAP: player.ap });
     } else {
       // Legitimate Patch
       player.patchesApplied += 1;
@@ -2600,8 +3034,9 @@ io.on('connection', (socket) => {
         type: 'patch',
         timestamp: Date.now()
       });
+      if (room.saboteur.terminalLogs.length > 50) room.saboteur.terminalLogs = room.saboteur.terminalLogs.slice(-50);
 
-      if (callback) callback({ success: true, action: 'PATCH', remainingAP: player.ap });
+      safeAck(callback, { success: true, action: 'PATCH', remainingAP: player.ap });
     }
 
     io.to(room.pin).emit('sab-telemetry-update', getSaboteurPublicTelemetry(room));
@@ -2612,7 +3047,8 @@ io.on('connection', (socket) => {
     }
   });
 
-  socket.on('sab-run-audit-ping', ({ targetPlayerId }, callback) => {
+  socket.on('sab-run-audit-ping', (rawPayload, callback) => {
+    const { targetPlayerId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'SABOTEUR' || room.status !== 'SAB_DRILL') return;
@@ -2720,7 +3156,8 @@ io.on('connection', (socket) => {
     }, 1000);
   });
 
-  socket.on('sab-cast-vote', ({ suspectId }, callback) => {
+  socket.on('sab-cast-vote', (rawPayload, callback) => {
+    const { suspectId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.status !== 'SAB_STANDUP' || !room.saboteur.activeStandup) return;
@@ -2729,7 +3166,7 @@ io.on('connection', (socket) => {
     if (!player || player.isFrozen) return;
 
     room.saboteur.activeStandup.votes.set(socket.id, suspectId);
-    if (callback) callback({ success: true });
+    safeAck(callback, { success: true });
 
     io.to(room.pin).emit('sab-standup-vote-update', {
       votesCast: room.saboteur.activeStandup.votes.size,
@@ -2744,13 +3181,16 @@ io.on('connection', (socket) => {
   });
 
   function settleEmergencyStandup(room) {
-    if (room.saboteur.standupTimer) clearInterval(room.saboteur.standupTimer);
+    if (room.saboteur.standupTimer) {
+      clearInterval(room.saboteur.standupTimer);
+      room.saboteur.standupTimer = null;
+    }
     if (!room.saboteur.activeStandup) return;
 
     const votes = room.saboteur.activeStandup.votes;
-    const voteCounts = {};
+    const voteCounts = Object.create(null);
     votes.forEach(suspectId => {
-      if (suspectId && suspectId !== 'SKIP') {
+      if (typeof suspectId === 'string' && suspectId !== 'SKIP' && room.players.has(suspectId)) {
         voteCounts[suspectId] = (voteCounts[suspectId] || 0) + 1;
       }
     });
@@ -2803,7 +3243,9 @@ io.on('connection', (socket) => {
     room.saboteur.activeStandup = null;
     room.status = 'SAB_DRILL';
 
-    setTimeout(() => {
+    if (room.saboteur.standupResumeTimeout) clearTimeout(room.saboteur.standupResumeTimeout);
+    room.saboteur.standupResumeTimeout = setTimeout(() => {
+      room.saboteur.standupResumeTimeout = null;
       if (room.status === 'SAB_DRILL') {
         io.to(room.pin).emit('sab-resume-drill', getSaboteurPublicTelemetry(room));
       }
@@ -2811,7 +3253,8 @@ io.on('connection', (socket) => {
   }
 
   function finishSaboteurGame(room, outcome, reason) {
-    if (room.timer) clearInterval(room.timer);
+    if (room.status === 'SAB_PODIUM') return;
+    clearRoomTimers(room);
     room.status = 'SAB_PODIUM';
 
     const sabPlayer = Array.from(room.players.values()).find(p => p.isSaboteur);
@@ -2894,20 +3337,26 @@ io.on('connection', (socket) => {
     });
   }
 
-  socket.on('bb-place-card', ({ cardId, quadrant, x, y }, callback) => {
+  socket.on('bb-place-card', (rawPayload, callback) => {
+    const { cardId, quadrant, x, y } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOUNDARY_BRAWL') return;
+    if (room.status !== 'BB_SCRAMBLE' && room.status !== 'BB_CHALLENGE') {
+      return safeAck(callback, { success: false, error: 'Card placement is only allowed during active Brawl phases.' });
+    }
 
     if (room.boundaryBrawl.activeChallenge && room.boundaryBrawl.activeChallenge.cardId === cardId) {
-      return callback && callback({ success: false, error: 'Card is currently locked in an active challenge debate!' });
+      return safeAck(callback, { success: false, error: 'Card is currently locked in an active challenge debate!' });
     }
 
     const player = room.players.get(socket.id);
     if (!player) return;
 
-    const card = room.boundaryBrawl.cards.find(c => c.id === cardId) || boundaryCardsBank.find(c => c.id === cardId);
-    if (!card) return;
+    const card = room.boundaryBrawl.cards.find(c => c.id === cardId);
+    if (!card) {
+      return safeAck(callback, { success: false, error: 'Card is not in the active deck.' });
+    }
 
     const clampedX = typeof x === 'number' ? Math.max(5, Math.min(95, Math.round(x))) : 50;
     const clampedY = typeof y === 'number' ? Math.max(5, Math.min(95, Math.round(y))) : 50;
@@ -2924,7 +3373,7 @@ io.on('connection', (socket) => {
       description: card.description,
       domain: card.domain,
       domainName: card.domainName,
-      quadrant: quadrant || 'Q1',
+      quadrant: ['Q1', 'Q2', 'Q3', 'Q4'].includes(quadrant) ? quadrant : 'Q1',
       x: clampedX,
       y: clampedY,
       placedBy: {
@@ -2944,31 +3393,38 @@ io.on('connection', (socket) => {
       playerScores: Array.from(room.players.values()).map(p => ({ id: p.id, nickname: p.nickname, score: p.score }))
     });
 
-    if (callback) callback({ success: true, placement });
+    safeAck(callback, { success: true, placement });
   });
 
-  socket.on('bb-challenge-card', ({ cardId }, callback) => {
+  socket.on('bb-challenge-card', (rawPayload, callback) => {
+    const { cardId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOUNDARY_BRAWL') return;
+    if (room.status !== 'BB_CHALLENGE' && room.status !== 'BB_SCRAMBLE') {
+      return safeAck(callback, { success: false, error: 'Challenges are not active right now.' });
+    }
 
     if (room.boundaryBrawl.activeChallenge) {
-      return callback && callback({ success: false, error: 'A debate challenge is already active in the arena!' });
+      return safeAck(callback, { success: false, error: 'A debate challenge is already active in the arena!' });
     }
 
     const placement = room.boundaryBrawl.placements.get(cardId);
     if (!placement) {
-      return callback && callback({ success: false, error: 'This card has not been placed on the matrix yet!' });
+      return safeAck(callback, { success: false, error: 'This card has not been placed on the matrix yet!' });
+    }
+    if (placement.isVerified) {
+      return safeAck(callback, { success: false, error: 'This card has already been verified and settled!' });
     }
 
     const challenger = room.players.get(socket.id);
     if (!challenger) return;
 
     if (placement.placedBy.id === challenger.id) {
-      return callback && callback({ success: false, error: 'You cannot challenge your own card placement!' });
+      return safeAck(callback, { success: false, error: 'You cannot challenge your own card placement!' });
     }
 
-    const card = room.boundaryBrawl.cards.find(c => c.id === cardId) || boundaryCardsBank.find(c => c.id === cardId);
+    const card = room.boundaryBrawl.cards.find(c => c.id === cardId);
     if (!card) return;
 
     challenger.challengesInitiated = (challenger.challengesInitiated || 0) + 1;
@@ -3018,14 +3474,19 @@ io.on('connection', (socket) => {
     }, 1000);
   });
 
-  socket.on('bb-cast-emoji-vote', ({ vote }, callback) => {
+  socket.on('bb-cast-emoji-vote', (rawPayload, callback) => {
+    const { vote } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOUNDARY_BRAWL') return;
+    if (!room.players.has(socket.id) && room.hostSocketId !== socket.id) return;
 
     const challenge = room.boundaryBrawl.activeChallenge;
     if (!challenge) {
-      return callback && callback({ success: false, error: 'No active challenge debate right now.' });
+      return safeAck(callback, { success: false, error: 'No active challenge debate right now.' });
+    }
+    if (room.players.size > 2 && (socket.id === challenge.challenger?.id || socket.id === challenge.defender?.id)) {
+      return safeAck(callback, { success: false, error: 'Challenger and defender cannot vote on their own debate.' });
     }
 
     if (vote === 'UP') {
@@ -3034,6 +3495,8 @@ io.on('connection', (socket) => {
     } else if (vote === 'DOWN') {
       challenge.thumbsDown.add(socket.id);
       challenge.thumbsUp.delete(socket.id);
+    } else {
+      return safeAck(callback, { success: false, error: 'Invalid vote choice.' });
     }
 
     io.to(room.pin).emit('bb-vote-update', {
@@ -3041,7 +3504,7 @@ io.on('connection', (socket) => {
       thumbsDownCount: challenge.thumbsDown.size
     });
 
-    if (callback) callback({ success: true, vote });
+    safeAck(callback, { success: true, vote });
   });
 
   function settleBoundaryChallenge(room) {
@@ -3255,13 +3718,17 @@ io.on('connection', (socket) => {
     });
   });
 
-  socket.on('boss-select-node', ({ nodeId }, callback) => {
+  socket.on('boss-select-node', (rawPayload, callback) => {
+    const { nodeId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOSS_RAID') return;
+    if (!room.players.has(socket.id) && room.hostSocketId !== socket.id) {
+      return safeAck(callback, { success: false, error: 'Unauthorized.' });
+    }
 
     if (room.bossRaid.stage !== 'TECH_TREE') {
-      return callback && callback({ success: false, error: 'A node combat round is already active!' });
+      return safeAck(callback, { success: false, error: 'A node combat round is already active!' });
     }
 
     const br = room.bossRaid;
@@ -3334,14 +3801,15 @@ io.on('connection', (socket) => {
     if (callback) callback({ success: true });
   });
 
-  socket.on('boss-submit-answer', ({ choiceId }, callback) => {
+  socket.on('boss-submit-answer', (rawPayload, callback) => {
+    const { choiceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOSS_RAID') return;
 
     const br = room.bossRaid;
     if (br.stage !== 'NODE_COMBAT' || !br.activeNode) {
-      return callback && callback({ success: false, error: 'No node is currently in combat!' });
+      return safeAck(callback, { success: false, error: 'No node is currently in combat!' });
     }
 
     const player = room.players.get(socket.id);
@@ -3444,25 +3912,32 @@ io.on('connection', (socket) => {
 
     if (br.teamHp <= 0) {
       finishBossRaidGame(room, false);
+    } else if (br.bossHp <= 0) {
+      finishBossRaidGame(room, true);
     }
 
-    if (callback) callback({ success: true, isCorrect, damageDealt: dmgDealt });
+    safeAck(callback, { success: true, isCorrect, damageDealt: dmgDealt });
   });
 
   socket.on('boss-start-capstone', (callback) => {
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOSS_RAID') return;
+    if (!room.players.has(socket.id) && room.hostSocketId !== socket.id) {
+      return safeAck(callback, { success: false, error: 'Unauthorized.' });
+    }
 
     const br = room.bossRaid;
     const allShieldsBroken = Object.values(br.shields).every(s => s.hp <= 0);
     if (!allShieldsBroken) {
-      return callback && callback({ success: false, error: 'All 3 shields must be broken before striking the Capstone!' });
+      return safeAck(callback, { success: false, error: 'All 3 shields must be broken before striking the Capstone!' });
     }
 
     br.stage = 'CAPSTONE';
     br.activeNode = null;
     br.activeQuestion = br.scenario.capstone;
+    if (!br.capstoneAttemptedBy) br.capstoneAttemptedBy = new Set();
+    br.capstoneAttemptedBy.clear();
 
     const sanitizedChoices = br.scenario.capstone.choices.map(c => ({
       id: c.id,
@@ -3480,10 +3955,11 @@ io.on('connection', (socket) => {
       teamHp: br.teamHp
     });
 
-    if (callback) callback({ success: true });
+    safeAck(callback, { success: true });
   });
 
-  socket.on('boss-submit-capstone', ({ choiceId }, callback) => {
+  socket.on('boss-submit-capstone', (rawPayload, callback) => {
+    const { choiceId } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOSS_RAID') return;
@@ -3492,8 +3968,17 @@ io.on('connection', (socket) => {
     if (br.stage !== 'CAPSTONE' || !br.activeQuestion) return;
 
     const player = room.players.get(socket.id);
+    if (!player && room.hostSocketId !== socket.id) {
+      return safeAck(callback, { success: false, error: 'Only room participants can strike the Capstone.' });
+    }
+    if (!br.capstoneAttemptedBy) br.capstoneAttemptedBy = new Set();
+    if (br.capstoneAttemptedBy.has(socket.id)) {
+      return safeAck(callback, { success: false, error: 'You already attempted this Capstone strike!' });
+    }
+    br.capstoneAttemptedBy.add(socket.id);
+
     const correctChoice = br.scenario.capstone.choices.find(c => c.isCorrect);
-    const isCorrect = correctChoice && correctChoice.id === choiceId;
+    const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
 
     if (isCorrect) {
       br.bossHp = 0;
@@ -3511,14 +3996,21 @@ io.on('connection', (socket) => {
       });
       if (br.teamHp <= 0) {
         finishBossRaidGame(room, false);
+      } else if (room.players.size > 0 && br.capstoneAttemptedBy.size >= room.players.size) {
+        // Return to Tech Tree so the squad regroups instead of infinitely brute-forcing A/B/C/D
+        br.stage = 'TECH_TREE';
+        br.activeQuestion = null;
+        br.capstoneAttemptedBy.clear();
+        transitionToBossTechTree(room);
       }
     }
 
-    if (callback) callback({ success: true, isCorrect });
+    safeAck(callback, { success: true, isCorrect });
   });
 
   function finishBossRaidGame(room, won) {
-    if (room.timer) clearInterval(room.timer);
+    if (room.status === 'BOSS_VICTORY' || room.status === 'BOSS_DEFEAT') return;
+    clearRoomTimers(room);
     room.status = won ? 'BOSS_VICTORY' : 'BOSS_DEFEAT';
     room.bossRaid.stage = won ? 'VICTORY' : 'DEFEAT';
 
@@ -3564,8 +4056,6 @@ io.on('connection', (socket) => {
     if (room.gameMode === 'BOSS_RAID') {
       if (room.bossRaid.stage === 'NODE_DEBRIEF') {
         transitionToBossTechTree(room);
-      } else if (room.bossRaid.stage === 'CAPSTONE_DEBRIEF') {
-        finishBossRaidGame(room, room.bossRaid.bossHp <= 0);
       }
     } else if (room.gameMode === 'HOT_POTATO') {
       if (room.status === 'HP_SETTLEMENT') {
@@ -3603,7 +4093,7 @@ io.on('connection', (socket) => {
       if (room.boundaryBrawl.stage === 'BB_SCRAMBLE') {
         if (room.timer) clearInterval(room.timer);
         transitionToBoundaryChallengeStage(room);
-      } else {
+      } else if (room.boundaryBrawl.stage === 'BB_CHALLENGE') {
         finishBoundaryBrawlGame(room);
       }
     } else if (room.gameMode === 'CLASSIC') {
@@ -3666,28 +4156,29 @@ io.on('connection', (socket) => {
   // ==========================================
   // 4G. Live Taunts & Winner Celebration FX
   // ==========================================
-  socket.on('send-taunt', ({ tauntText, soundFx }, callback) => {
+  socket.on('send-taunt', (rawPayload, callback) => {
+    const { tauntText, soundFx } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     if (!pin) {
-      if (callback) callback({ success: false, error: 'Not in a room' });
+      safeAck(callback, { success: false, error: 'Not in a room' });
       return;
     }
 
     const room = rooms.get(pin);
     if (!room) {
-      if (callback) callback({ success: false, error: 'Room not found' });
+      safeAck(callback, { success: false, error: 'Room not found' });
       return;
     }
 
     const player = room.players.get(socket.id);
     if (!player) {
-      if (callback) callback({ success: false, error: 'Player not in room' });
+      safeAck(callback, { success: false, error: 'Player not in room' });
       return;
     }
 
     const now = Date.now();
     if (player.lastTauntTime && (now - player.lastTauntTime < 2000)) {
-      if (callback) callback({ success: false, error: 'Taunt cooldown active' });
+      safeAck(callback, { success: false, error: 'Taunt cooldown active' });
       return;
     }
     player.lastTauntTime = now;
@@ -3705,25 +4196,26 @@ io.on('connection', (socket) => {
       timestamp: now
     });
 
-    if (callback) callback({ success: true });
+    safeAck(callback, { success: true });
   });
 
-  socket.on('send-celebration-fx', ({ soundId, soundName, icon }, callback) => {
+  socket.on('send-celebration-fx', (rawPayload, callback) => {
+    const { soundId, soundName, icon } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     if (!pin) {
-      if (callback) callback({ success: false, error: 'Not in a room' });
+      safeAck(callback, { success: false, error: 'Not in a room' });
       return;
     }
 
     const room = rooms.get(pin);
     if (!room) {
-      if (callback) callback({ success: false, error: 'Room not found' });
+      safeAck(callback, { success: false, error: 'Room not found' });
       return;
     }
 
     const player = room.players.get(socket.id);
     if (!player) {
-      if (callback) callback({ success: false, error: 'Player not in room' });
+      safeAck(callback, { success: false, error: 'Player not in room' });
       return;
     }
 
@@ -3732,7 +4224,7 @@ io.on('connection', (socket) => {
 
     const now = Date.now();
     if (player.lastCelebrationTime && (now - player.lastCelebrationTime < 1200)) {
-      if (callback) callback({ success: false, error: 'Celebration cooldown' });
+      safeAck(callback, { success: false, error: 'Celebration cooldown' });
       return;
     }
     player.lastCelebrationTime = now;
@@ -3747,7 +4239,7 @@ io.on('connection', (socket) => {
       timestamp: now
     });
 
-    if (callback) callback({ success: true });
+    safeAck(callback, { success: true });
   });
 
   // ==========================================
@@ -3762,20 +4254,18 @@ io.on('connection', (socket) => {
     if (socket.data.isHost) {
       console.log(`Host disconnected from room ${pin}`);
       io.to(pin).emit('host-disconnected');
-      if (room.timer) clearInterval(room.timer);
-      if (room.saboteur?.standupTimer) clearInterval(room.saboteur.standupTimer);
-      if (room.boundaryBrawl?.activeChallenge?.timer) clearInterval(room.boundaryBrawl.activeChallenge.timer);
-      for (const p of room.players.values()) {
-        if (p.pitTimer) clearInterval(p.pitTimer);
-      }
+      clearRoomTimers(room);
       rooms.delete(pin);
     } else if (socket.data.isPlayer) {
       console.log(`Player ${socket.id} left room ${pin}`);
       const player = room.players.get(socket.id);
+      const pitT = room.grandPrix?.pitTimers?.get(socket.id);
+      if (pitT) {
+        clearInterval(pitT);
+        room.grandPrix.pitTimers.delete(socket.id);
+      }
       if (player) {
-        if (player.pitTimer) clearInterval(player.pitTimer);
-
-        // Finding 1: Preserve session for reconnection if game is in progress
+        // Preserve session for reconnection if game is in progress
         if (room.status !== 'LOBBY') {
           if (!room.disconnectedPlayers) room.disconnectedPlayers = new Map();
           room.disconnectedPlayers.set(player.nickname.toLowerCase(), {
@@ -3787,7 +4277,7 @@ io.on('connection', (socket) => {
 
       room.players.delete(socket.id);
       room.answersThisRound.delete(socket.id);
-      io.to(pin).emit('player-list-update', Array.from(room.players.values()));
+      io.to(pin).emit('player-list-update', sanitizePlayerList(room));
 
       if (room.gameMode === 'CLASSIC' && room.status === 'QUESTION') {
         if (room.answersThisRound.size >= room.players.size && room.players.size > 0) {
@@ -3796,6 +4286,9 @@ io.on('connection', (socket) => {
         }
       } else if (room.gameMode === 'GRAND_PRIX' && room.status === 'GP_RACING') {
         broadcastGrandPrixTelemetry(room, `Player left the race.`);
+        if (room.players.size > 0 && room.grandPrix.finishedCount >= room.players.size) {
+          finishGrandPrixRace(room);
+        }
       } else if (room.gameMode === 'HOT_POTATO') {
         if (room.status === 'HP_TEASER' && room.hotPotato.hotSeatPlayer?.id === socket.id) {
           console.log(`Hot Seat player disconnected during teaser in room ${pin}. Defaulting to PASS.`);
@@ -3821,6 +4314,11 @@ io.on('connection', (socket) => {
   });
 });
 
+// Explicit JSON 404 for unknown /api/* endpoints
+app.use('/api', (req, res) => {
+  res.status(404).json({ success: false, error: 'API endpoint not found.' });
+});
+
 // Serve client dist in production
 const clientDistPath = path.join(__dirname, '..', 'client', 'dist');
 if (fs.existsSync(clientDistPath)) {
@@ -3837,3 +4335,21 @@ const PORT = process.env.PORT || 3001;
 httpServer.listen(PORT, () => {
   console.log(`🎮 A11y Arcade Server running on port ${PORT}`);
 });
+
+function gracefulShutdown(signal) {
+  console.log(`Received ${signal}. Flushing storage and closing server...`);
+  clearInterval(roomSweeperInterval);
+  for (const room of rooms.values()) {
+    clearRoomTimers(room);
+  }
+  gameStorage.flush();
+  io.close(() => {
+    httpServer.close(() => {
+      process.exit(0);
+    });
+  });
+  setTimeout(() => process.exit(0), 5000).unref();
+}
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));

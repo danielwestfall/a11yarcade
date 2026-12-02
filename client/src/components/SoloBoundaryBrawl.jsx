@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useState, useEffect, useRef } from 'react';
+import { fireConfetti } from '../utils/confetti';
+import boundaryCardsData from '../data/boundary_cards.json';
 import {
   Scale,
   Swords,
@@ -110,7 +111,15 @@ const AI_BOTS = [
 ];
 
 export default function SoloBoundaryBrawl({ onBack }) {
-  const [cards, setCards] = useState([]);
+  const [cards] = useState(() => {
+    const source = Array.isArray(boundaryCardsData) && boundaryCardsData.length > 0 ? boundaryCardsData : FALLBACK_CARDS;
+    const arr = [...source];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr.slice(0, 6);
+  });
   const [placements, setPlacements] = useState([]);
   const [playerScore, setPlayerScore] = useState(0);
   const [botScores, setBotScores] = useState({ 'bot-1': 100, 'bot-2': 100, 'bot-3': 100 });
@@ -119,19 +128,50 @@ export default function SoloBoundaryBrawl({ onBack }) {
   const [activeChallenge, setActiveChallenge] = useState(null);
   const [settledReport, setSettledReport] = useState(null);
   const [userVoted, setUserVoted] = useState(null);
+  const aiTimerRef = useRef(null);
+  const voteTimerRef = useRef(null);
 
   useEffect(() => {
-    fetch('/api/boundary-cards')
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setCards(data.slice(0, 6));
-        } else {
-          setCards(FALLBACK_CARDS);
-        }
-      })
-      .catch(() => setCards(FALLBACK_CARDS));
+    return () => {
+      if (aiTimerRef.current) clearTimeout(aiTimerRef.current);
+      if (voteTimerRef.current) clearTimeout(voteTimerRef.current);
+    };
   }, []);
+
+  // Simulated AI Turn — receives latest placements directly to avoid stale closure overwriting player's card
+  const triggerAiTurn = (latestPlacements) => {
+    const placedIds = new Set(latestPlacements.map((p) => p.cardId));
+    const unplaced = cards.filter((c) => !placedIds.has(c.id));
+
+    if (unplaced.length > 0) {
+      const randomCard = unplaced[0];
+      const randomBot = AI_BOTS[Math.floor(Math.random() * AI_BOTS.length)];
+      const targetQuadrant = Math.random() < 0.7 ? randomCard.quadrant : (randomCard.quadrant === 'Q1' ? 'Q4' : 'Q1');
+
+      soundManager.playCardDrop();
+      const botPlacement = {
+        cardId: randomCard.id,
+        title: randomCard.title,
+        description: randomCard.description,
+        domainName: randomCard.domainName,
+        quadrant: targetQuadrant,
+        placedBy: randomBot,
+        isVerified: false
+      };
+
+      const nextAfterBot = [...latestPlacements.filter((p) => p.cardId !== randomCard.id), botPlacement];
+      setPlacements(nextAfterBot);
+      setBotScores((prev) => ({ ...prev, [randomBot.id]: prev[randomBot.id] + 50 }));
+
+      if (nextAfterBot.length >= cards.length && stage === 'SCRAMBLE') {
+        setStage('CHALLENGE');
+        soundManager.playEmergencyAlarm();
+      }
+    } else if (stage === 'SCRAMBLE') {
+      setStage('CHALLENGE');
+      soundManager.playEmergencyAlarm();
+    }
+  };
 
   // Handle Player Placing Card
   const handlePlaceCard = (cardId, quadrant) => {
@@ -149,47 +189,15 @@ export default function SoloBoundaryBrawl({ onBack }) {
       isVerified: false
     };
 
-    setPlacements((prev) => [...prev.filter((p) => p.cardId !== cardId), newPlacement]);
+    const nextPlacements = [...placements.filter((p) => p.cardId !== cardId), newPlacement];
+    setPlacements(nextPlacements);
     setPlayerScore((prev) => prev + 50);
     setSelectedCardId(null);
 
-    // Trigger AI placement of remaining cards with a short delay
-    setTimeout(() => {
-      triggerAiTurn();
+    if (aiTimerRef.current) clearTimeout(aiTimerRef.current);
+    aiTimerRef.current = setTimeout(() => {
+      triggerAiTurn(nextPlacements);
     }, 1200);
-  };
-
-  // Simulated AI Turn
-  const triggerAiTurn = () => {
-    const placedIds = new Set(placements.map((p) => p.cardId));
-    const unplaced = cards.filter((c) => !placedIds.has(c.id));
-
-    if (unplaced.length > 0) {
-      const randomCard = unplaced[0];
-      const randomBot = AI_BOTS[Math.floor(Math.random() * AI_BOTS.length)];
-      // 70% chance bot places in correct quadrant, 30% distractor quadrant
-      const targetQuadrant = Math.random() < 0.7 ? randomCard.quadrant : (randomCard.quadrant === 'Q1' ? 'Q4' : 'Q1');
-
-      soundManager.playCardDrop();
-      const botPlacement = {
-        cardId: randomCard.id,
-        title: randomCard.title,
-        description: randomCard.description,
-        domainName: randomCard.domainName,
-        quadrant: targetQuadrant,
-        placedBy: randomBot,
-        isVerified: false
-      };
-
-      setPlacements((prev) => [...prev.filter((p) => p.cardId !== randomCard.id), botPlacement]);
-      setBotScores((prev) => ({ ...prev, [randomBot.id]: prev[randomBot.id] + 50 }));
-    } else {
-      // All cards placed, trigger Challenge Arena!
-      if (stage === 'SCRAMBLE') {
-        setStage('CHALLENGE');
-        soundManager.playEmergencyAlarm();
-      }
-    }
   };
 
   // Initiate Challenge
@@ -219,37 +227,50 @@ export default function SoloBoundaryBrawl({ onBack }) {
     setUserVoted(vote);
     soundManager.playVoteChime();
 
-    const card = cards.find((c) => c.id === activeChallenge.cardId);
-    const placement = placements.find((p) => p.cardId === activeChallenge.cardId);
+    const targetCardId = activeChallenge.cardId;
+    const card = cards.find((c) => c.id === targetCardId);
 
-    // AI bot simulated votes
     const upVotes = vote === 'UP' ? 2 : 1;
     const downVotes = vote === 'DOWN' ? 2 : 1;
 
-    setTimeout(() => {
+    if (voteTimerRef.current) clearTimeout(voteTimerRef.current);
+    voteTimerRef.current = setTimeout(() => {
       const roomOverthrew = downVotes > upVotes;
 
       if (roomOverthrew) {
         setPlayerScore((prev) => prev + (vote === 'DOWN' ? 150 : 0));
         soundManager.playCorrect();
-        if (placement && card) {
-          placement.quadrant = card.quadrant;
-          placement.isVerified = true;
-          placement.placedBy = { id: 'player', nickname: 'You (Solo)', avatar: '🧠' };
+        if (card) {
+          setPlacements((prev) =>
+            prev.map((p) =>
+              p.cardId === targetCardId
+                ? {
+                    ...p,
+                    quadrant: card.quadrant,
+                    isVerified: true,
+                    placedBy: { id: 'player', nickname: 'You (Solo)', avatar: '🧠' }
+                  }
+                : p
+            )
+          );
         }
       } else {
         setPlayerScore((prev) => prev + (vote === 'UP' ? 200 : 0));
         soundManager.playStreak();
-        if (placement) placement.isVerified = true;
+        setPlacements((prev) =>
+          prev.map((p) => (p.cardId === targetCardId ? { ...p, isVerified: true } : p))
+        );
       }
 
-      setSettledReport({
-        winner: roomOverthrew ? 'CHALLENGER' : 'DEFENDER',
-        correctQuadrant: card.quadrant,
-        correctQuadrantName: card.quadrantName,
-        rationale: card.rationale,
-        cpaccRef: card.cpaccRef
-      });
+      if (card) {
+        setSettledReport({
+          winner: roomOverthrew ? 'CHALLENGER' : 'DEFENDER',
+          correctQuadrant: card.quadrant,
+          correctQuadrantName: card.quadrantName,
+          rationale: card.rationale,
+          cpaccRef: card.cpaccRef
+        });
+      }
       setActiveChallenge(null);
     }, 1200);
   };
@@ -257,9 +278,7 @@ export default function SoloBoundaryBrawl({ onBack }) {
   const handleFinishGame = () => {
     setStage('PODIUM');
     soundManager.playWinnerFanfare();
-    try {
-      confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-    } catch (e) {}
+    fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
   };
 
   const quadrants = [

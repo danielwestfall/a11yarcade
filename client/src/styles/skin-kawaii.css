@@ -96,6 +96,7 @@ body.skin-kawaii .answer-btn:hover:not(:disabled) {
   transform: scale(1.02) !important;
 }
 
+body.skin-kawaii .answer-btn .shape-badge,
 body.skin-kawaii .answer-btn span.shape-glyph {
   border-radius: 50% !important;
   width: 32px !important;
@@ -162,7 +163,7 @@ body.skin-kawaii:not(.light-mode):not(.high-contrast) .cadet-card,
 body.skin-kawaii:not(.light-mode):not(.high-contrast) .marquee-hero-card,
 body.skin-kawaii:not(.light-mode):not(.high-contrast) .explanation-box,
 body.skin-kawaii:not(.light-mode):not(.high-contrast) .arcade-dock,
-body.skin-kawaii:not(.light-mode):not(.high-contrast) header.a11y-header {
+body.skin-kawaii:not(.light-mode):not(.high-contrast) header.header-nav {
   background: #221029 !important;
   border: 3px solid #a855f7 !important;
   color: #fdf2f8 !important;
@@ -308,7 +309,7 @@ body.skin-kawaii.light-mode .cadet-card,
 body.skin-kawaii.light-mode .marquee-hero-card,
 body.skin-kawaii.light-mode .explanation-box,
 body.skin-kawaii.light-mode .arcade-dock,
-body.skin-kawaii.light-mode header.a11y-header {
+body.skin-kawaii.light-mode header.header-nav {
   background: #ffffff !important;
   border: 3px solid #db2777 !important;
   color: #4a044e !important;

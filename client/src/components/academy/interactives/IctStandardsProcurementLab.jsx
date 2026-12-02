@@ -17,7 +17,7 @@ import {
   PhoneCall,
   HardDrive
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const ICT_DOMAINS = [
@@ -217,7 +217,7 @@ export default function IctStandardsProcurementLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === SCENARIOS.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -330,7 +330,7 @@ export default function IctStandardsProcurementLab() {
                   fontSize: '0.82rem',
                   fontWeight: isSelected ? 700 : 500,
                   borderRadius: '6px',
-                  background: isSelected ? 'var(--card-bg)' : 'transparent',
+                  background: isSelected ? 'var(--bg-surface-elevated)' : 'transparent',
                   border: isSelected ? '1px solid #38bdf8' : '1px solid var(--border-color)',
                   color: isSelected ? '#38bdf8' : 'var(--text-secondary)',
                   cursor: 'pointer'
@@ -347,7 +347,7 @@ export default function IctStandardsProcurementLab() {
       {/* Selected Domain Card */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -386,7 +386,7 @@ export default function IctStandardsProcurementLab() {
       {/* Case Solver Challenges */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',

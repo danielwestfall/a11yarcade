@@ -27,7 +27,7 @@ tax.certifications.forEach(cert => {
   });
 
   const pct = Math.round((liveSections / totalSections) * 100);
-  console.log(`\n🏆 ${cert.id} (${cert.title}): ${liveSections}/${totalSections} Sections Complete (${pct}%)`);
+  console.log(`\n🏆 ${cert.id} (${cert.name || cert.title}): ${liveSections}/${totalSections} Sections Complete (${pct}%)`);
   if (missing.length === 0) {
     console.log(`   🎉 100% COVERAGE! All ${totalSections} sections have dedicated teaching modules & labs!`);
   } else {

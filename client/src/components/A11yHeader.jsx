@@ -52,10 +52,12 @@ export default function A11yHeader({ activeMode, setActiveMode }) {
       body.classList.add('high-contrast');
     }
 
-    // 2. Font Scale
+    // 2. Font Scale (applied on <html> so rem-based typography scales uniformly)
+    const rootEl = document.documentElement;
+    rootEl.classList.remove('font-scale-115', 'font-scale-130', 'font-scale-150');
     body.classList.remove('font-scale-115', 'font-scale-130', 'font-scale-150');
     if (preferences.fontScale > 100) {
-      body.classList.add(`font-scale-${preferences.fontScale}`);
+      rootEl.classList.add(`font-scale-${preferences.fontScale}`);
     }
 
     // 3. Font Family
@@ -132,37 +134,41 @@ export default function A11yHeader({ activeMode, setActiveMode }) {
       if (!isModalOpen && !e.ctrlKey && !e.metaKey) {
         const isToolbarFocused = Boolean(e.target?.closest?.('.controls-group'));
         if (e.altKey || isToolbarFocused) {
+          const persistPrefs = (updated, dispatchSkin = false) => {
+            setPreferences(updated);
+            try {
+              localStorage.setItem('a11yarcade_preferences', JSON.stringify(updated));
+              if (dispatchSkin) {
+                window.dispatchEvent(new CustomEvent('a11y-skin-changed', { detail: { skin: updated.skin } }));
+              }
+            } catch (err) {
+              console.warn('Could not save preferences', err);
+            }
+          };
+
           if (e.key === 'm' || e.key === 'M') {
             e.preventDefault();
             const next = !preferences.soundMuted;
             soundManager.setMuted(next);
-            const updated = { ...preferences, soundMuted: next };
-            setPreferences(updated);
-            localStorage.setItem('a11yarcade_preferences', JSON.stringify(updated));
+            persistPrefs({ ...preferences, soundMuted: next });
             if (!next) soundManager.playClick();
           } else if (e.key === 'h' || e.key === 'H') {
             e.preventDefault();
             soundManager.playClick();
             const themes = ['dark', 'light', 'high-contrast'];
             const nextIdx = (themes.indexOf(preferences.theme) + 1) % themes.length;
-            const updated = { ...preferences, theme: themes[nextIdx] };
-            setPreferences(updated);
-            localStorage.setItem('a11yarcade_preferences', JSON.stringify(updated));
+            persistPrefs({ ...preferences, theme: themes[nextIdx] });
           } else if (e.key === 's' || e.key === 'S') {
             e.preventDefault();
             soundManager.playClick();
             const skins = ['arcade', 'kawaii', 'anime'];
             const nextIdx = (skins.indexOf(preferences.skin || 'arcade') + 1) % skins.length;
-            const updated = { ...preferences, skin: skins[nextIdx] };
-            setPreferences(updated);
-            localStorage.setItem('a11yarcade_preferences', JSON.stringify(updated));
+            persistPrefs({ ...preferences, skin: skins[nextIdx] }, true);
           } else if (e.key === 'r' || e.key === 'R') {
             e.preventDefault();
             soundManager.playClick();
             const next = !preferences.reducedMotion;
-            const updated = { ...preferences, reducedMotion: next };
-            setPreferences(updated);
-            localStorage.setItem('a11yarcade_preferences', JSON.stringify(updated));
+            persistPrefs({ ...preferences, reducedMotion: next });
           }
         }
       }
@@ -254,7 +260,8 @@ export default function A11yHeader({ activeMode, setActiveMode }) {
               >
                 <img
                   src={activeMascot.images.hero}
-                  alt={activeMascot.altText.hero}
+                  alt=""
+                  aria-hidden="true"
                   width={80}
                   height={80}
                   fetchPriority="high"
@@ -265,19 +272,12 @@ export default function A11yHeader({ activeMode, setActiveMode }) {
           })()}
           <span
             style={{ fontSize: '1.75rem' }}
-            role="img"
-            aria-label={
-              preferences.skin === 'kawaii'
-                ? 'Kawaii Ribbon'
-                : preferences.skin === 'anime'
-                ? 'Shonen Action Burst'
-                : 'Arcade Joystick'
-            }
+            aria-hidden="true"
           >
             {(THEME_ICONS[preferences.skin] || THEME_ICONS.arcade).hero}
           </span>
           <div>
-            <h1 className="brand-title">A11y Arcade</h1>
+            <div className="brand-title">A11y Arcade</div>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', fontFamily: "'Space Mono', monospace" }}>
               Digital Accessibility IAAP Certification Battle Engine (CPACC · WAS · ADS)
             </p>
@@ -294,6 +294,8 @@ export default function A11yHeader({ activeMode, setActiveMode }) {
               setIsModalOpen(true);
             }}
             className="a11y-pill-btn active a11y-menu-trigger-btn"
+            aria-haspopup="dialog"
+            aria-expanded={isModalOpen}
             aria-label="A11y Menu (Alt+A) - Open comprehensive accessibility & display controls"
             title="Open Accessibility Controls (Alt + A)"
             style={{
@@ -303,7 +305,7 @@ export default function A11yHeader({ activeMode, setActiveMode }) {
               fontWeight: 900
             }}
           >
-            <Sliders size={16} />
+            <Sliders size={16} aria-hidden="true" />
             <span>♿ A11y Menu (Alt+A)</span>
           </button>
 
@@ -357,8 +359,9 @@ export default function A11yHeader({ activeMode, setActiveMode }) {
                 type="button"
                 onClick={toggleSound}
                 className={`a11y-pill-btn ${preferences.soundMuted ? '' : 'active'}`}
-                aria-label={`${soundLabel} - Toggle audio sound effects (Hotkey M)`}
-                title="Toggle Sound Effects (M)"
+                aria-pressed={!preferences.soundMuted}
+                aria-label={`${soundLabel} - Toggle audio sound effects (Hotkey Alt+M)`}
+                title="Toggle Sound Effects (Alt+M)"
               >
                 {preferences.soundMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
                 <span>{soundLabel}</span>

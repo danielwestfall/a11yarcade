@@ -13,7 +13,6 @@ import {
   Play
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
-import questionsData from '../data/questions.json';
 import CoachFeedbackCard from './CoachFeedbackCard';
 import WinnerCelebrationSoundboard from './WinnerCelebrationSoundboard';
 import ThemeMascotBanner from './ThemeMascotBanner';
@@ -141,41 +140,11 @@ export default function PracticeMode({ onBack }) {
     soundManager.playClick();
   };
 
-  // Keyboard navigation for answers (1-4 or A-D)
-  useEffect(() => {
-    if (!isStarted || isFinished || isAnswered) return;
-
-    const handleKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-
-      const key = e.key.toUpperCase();
-      let index = -1;
-      if (key === '1' || key === 'A' || key === 'T') index = 0;
-      if (key === '2' || key === 'B' || key === 'F') index = 1;
-      if (key === '3' || key === 'C') index = 2;
-      if (key === '4' || key === 'D') index = 3;
-
-      const q = currentQuestions[currentIndex];
-      if (q && index >= 0 && index < q.choices.length) {
-        handleSelectChoice(q.choices[index]);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isStarted, isFinished, isAnswered, currentIndex, currentQuestions]);
-
-  // Focus next button when answered
-  useEffect(() => {
-    if (isAnswered && nextButtonRef.current) {
-      nextButtonRef.current.focus();
-    }
-  }, [isAnswered]);
-
-  const handleSelectChoice = (choice) => {
+  const handleSelectChoice = React.useCallback((choice) => {
     if (isAnswered) return;
 
     const q = currentQuestions[currentIndex];
+    if (!q) return;
     const isCorrect = choice.isCorrect;
     setSelectedAnswer(choice.id);
     setIsAnswered(true);
@@ -198,7 +167,41 @@ export default function PracticeMode({ onBack }) {
         isCorrect
       }
     ]);
-  };
+  }, [isAnswered, currentQuestions, currentIndex]);
+
+  // Keyboard navigation for answers (1-4 or A-D) — ignores modifier combos & open modals (WCAG 2.1.4)
+  useEffect(() => {
+    if (!isStarted || isFinished || isAnswered) return;
+
+    const handleKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+
+      const key = e.key.toUpperCase();
+      let index = -1;
+      if (key === '1' || key === 'A' || key === 'T') index = 0;
+      if (key === '2' || key === 'B' || key === 'F') index = 1;
+      if (key === '3' || key === 'C') index = 2;
+      if (key === '4' || key === 'D') index = 3;
+
+      const q = currentQuestions[currentIndex];
+      if (q && index >= 0 && index < q.choices.length) {
+        e.preventDefault();
+        handleSelectChoice(q.choices[index]);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isStarted, isFinished, isAnswered, currentIndex, currentQuestions, handleSelectChoice]);
+
+  // Focus next button when answered
+  useEffect(() => {
+    if (isAnswered && nextButtonRef.current) {
+      nextButtonRef.current.focus();
+    }
+  }, [isAnswered]);
 
   const handleNext = () => {
     soundManager.playClick();
@@ -275,6 +278,8 @@ export default function PracticeMode({ onBack }) {
                         soundManager.playClick();
                         setSelectedTrack(track.id);
                         setSelectedDomain('all');
+                        setSelectedSections([]);
+                        setSelectedSubjects([]);
                       }}
                       style={{
                         padding: '1rem',

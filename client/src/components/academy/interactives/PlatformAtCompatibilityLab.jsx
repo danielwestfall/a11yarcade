@@ -10,7 +10,7 @@ import {
   Sparkles,
   Command
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const AT_MODES = [
@@ -82,7 +82,7 @@ export default function PlatformAtCompatibilityLab() {
     setVoiceCommandSpoken(true);
     setTested(true);
     soundManager.playCorrect();
-    confetti({ particleCount: 35, spread: 60 });
+    fireConfetti({ particleCount: 35, spread: 60 });
   };
 
   const handleToggleZoom = () => {
@@ -94,7 +94,7 @@ export default function PlatformAtCompatibilityLab() {
   return (
     <section aria-label="Alternative Assistive Technology Compatibility Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-cyan)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Sliders size={20} aria-hidden="true" />
           Alternative AT & Platform Hardware Accessibility
@@ -130,9 +130,9 @@ export default function PlatformAtCompatibilityLab() {
                 minHeight: '44px',
                 padding: '0.75rem',
                 borderRadius: '6px',
-                border: isSelected ? `2px solid ${mode.color}` : '1px solid var(--arcade-border)',
+                border: isSelected ? `2px solid ${mode.color}` : '1px solid var(--border-color)',
                 background: isSelected ? 'rgba(56, 189, 248, 0.1)' : 'var(--bg-surface-elevated)',
-                color: isSelected ? mode.color : 'var(--text-main)',
+                color: isSelected ? mode.color : 'var(--text-primary)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -150,7 +150,7 @@ export default function PlatformAtCompatibilityLab() {
       </div>
 
       {/* Interactive Simulation Console */}
-      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div>
           <h4 style={{ margin: '0 0 0.35rem 0', color: activeAt.color, fontSize: '1rem' }}>{activeAt.simTitle}</h4>
           <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>{activeAt.desc}</p>
@@ -158,7 +158,7 @@ export default function PlatformAtCompatibilityLab() {
 
         {/* Mode-Specific Interactive Sandbox */}
         {selectedAtId === 'switch-access' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: '#020617', borderRadius: '6px', border: '1px solid var(--arcade-border)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: '#020617', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
             <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Sequential Scanning Target (Item {switchScanIndex + 1} of 4):</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               {['Skip to Content', 'Search Products', 'Filter By Price', 'Add to Cart'].map((label, idx) => {
@@ -169,9 +169,9 @@ export default function PlatformAtCompatibilityLab() {
                     style={{
                       padding: '0.6rem 1rem',
                       borderRadius: '4px',
-                      background: isScanning ? 'rgba(250, 204, 21, 0.2)' : 'var(--arcade-surface)',
-                      border: isScanning ? '3px solid #facc15' : '1px solid var(--arcade-border)',
-                      color: isScanning ? '#facc15' : 'var(--text-main)',
+                      background: isScanning ? 'rgba(250, 204, 21, 0.2)' : 'var(--bg-surface)',
+                      border: isScanning ? '3px solid #facc15' : '1px solid var(--border-color)',
+                      color: isScanning ? '#facc15' : 'var(--text-primary)',
                       fontWeight: isScanning ? 800 : 500,
                       fontSize: '0.85rem'
                     }}
@@ -202,7 +202,7 @@ export default function PlatformAtCompatibilityLab() {
         )}
 
         {selectedAtId === 'magnifier-zoom' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: '#020617', borderRadius: '6px', border: '1px solid var(--arcade-border)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: '#020617', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Zoom Level: <strong>{zoomLevel}%</strong></span>
               <button
@@ -225,9 +225,9 @@ export default function PlatformAtCompatibilityLab() {
             <div
               style={{
                 padding: '1rem',
-                border: '1px solid var(--arcade-border)',
+                border: '1px solid var(--border-color)',
                 borderRadius: '4px',
-                background: 'var(--arcade-surface)',
+                background: 'var(--bg-surface)',
                 maxWidth: zoomLevel === 400 ? '280px' : '100%',
                 overflowX: 'auto',
                 transition: 'max-width 0.3s ease'
@@ -245,7 +245,7 @@ export default function PlatformAtCompatibilityLab() {
         )}
 
         {selectedAtId === 'speech-recognition' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: '#020617', borderRadius: '6px', border: '1px solid var(--arcade-border)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: '#020617', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
             <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Visible Button Label: "<strong>Download Quarterly Report</strong>"</span>
             <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
               <button
@@ -279,7 +279,7 @@ export default function PlatformAtCompatibilityLab() {
         )}
 
         {selectedAtId === 'braille-display' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: '#020617', borderRadius: '6px', border: '1px solid var(--arcade-border)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: '#020617', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
             <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Simulated 40-Cell Refreshable Braille Output Buffer:</span>
             <div
               style={{
@@ -299,7 +299,7 @@ export default function PlatformAtCompatibilityLab() {
           </div>
         )}
 
-        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', borderTop: '1px solid var(--arcade-border)', paddingTop: '0.75rem' }}>
+        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', borderTop: '1px solid var(--border-color)', paddingTop: '0.75rem' }}>
           <strong>Key Engineering Takeaway:</strong> {activeAt.simDetails}
         </div>
       </div>

@@ -49,15 +49,21 @@ export default function A11yFeaturesModal({
         }
 
         if (e.key === 'Tab' && modalRef.current) {
-          const focusable = modalRef.current.querySelectorAll(
+          const focusable = Array.from(modalRef.current.querySelectorAll(
             'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-          );
+          )).filter((el) => {
+            const st = window.getComputedStyle(el);
+            return st.display !== 'none' && st.visibility !== 'hidden';
+          });
           if (focusable.length === 0) return;
 
           const first = focusable[0];
           const last = focusable[focusable.length - 1];
 
-          if (e.shiftKey && document.activeElement === first) {
+          if (!modalRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          } else if (e.shiftKey && document.activeElement === first) {
             e.preventDefault();
             last.focus();
           } else if (!e.shiftKey && document.activeElement === last) {
@@ -79,29 +85,35 @@ export default function A11yFeaturesModal({
 
   if (!isOpen) return null;
 
-  const updatePref = (key, val) => {
+  const updatePrefs = (patch) => {
     soundManager.playClick();
-    const updated = { ...preferences, [key]: val };
-    setPreferences(updated);
-    try {
-      localStorage.setItem('a11yarcade_preferences', JSON.stringify(updated));
-      if (key === 'skin') {
-        window.dispatchEvent(new CustomEvent('a11y-skin-changed', { detail: { skin: val } }));
+    setPreferences((prev) => {
+      const updated = { ...prev, ...patch };
+      try {
+        localStorage.setItem('a11yarcade_preferences', JSON.stringify(updated));
+        if (Object.prototype.hasOwnProperty.call(patch, 'skin')) {
+          window.dispatchEvent(new CustomEvent('a11y-skin-changed', { detail: { skin: patch.skin } }));
+        }
+      } catch (e) {
+        console.warn('Could not save preferences to localStorage', e);
       }
-    } catch (e) {
-      console.warn('Could not save preferences to localStorage', e);
-    }
+      return updated;
+    });
   };
+
+  const updatePref = (key, val) => updatePrefs({ [key]: val });
 
   const resetDefaults = () => {
     soundManager.playClick();
+    const prefersReducedMotion = typeof window !== 'undefined' &&
+      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
     const defaults = {
       theme: 'dark', // 'dark' | 'light' | 'high-contrast'
       skin: 'arcade', // 'arcade' | 'kawaii' | 'anime'
       fontScale: 100, // 100 | 115 | 130 | 150
       fontFamily: 'atkinson', // 'atkinson' | 'opendyslexic' | 'mono' | 'system'
       textSpacing: false,
-      reducedMotion: false,
+      reducedMotion: prefersReducedMotion,
       soundMuted: false,
       soundVolume: 0.5,
       readingRuler: false,
@@ -110,6 +122,7 @@ export default function A11yFeaturesModal({
     setPreferences(defaults);
     try {
       localStorage.setItem('a11yarcade_preferences', JSON.stringify(defaults));
+      window.dispatchEvent(new CustomEvent('a11y-skin-changed', { detail: { skin: defaults.skin } }));
     } catch (e) {
       console.warn('Could not save preferences', e);
     }
@@ -288,7 +301,7 @@ export default function A11yFeaturesModal({
                     </div>
                   </div>
                   {preferences.skin === 'kawaii' && (
-                    <span style={{ color: '#ec4899', fontWeight: 900, fontSize: '0.8rem' }}>✓ ACTIVE</span>
+                    <span className="badge-dark-bg" style={{ background: '#831843', color: '#ffffff', padding: '0.15rem 0.5rem', borderRadius: '9999px', fontWeight: 900, fontSize: '0.75rem' }}>✓ ACTIVE</span>
                   )}
                 </div>
                 <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.4 }}>
@@ -341,7 +354,7 @@ export default function A11yFeaturesModal({
                     </div>
                   </div>
                   {preferences.skin === 'anime' && (
-                    <span style={{ color: '#ef4444', fontWeight: 900, fontSize: '0.8rem' }}>✓ ACTIVE</span>
+                    <span className="badge-dark-bg" style={{ background: '#991b1b', color: '#ffffff', padding: '0.15rem 0.5rem', borderRadius: '3px', fontWeight: 900, fontSize: '0.75rem' }}>✓ ACTIVE</span>
                   )}
                 </div>
                 <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.4 }}>
@@ -399,9 +412,9 @@ export default function A11yFeaturesModal({
                 style={{
                   padding: '0.85rem 1rem',
                   borderRadius: 'var(--radius-sm)',
-                  border: `2px solid ${preferences.theme === 'light' ? '#0284c7' : 'var(--border-color)'}`,
-                  background: preferences.theme === 'light' ? 'rgba(2, 132, 199, 0.15)' : '#f8fafc',
-                  color: 'var(--text-primary)',
+                  border: `2px solid ${preferences.theme === 'light' ? '#075985' : '#64748b'}`,
+                  background: '#f8fafc',
+                  color: '#090d16',
                   textAlign: 'left',
                   cursor: 'pointer',
                   display: 'flex',
@@ -410,10 +423,10 @@ export default function A11yFeaturesModal({
                 }}
                 aria-pressed={preferences.theme === 'light'}
               >
-                <Sun size={18} color="#0284c7" />
+                <Sun size={18} color="#075985" aria-hidden="true" />
                 <div>
-                  <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text-primary)' }}>Crisp Light Mode</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>High-contrast paper AAA</div>
+                  <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#090d16' }}>Crisp Light Mode</div>
+                  <div style={{ fontSize: '0.75rem', color: '#334155' }}>High-contrast paper AAA</div>
                 </div>
               </button>
 
@@ -679,9 +692,10 @@ export default function A11yFeaturesModal({
                     soundManager.setVolume(vol);
                     if (preferences.soundMuted && vol > 0) {
                       soundManager.setMuted(false);
-                      updatePref('soundMuted', false);
+                      updatePrefs({ soundMuted: false, soundVolume: vol });
+                    } else {
+                      updatePrefs({ soundVolume: vol });
                     }
-                    updatePref('soundVolume', vol);
                     soundManager.playTick(1);
                   }}
                   style={{ width: '100%', cursor: 'pointer' }}
@@ -703,9 +717,10 @@ export default function A11yFeaturesModal({
               <div><strong style={{ color: '#f59e0b' }}>3 or C:</strong> Amber Circle (●)</div>
               <div><strong style={{ color: '#10b981' }}>4 or D:</strong> Green Square (■)</div>
               <div><strong style={{ color: '#ffffff' }}>Alt + A:</strong> Open A11y Menu</div>
-              <div><strong style={{ color: '#ffffff' }}>M:</strong> Toggle Audio Mute</div>
-              <div><strong style={{ color: '#ffffff' }}>H:</strong> Cycle Color Theme</div>
-              <div><strong style={{ color: '#ffffff' }}>R:</strong> Toggle Motion</div>
+              <div><strong style={{ color: '#ffffff' }}>Alt + M:</strong> Toggle Audio Mute</div>
+              <div><strong style={{ color: '#ffffff' }}>Alt + H:</strong> Cycle Color Theme</div>
+              <div><strong style={{ color: '#ffffff' }}>Alt + S:</strong> Cycle Visual Skin</div>
+              <div><strong style={{ color: '#ffffff' }}>Alt + R:</strong> Toggle Motion</div>
               <div><strong style={{ color: '#ffffff' }}>Space/Enter:</strong> Activate Control</div>
               <div><strong style={{ color: '#ffffff' }}>Tab / Shift+Tab:</strong> Linear Focus</div>
             </div>

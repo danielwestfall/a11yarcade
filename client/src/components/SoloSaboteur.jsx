@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { fireConfetti } from '../utils/confetti';
 import {
   Shield,
   ShieldAlert,
@@ -17,8 +17,18 @@ import {
   UserCheck
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import { getQuestionsByTrack } from '../utils/questionBanks';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
+
+function shuffleBank(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 const AI_CREW = [
   { id: 'ai-1', name: 'Auditor Ava', avatar: '👩‍💼', role: 'Auditor', accuracy: 0.85, patchesApplied: 0, ap: 0 },
@@ -47,9 +57,9 @@ export default function SoloSaboteur({ onBack }) {
   const [crew, setCrew] = useState([]);
   const [hiddenSaboteurId, setHiddenSaboteurId] = useState(null);
 
-  // Question state
-  const [questions, setQuestions] = useState([]);
-  const [currentQuestion, setCurrentQuestion] = useState(null);
+  // Question state — loaded directly from multi-cert questionBanks (offline-first)
+  const [questions] = useState(() => shuffleBank(getQuestionsByTrack('all')).slice(0, 40));
+  const [currentQuestion, setCurrentQuestion] = useState(() => questions[0] || null);
   const [answeredFeedback, setAnsweredFeedback] = useState(null);
 
   // Standup State
@@ -64,41 +74,14 @@ export default function SoloSaboteur({ onBack }) {
   // Final Outcome
   const [finalOutcome, setFinalOutcome] = useState(null);
 
-  // Fetch drill questions
-  useEffect(() => {
-    async function fetchQuestions() {
-      try {
-        const res = await fetch('/api/questions?limit=30');
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.length > 0) {
-            setQuestions(data.sort(() => 0.5 - Math.random()));
-            setCurrentQuestion(data[0]);
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn('Failed to load questions from /api/questions:', err);
-      }
+  // Refs to keep interval ticks free of side effects inside React state updaters
+  const crewRef = useRef(crew);
+  const complianceRef = useRef(compliancePercent);
+  const answerTimerRef = useRef(null);
 
-      // Fallback question
-      const fallback = {
-        id: 'fb-1',
-        question: 'What is the minimum contrast ratio required for normal body text under WCAG 2.1 Level AA?',
-        difficulty: 'medium',
-        domainName: 'Domain 2: WCAG Standards',
-        choices: [
-          { id: 'A', text: '3:1', isCorrect: false },
-          { id: 'B', text: '4.5:1', isCorrect: true },
-          { id: 'C', text: '7:1', isCorrect: false },
-          { id: 'D', text: '10:1', isCorrect: false }
-        ]
-      };
-      setQuestions([fallback]);
-      setCurrentQuestion(fallback);
-    }
-    fetchQuestions();
-  }, []);
+  useEffect(() => { crewRef.current = crew; }, [crew]);
+  useEffect(() => { complianceRef.current = compliancePercent; }, [compliancePercent]);
+  useEffect(() => () => { if (answerTimerRef.current) clearTimeout(answerTimerRef.current); }, []);
 
   // Initialize Game when Role selected
   const handleStartGame = (chosenRole) => {
@@ -132,62 +115,56 @@ export default function SoloSaboteur({ onBack }) {
     setStage('DRILL');
   };
 
-  // Master Timer Loop & AI Simulation
+  // Master Timer Loop & AI Simulation (strictly pure state updates; side effects outside updaters)
   useEffect(() => {
-    if (stage !== 'DRILL') return;
+    if (stage !== 'DRILL') return undefined;
 
-    const timer = setInterval(() => {
-      setServerTimeLeft(t => {
-        if (t <= 1) {
-          clearInterval(timer);
-          finishGame('TIMEOUT', 'The server deadline expired before 100% compliance was reached!');
-          return 0;
-        }
-        if (t <= 10) soundManager.playTick(2);
-        return t - 1;
-      });
+    if (serverTimeLeft <= 0) {
+      finishGame('TIMEOUT', 'The server deadline expired before 100% compliance was reached!');
+      return undefined;
+    }
 
-      // AI Bot autonomous actions (randomly solve questions or glitch)
+    const tickTimer = setTimeout(() => {
+      if (serverTimeLeft <= 10) soundManager.playTick(2);
+      setServerTimeLeft((t) => Math.max(0, t - 1));
+
       if (Math.random() < 0.35) {
-        setCrew(prevCrew => {
-          const activeBots = prevCrew.filter(b => !b.isFrozen);
-          if (activeBots.length === 0) return prevCrew;
-
+        const currentCrew = crewRef.current;
+        const activeBots = currentCrew.filter((b) => !b.isFrozen);
+        if (activeBots.length > 0) {
           const randomBot = activeBots[Math.floor(Math.random() * activeBots.length)];
           const isSab = randomBot.id === hiddenSaboteurId;
 
           if (isSab && Math.random() < 0.6) {
-            // Saboteur bot injects glitch
-            setCompliancePercent(cp => Math.max(0, cp - 5));
-            setTerminalLogs(logs => [
+            const nextCp = Math.max(0, complianceRef.current - 5);
+            setCompliancePercent(nextCp);
+            setTerminalLogs((logs) => [
               ...logs.slice(-8),
               { text: `⚠️ [SYSTEM GLITCH] Subsystem integrity destabilized (-5%)!`, type: 'glitch' }
             ]);
             soundManager.playSabotageGlitch();
           } else {
-            // Honest bot applies patch
-            randomBot.patchesApplied += 1;
-            setCompliancePercent(cp => {
-              const newCp = Math.min(100, cp + 5);
-              if (newCp >= 100) {
-                clearInterval(timer);
-                finishGame('COMPLIANCE', '100% Subsystem Compliance Achieved! The Auditors secured the infrastructure!');
-              }
-              return newCp;
-            });
-            setTerminalLogs(logs => [
+            setCrew((prevCrew) =>
+              prevCrew.map((b) =>
+                b.id === randomBot.id ? { ...b, patchesApplied: b.patchesApplied + 1 } : b
+              )
+            );
+            const nextCp = Math.min(100, complianceRef.current + 5);
+            setCompliancePercent(nextCp);
+            setTerminalLogs((logs) => [
               ...logs.slice(-8),
               { text: `✓ ${randomBot.name} applied a compliance patch (+5%)`, type: 'patch' }
             ]);
+            if (nextCp >= 100) {
+              finishGame('COMPLIANCE', '100% Subsystem Compliance Achieved! The Auditors secured the infrastructure!');
+            }
           }
-
-          return [...prevCrew];
-        });
+        }
       }
     }, 1000);
 
-    return () => clearInterval(timer);
-  }, [stage, hiddenSaboteurId]);
+    return () => clearTimeout(tickTimer);
+  }, [stage, serverTimeLeft, hiddenSaboteurId]);
 
   // Player solves fast-fire question
   const handleSubmitAnswer = (choiceId) => {
@@ -209,7 +186,8 @@ export default function SoloSaboteur({ onBack }) {
 
     setAnsweredFeedback({ isCorrect, correctChoiceId: correctChoice?.id });
 
-    setTimeout(() => {
+    if (answerTimerRef.current) clearTimeout(answerTimerRef.current);
+    answerTimerRef.current = setTimeout(() => {
       setAnsweredFeedback(null);
       const remaining = questions.filter(q => q.id !== currentQuestion.id);
       if (remaining.length > 0) {
@@ -336,12 +314,7 @@ export default function SoloSaboteur({ onBack }) {
       sabName
     });
     setStage('PODIUM');
-
-    const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isReducedMotion && typeof confetti === 'function') {
-      confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-    }
+    fireConfetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
   };
 
   const formatTimer = (seconds) => {

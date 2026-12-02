@@ -418,26 +418,26 @@
   justify-content: center;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 800;
-  color: #ffffff;
+  color: #090d16;
   box-shadow: var(--shadow-card);
 }
 
 .podium-box.gold {
   height: 180px;
-  background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
-  border: 2px solid #fde047;
+  background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+  border: 2px solid #fef08a;
 }
 
 .podium-box.silver {
   height: 130px;
-  background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
-  border: 2px solid #cbd5e1;
+  background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+  border: 2px solid #f1f5f9;
 }
 
 .podium-box.bronze {
   height: 90px;
-  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
-  border: 2px solid #f59e0b;
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  border: 2px solid #fde68a;
 }
 
 /* ==========================================================================
@@ -689,6 +689,7 @@ select,
     gap: 1.25rem;
   }
 
+  .podium-column,
   .podium-col {
     width: 100%;
     max-width: 280px;

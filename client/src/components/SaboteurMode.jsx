@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../utils/confetti';
 import {
   Shield,
   ShieldAlert,
@@ -138,11 +138,7 @@ export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
       setFinalData(data);
       soundManager.playFanfare();
 
-      const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!isReducedMotion && typeof confetti === 'function') {
-        confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
-      }
+      fireConfetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
     });
 
     return () => {

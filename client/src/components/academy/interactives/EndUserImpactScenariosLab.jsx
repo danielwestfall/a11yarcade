@@ -10,7 +10,7 @@ import {
   DollarSign,
   Laptop2
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const PARTICIPANT_COHORTS = [
@@ -60,7 +60,7 @@ export default function EndUserImpactScenariosLab() {
     setEvaluated(true);
     if (isEthical) {
       soundManager.playCorrect();
-      confetti({ particleCount: 45, spread: 60 });
+      fireConfetti({ particleCount: 45, spread: 60 });
     } else {
       soundManager.playIncorrect();
     }
@@ -71,7 +71,7 @@ export default function EndUserImpactScenariosLab() {
   return (
     <section aria-label="End User Testing Protocol & Ethical Usability Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-purple)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Users size={20} aria-hidden="true" />
           Testing with Users with Disabilities & Functional Impact
@@ -82,7 +82,7 @@ export default function EndUserImpactScenariosLab() {
       </div>
 
       {/* Cohort Selector */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-purple)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 1: Select Participant Disability Cohort
         </legend>
@@ -98,9 +98,9 @@ export default function EndUserImpactScenariosLab() {
                   minHeight: '44px',
                   padding: '0.75rem',
                   borderRadius: '6px',
-                  border: isSelected ? '2px solid var(--arcade-purple)' : '1px solid var(--arcade-border)',
+                  border: isSelected ? '2px solid var(--arcade-purple)' : '1px solid var(--border-color)',
                   background: isSelected ? 'rgba(192, 132, 252, 0.15)' : 'var(--bg-surface-elevated)',
-                  color: isSelected ? 'var(--arcade-purple)' : 'var(--text-main)',
+                  color: isSelected ? 'var(--arcade-purple)' : 'var(--text-primary)',
                   fontWeight: 700,
                   fontSize: '0.85rem',
                   textAlign: 'left',
@@ -116,7 +116,7 @@ export default function EndUserImpactScenariosLab() {
       </fieldset>
 
       {/* Cohort Details */}
-      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h4 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-cyan)', fontSize: '0.95rem' }}>{activeCohort.title}</h4>
         <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           <div><strong>Optimal Hardware Setup:</strong> {activeCohort.device}</div>
@@ -125,7 +125,7 @@ export default function EndUserImpactScenariosLab() {
       </div>
 
       {/* Ethics & Protocol Checklist */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-purple)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 2: Session Ethics & Research Protocol
         </legend>
@@ -142,7 +142,7 @@ export default function EndUserImpactScenariosLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-purple)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               <strong>Fair Professional Compensation:</strong> Pay participants competitive professional rates ($100–$150/hr) rather than token gift cards.
             </span>
           </label>
@@ -159,7 +159,7 @@ export default function EndUserImpactScenariosLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-purple)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               <strong>Personal Assistive Tech Environment:</strong> Allow participants to test on their own configured devices and screen reader versions.
             </span>
           </label>
@@ -176,7 +176,7 @@ export default function EndUserImpactScenariosLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-purple)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               <strong>Non-Coaching Observation Protocol:</strong> Silently document where UI friction occurs without intervening or demonstrating solutions.
             </span>
           </label>
@@ -229,7 +229,7 @@ export default function EndUserImpactScenariosLab() {
               {isEthical ? 'ETHICAL RESEARCH PROTOCOL APPROVED' : 'PROTOCOL FLAWS DETECTED: INVALID STUDY DATA'}
             </h4>
           </div>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
             {isEthical
               ? 'Outstanding protocol design! Testing users on their own configured AT with fair compensation and non-intervention yields authentic functional feedback, exposing hidden cognitive barriers that automated checkers miss.'
               : 'Ethical and methodological failure: Testing users on unfamiliar loaner devices or intervening during tasks invalidates user test observations. Always preserve ecological validity by letting users operate their own personal assistive configurations.'}

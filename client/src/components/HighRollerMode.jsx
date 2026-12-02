@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../utils/confetti';
 import {
   Coins,
   Flame,
@@ -123,11 +123,7 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
       setStage('HR_PODIUM');
       soundManager.playFanfare();
 
-      const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!isReducedMotion) {
-        confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
-      }
+      fireConfetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
     };
 
     socket.on('hr-teaser', handleTeaser);
@@ -152,7 +148,9 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
     if (role !== 'PLAYER' || stage !== 'HR_QUESTION' || choiceSubmitted || !questionData) return;
 
     const handleKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       const key = e.key.toUpperCase();
       let choiceId = null;
       if (key === '1' || key === 'A') choiceId = 'A';
@@ -161,6 +159,7 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
       if (key === '4' || key === 'D') choiceId = 'D';
 
       if (choiceId) {
+        e.preventDefault();
         handlePlayerSubmitChoice(choiceId);
       }
     };

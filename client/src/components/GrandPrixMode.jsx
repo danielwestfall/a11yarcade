@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../utils/confetti';
 import {
   Gauge,
   Flame,
@@ -107,7 +107,7 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
       setPodiumData(podium);
       setGameState('PODIUM');
       soundManager.playFanfare();
-      confetti({ particleCount: 150, spread: 80 });
+      fireConfetti({ particleCount: 150, spread: 80 });
     });
 
     return () => {
@@ -175,7 +175,9 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
   // Keyboard shortcut for answers & gears
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       const key = e.key.toUpperCase();
 
       // If choosing gear
@@ -184,11 +186,11 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
         if (key === '2') handleSelectGear(2);
         if (key === '3') handleSelectGear(3);
       } else if (currentQuestion && !hasFinished) {
-        if (key === '1' || key === 'A') handleSubmitAnswer('A');
-        if (key === '2' || key === 'B') handleSubmitAnswer('B');
-        if (key === '3' || key === 'C') handleSubmitAnswer('C');
-        if (key === '4' || key === 'D') handleSubmitAnswer('D');
-        if (key === 'P' || key === ' ') handleTakePitStop();
+        if (key === '1' || key === 'A') { e.preventDefault(); handleSubmitAnswer('A'); }
+        if (key === '2' || key === 'B') { e.preventDefault(); handleSubmitAnswer('B'); }
+        if (key === '3' || key === 'C') { e.preventDefault(); handleSubmitAnswer('C'); }
+        if (key === '4' || key === 'D') { e.preventDefault(); handleSubmitAnswer('D'); }
+        if (key === 'P') { e.preventDefault(); handleTakePitStop(); }
       }
     };
 

@@ -14,7 +14,7 @@ import {
   VolumeX,
   Info
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const SCENARIOS = [
@@ -159,7 +159,7 @@ export default function DisabilityEtiquetteLab() {
 
       if (newCorrect === SCENARIOS.length) {
         soundManager.playCorrect();
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
       } else if (targetOption?.isCorrect) {
         soundManager.playCorrect();
       } else {

@@ -770,7 +770,7 @@ export const ADS_MODULES = [
         "options": [
           {
             "id": "A",
-            "text": "Over 95% � automated rule engines verify nearly every WCAG requirement except color aesthetics"
+            "text": "Over 95% — automated rule engines verify nearly every WCAG requirement except color aesthetics"
           },
           {
             "id": "B",
@@ -786,7 +786,7 @@ export const ADS_MODULES = [
           }
         ],
         "answer": "B",
-        "explanation": "Automated accessibility checkers catch roughly 25%�35% of WCAG criteria (syntactic rules like missing alt attributes or contrast ratios), while human evaluation is required for reading order, alt-text accuracy, keyboard traps, and cognitive clarity."
+        "explanation": "Automated accessibility checkers catch roughly 25%–35% of WCAG criteria (syntactic rules like missing alt attributes or contrast ratios), while human evaluation is required for reading order, alt-text accuracy, keyboard traps, and cognitive clarity."
       }
     ]
   },
@@ -1019,7 +1019,11 @@ export const ADS_MODULES = [
         "answer": "B",
         "explanation": "Screen readers require explicit <TH> tags with proper Scope attributes (Column or Row) to associate header text with data cells during cell-by-cell navigation."
       }
-    ]
+    ],
+    "badge": "Manual QA Protocol",
+    "difficulty": "Advanced",
+    "estimatedMinutes": 24,
+    "examTips": "Automated validators cannot verify whether reading order makes sense; Reflow mode at 400% is the fastest manual check for reading order sequence. • Acrobat Document Properties Initial View must have \"Show: Document Title\" selected, or browsers will display cryptic server filenames instead of accessible titles. • Ensure decorative shapes and lines are tagged as /Artifact so they do not render as opaque solid white blocks in high-contrast inverted modes."
   },
   {
     "id": "mod-ads-authoring-layout",
@@ -1136,7 +1140,11 @@ export const ADS_MODULES = [
         "answer": "C",
         "explanation": "Floating unanchored objects are placed at the end of the page content stream or in arbitrary order based on visual z-index. Anchoring the graphic inline guarantees it appears adjacent to its textual reference in the reading order."
       }
-    ]
+    ],
+    "badge": "Export Architecture",
+    "difficulty": "Advanced",
+    "estimatedMinutes": 25,
+    "examTips": "Always thread multi-column text frames so sentences flow across column boundaries seamlessly in the PDF structure tree. • Remember to check \"Use for Tagging Order in Tagged PDF\" in InDesign's Articles panel flyout menu. • Anchor all figures, callouts, and charts inline with text so they do not export at the bottom of the page."
   },
   {
     "id": "mod-ads-screen-reader-testing",

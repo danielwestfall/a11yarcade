@@ -648,7 +648,7 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
                 </div>
               }
             >
-              {renderInteractive()}
+              {activeTab === 'LAB' && renderInteractive()}
             </Suspense>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border-color)', paddingTop: '1rem' }}>

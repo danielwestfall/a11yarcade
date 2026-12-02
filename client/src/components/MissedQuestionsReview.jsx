@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { BookOpen, CheckCircle, XCircle, RotateCcw, AlertCircle, Sparkles, Filter, User, Users, Search, Lightbulb, Play } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { apiUrl } from '../utils/api';
 import ThemeMascotBanner from './ThemeMascotBanner';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 
-export default function MissedQuestionsReview() {
-  const [currentUser, setCurrentUser] = useState(() => {
+export default function MissedQuestionsReview({ onNavigate }) {
+  const [currentUser] = useState(() => {
     try {
       const saved = localStorage.getItem('a11yarcade_user');
       return saved ? JSON.parse(saved) : null;
@@ -24,27 +24,32 @@ export default function MissedQuestionsReview() {
   });
   const [missedList, setMissedList] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState('');
   const [filterDomain, setFilterDomain] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeRetryModal, setActiveRetryModal] = useState(null);
-  const [retryAnswerFeedback, setRetryAnswerFeedback] = useState(null);
 
-  useEffect(() => {
-    fetchMissed();
-  }, [viewScope]);
-
-  const fetchMissed = async () => {
+  const fetchMissed = useCallback(async () => {
     setLoading(true);
+    setFetchError('');
     try {
       const scopeParam = viewScope === 'MY' && currentUser?.nickname ? currentUser.nickname : 'all';
-      const res = await fetch(apiUrl(`/api/study/missed?nickname=${encodeURIComponent(scopeParam)}`)).then(r => r.json());
+      const resp = await fetch(apiUrl(`/api/study/missed?nickname=${encodeURIComponent(scopeParam)}`));
+      if (!resp.ok) {
+        throw new Error(`Server returned HTTP ${resp.status}`);
+      }
+      const res = await resp.json();
       setMissedList(res.missed || []);
     } catch (err) {
       console.error('Failed to load missed questions:', err);
+      setFetchError('Unable to reach the study log server right now. Check your connection and retry.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [viewScope, currentUser]);
+
+  useEffect(() => {
+    fetchMissed();
+  }, [fetchMissed]);
 
   const domainFiltered = filterDomain === 'all'
     ? missedList
@@ -212,9 +217,11 @@ export default function MissedQuestionsReview() {
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', paddingTop: '0.5rem', borderTop: '1px solid var(--border-color)' }}>
             {[
               { id: 'all', label: `All Topics (${uniqueQuestions.length})` },
-              { id: '1', label: 'Domain 1: Disabilities & AT' },
-              { id: '2', label: 'Domain 2: UD & WCAG 2.1/2.2' },
-              { id: '3', label: 'Domain 3: Standards & Laws' }
+              { id: '1', label: 'Domain 1: Disabilities / Web / Docs' },
+              { id: '2', label: 'Domain 2: UD / Audits / Remediation' },
+              { id: '3', label: 'Domain 3: Laws / Strategy / Doc Audit' },
+              { id: '4', label: 'Domain 4: Doc Planning (ADS)' },
+              { id: '5', label: 'Domain 5: Policy & Advocacy (ADS)' }
             ].map(d => (
               <button
                 key={d.id}
@@ -241,7 +248,14 @@ export default function MissedQuestionsReview() {
 
       {/* Diagnostic Flash Cards Grid / Bento */}
       <section aria-label="Diagnostic Flash Cards List">
-        {loading ? (
+        {fetchError ? (
+          <div role="alert" className="card" style={{ textAlign: 'center', padding: '2.5rem 1.5rem', border: '2px solid var(--arcade-crimson, #ef4444)' }}>
+            <p style={{ color: 'var(--text-primary)', fontWeight: 700, marginBottom: '1rem' }}>{fetchError}</p>
+            <button type="button" className="btn-primary" onClick={fetchMissed}>
+              Retry Connection
+            </button>
+          </div>
+        ) : loading ? (
           <div className="card" style={{ textAlign: 'center', padding: '3rem', color: '#94a3b8', fontFamily: "'Space Mono', monospace" }}>
             [⧗] ACCESSING IAAP DIAGNOSTIC REPOSITORIES...
           </div>
@@ -381,8 +395,11 @@ export default function MissedQuestionsReview() {
             className="btn-primary arcade-btn-secondary"
             onClick={() => {
               soundManager.playClick();
-              window.location.hash = '#solo';
-              window.location.reload();
+              if (typeof onNavigate === 'function') {
+                onNavigate('SOLO_HUB', 'CLASSIC');
+              } else {
+                window.location.hash = '#solo';
+              }
             }}
             style={{
               padding: '0.65rem 1.75rem',

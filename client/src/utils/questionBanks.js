@@ -108,6 +108,10 @@ function mapLegacySection(q) {
     const num = parseInt(q.id.replace('cpacc-d3-', ''), 10);
     if (num <= 5) return 'CPACC-D3-D'; // Laws & Regulations
     return 'CPACC-D3-F'; // Integrating ICT Accessibility
+  } else if (q.id.startsWith('cpacc-bonus')) {
+    if (q.domain === 1) return 'CPACC-D1-B';
+    if (q.domain === 3) return 'CPACC-D3-E';
+    return 'CPACC-D2-C';
   } else if (q.id.startsWith('was-d1')) {
     return 'WAS-D1-B'; // Semantic HTML & Custom Controls
   } else if (q.id.startsWith('was-d2')) {
@@ -118,6 +122,15 @@ function mapLegacySection(q) {
     return q.section_id || 'ADS-D1-A';
   }
   return 'UNKNOWN';
+}
+
+function pickValidCitationUrl(raw) {
+  if (Array.isArray(raw?.source_refs)) {
+    const validRef = raw.source_refs.find((r) => typeof r?.url === 'string' && /^https?:\/\//i.test(r.url.trim()));
+    if (validRef) return validRef.url.trim();
+  }
+  const fallback = raw?.citationUrl || raw?.url || null;
+  return typeof fallback === 'string' && /^https?:\/\//i.test(fallback.trim()) ? fallback.trim() : null;
 }
 
 /**
@@ -157,7 +170,7 @@ export function normalizeQuestion(raw, defaultCert = 'CPACC') {
       tags,
       certification: cert,
       citation: raw.citation || raw.cpaccRef || raw.wasRef || `${cert} Body of Knowledge`,
-      citationUrl: raw.source_refs?.[0]?.url || raw.citationUrl || raw.url || null
+      citationUrl: pickValidCitationUrl(raw)
     };
   }
 
@@ -192,7 +205,7 @@ export function normalizeQuestion(raw, defaultCert = 'CPACC') {
                    raw.wasRef ||
                    `${cert} Body of Knowledge`;
 
-  const citationUrl = raw.source_refs?.[0]?.url || raw.citationUrl || raw.url || null;
+  const citationUrl = pickValidCitationUrl(raw);
 
   const topic = raw.topic ||
                 (raw.concept_id ? raw.concept_id.replace(/^([a-z0-9]+-)+/i, '').replace(/-/g, ' ').toUpperCase() : '') ||
@@ -345,14 +358,17 @@ export function getAllSubjects(track = 'all') {
     'severity': { name: 'Issue Severity Grading', icon: '🚨' },
     'captions': { name: 'Captions, Subtitles & Audio Description', icon: '💬' },
     'mitigation': { name: 'Third-Party Defect Mitigation', icon: '🩹' },
-    'state': { name: 'ARIA State Management (expanded, pressed)', icon: '🔄' }
+    'state': { name: 'ARIA State Management (expanded, pressed)', icon: '🔄' },
+    'accessible-documents': { name: 'Accessible Electronic Documents & PDF/UA', icon: '📄' },
+    'pdf-ua': { name: 'PDF/UA & Tag Tree Remediation', icon: '📑' },
+    'ocr': { name: 'OCR & Scanned Document Remediation', icon: '🔎' }
   };
 
   questions.forEach(q => {
     const qTags = Array.isArray(q.tags) && q.tags.length > 0 ? q.tags : [q.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')];
     qTags.forEach(rawTag => {
       const clean = rawTag.toLowerCase().trim();
-      if (!clean) return;
+      if (!clean || /^ads-section-\d+-\d+$/.test(clean)) return;
       subjectMap[clean] = (subjectMap[clean] || 0) + 1;
     });
   });

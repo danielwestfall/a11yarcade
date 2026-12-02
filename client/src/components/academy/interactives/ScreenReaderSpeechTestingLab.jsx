@@ -12,7 +12,7 @@ import {
   Link as LinkIcon,
   CheckSquare
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const SAMPLE_PAGE_ELEMENTS = [
@@ -46,7 +46,7 @@ export default function ScreenReaderSpeechTestingLab() {
     if (idx === SAMPLE_PAGE_ELEMENTS.length - 1 && !completedTour) {
       setCompletedTour(true);
       soundManager.playCorrect();
-      confetti({ particleCount: 40, spread: 60 });
+      fireConfetti({ particleCount: 40, spread: 60 });
     }
   };
 
@@ -101,7 +101,7 @@ export default function ScreenReaderSpeechTestingLab() {
   return (
     <section aria-label="Screen Reader Speech & Rotor Simulation Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-green)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Volume2 size={20} aria-hidden="true" />
           Screen Reader Testing & Practical Rotor Navigation
@@ -114,7 +114,7 @@ export default function ScreenReaderSpeechTestingLab() {
       {/* Main Grid: Speech Output + Virtual Rotor */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1rem' }}>
         {/* Left: Simulated Speech Synthesizer Output */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--arcade-green)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Volume2 size={16} aria-hidden="true" />
@@ -154,9 +154,9 @@ export default function ScreenReaderSpeechTestingLab() {
                 minHeight: '44px',
                 padding: '0.5rem 0.85rem',
                 borderRadius: '6px',
-                border: '1px solid var(--arcade-border)',
-                background: 'var(--arcade-surface)',
-                color: 'var(--text-main)',
+                border: '1px solid var(--border-color)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 display: 'flex',
@@ -176,9 +176,9 @@ export default function ScreenReaderSpeechTestingLab() {
                 minHeight: '44px',
                 padding: '0.5rem 0.85rem',
                 borderRadius: '6px',
-                border: '1px solid var(--arcade-border)',
-                background: 'var(--arcade-surface)',
-                color: 'var(--text-main)',
+                border: '1px solid var(--border-color)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 display: 'flex',
@@ -198,9 +198,9 @@ export default function ScreenReaderSpeechTestingLab() {
                 minHeight: '44px',
                 padding: '0.5rem 0.85rem',
                 borderRadius: '6px',
-                border: '1px solid var(--arcade-border)',
-                background: 'var(--arcade-surface)',
-                color: 'var(--text-main)',
+                border: '1px solid var(--border-color)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 display: 'flex',
@@ -226,7 +226,7 @@ export default function ScreenReaderSpeechTestingLab() {
         </div>
 
         {/* Right: Screen Reader Rotor / Elements List */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--arcade-cyan)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <List size={16} aria-hidden="true" />
@@ -239,7 +239,7 @@ export default function ScreenReaderSpeechTestingLab() {
           <div
             role="tablist"
             aria-label="Rotor category filters"
-            style={{ display: 'flex', gap: '0.35rem', background: 'var(--arcade-surface)', padding: '0.25rem', borderRadius: '6px' }}
+            style={{ display: 'flex', gap: '0.35rem', background: 'var(--bg-surface)', padding: '0.25rem', borderRadius: '6px' }}
             onKeyDown={(e) => {
               if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
               e.preventDefault();
@@ -312,8 +312,8 @@ export default function ScreenReaderSpeechTestingLab() {
                     padding: '0.5rem 0.75rem',
                     borderRadius: '4px',
                     border: isActive ? '1px solid var(--arcade-cyan)' : '1px solid transparent',
-                    background: isActive ? 'rgba(56, 189, 248, 0.15)' : 'var(--arcade-surface)',
-                    color: isActive ? 'var(--arcade-cyan)' : 'var(--text-main)',
+                    background: isActive ? 'rgba(56, 189, 248, 0.15)' : 'var(--bg-surface)',
+                    color: isActive ? 'var(--arcade-cyan)' : 'var(--text-primary)',
                     textAlign: 'left',
                     fontSize: '0.85rem',
                     cursor: 'pointer',
@@ -340,9 +340,9 @@ export default function ScreenReaderSpeechTestingLab() {
             minHeight: '44px',
             padding: '0.75rem 1.25rem',
             borderRadius: '6px',
-            border: '1px solid var(--arcade-border)',
-            background: 'var(--arcade-surface)',
-            color: 'var(--text-main)',
+            border: '1px solid var(--border-color)',
+            background: 'var(--bg-surface)',
+            color: 'var(--text-primary)',
             fontWeight: 700,
             cursor: 'pointer'
           }}
@@ -391,7 +391,7 @@ export default function ScreenReaderSpeechTestingLab() {
           }}
         >
           <CheckCircle2 size={24} style={{ color: 'var(--arcade-green)' }} aria-hidden="true" />
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)' }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             <strong>Screen Reader Rotor Mastery Confirmed!</strong> You have traversed linear DOM order, rotor element lists, and single-key navigation patterns across headings, form fields, and landmark boundaries.
           </p>
         </div>

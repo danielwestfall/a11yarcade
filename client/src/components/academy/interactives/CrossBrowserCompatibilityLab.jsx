@@ -16,7 +16,7 @@ import {
   AlertTriangle,
   Code2
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const PAIRINGS = [
@@ -285,7 +285,7 @@ export default function CrossBrowserCompatibilityLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === BUGS_DEBUGGER.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -401,7 +401,7 @@ export default function CrossBrowserCompatibilityLab() {
                   fontSize: '0.82rem',
                   fontWeight: isSelected ? 700 : 500,
                   borderRadius: '6px',
-                  background: isSelected ? 'var(--card-bg)' : 'transparent',
+                  background: isSelected ? 'var(--bg-surface-elevated)' : 'transparent',
                   border: isSelected ? '1px solid #a855f7' : '1px solid var(--border-color)',
                   color: isSelected ? '#a855f7' : 'var(--text-secondary)',
                   cursor: 'pointer'
@@ -418,7 +418,7 @@ export default function CrossBrowserCompatibilityLab() {
       {/* Architecture Deep Dive Panel */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -466,7 +466,7 @@ export default function CrossBrowserCompatibilityLab() {
       {/* Live Widget Tree & Speech Synthesizer Simulator */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -580,7 +580,7 @@ export default function CrossBrowserCompatibilityLab() {
       {/* Interoperability Bug Detective Bench */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',

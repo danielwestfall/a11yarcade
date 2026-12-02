@@ -11,7 +11,7 @@ import {
   Settings,
   Cpu
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 export default function AutomatedPipelineIngestionLab() {
@@ -31,7 +31,7 @@ export default function AutomatedPipelineIngestionLab() {
 
       if (isCompliant) {
         soundManager.playCorrect();
-        confetti({ particleCount: 45, spread: 65 });
+        fireConfetti({ particleCount: 45, spread: 65 });
         setAuditResult({
           status: 'PASS',
           title: 'veraPDF Automated Validation: 100% PDF/UA-1 Compliant',
@@ -59,7 +59,7 @@ export default function AutomatedPipelineIngestionLab() {
   return (
     <section aria-label="Automated Document Pipeline Auditor Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Server size={20} aria-hidden="true" />
           Auditing Automated Systems Emitting Inaccessible Documents
@@ -70,7 +70,7 @@ export default function AutomatedPipelineIngestionLab() {
       </div>
 
       {/* Backend Engine Configuration Form */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Server PDF Engine Generation Parameters
         </legend>
@@ -87,7 +87,7 @@ export default function AutomatedPipelineIngestionLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               Enable <code>engine.setGenerateTaggedPdf(true)</code> in PDF rendering pipeline
             </span>
           </label>
@@ -104,7 +104,7 @@ export default function AutomatedPipelineIngestionLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               Inject dynamic Document Title metadata (<code>/Title (Monthly Statement - March 2026)</code>)
             </span>
           </label>
@@ -121,7 +121,7 @@ export default function AutomatedPipelineIngestionLab() {
               }}
               style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
             />
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+            <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               Update transactional statement HTML template to output semantic <code>&lt;th scope="col"&gt;</code> table headers
             </span>
           </label>
@@ -159,7 +159,7 @@ export default function AutomatedPipelineIngestionLab() {
             minHeight: '44px',
             padding: '0.75rem 1rem',
             borderRadius: '6px',
-            border: '1px solid var(--arcade-border)',
+            border: '1px solid var(--border-color)',
             background: 'transparent',
             color: 'var(--text-muted)',
             fontWeight: 600,
@@ -196,7 +196,7 @@ export default function AutomatedPipelineIngestionLab() {
               {auditResult.title}
             </h4>
           </div>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
             {auditResult.details}
           </p>
         </div>

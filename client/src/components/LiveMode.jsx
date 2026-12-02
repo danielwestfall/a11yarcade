@@ -1,6 +1,9 @@
-import React, { useState, useEffect, useRef, lazy } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { io } from 'socket.io-client';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../utils/confetti';
+import { useFocusTrap } from '../utils/useFocusTrap';
+import { CADET_SPECIALTIES } from '../utils/constants';
+import ErrorBoundary from './ErrorBoundary';
 import QRCode from 'qrcode';
 import {
   Users,
@@ -157,20 +160,15 @@ export const ARCADE_CABINETS = [
   }
 ];
 
-export const CADET_SPECIALTIES = [
-  '[✓] Screen Reader Spec',
-  '[✓] Tab-Order Grandmaster',
-  '[✓] Semantic HTML Sorceress',
-  '[✓] Color Contrast Crusader',
-  '[✓] ARIA Live Announcer',
-  '[✓] Focus Ring Guardian',
-  '[✓] Alt-Text Artisan',
-  '[✓] Captions Connoisseur'
-];
-
 export default function LiveMode() {
   const [role, setRole] = useState(null); // null, 'HOST', 'PLAYER'
   const [gameMode, setGameMode] = useState('HOT_POTATO'); // 'HOT_POTATO', 'GRAND_PRIX', etc.
+  const gameModeRef = useRef(gameMode);
+  useEffect(() => {
+    gameModeRef.current = gameMode;
+  }, [gameMode]);
+  const settingsModalRef = useRef(null);
+  const stopModalRef = useRef(null);
   const [socket, setSocket] = useState(null);
   const [isConnected, setIsConnected] = useState(false);
 
@@ -335,7 +333,7 @@ export default function LiveMode() {
 
     newSocket.on('timer-tick', ({ timeLeft }) => {
       setTimerLeft(timeLeft);
-      if (timeLeft <= 5 && timeLeft > 0) {
+      if (gameModeRef.current === 'CLASSIC' && timeLeft <= 5 && timeLeft > 0) {
         soundManager.playTick(2); // urgent tick
         if (timeLeft === 5) {
           setLiveAnnouncement('5 seconds remaining!');
@@ -380,14 +378,9 @@ export default function LiveMode() {
       setHostGameState('PODIUM');
       setPlayerState('PODIUM');
 
-      soundManager.playFanfare();
-
-      // Trigger Confetti unless reduced motion is active
-      const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (!isReducedMotion) {
-        confetti({
+      if (gameModeRef.current === 'CLASSIC') {
+        soundManager.playFanfare();
+        fireConfetti({
           particleCount: 120,
           spread: 80,
           origin: { y: 0.6 }
@@ -432,19 +425,18 @@ export default function LiveMode() {
     });
 
     newSocket.on('host-disconnected', () => {
-      alert('The Host has ended the game.');
       resetToModeSelection();
+      setErrorMessage('The Host has ended the game session.');
+      setLiveAnnouncement('The Host has ended the game session.');
     });
 
-    // Room-wide taunts & winner celebration soundboard events
+    // Room-wide taunts & winner celebration soundboard events (toasts handle their own aria-live announcements)
     newSocket.on('player-taunted', (data) => {
       setActiveTaunt(data);
-      setLiveAnnouncement(`Taunt from ${data.nickname}: "${data.tauntText}"`);
     });
 
     newSocket.on('winner-celebration-fx', (data) => {
       setActiveCelebration(data);
-      setLiveAnnouncement(`${data.nickname} fired ${data.soundName} celebration!`);
     });
 
     setSocket(newSocket);
@@ -454,25 +446,34 @@ export default function LiveMode() {
     };
   }, []);
 
-  // Spacebar to start game when in Host Lobby
+  // Accessible focus trapping & Escape handling for Host modals
+  useFocusTrap(showSettingsModal, settingsModalRef, () => setShowSettingsModal(false));
+  useFocusTrap(showStopHostingConfirm, stopModalRef, () => setShowStopHostingConfirm(false));
+
+  // Spacebar to start game when in Host Lobby (ignores interactive controls & modals)
   useEffect(() => {
     if (role !== 'HOST' || hostGameState !== 'LOBBY' || players.length === 0) return;
     const handleSpacebar = (e) => {
-      if (e.code === 'Space' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'A'].includes(e.target?.tagName) || e.target?.closest?.('button, a, [role="button"], [role="radio"]')) return;
+      if (e.code === 'Space') {
         e.preventDefault();
         handleHostStartGame();
       }
     };
     window.addEventListener('keydown', handleSpacebar);
     return () => window.removeEventListener('keydown', handleSpacebar);
-  }, [role, hostGameState, players.length]);
+  }, [role, hostGameState, players.length, socket, gameMode]);
 
-  // Keyboard navigation for player answers (1, 2, 3, 4 or T, F)
+  // Keyboard navigation for player answers (1, 2, 3, 4 or T, F) — guards modifier combos & open modals
   useEffect(() => {
     if (role !== 'PLAYER' || playerState !== 'QUESTION' || !currentQuestionData) return;
 
     const handleKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       const key = e.key.toUpperCase();
       let choiceId = null;
       if (key === '1' || key === 'A' || key === 'T') choiceId = 'A';
@@ -481,6 +482,7 @@ export default function LiveMode() {
       if (key === '4' || key === 'D') choiceId = 'D';
 
       if (choiceId) {
+        e.preventDefault();
         submitPlayerChoice(choiceId);
       }
     };
@@ -838,6 +840,7 @@ export default function LiveMode() {
 
     return (
       <div
+        ref={settingsModalRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="host-settings-modal-title"
@@ -947,7 +950,7 @@ export default function LiveMode() {
                   className="input-field"
                   value={hostSettings.certTrack || 'all'}
                   onChange={(e) => {
-                    handleUpdateSettings({ certTrack: e.target.value, domain: 'all' });
+                    handleUpdateSettings({ certTrack: e.target.value, domain: 'all', selectedSections: [], selectedSubjects: [] });
                   }}
                   style={{ minHeight: '44px' }}
                 >
@@ -1159,10 +1162,10 @@ export default function LiveMode() {
                                     type="checkbox"
                                     checked={isChecked}
                                     onChange={() => handleToggleSection(sec.id)}
-                                    style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: '#10b981' }}
+                                    style={{ width: '24px', height: '24px', cursor: 'pointer', accentColor: '#10b981' }}
                                   />
                                   <span style={{ fontSize: '0.75rem', color: isChecked ? '#ffffff' : '#cbd5e1', flex: 1 }}>
-                                    <strong>{sec.id}</strong>: {sec.name}
+                                    <strong>{sec.id}</strong>: {sec.title || sec.label}
                                   </span>
                                 </label>
                               );
@@ -1326,6 +1329,7 @@ export default function LiveMode() {
 
     return (
       <div
+        ref={stopModalRef}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="stop-hosting-dialog-title"
@@ -1629,7 +1633,7 @@ export default function LiveMode() {
                     id="host-track-select"
                     className="input-field"
                     value={hostSettings.certTrack || 'all'}
-                    onChange={(e) => setHostSettings({ ...hostSettings, certTrack: e.target.value, domain: 'all' })}
+                    onChange={(e) => setHostSettings({ ...hostSettings, certTrack: e.target.value, domain: 'all', selectedSections: [], selectedSubjects: [] })}
                   >
                     <option value="all">🌟 Digital Accessibility IAAP Suite (CPACC · WAS · ADS)</option>
                     <option value="cpacc">📘 CPACC (Core Competencies & Universal Design)</option>
@@ -2638,101 +2642,31 @@ export default function LiveMode() {
       );
     }
 
-    // Route to specialized Game Mode views
-    if (gameMode === 'HOT_POTATO') {
+    // Route to specialized Game Mode views with local ErrorBoundary + Suspense so Host Command Deck stays mounted
+    const HOST_MODE_MAP = {
+      HOT_POTATO: HotPotatoMode,
+      GRAND_PRIX: GrandPrixMode,
+      HIGH_ROLLER: HighRollerMode,
+      FLAW_FINDER: FlawFinderMode,
+      SABOTEUR: SaboteurMode,
+      BOUNDARY_BRAWL: BoundaryBrawlMode,
+      BOSS_RAID: BossRaidMode
+    };
+    const ActiveHostMode = HOST_MODE_MAP[gameMode];
+    if (ActiveHostMode) {
       return (
         <div style={{ maxWidth: '1380px', margin: '0 auto', width: '100%' }}>
           {renderHostInGameHeader()}
-          <HotPotatoMode
-            socket={socket}
-            role="HOST"
-            roomPin={roomPin}
-            onLeave={handleReturnToLobby}
-          />
-        </div>
-      );
-    }
-
-    if (gameMode === 'GRAND_PRIX') {
-      return (
-        <div style={{ maxWidth: '1380px', margin: '0 auto', width: '100%' }}>
-          {renderHostInGameHeader()}
-          <GrandPrixMode
-            socket={socket}
-            role="HOST"
-            roomPin={roomPin}
-            onLeave={handleReturnToLobby}
-          />
-        </div>
-      );
-    }
-
-    if (gameMode === 'HIGH_ROLLER') {
-      return (
-        <div style={{ maxWidth: '1380px', margin: '0 auto', width: '100%' }}>
-          {renderHostInGameHeader()}
-          <HighRollerMode
-            socket={socket}
-            role="HOST"
-            roomPin={roomPin}
-            onLeave={handleReturnToLobby}
-          />
-        </div>
-      );
-    }
-
-    if (gameMode === 'FLAW_FINDER') {
-      return (
-        <div style={{ maxWidth: '1380px', margin: '0 auto', width: '100%' }}>
-          {renderHostInGameHeader()}
-          <FlawFinderMode
-            socket={socket}
-            role="HOST"
-            roomPin={roomPin}
-            onLeave={handleReturnToLobby}
-          />
-        </div>
-      );
-    }
-
-    if (gameMode === 'SABOTEUR') {
-      return (
-        <div style={{ maxWidth: '1380px', margin: '0 auto', width: '100%' }}>
-          {renderHostInGameHeader()}
-          <SaboteurMode
-            socket={socket}
-            role="HOST"
-            roomPin={roomPin}
-            onLeave={handleReturnToLobby}
-          />
-        </div>
-      );
-    }
-
-    if (gameMode === 'BOUNDARY_BRAWL') {
-      return (
-        <div style={{ maxWidth: '1380px', margin: '0 auto', width: '100%' }}>
-          {renderHostInGameHeader()}
-          <BoundaryBrawlMode
-            socket={socket}
-            role="HOST"
-            roomPin={roomPin}
-            onLeave={handleReturnToLobby}
-          />
-        </div>
-      );
-    }
-
-    if (gameMode === 'BOSS_RAID') {
-      return (
-        <div style={{ maxWidth: '1380px', margin: '0 auto', width: '100%' }}>
-          {renderHostInGameHeader()}
-          <BossRaidMode
-            socket={socket}
-            role="HOST"
-            roomPin={roomPin}
-            onLeave={handleReturnToLobby}
-          />
+          <ErrorBoundary onReset={handleReturnToLobby}>
+            <Suspense fallback={<div role="status" className="card" style={{ padding: '2rem', textAlign: 'center' }}>Loading arcade cabinet...</div>}>
+              <ActiveHostMode
+                socket={socket}
+                role="HOST"
+                roomPin={roomPin}
+                onLeave={handleReturnToLobby}
+              />
+            </Suspense>
+          </ErrorBoundary>
         </div>
       );
     }
@@ -3168,80 +3102,28 @@ export default function LiveMode() {
     }
 
     // Route to specialized Game Mode views for Player
-    if (gameMode === 'HOT_POTATO') {
+    const PLAYER_MODE_MAP = {
+      HOT_POTATO: HotPotatoMode,
+      GRAND_PRIX: GrandPrixMode,
+      HIGH_ROLLER: HighRollerMode,
+      FLAW_FINDER: FlawFinderMode,
+      SABOTEUR: SaboteurMode,
+      BOUNDARY_BRAWL: BoundaryBrawlMode,
+      BOSS_RAID: BossRaidMode
+    };
+    const ActivePlayerMode = PLAYER_MODE_MAP[gameMode];
+    if (ActivePlayerMode) {
       return (
-        <HotPotatoMode
-          socket={socket}
-          role="PLAYER"
-          roomPin={playerPinInput}
-          onLeave={resetToModeSelection}
-        />
-      );
-    }
-
-    if (gameMode === 'GRAND_PRIX') {
-      return (
-        <GrandPrixMode
-          socket={socket}
-          role="PLAYER"
-          roomPin={playerPinInput}
-          onLeave={resetToModeSelection}
-        />
-      );
-    }
-
-    if (gameMode === 'HIGH_ROLLER') {
-      return (
-        <HighRollerMode
-          socket={socket}
-          role="PLAYER"
-          roomPin={playerPinInput}
-          onLeave={resetToModeSelection}
-        />
-      );
-    }
-
-    if (gameMode === 'FLAW_FINDER') {
-      return (
-        <FlawFinderMode
-          socket={socket}
-          role="PLAYER"
-          roomPin={playerPinInput}
-          onLeave={resetToModeSelection}
-        />
-      );
-    }
-
-    if (gameMode === 'SABOTEUR') {
-      return (
-        <SaboteurMode
-          socket={socket}
-          role="PLAYER"
-          roomPin={playerPinInput}
-          onLeave={resetToModeSelection}
-        />
-      );
-    }
-
-    if (gameMode === 'BOUNDARY_BRAWL') {
-      return (
-        <BoundaryBrawlMode
-          socket={socket}
-          role="PLAYER"
-          roomPin={playerPinInput}
-          onLeave={resetToModeSelection}
-        />
-      );
-    }
-
-    if (gameMode === 'BOSS_RAID') {
-      return (
-        <BossRaidMode
-          socket={socket}
-          role="PLAYER"
-          roomPin={playerPinInput}
-          onLeave={resetToModeSelection}
-        />
+        <ErrorBoundary onReset={resetToModeSelection}>
+          <Suspense fallback={<div role="status" className="card" style={{ padding: '2rem', textAlign: 'center' }}>Loading arcade cabinet...</div>}>
+            <ActivePlayerMode
+              socket={socket}
+              role="PLAYER"
+              roomPin={playerPinInput}
+              onLeave={resetToModeSelection}
+            />
+          </Suspense>
+        </ErrorBoundary>
       );
     }
 

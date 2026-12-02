@@ -10,7 +10,7 @@ import {
   Sliders,
   Ruler
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 export default function BuiltEnvironmentBlueprintLab() {
@@ -50,7 +50,7 @@ export default function BuiltEnvironmentBlueprintLab() {
     setSignHeight(54);
     setSignLocation('latch-wall');
     soundManager.playCorrect();
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
   const handleReset = () => {

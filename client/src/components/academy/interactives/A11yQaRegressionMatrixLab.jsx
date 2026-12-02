@@ -12,7 +12,7 @@ import {
   Cpu,
   UserCheck
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const PIPELINE_GATES = [
@@ -91,7 +91,7 @@ export default function A11yQaRegressionMatrixLab() {
       if (passed) {
         setPipelineState('success');
         soundManager.playCorrect();
-        confetti({ particleCount: 50, spread: 70 });
+        fireConfetti({ particleCount: 50, spread: 70 });
       } else {
         setPipelineState('failure');
         soundManager.playIncorrect();
@@ -109,7 +109,7 @@ export default function A11yQaRegressionMatrixLab() {
   return (
     <section aria-label="Accessibility QA Regression Simulator" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <GitPullRequest size={20} aria-hidden="true" />
           Accessibility Quality Assurance & Regression Integration
@@ -120,7 +120,7 @@ export default function A11yQaRegressionMatrixLab() {
       </div>
 
       {/* Pipeline Gates Config */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Configure Continuous Integration Gates
         </legend>
@@ -135,7 +135,7 @@ export default function A11yQaRegressionMatrixLab() {
               style={{ width: '20px', height: '20px', marginTop: '2px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
             />
             <div>
-              <strong style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>Gate 1: Pre-Commit Linter (eslint-plugin-jsx-a11y)</strong>
+              <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>Gate 1: Pre-Commit Linter (eslint-plugin-jsx-a11y)</strong>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Catches static syntax errors, unassigned labels, and missing alt attributes.</div>
             </div>
           </label>
@@ -150,7 +150,7 @@ export default function A11yQaRegressionMatrixLab() {
               style={{ width: '20px', height: '20px', marginTop: '2px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
             />
             <div>
-              <strong style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>Gate 2: Automated CI/CD DOM Auditor (axe-core / Playwright)</strong>
+              <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>Gate 2: Automated CI/CD DOM Auditor (axe-core / Playwright)</strong>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Evaluates rendered DOM trees for contrast ratios, ARIA hierarchy, and duplicate IDs.</div>
             </div>
           </label>
@@ -165,7 +165,7 @@ export default function A11yQaRegressionMatrixLab() {
               style={{ width: '20px', height: '20px', marginTop: '2px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
             />
             <div>
-              <strong style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>Gate 3: Manual Testing Protocol (Screen Reader & Keyboard Verification)</strong>
+              <strong style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>Gate 3: Manual Testing Protocol (Screen Reader & Keyboard Verification)</strong>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Verifies keyboard focus traps, logical tab flow, reflow zoom at 400%, and announcement clarity.</div>
             </div>
           </label>
@@ -203,7 +203,7 @@ export default function A11yQaRegressionMatrixLab() {
             minHeight: '44px',
             padding: '0.75rem 1rem',
             borderRadius: '6px',
-            border: '1px solid var(--arcade-border)',
+            border: '1px solid var(--border-color)',
             background: 'transparent',
             color: 'var(--text-muted)',
             fontWeight: 600,
@@ -251,8 +251,8 @@ export default function A11yQaRegressionMatrixLab() {
                 style={{
                   padding: '0.5rem 0.75rem',
                   borderRadius: '4px',
-                  background: 'var(--arcade-surface)',
-                  border: '1px solid var(--arcade-border)',
+                  background: 'var(--bg-surface)',
+                  border: '1px solid var(--border-color)',
                   fontSize: '0.85rem'
                 }}
               >

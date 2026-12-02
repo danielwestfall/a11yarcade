@@ -17,7 +17,7 @@ import {
   Play,
   Square
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const STRATEGY_MODES = [
@@ -230,7 +230,7 @@ export default function AdaptiveStrategiesLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === SCENARIOS.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -360,7 +360,7 @@ export default function AdaptiveStrategiesLab() {
                   fontSize: '0.82rem',
                   fontWeight: isSelected ? 700 : 500,
                   borderRadius: '6px',
-                  background: isSelected ? 'var(--card-bg)' : 'transparent',
+                  background: isSelected ? 'var(--bg-surface-elevated)' : 'transparent',
                   border: isSelected ? '1px solid var(--arcade-green)' : '1px solid var(--border-color)',
                   color: isSelected ? 'var(--arcade-green)' : 'var(--text-secondary)',
                   cursor: 'pointer'
@@ -377,7 +377,7 @@ export default function AdaptiveStrategiesLab() {
       {/* Selected Mode Overview Card */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -416,7 +416,7 @@ export default function AdaptiveStrategiesLab() {
       {/* Interactive Hands-On Simulation Workbench */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -570,7 +570,7 @@ export default function AdaptiveStrategiesLab() {
                       style={{
                         padding: '0.5rem 1rem',
                         borderRadius: '6px',
-                        background: isHighlighted ? 'var(--arcade-yellow)' : 'var(--card-bg)',
+                        background: isHighlighted ? 'var(--arcade-yellow)' : 'var(--bg-surface-elevated)',
                         color: isHighlighted ? '#000000' : 'var(--text-primary)',
                         border: isHighlighted ? '3px solid #facc15' : '1px solid var(--border-color)',
                         fontWeight: isHighlighted ? 800 : 500,
@@ -690,7 +690,7 @@ export default function AdaptiveStrategiesLab() {
       {/* Strategies Case Challenges */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',

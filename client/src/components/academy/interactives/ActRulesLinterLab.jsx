@@ -13,7 +13,7 @@ import {
   FileCode,
   Layers
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const ACT_RULES = [
@@ -80,7 +80,7 @@ export default function ActRulesLinterLab() {
       const updated = { ...prev, [id]: true };
       if (Object.values(updated).filter(Boolean).length === ACT_RULES.length) {
         soundManager.playCorrect();
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
       }
       return updated;
     });
@@ -95,7 +95,7 @@ export default function ActRulesLinterLab() {
       'rule-97a4e1': true
     });
     soundManager.playCorrect();
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
   const handleReset = () => {

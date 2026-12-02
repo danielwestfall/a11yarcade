@@ -1,11 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { fireConfetti } from '../utils/confetti';
 import { Award, Users, Clock, RotateCcw, ArrowRight, Coins, Bot, Sparkles } from 'lucide-react';
 import { soundManager } from '../utils/sound';
-import rawQuestions from '../data/questions.json';
+import { getQuestionsByTrack } from '../utils/questionBanks';
 import CoachFeedbackCard from './CoachFeedbackCard';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
+
+function shufflePool(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 const BOTS = [
   { id: 'bot-1', nickname: 'Ada Alt-Text', avatar: '🤖', specialtyDomain: 2 },
@@ -21,9 +30,10 @@ const SHAPE_ICONS = {
 };
 
 export default function SoloHotPotato({ onBack }) {
+  const [certTrack, setCertTrack] = useState('all');
   const [roundIndex, setRoundIndex] = useState(0);
-  const [questions, setQuestions] = useState([]);
-  const [gameState, setGameState] = useState('TEASER'); // TEASER, DECISION, QUESTION, SETTLEMENT, PODIUM
+  const [questions, setQuestions] = useState(() => shufflePool(getQuestionsByTrack('all')).slice(0, 5));
+  const [gameState, setGameState] = useState('TEASER'); // TEASER, QUESTION, SETTLEMENT, PODIUM
   const [timerLeft, setTimerLeft] = useState(20);
   const [scores, setScores] = useState({ player: 0, 'bot-1': 0, 'bot-2': 0, 'bot-3': 0 });
   const [hotSeatPlayer, setHotSeatPlayer] = useState('player'); // 'player', 'bot-1', 'bot-2', 'bot-3'
@@ -31,56 +41,138 @@ export default function SoloHotPotato({ onBack }) {
   const [actionTaken, setActionTaken] = useState(null); // 'TAKE' | 'PASS'
   const [selectedChoice, setSelectedChoice] = useState(null);
   const [settlementInfo, setSettlementInfo] = useState(null);
+  const delegateTimerRef = useRef(null);
 
-  // Initialize questions
   useEffect(() => {
-    const shuffled = [...rawQuestions].sort(() => 0.5 - Math.random()).slice(0, 5);
-    setQuestions(shuffled);
+    return () => {
+      if (delegateTimerRef.current) clearTimeout(delegateTimerRef.current);
+    };
   }, []);
+
+  const handleTrackChange = (trackId) => {
+    if (delegateTimerRef.current) clearTimeout(delegateTimerRef.current);
+    soundManager.playClick();
+    setCertTrack(trackId);
+    setQuestions(shufflePool(getQuestionsByTrack(trackId)).slice(0, 5));
+    setRoundIndex(0);
+    setScores({ player: 0, 'bot-1': 0, 'bot-2': 0, 'bot-3': 0 });
+    setHotSeatPlayer('player');
+    setDelegates([]);
+    setActionTaken(null);
+    setSelectedChoice(null);
+    setSettlementInfo(null);
+    setTimerLeft(20);
+    setGameState('TEASER');
+  };
 
   const currentQ = questions[roundIndex];
 
-  // Teaser Timer
-  useEffect(() => {
-    if (gameState !== 'TEASER') return;
-    const interval = setInterval(() => {
-      setTimerLeft(t => {
-        if (t <= 1) {
-          clearInterval(interval);
-          if (hotSeatPlayer === 'player') {
-            handlePlayerAction('PASS'); // auto-pass on timeout
-          } else {
-            handleBotDecision();
-          }
-          return 0;
-        }
-        return t - 1;
-      });
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [gameState, hotSeatPlayer, currentQ]);
+  const settleBotDelegates = useCallback((draftedBots, actorId = 'player') => {
+    if (!currentQ || draftedBots.length < 2) return;
+    const correctA = Math.random() < (draftedBots[0].specialtyDomain === currentQ.domain ? 0.75 : 0.45);
+    const correctB = Math.random() < (draftedBots[1].specialtyDomain === currentQ.domain ? 0.75 : 0.45);
 
-  // If a Bot is in Hot Seat, let bot decide after 3 seconds
-  useEffect(() => {
-    if (gameState === 'TEASER' && hotSeatPlayer !== 'player') {
-      const timer = setTimeout(() => {
-        handleBotDecision();
-      }, 2500);
-      return () => clearTimeout(timer);
+    let outcomeType = '';
+    let dividend = 0;
+    const correctCount = (correctA ? 1 : 0) + (correctB ? 1 : 0);
+
+    if (correctCount === 2) {
+      outcomeType = 'BOTH_CORRECT';
+      setScores(prev => ({
+        ...prev,
+        [actorId]: (prev[actorId] || 0) + 100,
+        [draftedBots[0].id]: (prev[draftedBots[0].id] || 0) + 50,
+        [draftedBots[1].id]: (prev[draftedBots[1].id] || 0) + 50
+      }));
+      soundManager.playCorrect();
+    } else if (correctCount === 1) {
+      outcomeType = 'ONE_CORRECT';
+      const winner = correctA ? draftedBots[0].id : draftedBots[1].id;
+      setScores(prev => ({
+        ...prev,
+        [actorId]: (prev[actorId] || 0) + 50,
+        [winner]: (prev[winner] || 0) + 50
+      }));
+      soundManager.playTick(1);
+    } else {
+      outcomeType = 'NEITHER_CORRECT';
+      dividend = 100;
+      const allIds = ['player', ...BOTS.map(b => b.id)];
+      const spectatorId = allIds.find(id => id !== actorId && !draftedBots.some(d => d.id === id)) || 'player';
+      setScores(prev => ({
+        ...prev,
+        [actorId]: Math.max(0, (prev[actorId] || 0) - 20),
+        [spectatorId]: (prev[spectatorId] || 0) + 100
+      }));
+      soundManager.playCoinShower();
     }
-  }, [gameState, hotSeatPlayer]);
 
-  const handleBotDecision = () => {
+    const actorLabel = actorId === 'player' ? 'You' : (BOTS.find(b => b.id === actorId)?.nickname || 'Hot Seat Bot');
+    setSettlementInfo({
+      outcomeType,
+      actor: actorLabel,
+      delA: { name: draftedBots[0].nickname, correct: correctA },
+      delB: { name: draftedBots[1].nickname, correct: correctB },
+      dividend,
+      explanation: currentQ.explanation
+    });
+    setGameState('SETTLEMENT');
+  }, [currentQ]);
+
+  const settleDelegatesOutcome = useCallback((playerCorrect, otherCorrect, otherDel) => {
+    if (!currentQ) return;
+    const correctCount = (playerCorrect ? 1 : 0) + (otherCorrect ? 1 : 0);
+    const hotSeatBot = hotSeatPlayer;
+    let dividend = 0;
+
+    if (correctCount === 2) {
+      setScores(prev => ({
+        ...prev,
+        [hotSeatBot]: (prev[hotSeatBot] || 0) + 100,
+        player: prev.player + 50,
+        ...(otherDel ? { [otherDel.id]: (prev[otherDel.id] || 0) + 50 } : {})
+      }));
+      soundManager.playCorrect();
+    } else if (correctCount === 1) {
+      setScores(prev => ({
+        ...prev,
+        [hotSeatBot]: (prev[hotSeatBot] || 0) + 50,
+        player: playerCorrect ? prev.player + 50 : prev.player,
+        ...(otherDel ? { [otherDel.id]: otherCorrect ? (prev[otherDel.id] || 0) + 50 : (prev[otherDel.id] || 0) } : {})
+      }));
+      soundManager.playTick(1);
+    } else {
+      dividend = 100;
+      const spectatorBot = BOTS.find(b => b.id !== hotSeatBot && b.id !== otherDel?.id);
+      setScores(prev => ({
+        ...prev,
+        [hotSeatBot]: Math.max(0, (prev[hotSeatBot] || 0) - 20),
+        ...(spectatorBot ? { [spectatorBot.id]: (prev[spectatorBot.id] || 0) + 100 } : {})
+      }));
+      soundManager.playCoinShower();
+    }
+
+    setSettlementInfo({
+      outcomeType: correctCount === 2 ? 'BOTH_CORRECT' : correctCount === 1 ? 'ONE_CORRECT' : 'NEITHER_CORRECT',
+      actor: BOTS.find(b => b.id === hotSeatBot)?.nickname || 'Hot Seat Bot',
+      delA: { name: 'You', correct: playerCorrect },
+      delB: { name: otherDel?.nickname || 'Bot Delegate', correct: otherCorrect },
+      dividend,
+      explanation: currentQ.explanation
+    });
+    setGameState('SETTLEMENT');
+  }, [currentQ, hotSeatPlayer]);
+
+  const handleBotDecision = useCallback(() => {
     if (!currentQ) return;
     const bot = BOTS.find(b => b.id === hotSeatPlayer);
-    // If topic matches specialty, 65% chance to TAKE; otherwise PASS
-    const isSpecialty = bot && bot.specialtyDomain === currentQ.domain;
+    if (!bot) return;
+    const isSpecialty = bot.specialtyDomain === currentQ.domain;
     const takes = isSpecialty ? Math.random() < 0.65 : Math.random() < 0.35;
 
     if (takes) {
       setActionTaken('TAKE');
       soundManager.playClick();
-      // Bot answers immediately
       const isCorrect = Math.random() < (isSpecialty ? 0.8 : 0.45);
       const delta = isCorrect ? 100 : -50;
       setScores(prev => ({ ...prev, [bot.id]: Math.max(0, prev[bot.id] + delta) }));
@@ -94,22 +186,29 @@ export default function SoloHotPotato({ onBack }) {
     } else {
       setActionTaken('PASS');
       soundManager.playSlotSpin();
-      // Draft 2 other peers (player is always candidate)
       const otherRoster = [
         { id: 'player', nickname: 'You (Player)', avatar: '👤' },
         ...BOTS.filter(b => b.id !== hotSeatPlayer)
       ];
-      const drafted = [...otherRoster].sort(() => 0.5 - Math.random()).slice(0, 2);
+      const drafted = shufflePool(otherRoster).slice(0, 2);
       setDelegates(drafted);
-
-      // Check if player is drafted
-      setGameState('QUESTION');
-      setTimerLeft(45);
       soundManager.playDraftAlert();
-    }
-  };
 
-  const handlePlayerAction = (action) => {
+      const playerDrafted = drafted.some(d => d.id === 'player');
+      if (playerDrafted) {
+        setGameState('QUESTION');
+        setTimerLeft(45);
+      } else {
+        // Player is a spectator this round — simulate bot delegates directly
+        if (delegateTimerRef.current) clearTimeout(delegateTimerRef.current);
+        delegateTimerRef.current = setTimeout(() => {
+          settleBotDelegates(drafted, bot.id);
+        }, 1600);
+      }
+    }
+  }, [currentQ, hotSeatPlayer, settleBotDelegates]);
+
+  const handlePlayerAction = useCallback((action) => {
     soundManager.playClick();
     setActionTaken(action);
 
@@ -117,27 +216,26 @@ export default function SoloHotPotato({ onBack }) {
       setGameState('QUESTION');
       setTimerLeft(30);
     } else {
-      // PASS: Draft 2 random bots
       soundManager.playSlotSpin();
-      const draftedBots = [...BOTS].sort(() => 0.5 - Math.random()).slice(0, 2);
+      const draftedBots = shufflePool(BOTS).slice(0, 2);
       setDelegates(draftedBots);
 
-      // Settle delegates answers
-      setTimeout(() => {
-        settleBotDelegates(draftedBots);
+      if (delegateTimerRef.current) clearTimeout(delegateTimerRef.current);
+      delegateTimerRef.current = setTimeout(() => {
+        settleBotDelegates(draftedBots, 'player');
       }, 2000);
     }
-  };
+  }, [settleBotDelegates]);
 
-  const handlePlayerAnswer = (choiceId) => {
+  const handlePlayerAnswer = useCallback((choiceId) => {
+    if (!currentQ) return;
     setSelectedChoice(choiceId);
     soundManager.playClick();
 
     const correct = currentQ.choices.find(c => c.isCorrect);
-    const isCorrect = correct && correct.id === choiceId;
+    const isCorrect = Boolean(correct && correct.id === choiceId);
 
     if (hotSeatPlayer === 'player') {
-      // Solo answer settlement
       const delta = isCorrect ? 100 : -50;
       setScores(prev => ({ ...prev, player: Math.max(0, prev.player + delta) }));
       setSettlementInfo({
@@ -147,113 +245,56 @@ export default function SoloHotPotato({ onBack }) {
         explanation: currentQ.explanation
       });
       setGameState('SETTLEMENT');
-      if (isCorrect) soundManager.playCoachFeedback(true); else soundManager.playCoachFeedback(false);
+      soundManager.playCoachFeedback(isCorrect);
     } else {
-      // Player is a delegate
       const otherDel = delegates.find(d => d.id !== 'player');
       const otherBotSpecialty = otherDel ? BOTS.find(b => b.id === otherDel.id)?.specialtyDomain === currentQ.domain : false;
       const otherBotCorrect = Math.random() < (otherBotSpecialty ? 0.75 : 0.45);
-
       settleDelegatesOutcome(isCorrect, otherBotCorrect, otherDel);
     }
-  };
+  }, [currentQ, hotSeatPlayer, delegates, settleDelegatesOutcome]);
 
-  const settleBotDelegates = (draftedBots) => {
-    const correctA = Math.random() < (draftedBots[0].specialtyDomain === currentQ.domain ? 0.75 : 0.45);
-    const correctB = Math.random() < (draftedBots[1].specialtyDomain === currentQ.domain ? 0.75 : 0.45);
-
-    let outcomeType = '';
-    let dividend = 0;
-    const correctCount = (correctA ? 1 : 0) + (correctB ? 1 : 0);
-
-    if (correctCount === 2) {
-      outcomeType = 'BOTH_CORRECT';
-      setScores(prev => ({
-        ...prev,
-        player: prev.player + 100,
-        [draftedBots[0].id]: prev[draftedBots[0].id] + 50,
-        [draftedBots[1].id]: prev[draftedBots[1].id] + 50
-      }));
-      soundManager.playCorrect();
-    } else if (correctCount === 1) {
-      outcomeType = 'ONE_CORRECT';
-      const winner = correctA ? draftedBots[0].id : draftedBots[1].id;
-      setScores(prev => ({
-        ...prev,
-        player: prev.player + 50,
-        [winner]: prev[winner] + 50
-      }));
-      soundManager.playTick(1);
-    } else {
-      // BOTH FAILED -> SOCIAL DIVIDEND!
-      outcomeType = 'NEITHER_CORRECT';
-      dividend = 100; // room spectator collects
-      setScores(prev => {
-        // Find spectator bot
-        const specBot = BOTS.find(b => !draftedBots.some(d => d.id === b.id));
-        return {
-          ...prev,
-          player: Math.max(0, prev.player - 20),
-          [specBot?.id || 'bot-3']: (prev[specBot?.id || 'bot-3'] || 0) + 100
-        };
-      });
-      soundManager.playCoinShower();
+  // Countdown timer for both TEASER and QUESTION phases (no side effects inside state updaters)
+  useEffect(() => {
+    if (gameState !== 'TEASER' && gameState !== 'QUESTION') return undefined;
+    if (timerLeft <= 0) {
+      if (gameState === 'TEASER') {
+        if (hotSeatPlayer === 'player') {
+          handlePlayerAction('PASS');
+        } else {
+          handleBotDecision();
+        }
+      } else if (gameState === 'QUESTION') {
+        handlePlayerAnswer(null);
+      }
+      return undefined;
     }
 
-    setSettlementInfo({
-      outcomeType,
-      actor: 'You',
-      delA: { name: draftedBots[0].nickname, correct: correctA },
-      delB: { name: draftedBots[1].nickname, correct: correctB },
-      dividend,
-      explanation: currentQ.explanation
-    });
-    setGameState('SETTLEMENT');
-  };
+    const timeout = setTimeout(() => {
+      setTimerLeft(t => Math.max(0, t - 1));
+    }, 1000);
+    return () => clearTimeout(timeout);
+  }, [gameState, timerLeft, hotSeatPlayer, handlePlayerAction, handleBotDecision, handlePlayerAnswer]);
 
-  const settleDelegatesOutcome = (playerCorrect, otherCorrect, otherDel) => {
-    const correctCount = (playerCorrect ? 1 : 0) + (otherCorrect ? 1 : 0);
-    const hotSeatBot = hotSeatPlayer;
-
-    if (correctCount === 2) {
-      setScores(prev => ({
-        ...prev,
-        [hotSeatBot]: prev[hotSeatBot] + 100,
-        player: prev.player + 50,
-        [otherDel.id]: prev[otherDel.id] + 50
-      }));
-      soundManager.playCorrect();
-    } else if (correctCount === 1) {
-      setScores(prev => ({
-        ...prev,
-        [hotSeatBot]: prev[hotSeatBot] + 50,
-        player: playerCorrect ? prev.player + 50 : prev.player,
-        [otherDel.id]: otherCorrect ? prev[otherDel.id] + 50 : prev[otherDel.id]
-      }));
-    } else {
-      // NEITHER CORRECT -> SOCIAL DIVIDEND FOR SPECTATOR (AND YOU IF SPECTATING)!
-      soundManager.playCoinShower();
+  // If a Bot is in Hot Seat, let bot decide after 2.5 seconds
+  useEffect(() => {
+    if (gameState === 'TEASER' && hotSeatPlayer !== 'player') {
+      const timer = setTimeout(() => {
+        handleBotDecision();
+      }, 2500);
+      return () => clearTimeout(timer);
     }
-
-    setSettlementInfo({
-      outcomeType: correctCount === 2 ? 'BOTH_CORRECT' : correctCount === 1 ? 'ONE_CORRECT' : 'NEITHER_CORRECT',
-      actor: BOTS.find(b => b.id === hotSeatBot)?.nickname || 'Hot Seat Bot',
-      delA: { name: 'You', correct: playerCorrect },
-      delB: { name: otherDel.nickname, correct: otherCorrect },
-      explanation: currentQ.explanation
-    });
-    setGameState('SETTLEMENT');
-  };
+    return undefined;
+  }, [gameState, hotSeatPlayer, handleBotDecision]);
 
   const handleNextRound = () => {
     soundManager.playClick();
     if (roundIndex >= questions.length - 1) {
       setGameState('PODIUM');
       soundManager.playFanfare();
-      confetti({ particleCount: 120 });
+      fireConfetti({ particleCount: 120 });
     } else {
       setRoundIndex(r => r + 1);
-      // Rotate Hot Seat between Player and Bots
       const roster = ['player', 'bot-1', 'bot-2', 'bot-3'];
       setHotSeatPlayer(roster[(roundIndex + 1) % roster.length]);
       setGameState('TEASER');
@@ -273,22 +314,37 @@ export default function SoloHotPotato({ onBack }) {
   return (
     <div style={{ maxWidth: '850px', margin: '0 auto', width: '100%' }}>
       {/* Top Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', background: 'var(--bg-surface)', padding: '0.75rem 1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', background: 'var(--bg-surface)', padding: '0.75rem 1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <span style={{ fontSize: '1.5rem' }}>🥔🤖</span>
+          <span style={{ fontSize: '1.5rem' }} aria-hidden="true">🥔🤖</span>
           <div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0 }}>Solo Hot Potato (AI Study Peers)</h3>
-            <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Round {roundIndex + 1} of {questions.length} • Practice Mode</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Round {roundIndex + 1} of {questions.length} • Track: {certTrack.toUpperCase()}</span>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onBack}
-          style={{ background: 'transparent', border: '1px solid var(--border-color)', color: '#94a3b8', padding: '0.35rem 0.8rem', borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontSize: '0.85rem' }}
-        >
-          Exit Practice
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <select
+            aria-label="Filter certification exam track"
+            className="input-field"
+            value={certTrack}
+            onChange={(e) => handleTrackChange(e.target.value)}
+            style={{ width: 'auto', minHeight: '44px', padding: '0.35rem 0.7rem', fontSize: '0.82rem' }}
+          >
+            <option value="all">🌟 All IAAP Tracks</option>
+            <option value="cpacc">📘 CPACC</option>
+            <option value="was">💻 WAS</option>
+            <option value="ads">📄 ADS</option>
+          </select>
+
+          <button
+            type="button"
+            onClick={onBack}
+            style={{ background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text-secondary)', padding: '0.35rem 0.8rem', borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontSize: '0.85rem' }}
+          >
+            Exit Practice
+          </button>
+        </div>
       </div>
 
       {/* Roster & Scores Bar */}

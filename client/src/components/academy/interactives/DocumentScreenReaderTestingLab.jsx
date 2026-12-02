@@ -11,7 +11,7 @@ import {
   Table,
   FormInput
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const PDF_AUDIT_TESTS = [
@@ -70,7 +70,7 @@ export default function DocumentScreenReaderTestingLab() {
     setSpeechLog(prev => [spoken, ...prev.slice(0, 4)]);
     if (nextState) {
       soundManager.playCorrect();
-      confetti({ particleCount: 35, spread: 60 });
+      fireConfetti({ particleCount: 35, spread: 60 });
       setCompleted(true);
     } else {
       soundManager.playIncorrect();
@@ -80,7 +80,7 @@ export default function DocumentScreenReaderTestingLab() {
   return (
     <section aria-label="PDF Screen Reader Testing Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <FileText size={20} aria-hidden="true" />
           Assistive Tech PDF Auditing with NVDA, JAWS & VoiceOver
@@ -116,9 +116,9 @@ export default function DocumentScreenReaderTestingLab() {
                 minHeight: '44px',
                 padding: '0.75rem',
                 borderRadius: '6px',
-                border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--arcade-border)',
+                border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--border-color)',
                 background: isSelected ? 'rgba(245, 158, 11, 0.15)' : 'var(--bg-surface-elevated)',
-                color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-main)',
+                color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-primary)',
                 fontWeight: 700,
                 fontSize: '0.85rem',
                 textAlign: 'left',
@@ -136,7 +136,7 @@ export default function DocumentScreenReaderTestingLab() {
       </div>
 
       {/* Screen Reader Speech Simulator Console */}
-      <div style={{ background: '#020617', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <div style={{ background: '#020617', padding: '1.25rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Volume2 size={16} aria-hidden="true" />

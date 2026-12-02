@@ -10,7 +10,7 @@ import {
   FileSpreadsheet,
   AlertTriangle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 export default function DocumentProductionPlanLab() {
@@ -32,13 +32,13 @@ export default function DocumentProductionPlanLab() {
     soundManager.playAuditPing();
     setCalculated(true);
     soundManager.playCorrect();
-    confetti({ particleCount: 35, spread: 60 });
+    fireConfetti({ particleCount: 35, spread: 60 });
   };
 
   return (
     <section aria-label="Document Production Capacity Planner Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <Calendar size={20} aria-hidden="true" />
           Strategic Planning for Accessible Document Production
@@ -51,8 +51,8 @@ export default function DocumentProductionPlanLab() {
       {/* Input Parameters */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
         {/* Page Count */}
-        <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <label htmlFor="input-pages" style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main)' }}>
+        <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <label htmlFor="input-pages" style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             Document Batch Volume (Pages):
           </label>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -71,9 +71,9 @@ export default function DocumentProductionPlanLab() {
                 minHeight: '44px',
                 padding: '0.5rem 0.75rem',
                 borderRadius: '6px',
-                border: '1px solid var(--arcade-border)',
-                background: 'var(--arcade-surface)',
-                color: 'var(--text-main)',
+                border: '1px solid var(--border-color)',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
                 fontSize: '1rem',
                 width: '120px'
               }}
@@ -83,8 +83,8 @@ export default function DocumentProductionPlanLab() {
         </div>
 
         {/* Complexity Selector */}
-        <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <label htmlFor="select-complexity" style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-main)' }}>
+        <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <label htmlFor="select-complexity" style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             Structural Document Complexity:
           </label>
           <select
@@ -99,9 +99,9 @@ export default function DocumentProductionPlanLab() {
               minHeight: '44px',
               padding: '0.5rem 0.75rem',
               borderRadius: '6px',
-              border: '1px solid var(--arcade-border)',
-              background: 'var(--arcade-surface)',
-              color: 'var(--text-main)',
+              border: '1px solid var(--border-color)',
+              background: 'var(--bg-surface)',
+              color: 'var(--text-primary)',
               fontSize: '0.9rem'
             }}
           >
@@ -157,17 +157,17 @@ export default function DocumentProductionPlanLab() {
           </h4>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', fontSize: '0.85rem' }}>
-            <div style={{ padding: '0.75rem', background: 'var(--arcade-surface)', borderRadius: '6px', border: '1px solid var(--arcade-border)' }}>
+            <div style={{ padding: '0.75rem', background: 'var(--bg-surface)', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
               <span style={{ color: 'var(--text-muted)' }}>Estimated Labor:</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--arcade-cyan)' }}>{estimatedHours} Hours</div>
             </div>
 
-            <div style={{ padding: '0.75rem', background: 'var(--arcade-surface)', borderRadius: '6px', border: '1px solid var(--arcade-border)' }}>
+            <div style={{ padding: '0.75rem', background: 'var(--bg-surface)', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
               <span style={{ color: 'var(--text-muted)' }}>Internal Production Cost:</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--arcade-green)' }}>${internalCost.toLocaleString()}</div>
             </div>
 
-            <div style={{ padding: '0.75rem', background: 'var(--arcade-surface)', borderRadius: '6px', border: '1px solid var(--arcade-border)' }}>
+            <div style={{ padding: '0.75rem', background: 'var(--bg-surface)', borderRadius: '6px', border: '1px solid var(--border-color)' }}>
               <span style={{ color: 'var(--text-muted)' }}>Outsourced Vendor Quote:</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--arcade-yellow)' }}>${vendorCost.toLocaleString()}</div>
             </div>

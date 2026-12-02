@@ -11,7 +11,7 @@ import {
   Check,
   Languages
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 export default function OcrDocumentRemediator() {
@@ -39,7 +39,7 @@ export default function OcrDocumentRemediator() {
       const updated = { ...prev, [key]: true };
       if (Object.values(updated).filter(Boolean).length === 3 && hasLanguageTagged && hasTagsStructure) {
         soundManager.playCorrect();
-        confetti({ particleCount: 40, spread: 50, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 40, spread: 50, origin: { y: 0.6 } });
       }
       return updated;
     });
@@ -50,7 +50,7 @@ export default function OcrDocumentRemediator() {
     setHasLanguageTagged(true);
     if (isOcrClean && hasTagsStructure) {
       soundManager.playCorrect();
-      confetti({ particleCount: 40, spread: 50, origin: { y: 0.6 } });
+      fireConfetti({ particleCount: 40, spread: 50, origin: { y: 0.6 } });
     }
   };
 
@@ -59,7 +59,7 @@ export default function OcrDocumentRemediator() {
     setHasTagsStructure(true);
     if (isOcrClean && hasLanguageTagged) {
       soundManager.playCorrect();
-      confetti({ particleCount: 40, spread: 50, origin: { y: 0.6 } });
+      fireConfetti({ particleCount: 40, spread: 50, origin: { y: 0.6 } });
     }
   };
 
@@ -70,7 +70,7 @@ export default function OcrDocumentRemediator() {
     setHasLanguageTagged(true);
     setHasTagsStructure(true);
     soundManager.playCorrect();
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
   const handleReset = () => {

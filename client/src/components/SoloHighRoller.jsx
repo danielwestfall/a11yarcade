@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useState } from 'react';
+import { fireConfetti } from '../utils/confetti';
 import {
   Coins,
   Flame,
@@ -13,9 +13,18 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
-import allQuestions from '../data/questions.json';
+import { getQuestionsByTrack } from '../utils/questionBanks';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
+
+function shuffleQuestions(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 const SHAPE_ICONS = {
   triangle: '▲',
@@ -31,7 +40,8 @@ const BOTS_INIT = [
 ];
 
 export default function SoloHighRoller({ onBack }) {
-  const [questions, setQuestions] = useState([]);
+  const [certTrack, setCertTrack] = useState('all');
+  const [questions, setQuestions] = useState(() => shuffleQuestions(getQuestionsByTrack('all')).slice(0, 8));
   const [currentIdx, setCurrentIdx] = useState(0);
 
   // States: 'TEASER' | 'QUESTION' | 'REVEAL' | 'PODIUM'
@@ -42,11 +52,18 @@ export default function SoloHighRoller({ onBack }) {
   const [bots, setBots] = useState(BOTS_INIT);
   const [roundResults, setRoundResults] = useState(null);
 
-  // Initialize random 8 questions
-  useEffect(() => {
-    const shuffled = [...allQuestions].sort(() => 0.5 - Math.random()).slice(0, 8);
-    setQuestions(shuffled);
-  }, []);
+  const handleTrackChange = (trackId) => {
+    soundManager.playClick();
+    setCertTrack(trackId);
+    setQuestions(shuffleQuestions(getQuestionsByTrack(trackId)).slice(0, 8));
+    setCurrentIdx(0);
+    setMyChips(1000);
+    setMyWager(100);
+    setMyChoice(null);
+    setBots(BOTS_INIT);
+    setRoundResults(null);
+    setStage('TEASER');
+  };
 
   const currentQ = questions[currentIdx];
 
@@ -190,12 +207,7 @@ export default function SoloHighRoller({ onBack }) {
     if (currentIdx >= questions.length - 1) {
       setStage('PODIUM');
       soundManager.playFanfare();
-
-      const isReducedMotion = document.body.classList.contains('reduced-motion') ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!isReducedMotion) {
-        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-      }
+      fireConfetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
     } else {
       setCurrentIdx(currentIdx + 1);
       setMyWager(Math.min(myChips, 100));
@@ -215,7 +227,19 @@ export default function SoloHighRoller({ onBack }) {
           <span>← Back to Solo Modes</span>
         </button>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <select
+            aria-label="Filter certification exam track"
+            className="input-field"
+            value={certTrack}
+            onChange={(e) => handleTrackChange(e.target.value)}
+            style={{ width: 'auto', minHeight: '44px', padding: '0.3rem 0.65rem', fontSize: '0.82rem' }}
+          >
+            <option value="all">🌟 All IAAP Tracks</option>
+            <option value="cpacc">📘 CPACC</option>
+            <option value="was">💻 WAS</option>
+            <option value="ads">📄 ADS</option>
+          </select>
           <span style={{ background: '#334155', color: '#eab308', padding: '0.3rem 0.8rem', borderRadius: '9999px', fontSize: '0.85rem', fontWeight: 800 }}>
             Question {currentIdx + 1} of {questions.length}
           </span>

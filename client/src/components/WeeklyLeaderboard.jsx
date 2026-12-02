@@ -1,36 +1,43 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Award, Trophy, Calendar, Sparkles, Flame, RotateCcw, Search, Shield, Zap } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { apiUrl } from '../utils/api';
-import { CADET_SPECIALTIES } from './LiveMode';
+import { CADET_SPECIALTIES } from '../utils/constants';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
-export default function WeeklyLeaderboard() {
+export default function WeeklyLeaderboard({ onNavigate }) {
   const [activeTab, setActiveTab] = useState('WEEKLY'); // 'WEEKLY' | 'ALL_TIME'
   const [weeklyData, setWeeklyData] = useState([]);
   const [allTimeData, setAllTimeData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
 
-  useEffect(() => {
-    fetchLeaderboard();
-  }, []);
-
-  const fetchLeaderboard = async () => {
+  const fetchLeaderboard = useCallback(async () => {
     setLoading(true);
+    setFetchError('');
     try {
-      const [weekRes, allRes] = await Promise.all([
-        fetch(apiUrl('/api/leaderboard/weekly')).then(r => r.json()),
-        fetch(apiUrl('/api/leaderboard/all-time')).then(r => r.json())
+      const [weekResp, allResp] = await Promise.all([
+        fetch(apiUrl('/api/leaderboard/weekly')),
+        fetch(apiUrl('/api/leaderboard/all-time'))
       ]);
+      if (!weekResp.ok || !allResp.ok) {
+        throw new Error(`Server returned HTTP ${weekResp.status}/${allResp.status}`);
+      }
+      const [weekRes, allRes] = await Promise.all([weekResp.json(), allResp.json()]);
       setWeeklyData(weekRes.leaderboard || []);
       setAllTimeData(allRes.leaderboard || []);
     } catch (err) {
       console.error('Failed to load leaderboard data:', err);
+      setFetchError('Unable to reach the leaderboard server right now. You can retry or play offline in Solo & Academy modes.');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchLeaderboard();
+  }, [fetchLeaderboard]);
 
   const currentUser = (() => {
     try {
@@ -273,7 +280,14 @@ export default function WeeklyLeaderboard() {
           <span>{activeTab === 'WEEKLY' ? "This Week's Cadet Standings" : "All-Time Hall of Fame Registry"} ({currentList.length} Cadets)</span>
         </h3>
 
-        {loading ? (
+        {fetchError ? (
+          <div role="alert" style={{ textAlign: 'center', padding: '2.5rem 1rem', border: '2px solid var(--arcade-crimson, #ef4444)', borderRadius: '8px' }}>
+            <p style={{ color: 'var(--text-primary)', fontWeight: 700, marginBottom: '1rem' }}>{fetchError}</p>
+            <button type="button" className="btn-primary" onClick={fetchLeaderboard}>
+              Retry Connection
+            </button>
+          </div>
+        ) : loading ? (
           <div style={{ textAlign: 'center', padding: '3rem', color: '#94a3b8', fontFamily: "'Space Mono', monospace" }}>
             [⧗] ACCESSING TACTICAL SCORING MAINFRAME...
           </div>
@@ -374,8 +388,11 @@ export default function WeeklyLeaderboard() {
             className="btn-primary arcade-btn-secondary"
             onClick={() => {
               soundManager.playClick();
-              window.location.hash = '#lobby';
-              window.location.reload();
+              if (typeof onNavigate === 'function') {
+                onNavigate('LIVE');
+              } else {
+                window.location.hash = '#lobby';
+              }
             }}
             style={{
               padding: '0.65rem 1.75rem',

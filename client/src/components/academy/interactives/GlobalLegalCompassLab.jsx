@@ -13,7 +13,7 @@ import {
   Info,
   MapPin
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const REGIONS = [
@@ -145,7 +145,7 @@ export default function GlobalLegalCompassLab() {
       const newCorrect = SCENARIOS.filter(s => updated[s.id] === s.answer).length;
       if (newCorrect === SCENARIOS.length) {
         soundManager.playCorrect();
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
       } else if (optionId === currentScenario.answer) {
         soundManager.playCorrect();
       } else {

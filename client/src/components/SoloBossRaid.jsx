@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { fireConfetti } from '../utils/confetti';
 import {
   Shield,
   Heart,
@@ -55,9 +55,20 @@ export default function SoloBossRaid({ onBack }) {
   const [isFinished, setIsFinished] = useState(false);
   const [won, setWon] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
+  const timersRef = useRef([]);
+
+  const scheduleTimeout = useCallback((fn, delay) => {
+    const id = setTimeout(fn, delay);
+    timersRef.current.push(id);
+    return id;
+  }, []);
 
   useEffect(() => {
     soundManager.playBossRoar();
+    return () => {
+      timersRef.current.forEach((id) => clearTimeout(id));
+      timersRef.current = [];
+    };
   }, []);
 
   const allShieldsBroken = Object.values(shields).every(s => s.hp <= 0);
@@ -82,8 +93,8 @@ export default function SoloBossRaid({ onBack }) {
     setLiveAnnouncement(`All shields shattered! Capstone active: ${scenario.capstone.title}`);
   };
 
-  const handleSubmitAnswer = (choice) => {
-    if (playerChoice) return;
+  const handleSubmitAnswer = useCallback((choice) => {
+    if (playerChoice || !activeQuestion) return;
     soundManager.playClick();
     setPlayerChoice(choice.id);
 
@@ -92,8 +103,8 @@ export default function SoloBossRaid({ onBack }) {
     if (isCapstone) {
       if (isCorrect) {
         soundManager.playBossDamage();
-        setTimeout(() => soundManager.playVictoryFanfare(), 300);
-        confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+        scheduleTimeout(() => soundManager.playVictoryFanfare(), 300);
+        fireConfetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
         setBossHp(0);
         setWon(true);
         setIsFinished(true);
@@ -117,7 +128,7 @@ export default function SoloBossRaid({ onBack }) {
       return;
     }
 
-    // Standard Node Combat
+    // Standard Node Combat — compute shield & boss damage synchronously outside state updaters
     let dmg = activeNode.damage || 50;
     let shieldShattered = false;
     let buffUnlocked = null;
@@ -129,57 +140,50 @@ export default function SoloBossRaid({ onBack }) {
         dmg = Math.round(dmg * 1.25);
       }
 
-      // Damage target shield
       const shieldKey = Object.keys(shields).find(k => {
         const branch = scenario.branches.find(b => b.shieldTarget === k);
         return branch && branch.nodes.some(n => n.id === activeNode.id);
       }) || 'procurement';
 
-      setShields(prev => {
-        const updated = { ...prev };
-        if (updated[shieldKey] && updated[shieldKey].hp > 0) {
-          const remainingShieldHp = updated[shieldKey].hp;
-          const overflowDmg = Math.max(0, dmg - remainingShieldHp);
-          const nextShieldHp = Math.max(0, updated[shieldKey].hp - dmg);
-          updated[shieldKey] = { ...updated[shieldKey], hp: nextShieldHp };
-          if (nextShieldHp === 0) {
-            shieldShattered = true;
-            if (overflowDmg > 0) {
-              setBossHp(b => Math.max(0, b - overflowDmg));
-            }
-            setTimeout(() => soundManager.playShieldBreak(), 250);
-          }
-        } else {
-          setBossHp(b => Math.max(0, b - dmg));
+      let bossDmgTotal = 15; // AI squadmate support attack
+      const targetShield = shields[shieldKey];
+      if (targetShield && targetShield.hp > 0) {
+        const overflowDmg = Math.max(0, dmg - targetShield.hp);
+        const nextShieldHp = Math.max(0, targetShield.hp - dmg);
+        const nextShields = {
+          ...shields,
+          [shieldKey]: { ...targetShield, hp: nextShieldHp }
+        };
+        setShields(nextShields);
+        if (nextShieldHp === 0) {
+          shieldShattered = true;
+          bossDmgTotal += overflowDmg;
+          scheduleTimeout(() => soundManager.playShieldBreak(), 250);
         }
-        return updated;
-      });
+      } else {
+        bossDmgTotal += dmg;
+      }
 
-      // Heal team if buff active
       if (activeBuffs.some(b => b.id === 'buff-team-surge')) {
         setTeamHp(t => Math.min(scenario.maxTeamHp, t + 25));
       }
 
-      // Unlock buff
       if (activeNode.buff && !activeBuffs.some(b => b.id === activeNode.buff.id)) {
         buffUnlocked = activeNode.buff;
         setActiveBuffs(prev => [...prev, activeNode.buff]);
-        setTimeout(() => soundManager.playBuffUnlocked(), 450);
+        scheduleTimeout(() => soundManager.playBuffUnlocked(), 450);
 
         if (activeNode.buff.id === 'buff-combo-strike') {
-          setBossHp(b => Math.max(0, b - 50));
+          bossDmgTotal += 50;
           dmg += 50;
         }
       }
 
+      const nextBossHp = Math.max(0, bossHp - bossDmgTotal);
+      setBossHp(nextBossHp);
       setCompletedNodeIds(prev => new Set([...prev, activeNode.id]));
-      setDamageDealtTotal(prev => prev + dmg);
+      setDamageDealtTotal(prev => prev + dmg + 15);
       setScore(prev => prev + 100);
-
-      // AI Squadmate support attack!
-      const randomBot = AI_SQUADMATES[Math.floor(Math.random() * AI_SQUADMATES.length)];
-      setBossHp(b => Math.max(0, b - 15));
-      setDamageDealtTotal(prev => prev + 15);
     } else {
       soundManager.playIncorrect();
       const aegisIdx = activeBuffs.findIndex(b => b.id === 'buff-aegis-shield');
@@ -206,15 +210,51 @@ export default function SoloBossRaid({ onBack }) {
       explanation: activeNode.explanation,
       cpaccRef: activeNode.cpaccRef
     });
-  };
+  }, [playerChoice, activeQuestion, isCapstone, teamHp, activeNode, activeBuffs, shields, scenario, bossHp, scheduleTimeout]);
 
-  const handleReturnToTechTree = () => {
+  const handleReturnToTechTree = useCallback(() => {
     soundManager.playClick();
     setActiveNode(null);
     setActiveQuestion(null);
     setCombatOutcome(null);
+    setPlayerChoice(null);
     setIsCapstone(false);
-  };
+  }, []);
+
+  // Wire up advertised keyboard shortcuts (1-4 / A-D for choices, Enter to return to tech tree)
+  useEffect(() => {
+    if (!activeQuestion || isFinished) return undefined;
+
+    const handleKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+
+      if (combatOutcome) {
+        if (e.key === 'Enter' && !['BUTTON', 'A'].includes(e.target?.tagName)) {
+          e.preventDefault();
+          handleReturnToTechTree();
+        }
+        return;
+      }
+
+      if (!playerChoice && Array.isArray(activeQuestion.choices)) {
+        const key = e.key.toUpperCase();
+        let idx = -1;
+        if (key === '1' || key === 'A') idx = 0;
+        if (key === '2' || key === 'B') idx = 1;
+        if (key === '3' || key === 'C') idx = 2;
+        if (key === '4' || key === 'D') idx = 3;
+        if (idx >= 0 && idx < activeQuestion.choices.length) {
+          e.preventDefault();
+          handleSubmitAnswer(activeQuestion.choices[idx]);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeQuestion, isFinished, combatOutcome, playerChoice, handleSubmitAnswer, handleReturnToTechTree]);
 
   const handleResetRaid = () => {
     soundManager.playClick();

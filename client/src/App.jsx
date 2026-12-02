@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import A11yHeader from './components/A11yHeader';
 import SoloArcadeHub from './components/SoloArcadeHub';
+import ErrorBoundary from './components/ErrorBoundary';
 import { Users, GraduationCap, Trophy, BookOpen, Library, Bot, Loader2 } from 'lucide-react';
 import { soundManager } from './utils/sound';
 
@@ -51,8 +52,25 @@ function ModeLoadingFallback({ label = 'Loading module...' }) {
   );
 }
 
+function resolveInitialTab() {
+  if (typeof window === 'undefined') return 'ACADEMY';
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('pin')) return 'LIVE';
+    const hash = (window.location.hash || '').toLowerCase();
+    if (hash === '#lobby' || hash === '#live') return 'LIVE';
+    if (hash === '#solo') return 'SOLO_HUB';
+    if (hash === '#leaderboard') return 'LEADERBOARD';
+    if (hash === '#study' || hash === '#missed') return 'STUDY';
+    if (hash === '#explorer' || hash === '#bank') return 'EXPLORER';
+  } catch {
+    // ignore URL parsing errors
+  }
+  return 'ACADEMY';
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('ACADEMY');
+  const [activeTab, setActiveTab] = useState(resolveInitialTab);
   const [soloSubMode, setSoloSubMode] = useState('MENU');
   const tabRefs = useRef([]);
 
@@ -62,13 +80,13 @@ export default function App() {
     if (current) {
       document.title = `${current.title} | A11y Arcade`;
     }
-  }, [activeTab, soloSubMode]);
+  }, [activeTab]);
 
-  const handleTabChange = (tab) => {
+  const handleTabChange = (tab, subMode = null) => {
     soundManager.playClick();
     setActiveTab(tab);
     if (tab === 'SOLO_HUB') {
-      setSoloSubMode('MENU');
+      setSoloSubMode(subMode || 'MENU');
     }
   };
 
@@ -103,19 +121,7 @@ export default function App() {
       {/* Skip to Main Content Link for Keyboard & Screen Reader Users (WCAG 2.4.1) */}
       <a
         href="#main-content"
-        className="sr-only"
-        style={{
-          position: 'fixed',
-          top: '10px',
-          left: '10px',
-          zIndex: 9999,
-          background: '#38bdf8',
-          color: '#000000',
-          padding: '8px 16px',
-          fontWeight: 800,
-          borderRadius: '4px',
-          textDecoration: 'none'
-        }}
+        className="sr-only skip-link"
       >
         Skip to main game content
       </a>
@@ -153,49 +159,51 @@ export default function App() {
 
       {/* Main Content Area (tabIndex=-1 allows programmatic skip-link focus) */}
       <main id="main-content" className="main-stage" tabIndex={-1}>
-        <Suspense fallback={<ModeLoadingFallback label="Loading game cartridge..." />}>
-          {/* TAB 1: LEARNING MODULES ACADEMY */}
-          <div role="tabpanel" id="panel-academy" aria-labelledby="tab-academy" tabIndex={0} hidden={activeTab !== 'ACADEMY'}>
-            {activeTab === 'ACADEMY' && <LearningModulesAcademy />}
-          </div>
+        <ErrorBoundary onReset={() => setSoloSubMode('MENU')}>
+          <Suspense fallback={<ModeLoadingFallback label="Loading game cartridge..." />}>
+            {/* TAB 1: LEARNING MODULES ACADEMY */}
+            <div role="tabpanel" id="panel-academy" aria-labelledby="tab-academy" tabIndex={0} hidden={activeTab !== 'ACADEMY'}>
+              {activeTab === 'ACADEMY' && <LearningModulesAcademy />}
+            </div>
 
-          {/* TAB 2: LIVE MEETING MODE */}
-          <div role="tabpanel" id="panel-live" aria-labelledby="tab-live" tabIndex={0} hidden={activeTab !== 'LIVE'}>
-            {activeTab === 'LIVE' && <LiveMode />}
-          </div>
+            {/* TAB 2: LIVE MEETING MODE */}
+            <div role="tabpanel" id="panel-live" aria-labelledby="tab-live" tabIndex={0} hidden={activeTab !== 'LIVE'}>
+              {activeTab === 'LIVE' && <LiveMode />}
+            </div>
 
-          {/* TAB 3: SOLO & AI BOT MODES */}
-          <div role="tabpanel" id="panel-solo" aria-labelledby="tab-solo" tabIndex={0} hidden={activeTab !== 'SOLO_HUB'}>
-            {activeTab === 'SOLO_HUB' && (
-              <>
-                {soloSubMode === 'MENU' && <SoloArcadeHub onSelectMode={setSoloSubMode} />}
-                {soloSubMode === 'CLASSIC' && <PracticeMode onBack={() => setSoloSubMode('MENU')} />}
-                {soloSubMode === 'HOT_POTATO' && <SoloHotPotato onBack={() => setSoloSubMode('MENU')} />}
-                {soloSubMode === 'GRAND_PRIX' && <SoloGrandPrix onBack={() => setSoloSubMode('MENU')} />}
-                {soloSubMode === 'HIGH_ROLLER' && <SoloHighRoller onBack={() => setSoloSubMode('MENU')} />}
-                {soloSubMode === 'FLAW_FINDER' && <SoloFlawFinder onBack={() => setSoloSubMode('MENU')} />}
-                {soloSubMode === 'SABOTEUR' && <SoloSaboteur onBack={() => setSoloSubMode('MENU')} />}
-                {soloSubMode === 'BOUNDARY_BRAWL' && <SoloBoundaryBrawl onBack={() => setSoloSubMode('MENU')} />}
-                {soloSubMode === 'BOSS_RAID' && <SoloBossRaid onBack={() => setSoloSubMode('MENU')} />}
-              </>
-            )}
-          </div>
+            {/* TAB 3: SOLO & AI BOT MODES */}
+            <div role="tabpanel" id="panel-solo" aria-labelledby="tab-solo" tabIndex={0} hidden={activeTab !== 'SOLO_HUB'}>
+              {activeTab === 'SOLO_HUB' && (
+                <>
+                  {soloSubMode === 'MENU' && <SoloArcadeHub onSelectMode={setSoloSubMode} />}
+                  {soloSubMode === 'CLASSIC' && <PracticeMode onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'HOT_POTATO' && <SoloHotPotato onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'GRAND_PRIX' && <SoloGrandPrix onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'HIGH_ROLLER' && <SoloHighRoller onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'FLAW_FINDER' && <SoloFlawFinder onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'SABOTEUR' && <SoloSaboteur onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'BOUNDARY_BRAWL' && <SoloBoundaryBrawl onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'BOSS_RAID' && <SoloBossRaid onBack={() => setSoloSubMode('MENU')} />}
+                </>
+              )}
+            </div>
 
-          {/* TAB 4: LEADERBOARD */}
-          <div role="tabpanel" id="panel-leaderboard" aria-labelledby="tab-leaderboard" tabIndex={0} hidden={activeTab !== 'LEADERBOARD'}>
-            {activeTab === 'LEADERBOARD' && <WeeklyLeaderboard />}
-          </div>
+            {/* TAB 4: LEADERBOARD */}
+            <div role="tabpanel" id="panel-leaderboard" aria-labelledby="tab-leaderboard" tabIndex={0} hidden={activeTab !== 'LEADERBOARD'}>
+              {activeTab === 'LEADERBOARD' && <WeeklyLeaderboard onNavigate={handleTabChange} />}
+            </div>
 
-          {/* TAB 5: MISSED QUESTIONS */}
-          <div role="tabpanel" id="panel-study" aria-labelledby="tab-study" tabIndex={0} hidden={activeTab !== 'STUDY'}>
-            {activeTab === 'STUDY' && <MissedQuestionsReview />}
-          </div>
+            {/* TAB 5: MISSED QUESTIONS */}
+            <div role="tabpanel" id="panel-study" aria-labelledby="tab-study" tabIndex={0} hidden={activeTab !== 'STUDY'}>
+              {activeTab === 'STUDY' && <MissedQuestionsReview onNavigate={handleTabChange} />}
+            </div>
 
-          {/* TAB 6: QUESTION BANK */}
-          <div role="tabpanel" id="panel-explorer" aria-labelledby="tab-explorer" tabIndex={0} hidden={activeTab !== 'EXPLORER'}>
-            {activeTab === 'EXPLORER' && <QuestionBankExplorer />}
-          </div>
-        </Suspense>
+            {/* TAB 6: QUESTION BANK */}
+            <div role="tabpanel" id="panel-explorer" aria-labelledby="tab-explorer" tabIndex={0} hidden={activeTab !== 'EXPLORER'}>
+              {activeTab === 'EXPLORER' && <QuestionBankExplorer onNavigate={handleTabChange} />}
+            </div>
+          </Suspense>
+        </ErrorBoundary>
       </main>
 
       {/* Footer with A11y & Attribution */}

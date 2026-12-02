@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import React, { useState, useEffect, useRef } from 'react';
+import { fireConfetti } from '../utils/confetti';
 import { Gauge, Flame, Wrench, RotateCcw, ArrowRight, Zap, Trophy, Shield } from 'lucide-react';
 import { soundManager } from '../utils/sound';
-import rawQuestions from '../data/questions.json';
+import { getQuestionsByTrack } from '../utils/questionBanks';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
@@ -20,6 +20,7 @@ const BOT_RACERS = [
 ];
 
 export default function SoloGrandPrix({ onBack }) {
+  const [certTrack, setCertTrack] = useState('all');
   const [playerDist, setPlayerDist] = useState(0);
   const [playerGear, setPlayerGear] = useState(1);
   const [playerStreak, setPlayerStreak] = useState(0);
@@ -31,40 +32,85 @@ export default function SoloGrandPrix({ onBack }) {
   const [feedback, setFeedback] = useState(null);
   const [raceFinished, setRaceFinished] = useState(false);
   const [commentary, setCommentary] = useState('🚦 Green flag! Choose your gear and race to 100 meters!');
+  const usedQuestionIdsRef = useRef(new Set());
 
-  // Pit Stop countdown
+  const handleTrackChange = (trackId) => {
+    soundManager.playClick();
+    setCertTrack(trackId);
+    usedQuestionIdsRef.current.clear();
+    setPlayerDist(0);
+    setPlayerGear(1);
+    setPlayerStreak(0);
+    setInPit(false);
+    setPitTimeLeft(0);
+    setBots(BOT_RACERS);
+    setCurrentQ(null);
+    setFeedback(null);
+    setRaceFinished(false);
+    setCommentary('🚦 Track switched! Choose your gear and race to 100 meters!');
+  };
+
+  // Pit Stop countdown (no side effects inside state updater)
   useEffect(() => {
-    if (!inPit) return;
-    const interval = setInterval(() => {
-      setPitTimeLeft(t => {
-        if (t <= 1) {
-          clearInterval(interval);
-          setInPit(false);
-          soundManager.playEngineRev();
-          setCommentary('🔧 Fresh tires fitted! Back on track.');
-          return 0;
-        }
-        soundManager.playPitStop();
-        return t - 1;
-      });
+    if (!inPit) return undefined;
+    if (pitTimeLeft <= 0) {
+      setInPit(false);
+      soundManager.playEngineRev();
+      setCommentary('🔧 Fresh tires fitted! Back on track.');
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      soundManager.playPitStop();
+      setPitTimeLeft(t => Math.max(0, t - 1));
     }, 1000);
-    return () => clearInterval(interval);
-  }, [inPit]);
+    return () => clearTimeout(timer);
+  }, [inPit, pitTimeLeft]);
 
   const selectGear = (gear) => {
     if (inPit || raceFinished) return;
     soundManager.playClick();
     setPlayerGear(gear);
 
-    // Pick question matching gear difficulty
+    const bank = getQuestionsByTrack(certTrack);
     const targetDiff = gear === 1 ? 'easy' : gear === 2 ? 'medium' : 'hard';
-    let pool = rawQuestions.filter(q => q.difficulty === targetDiff);
-    if (pool.length === 0) pool = rawQuestions;
+    let pool = bank.filter(q => q.difficulty === targetDiff && !usedQuestionIdsRef.current.has(q.id));
+    if (pool.length === 0) {
+      pool = bank.filter(q => !usedQuestionIdsRef.current.has(q.id));
+    }
+    if (pool.length === 0) {
+      usedQuestionIdsRef.current.clear();
+      pool = bank;
+    }
     const chosen = pool[Math.floor(Math.random() * pool.length)];
+    if (chosen) usedQuestionIdsRef.current.add(chosen.id);
 
     setCurrentQ(chosen);
     setFeedback(null);
     soundManager.playTick(1);
+  };
+
+  const advanceBots = (playerAlreadyWon = false) => {
+    let botWinner = null;
+    const nextBots = bots.map(b => {
+      let bDelta = 0;
+      if (b.id === 'bot-sal') {
+        bDelta = Math.random() < 0.8 ? 10 : -10;
+      } else if (b.id === 'bot-bea') {
+        bDelta = Math.random() < 0.65 ? 25 : -25;
+      } else {
+        bDelta = Math.random() < 0.5 ? 50 : -50;
+      }
+      const updated = Math.max(0, b.dist + bDelta);
+      if (updated >= 100 && !botWinner) {
+        botWinner = b.nickname;
+      }
+      return { ...b, dist: updated };
+    });
+    setBots(nextBots);
+    if (botWinner && !playerAlreadyWon && !raceFinished) {
+      setRaceFinished(true);
+      setCommentary(`🏁 ${botWinner} crossed the finish line!`);
+    }
   };
 
   const handleAnswer = (choiceId) => {
@@ -72,20 +118,16 @@ export default function SoloGrandPrix({ onBack }) {
     soundManager.playClick();
 
     const correctChoice = currentQ.choices.find(c => c.isCorrect);
-    const isCorrect = correctChoice && correctChoice.id === choiceId;
+    const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
 
     const baseReward = playerGear === 1 ? 10 : playerGear === 2 ? 25 : 50;
     let delta = isCorrect ? baseReward : -baseReward;
 
-    // Slipstream at meter 50+
     const maxBotDist = Math.max(...bots.map(b => b.dist));
-    let slipstream = false;
     if (isCorrect && playerDist >= 50 && (maxBotDist - playerDist <= 15) && (maxBotDist - playerDist > 0)) {
       delta = Math.round(delta * 1.5);
-      slipstream = true;
     }
 
-    // Drift streak
     let drift = false;
     let newStreak = playerStreak;
     if (isCorrect) {
@@ -99,6 +141,7 @@ export default function SoloGrandPrix({ onBack }) {
     }
 
     const newDist = Math.max(0, playerDist + delta);
+    const playerWon = newDist >= 100;
     setPlayerDist(newDist);
     setPlayerStreak(newStreak);
 
@@ -109,8 +152,7 @@ export default function SoloGrandPrix({ onBack }) {
       soundManager.playSpinOut();
     }
 
-    // Advance simulated bot racers
-    advanceBots();
+    advanceBots(playerWon);
 
     setFeedback({
       isCorrect,
@@ -120,11 +162,10 @@ export default function SoloGrandPrix({ onBack }) {
     });
     setCurrentQ(null);
 
-    // Check race completion
-    if (newDist >= 100) {
+    if (playerWon) {
       setRaceFinished(true);
       soundManager.playFanfare();
-      confetti({ particleCount: 150 });
+      fireConfetti({ particleCount: 150 });
       setCommentary('🏁 Checkered flag! You crossed 100m!');
     }
   };
@@ -139,30 +180,7 @@ export default function SoloGrandPrix({ onBack }) {
     soundManager.playPitStop();
     setCommentary(`🔧 You pulled into the Pit Lane (Frozen for ${freeze}s)!`);
 
-    // Bots still advance while you pit
-    advanceBots();
-  };
-
-  const advanceBots = () => {
-    setBots(prev => prev.map(b => {
-      let bDelta = 0;
-      if (b.id === 'bot-sal') {
-        // Safe: 80% correct on 10m
-        bDelta = Math.random() < 0.8 ? 10 : -10;
-      } else if (b.id === 'bot-bea') {
-        // Balanced: 65% correct on 25m
-        bDelta = Math.random() < 0.65 ? 25 : -25;
-      } else {
-        // Turbo: 50% correct on 50m
-        bDelta = Math.random() < 0.5 ? 50 : -50;
-      }
-      const updated = Math.max(0, b.dist + bDelta);
-      if (updated >= 100 && !raceFinished) {
-        setRaceFinished(true);
-        setCommentary(`🏁 ${b.nickname} crossed the finish line!`);
-      }
-      return { ...b, dist: updated };
-    }));
+    advanceBots(false);
   };
 
   // Combine all 4 racers for the leaderboard
@@ -174,22 +192,37 @@ export default function SoloGrandPrix({ onBack }) {
   return (
     <div style={{ maxWidth: '900px', margin: '0 auto', width: '100%' }}>
       {/* Top Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', background: 'var(--bg-surface)', padding: '0.75rem 1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', background: 'var(--bg-surface)', padding: '0.75rem 1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <span style={{ fontSize: '1.5rem' }}>🏎️💨</span>
+          <span style={{ fontSize: '1.5rem' }} aria-hidden="true">🏎️💨</span>
           <div>
             <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0 }}>Solo Grand Prix (AI Bot Racers)</h3>
-            <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>100m Sprint Course • Practice Anytime</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>100m Sprint Course • Track: {certTrack.toUpperCase()}</span>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onBack}
-          style={{ background: 'transparent', border: '1px solid var(--border-color)', color: '#94a3b8', padding: '0.35rem 0.8rem', borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontSize: '0.85rem' }}
-        >
-          Exit Race
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <select
+            aria-label="Filter certification exam track"
+            className="input-field"
+            value={certTrack}
+            onChange={(e) => handleTrackChange(e.target.value)}
+            style={{ width: 'auto', minHeight: '44px', padding: '0.35rem 0.7rem', fontSize: '0.82rem' }}
+          >
+            <option value="all">🌟 All IAAP Tracks</option>
+            <option value="cpacc">📘 CPACC</option>
+            <option value="was">💻 WAS</option>
+            <option value="ads">📄 ADS</option>
+          </select>
+
+          <button
+            type="button"
+            onClick={onBack}
+            style={{ background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text-secondary)', padding: '0.35rem 0.8rem', borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontSize: '0.85rem' }}
+          >
+            Exit Race
+          </button>
+        </div>
       </div>
 
       {/* 2D RACETRACK */}

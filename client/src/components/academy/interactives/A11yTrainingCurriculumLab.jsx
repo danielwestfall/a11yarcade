@@ -9,7 +9,7 @@ import {
   BarChart,
   Lightbulb
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const TRAINING_MODULES = [
@@ -53,7 +53,7 @@ export default function A11yTrainingCurriculumLab() {
     setSimulated(true);
     if (includeHandsOnLab) {
       soundManager.playCorrect();
-      confetti({ particleCount: 45, spread: 60 });
+      fireConfetti({ particleCount: 45, spread: 60 });
     } else {
       soundManager.playIncorrect();
     }
@@ -62,7 +62,7 @@ export default function A11yTrainingCurriculumLab() {
   return (
     <section aria-label="Accessibility Training Curriculum Architect Lab" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Intro */}
-      <div style={{ background: 'var(--arcade-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
+      <div style={{ background: 'var(--bg-surface)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
         <h3 style={{ margin: '0 0 0.5rem 0', color: 'var(--arcade-yellow)', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.1rem' }}>
           <GraduationCap size={20} aria-hidden="true" />
           Developing Organizational Document Accessibility Training
@@ -73,7 +73,7 @@ export default function A11yTrainingCurriculumLab() {
       </div>
 
       {/* Role Selector */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 1: Select Target Training Audience
         </legend>
@@ -97,9 +97,9 @@ export default function A11yTrainingCurriculumLab() {
                   minHeight: '44px',
                   padding: '0.65rem 1rem',
                   borderRadius: '6px',
-                  border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--arcade-border)',
+                  border: isSelected ? '2px solid var(--arcade-yellow)' : '1px solid var(--border-color)',
                   background: isSelected ? 'rgba(245, 158, 11, 0.15)' : 'var(--bg-surface-elevated)',
-                  color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-main)',
+                  color: isSelected ? 'var(--arcade-yellow)' : 'var(--text-primary)',
                   fontWeight: 700,
                   fontSize: '0.85rem',
                   cursor: 'pointer'
@@ -114,8 +114,8 @@ export default function A11yTrainingCurriculumLab() {
       </fieldset>
 
       {/* Curriculum Modules Overview */}
-      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--arcade-border)' }}>
-        <h4 style={{ margin: '0 0 0.75rem 0', color: 'var(--text-main)', fontSize: '0.95rem' }}>
+      <div style={{ background: 'var(--bg-surface-elevated)', padding: '1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
+        <h4 style={{ margin: '0 0 0.75rem 0', color: 'var(--text-primary)', fontSize: '0.95rem' }}>
           Recommended Curriculum Sequence:
         </h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -128,8 +128,8 @@ export default function A11yTrainingCurriculumLab() {
                 alignItems: 'center',
                 padding: '0.6rem 0.75rem',
                 borderRadius: '4px',
-                background: 'var(--arcade-surface)',
-                border: '1px solid var(--arcade-border)',
+                background: 'var(--bg-surface)',
+                border: '1px solid var(--border-color)',
                 fontSize: '0.85rem'
               }}
             >
@@ -146,7 +146,7 @@ export default function A11yTrainingCurriculumLab() {
       </div>
 
       {/* Instructional Design Options */}
-      <fieldset style={{ border: '1px solid var(--arcade-border)', borderRadius: '8px', padding: '1rem', background: 'var(--arcade-surface)' }}>
+      <fieldset style={{ border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem', background: 'var(--bg-surface)' }}>
         <legend style={{ color: 'var(--arcade-yellow)', fontWeight: 700, padding: '0 0.5rem', fontSize: '0.95rem' }}>
           Step 2: Pedagogical Method Selection
         </legend>
@@ -162,7 +162,7 @@ export default function A11yTrainingCurriculumLab() {
             }}
             style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: 'var(--arcade-yellow)' }}
           />
-          <span style={{ fontSize: '0.9rem', color: 'var(--text-main)' }}>
+          <span style={{ fontSize: '0.9rem', color: 'var(--text-primary)' }}>
             <strong>Include Hands-On Remediation Practice:</strong> Attendees repair intentionally broken sample documents rather than only viewing lecture slides.
           </span>
         </label>
@@ -214,7 +214,7 @@ export default function A11yTrainingCurriculumLab() {
               {includeHandsOnLab ? 'TRAINING IMPACT: 82% DEFECT REDUCTION' : 'TRAINING FAILURE: PASSIVE LECTURE YIELDS ONLY 12% RETENTION'}
             </h4>
           </div>
-          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>
             {includeHandsOnLab
               ? 'Document accessibility training succeeds when grounded in role-specific authoring workflows and verified with hands-on practice. Post-training document audits show an 82% reduction in missing headings, untagged images, and broken table structures.'
               : 'Lecturing on standards without interactive remediation practice leads to rapid knowledge fade. Research demonstrates adult learners require active document repair exercises to develop lasting authoring muscle memory.'}

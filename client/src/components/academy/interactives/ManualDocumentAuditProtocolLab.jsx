@@ -17,7 +17,7 @@ import {
   Contrast,
   AlertTriangle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const AUDIT_STEPS = [
@@ -220,7 +220,7 @@ export default function ManualDocumentAuditProtocolLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === SCENARIOS.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -340,7 +340,7 @@ export default function ManualDocumentAuditProtocolLab() {
                   fontSize: '0.82rem',
                   fontWeight: isSelected ? 700 : 500,
                   borderRadius: '6px',
-                  background: isSelected ? 'var(--card-bg)' : 'transparent',
+                  background: isSelected ? 'var(--bg-surface-elevated)' : 'transparent',
                   border: isSelected ? '1px solid #ea580c' : '1px solid var(--border-color)',
                   color: isSelected ? '#ea580c' : 'var(--text-secondary)',
                   cursor: 'pointer'
@@ -357,7 +357,7 @@ export default function ManualDocumentAuditProtocolLab() {
       {/* Protocol Guide Card */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -398,7 +398,7 @@ export default function ManualDocumentAuditProtocolLab() {
       {/* Interactive PDF Document Simulator Workbench */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -582,7 +582,7 @@ export default function ManualDocumentAuditProtocolLab() {
       {/* Manual Audit Scenarios Bench */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',

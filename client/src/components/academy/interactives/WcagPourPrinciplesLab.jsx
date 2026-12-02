@@ -16,7 +16,7 @@ import {
   Layers,
   AlertTriangle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 const POUR_PRINCIPLES = [
@@ -212,7 +212,7 @@ export default function WcagPourPrinciplesLab() {
       const newScore = score + 25;
       setScore(newScore);
       if (Object.keys(newAnswers).length === SCENARIOS.length) {
-        confetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
+        fireConfetti({ particleCount: 75, spread: 70, origin: { y: 0.6 } });
       }
     } else {
       soundManager.playIncorrect();
@@ -325,7 +325,7 @@ export default function WcagPourPrinciplesLab() {
                   fontSize: '0.82rem',
                   fontWeight: isSelected ? 700 : 500,
                   borderRadius: '6px',
-                  background: isSelected ? 'var(--card-bg)' : 'transparent',
+                  background: isSelected ? 'var(--bg-surface-elevated)' : 'transparent',
                   border: isSelected ? `1px solid ${p.color}` : '1px solid var(--border-color)',
                   color: isSelected ? p.color : 'var(--text-secondary)',
                   cursor: 'pointer'
@@ -342,7 +342,7 @@ export default function WcagPourPrinciplesLab() {
       {/* Principle Detail Card */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',
@@ -388,7 +388,7 @@ export default function WcagPourPrinciplesLab() {
       {/* Case Solver Bench */}
       <div
         style={{
-          background: 'var(--card-bg)',
+          background: 'var(--bg-surface-elevated)',
           borderRadius: '8px',
           border: '1px solid var(--border-color)',
           padding: '1.25rem',

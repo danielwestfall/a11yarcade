@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../utils/confetti';
 import {
   Scale,
   Swords,
@@ -39,6 +39,7 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
 
   // Podium Data
   const [finalData, setFinalData] = useState(null);
+  const [challengeError, setChallengeError] = useState('');
 
   useEffect(() => {
     if (!socket) return;
@@ -107,15 +108,11 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
       setFinalData(data);
       setStage('PODIUM');
       soundManager.playWinnerFanfare();
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      } catch (e) {
-        // Safe fallback
-      }
+      fireConfetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
     });
 
     return () => {
@@ -148,7 +145,10 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
     soundManager.playClick();
     socket.emit('bb-challenge-card', { cardId }, (res) => {
       if (!res?.success) {
-        alert(res?.error || 'Could not initiate challenge.');
+        setChallengeError(res?.error || 'Could not initiate challenge.');
+        soundManager.playIncorrect();
+      } else {
+        setChallengeError('');
       }
     });
   };
@@ -282,6 +282,33 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0.5rem' }}>
+      {challengeError && (
+        <div
+          role="alert"
+          style={{
+            marginBottom: '0.75rem',
+            padding: '0.75rem 1rem',
+            borderRadius: '8px',
+            background: 'var(--bg-surface-elevated)',
+            border: '2px solid var(--arcade-crimson, #ef4444)',
+            color: 'var(--text-primary)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.75rem'
+          }}
+        >
+          <span>⚠️ {challengeError}</span>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={() => setChallengeError('')}
+            style={{ padding: '0.25rem 0.65rem', minHeight: '44px' }}
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
       {/* Top Status Header */}
       <div
         className="card"
