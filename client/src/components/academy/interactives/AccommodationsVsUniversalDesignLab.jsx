@@ -115,13 +115,13 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Accommodations are reactive retrofits tailored to a specific individual after disclosure; Universal Design is proactive systemic design that makes products usable by the widest possible audience without retrofits or disclosure.',
-        isCorrect: true
+        text: 'Accommodations are for physical spaces only, while Universal Design is only for software.',
+        isCorrect: false
       },
       {
         id: 'B',
-        text: 'Accommodations are for physical spaces only, while Universal Design is only for software.',
-        isCorrect: false
+        text: 'Accommodations are reactive retrofits tailored to a specific individual after disclosure; Universal Design is proactive systemic design that makes products usable by the widest possible audience without retrofits or disclosure.',
+        isCorrect: true
       },
       {
         id: 'C',
@@ -147,18 +147,18 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'An action requiring significant difficulty or expense when considered in light of the overall financial resources, size, and operational structure of the entire employer.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Any expense that exceeds $50 from a department\'s petty cash drawer.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Any accommodation that requires an IT administrator to reboot a computer.',
         isCorrect: false
+      },
+      {
+        id: 'C',
+        text: 'An action requiring significant difficulty or expense when considered in light of the overall financial resources, size, and operational structure of the entire employer.',
+        isCorrect: true
       },
       {
         id: 'D',
@@ -179,23 +179,23 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Through a collaborative, respectful dialogue focused strictly on functional workplace limitations and reasonable solutions, requesting only documentation that directly verifies the impairment and need for accommodation while maintaining medical confidentiality.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'By broadcasting the employee\'s medical condition on the office intranet bulletin board.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'By immediately demoting the employee to an unpaid part-time position.',
         isCorrect: false
       },
       {
-        id: 'D',
+        id: 'C',
         text: 'Supervisors are prohibited from speaking with employees who have health conditions.',
         isCorrect: false
+      },
+      {
+        id: 'D',
+        text: 'Through a collaborative, respectful dialogue focused strictly on functional workplace limitations and reasonable solutions, requesting only documentation that directly verifies the impairment and need for accommodation while maintaining medical confidentiality.',
+        isCorrect: true
       }
     ],
     explanation:

@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import { Award, Users, Clock, RotateCcw, ArrowRight, Coins, Bot, Sparkles } from 'lucide-react';
 import { soundManager } from '../utils/sound';
-import { getQuestionsByTrack } from '../utils/questionBanks';
+import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
+import { recordQuestionAttempt } from '../utils/learnerProfile';
 import CoachFeedbackCard from './CoachFeedbackCard';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
@@ -32,7 +33,7 @@ const SHAPE_ICONS = {
 export default function SoloHotPotato({ onBack }) {
   const [certTrack, setCertTrack] = useState('all');
   const [roundIndex, setRoundIndex] = useState(0);
-  const [questions, setQuestions] = useState(() => shufflePool(getQuestionsByTrack('all')).slice(0, 5));
+  const [questions, setQuestions] = useState(() => selectDiverseRoundQuestions(getQuestionsByTrack('all'), 5));
   const [gameState, setGameState] = useState('TEASER'); // TEASER, QUESTION, SETTLEMENT, PODIUM
   const [timerLeft, setTimerLeft] = useState(20);
   const [scores, setScores] = useState({ player: 0, 'bot-1': 0, 'bot-2': 0, 'bot-3': 0 });
@@ -53,7 +54,7 @@ export default function SoloHotPotato({ onBack }) {
     if (delegateTimerRef.current) clearTimeout(delegateTimerRef.current);
     soundManager.playClick();
     setCertTrack(trackId);
-    setQuestions(shufflePool(getQuestionsByTrack(trackId)).slice(0, 5));
+    setQuestions(selectDiverseRoundQuestions(getQuestionsByTrack(trackId), 5));
     setRoundIndex(0);
     setScores({ player: 0, 'bot-1': 0, 'bot-2': 0, 'bot-3': 0 });
     setHotSeatPlayer('player');
@@ -234,6 +235,7 @@ export default function SoloHotPotato({ onBack }) {
 
     const correct = currentQ.choices.find(c => c.isCorrect);
     const isCorrect = Boolean(correct && correct.id === choiceId);
+    recordQuestionAttempt({ question: currentQ, isCorrect, chosenId: choiceId, sourceMode: 'SOLO_HOT_POTATO' });
 
     if (hotSeatPlayer === 'player') {
       const delta = isCorrect ? 100 : -50;

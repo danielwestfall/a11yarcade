@@ -234,7 +234,7 @@ export default function A11yFeaturesModal({
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                     <img
-                      src="/mascots/arcade-hero.jpg"
+                      src="/mascots/arcade-hero.webp"
                       alt="Bit-Bot Neo-Arcade Mascot"
                       width={76}
                       height={76}
@@ -286,7 +286,7 @@ export default function A11yFeaturesModal({
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                     <img
-                      src="/mascots/kawaii-hero.jpg"
+                      src="/mascots/kawaii-hero.webp"
                       alt="Mochi-Bot Kawaii Pastel Mascot"
                       width={76}
                       height={76}
@@ -339,7 +339,7 @@ export default function A11yFeaturesModal({
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                     <img
-                      src="/mascots/anime-hero.jpg"
+                      src="/mascots/anime-hero.webp"
                       alt="A11y-Zero Manga Action Mascot"
                       width={76}
                       height={76}

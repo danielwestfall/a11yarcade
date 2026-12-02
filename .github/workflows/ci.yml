@@ -1,0 +1,42 @@
+name: A11y Arcade CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm --prefix client install
+
+      - name: Backend syntax check
+        run: |
+          node --check server/index.js
+          node --check server/storage.js
+
+      - name: Build client production bundle
+        run: npm --prefix client run build
+
+      - name: Lint client (zero errors)
+        run: npm --prefix client run lint
+
+      - name: Run Academy, Quiz-Bank Parity & WCAG AAA Contrast Audits
+        run: |
+          node scripts/check_overall_inventory.js
+          node scripts/audit_academy.js
+          node scripts/verify_remediations.js
+          node scripts/verify_skin_wcag_aaa_contrast.cjs

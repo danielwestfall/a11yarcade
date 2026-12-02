@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { X, BookOpen, FlaskConical, Award, CheckCircle2, ChevronRight, ShieldCheck } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { fireConfetti } from '../../utils/confetti';
 import { soundManager } from '../../utils/sound';
 import QuestionMascotCompanion from '../QuestionMascotCompanion';
 
@@ -60,7 +60,7 @@ const ComplexDocumentEscalationLab = lazy(() => import('./interactives/ComplexDo
 const DocumentPolicyGovernanceLab = lazy(() => import('./interactives/DocumentPolicyGovernanceLab'));
 const DocumentRegulationsProcurementLab = lazy(() => import('./interactives/DocumentRegulationsProcurementLab'));
 
-export default function ModuleDetailModal({ module, onClose, onComplete, isCompleted }) {
+export default function ModuleDetailModal({ module, onClose, onComplete, isCompleted, onPracticeSection }) {
   const [activeTab, setActiveTab] = useState('STUDY'); // 'STUDY' | 'LAB' | 'QUIZ'
   const [quizAnswers, setQuizAnswers] = useState({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
@@ -181,7 +181,7 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
 
     if (score === module.knowledgeCheck.length) {
       soundManager.playCorrect();
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+      fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
       onComplete(module.id);
     } else {
       soundManager.playIncorrect();
@@ -912,7 +912,7 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
                 </button>
               </div>
             ) : (
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.5rem' }}>
                 <button
                   type="button"
                   onClick={() => handleTabChange('LAB')}
@@ -922,14 +922,34 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
                   ← Review Interactive Lab
                 </button>
 
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="primary-btn"
-                  style={{ padding: '0.6rem 1.5rem', fontSize: '0.85rem' }}
-                >
-                  Done / Return to Academy
-                </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+                  {module.sectionId && typeof onPracticeSection === 'function' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onPracticeSection({
+                          certTrack: (module.cert || 'all').toLowerCase(),
+                          sectionId: module.sectionId,
+                          title: module.title
+                        });
+                      }}
+                      className="secondary-btn"
+                      style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem', borderColor: 'var(--arcade-cyan)' }}
+                    >
+                      🎯 Practice {module.sectionId} Questions
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="primary-btn"
+                    style={{ padding: '0.6rem 1.5rem', fontSize: '0.85rem' }}
+                  >
+                    Done / Return to Academy
+                  </button>
+                </div>
               </div>
             )}
           </div>

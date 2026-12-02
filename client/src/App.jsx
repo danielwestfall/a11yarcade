@@ -72,6 +72,7 @@ function resolveInitialTab() {
 export default function App() {
   const [activeTab, setActiveTab] = useState(resolveInitialTab);
   const [soloSubMode, setSoloSubMode] = useState('MENU');
+  const [practiceTarget, setPracticeTarget] = useState(null);
   const tabRefs = useRef([]);
 
   // WCAG 2.4.2 Page Titled: Keep document.title synchronized with active SPA view
@@ -88,6 +89,19 @@ export default function App() {
     if (tab === 'SOLO_HUB') {
       setSoloSubMode(subMode || 'MENU');
     }
+  };
+
+  // Bridge from Academy & Question Bank Explorer directly into targeted Practice Mode
+  const handlePracticeSection = ({ certTrack = 'all', sectionId = null, title = '' } = {}) => {
+    soundManager.playClick();
+    setPracticeTarget({
+      certTrack: String(certTrack || 'all').toLowerCase(),
+      sectionId,
+      title,
+      nonce: Date.now()
+    });
+    setActiveTab('SOLO_HUB');
+    setSoloSubMode('CLASSIC');
   };
 
   // WAI-ARIA APG 1.2 Roving TabIndex Keyboard Navigation for Main Mode Tabs
@@ -163,7 +177,7 @@ export default function App() {
           <Suspense fallback={<ModeLoadingFallback label="Loading game cartridge..." />}>
             {/* TAB 1: LEARNING MODULES ACADEMY */}
             <div role="tabpanel" id="panel-academy" aria-labelledby="tab-academy" tabIndex={0} hidden={activeTab !== 'ACADEMY'}>
-              {activeTab === 'ACADEMY' && <LearningModulesAcademy />}
+              {activeTab === 'ACADEMY' && <LearningModulesAcademy onPracticeSection={handlePracticeSection} />}
             </div>
 
             {/* TAB 2: LIVE MEETING MODE */}
@@ -176,7 +190,13 @@ export default function App() {
               {activeTab === 'SOLO_HUB' && (
                 <>
                   {soloSubMode === 'MENU' && <SoloArcadeHub onSelectMode={setSoloSubMode} />}
-                  {soloSubMode === 'CLASSIC' && <PracticeMode onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'CLASSIC' && (
+                    <PracticeMode
+                      onBack={() => setSoloSubMode('MENU')}
+                      initialPracticeTarget={practiceTarget}
+                      onConsumePracticeTarget={() => setPracticeTarget(null)}
+                    />
+                  )}
                   {soloSubMode === 'HOT_POTATO' && <SoloHotPotato onBack={() => setSoloSubMode('MENU')} />}
                   {soloSubMode === 'GRAND_PRIX' && <SoloGrandPrix onBack={() => setSoloSubMode('MENU')} />}
                   {soloSubMode === 'HIGH_ROLLER' && <SoloHighRoller onBack={() => setSoloSubMode('MENU')} />}
@@ -195,12 +215,12 @@ export default function App() {
 
             {/* TAB 5: MISSED QUESTIONS */}
             <div role="tabpanel" id="panel-study" aria-labelledby="tab-study" tabIndex={0} hidden={activeTab !== 'STUDY'}>
-              {activeTab === 'STUDY' && <MissedQuestionsReview onNavigate={handleTabChange} />}
+              {activeTab === 'STUDY' && <MissedQuestionsReview onNavigate={handleTabChange} onPracticeSection={handlePracticeSection} />}
             </div>
 
             {/* TAB 6: QUESTION BANK */}
             <div role="tabpanel" id="panel-explorer" aria-labelledby="tab-explorer" tabIndex={0} hidden={activeTab !== 'EXPLORER'}>
-              {activeTab === 'EXPLORER' && <QuestionBankExplorer onNavigate={handleTabChange} />}
+              {activeTab === 'EXPLORER' && <QuestionBankExplorer onNavigate={handleTabChange} onPracticeSection={handlePracticeSection} />}
             </div>
           </Suspense>
         </ErrorBoundary>

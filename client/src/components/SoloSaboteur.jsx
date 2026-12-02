@@ -17,7 +17,8 @@ import {
   UserCheck
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
-import { getQuestionsByTrack } from '../utils/questionBanks';
+import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
+import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
@@ -57,8 +58,8 @@ export default function SoloSaboteur({ onBack }) {
   const [crew, setCrew] = useState([]);
   const [hiddenSaboteurId, setHiddenSaboteurId] = useState(null);
 
-  // Question state — loaded directly from multi-cert questionBanks (offline-first)
-  const [questions] = useState(() => shuffleBank(getQuestionsByTrack('all')).slice(0, 40));
+  // Question state — loaded directly from multi-cert questionBanks (offline-first, variant-group deduplicated)
+  const [questions] = useState(() => selectDiverseRoundQuestions(getQuestionsByTrack('all'), 40));
   const [currentQuestion, setCurrentQuestion] = useState(() => questions[0] || null);
   const [answeredFeedback, setAnsweredFeedback] = useState(null);
 
@@ -172,6 +173,7 @@ export default function SoloSaboteur({ onBack }) {
 
     const correctChoice = currentQuestion.choices.find(c => c.isCorrect);
     const isCorrect = correctChoice?.id === choiceId;
+    recordQuestionAttempt({ question: currentQuestion, isCorrect, chosenId: choiceId, sourceMode: 'SOLO_SABOTEUR' });
 
     const apEarned = currentQuestion.difficulty === 'hard' ? 3 : currentQuestion.difficulty === 'medium' ? 2 : 1;
     const pts = currentQuestion.difficulty === 'hard' ? 250 : currentQuestion.difficulty === 'medium' ? 150 : 100;

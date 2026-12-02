@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useSkinFromContext } from './SkinContext.jsx';
 
 export function getActiveSkin() {
   if (typeof document !== 'undefined') {
@@ -12,47 +13,31 @@ export function getActiveSkin() {
       const parsed = JSON.parse(raw);
       if (parsed.skin) return parsed.skin;
     }
-  } catch (e) {}
+  } catch { /* ignore */ }
   return 'arcade';
 }
 
 /**
- * React hook to reactively track active art skin ('arcade' | 'kawaii' | 'anime')
- * Enables components to switch layout structures, icons, and theme motifs.
+ * React hook to reactively track active art skin ('arcade' | 'kawaii' | 'anime').
+ * Reads from the single root SkinProvider context (O(1) observer overhead),
+ * with a lightweight event fallback if rendered outside SkinProvider.
  */
 export function useSkin() {
-  const [skin, setSkin] = useState(getActiveSkin);
+  const ctxSkin = useSkinFromContext();
+  const [fallbackSkin, setFallbackSkin] = useState(getActiveSkin);
 
   useEffect(() => {
-    const updateSkin = () => {
-      const current = getActiveSkin();
-      setSkin(current);
-    };
-
+    if (ctxSkin !== null) return;
+    const updateSkin = () => setFallbackSkin(getActiveSkin());
     window.addEventListener('a11y-skin-changed', updateSkin);
     window.addEventListener('storage', updateSkin);
-
-    // Also observe document.body classList changes
-    const observer = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.type === 'attributes' && m.attributeName === 'class') {
-          updateSkin();
-        }
-      }
-    });
-
-    if (document.body) {
-      observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    }
-
     return () => {
       window.removeEventListener('a11y-skin-changed', updateSkin);
       window.removeEventListener('storage', updateSkin);
-      observer.disconnect();
     };
-  }, []);
+  }, [ctxSkin]);
 
-  return skin;
+  return ctxSkin ?? fallbackSkin;
 }
 
 /**
@@ -115,12 +100,12 @@ export const THEME_MASCOTS = {
     borderRadius: '8px',
     shadow: '4px 4px 0px 0px #040810',
     images: {
-      hero: '/mascots/arcade-hero.jpg',
-      academy: '/mascots/arcade-academy.png',
-      victory: '/mascots/arcade-victory.png',
-      at: '/mascots/arcade-q-at.png',
-      wcag: '/mascots/arcade-q-wcag.png',
-      laws: '/mascots/arcade-q-laws.png'
+      hero: '/mascots/arcade-hero.webp',
+      academy: '/mascots/arcade-academy.webp',
+      victory: '/mascots/arcade-victory.webp',
+      at: '/mascots/arcade-q-at.webp',
+      wcag: '/mascots/arcade-q-wcag.webp',
+      laws: '/mascots/arcade-q-laws.webp'
     },
     altText: {
       hero: 'Bit-Bot, the 16-bit pixel-art robot mascot holding an arcade controller',
@@ -150,12 +135,12 @@ export const THEME_MASCOTS = {
     borderRadius: '22px',
     shadow: '0 6px 18px rgba(236, 72, 153, 0.22)',
     images: {
-      hero: '/mascots/kawaii-hero.jpg',
-      academy: '/mascots/kawaii-academy.png',
-      victory: '/mascots/kawaii-victory.png',
-      at: '/mascots/kawaii-q-at.png',
-      wcag: '/mascots/kawaii-q-wcag.png',
-      laws: '/mascots/kawaii-q-laws.png'
+      hero: '/mascots/kawaii-hero.webp',
+      academy: '/mascots/kawaii-academy.webp',
+      victory: '/mascots/kawaii-victory.webp',
+      at: '/mascots/kawaii-q-at.webp',
+      wcag: '/mascots/kawaii-q-wcag.webp',
+      laws: '/mascots/kawaii-q-laws.webp'
     },
     altText: {
       hero: 'Mochi-Bot, the cute pastel robot mascot with a blue bow, gear flower, and wheelchair emblem overalls',
@@ -185,12 +170,12 @@ export const THEME_MASCOTS = {
     borderRadius: '4px',
     shadow: '4px 4px 0px 0px #000000',
     images: {
-      hero: '/mascots/anime-hero.jpg',
-      academy: '/mascots/anime-academy.png',
-      victory: '/mascots/anime-victory.png',
-      at: '/mascots/anime-q-at.png',
-      wcag: '/mascots/anime-q-wcag.png',
-      laws: '/mascots/anime-q-laws.png'
+      hero: '/mascots/anime-hero.webp',
+      academy: '/mascots/anime-academy.webp',
+      victory: '/mascots/anime-victory.webp',
+      at: '/mascots/anime-q-at.webp',
+      wcag: '/mascots/anime-q-wcag.webp',
+      laws: '/mascots/anime-q-laws.webp'
     },
     altText: {
       hero: 'A11y-Zero, the shonen anime robot hero in an action pose wearing a navy wheelchair-emblem cap and cyan scarf',

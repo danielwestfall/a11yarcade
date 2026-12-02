@@ -167,6 +167,7 @@ export function normalizeQuestion(raw, defaultCert = 'CPACC') {
       domain_id: raw.domain_id || `${cert}-D${domainNum}`,
       section_id: sectionId,
       concept_id: raw.concept_id || '',
+      variant_group_id: raw.variant_group_id || '',
       tags,
       certification: cert,
       citation: raw.citation || raw.cpaccRef || raw.wasRef || `${cert} Body of Knowledge`,
@@ -223,6 +224,7 @@ export function normalizeQuestion(raw, defaultCert = 'CPACC') {
     domain_id: raw.domain_id || `${cert}-D${domainNum}`,
     section_id: sectionId,
     concept_id: raw.concept_id || '',
+    variant_group_id: raw.variant_group_id || '',
     tags,
     certification: cert,
     topic,
@@ -252,6 +254,46 @@ export const CPACC_QUESTIONS = buildBank([...(Array.isArray(cpaccBankRaw) ? cpac
 export const WAS_QUESTIONS = buildBank([...(Array.isArray(wasBankRaw) ? wasBankRaw : []), ...(Array.isArray(wasRaw) ? wasRaw : [])], 'WAS');
 export const ADS_QUESTIONS = buildBank(Array.isArray(adsBankRaw) ? adsBankRaw : [], 'ADS');
 export const COMBINED_QUESTIONS = [...CPACC_QUESTIONS, ...WAS_QUESTIONS, ...ADS_QUESTIONS];
+
+const QUESTION_BY_ID_MAP = new Map(COMBINED_QUESTIONS.map((q) => [String(q.id), q]));
+
+export function findQuestionById(id) {
+  if (!id) return null;
+  return QUESTION_BY_ID_MAP.get(String(id)) || null;
+}
+
+/**
+ * Unbiased Fisher-Yates shuffle + variant_group_id deduplication.
+ * Ensures cloned template variants (e.g. ADS variant groups) never repeat
+ * in the same quiz round unless requested count exceeds unique groups.
+ */
+export function selectDiverseRoundQuestions(pool, count) {
+  if (!Array.isArray(pool) || pool.length === 0) return [];
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const target = Math.min(Math.max(1, Number(count) || shuffled.length), shuffled.length);
+  const picked = [];
+  const seenGroups = new Set();
+  const deferred = [];
+
+  for (const q of shuffled) {
+    const groupKey = q.variant_group_id || q.concept_id || q.id;
+    if (!seenGroups.has(groupKey)) {
+      seenGroups.add(groupKey);
+      picked.push(q);
+      if (picked.length >= target) break;
+    } else {
+      deferred.push(q);
+    }
+  }
+  while (picked.length < target && deferred.length > 0) {
+    picked.push(deferred.shift());
+  }
+  return picked;
+}
 
 /**
  * Returns all taxonomy sections with real-time question counts and health status.

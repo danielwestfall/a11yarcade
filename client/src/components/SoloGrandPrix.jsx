@@ -3,6 +3,7 @@ import { fireConfetti } from '../utils/confetti';
 import { Gauge, Flame, Wrench, RotateCcw, ArrowRight, Zap, Trophy, Shield } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { getQuestionsByTrack } from '../utils/questionBanks';
+import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
@@ -119,6 +120,7 @@ export default function SoloGrandPrix({ onBack }) {
 
     const correctChoice = currentQ.choices.find(c => c.isCorrect);
     const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
+    recordQuestionAttempt({ question: currentQ, isCorrect, chosenId: choiceId, sourceMode: 'SOLO_GRAND_PRIX' });
 
     const baseReward = playerGear === 1 ? 10 : playerGear === 2 ? 25 : 50;
     let delta = isCorrect ? baseReward : -baseReward;

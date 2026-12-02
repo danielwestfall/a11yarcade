@@ -32,6 +32,7 @@ import {
   Server
 } from 'lucide-react';
 import { soundManager } from '../../utils/sound';
+import { recordAcademyMilestone } from '../../utils/learnerProfile';
 import { ACADEMY_TRACKS, LEARNING_MODULES } from '../../data/learningModulesData';
 import ModuleDetailModal from './ModuleDetailModal';
 import ThemeMascotBanner from '../ThemeMascotBanner';
@@ -46,7 +47,7 @@ const INTERACTIVE_FILTERS = [
   { id: 'pdf', label: 'PDF & Document Structure', icon: FileText }
 ];
 
-export default function LearningModulesAcademy() {
+export default function LearningModulesAcademy({ onPracticeSection }) {
   const [selectedTrack, setSelectedTrack] = useState('all'); // 'all' | 'cpacc' | 'was' | 'ads'
   const [interactiveFilter, setInteractiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -71,6 +72,7 @@ export default function LearningModulesAcademy() {
   const handleCompleteModule = (moduleId) => {
     if (!completedModules.includes(moduleId)) {
       setCompletedModules(prev => [...prev, moduleId]);
+      recordAcademyMilestone(moduleId, 50);
     }
   };
 
@@ -662,6 +664,7 @@ export default function LearningModulesAcademy() {
           isCompleted={completedModules.includes(activeModule.id)}
           onClose={handleCloseModal}
           onComplete={handleCompleteModule}
+          onPracticeSection={onPracticeSection}
         />
       )}
     </div>

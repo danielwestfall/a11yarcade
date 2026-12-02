@@ -13,7 +13,8 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
-import { getQuestionsByTrack } from '../utils/questionBanks';
+import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
+import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
@@ -41,7 +42,7 @@ const BOTS_INIT = [
 
 export default function SoloHighRoller({ onBack }) {
   const [certTrack, setCertTrack] = useState('all');
-  const [questions, setQuestions] = useState(() => shuffleQuestions(getQuestionsByTrack('all')).slice(0, 8));
+  const [questions, setQuestions] = useState(() => selectDiverseRoundQuestions(getQuestionsByTrack('all'), 8));
   const [currentIdx, setCurrentIdx] = useState(0);
 
   // States: 'TEASER' | 'QUESTION' | 'REVEAL' | 'PODIUM'
@@ -55,7 +56,7 @@ export default function SoloHighRoller({ onBack }) {
   const handleTrackChange = (trackId) => {
     soundManager.playClick();
     setCertTrack(trackId);
-    setQuestions(shuffleQuestions(getQuestionsByTrack(trackId)).slice(0, 8));
+    setQuestions(selectDiverseRoundQuestions(getQuestionsByTrack(trackId), 8));
     setCurrentIdx(0);
     setMyChips(1000);
     setMyWager(100);
@@ -102,6 +103,7 @@ export default function SoloHighRoller({ onBack }) {
     setMyChoice(choiceId);
 
     const isUserCorrect = currentQ.choices.find(c => c.id === choiceId)?.isCorrect || false;
+    recordQuestionAttempt({ question: currentQ, isCorrect: isUserCorrect, chosenId: choiceId, sourceMode: 'SOLO_HIGH_ROLLER' });
 
     // Simulate bots answers based on domain accuracy
     const domain = currentQ.domain || 1;

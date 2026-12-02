@@ -65,7 +65,7 @@ body.skin-anime .domain-pill {
   display: inline-block;
 }
 
-/* Slanted Shonen Action Buttons (Skewed Dynamic Comic Energy) */
+/* Sharp Shonen Action Buttons (Crisp Comic Panels — Zero Text Skew Distortion) */
 body.skin-anime .btn-primary,
 body.skin-anime button.btn-primary,
 body.skin-anime .btn-secondary,
@@ -74,23 +74,10 @@ body.skin-anime .arcade-btn-secondary,
 body.skin-anime .answer-btn,
 body.skin-anime .mode-tab,
 body.skin-anime .a11y-pill-btn {
-  transform: skewX(-3deg) !important;
-  border-radius: 4px !important;
+  border-radius: 2px !important;
   font-weight: 900 !important;
+  letter-spacing: 0.02em;
   transition: transform 0.12s ease, box-shadow 0.12s ease !important;
-}
-
-body.skin-anime .btn-primary > *,
-body.skin-anime button.btn-primary > *,
-body.skin-anime .btn-secondary > *,
-body.skin-anime button.btn-secondary > *,
-body.skin-anime .arcade-btn-secondary > *,
-body.skin-anime .answer-btn > *,
-body.skin-anime .mode-tab > *,
-body.skin-anime .a11y-pill-btn > * {
-  transform: skewX(3deg);
-  display: inline-flex;
-  align-items: center;
 }
 
 body.skin-anime .btn-primary:active:not(:disabled),
@@ -98,7 +85,7 @@ body.skin-anime button.btn-primary:active:not(:disabled),
 body.skin-anime .btn-secondary:active:not(:disabled),
 body.skin-anime button.btn-secondary:active:not(:disabled),
 body.skin-anime .answer-btn:active:not(:disabled) {
-  transform: translate(3px, 3px) skewX(-3deg) !important;
+  transform: translate(3px, 3px) !important;
 }
 
 /* Speech Bubble / Dialogue Panels for Explanations */
@@ -177,7 +164,7 @@ body.skin-anime:not(.light-mode):not(.high-contrast) button.btn-primary:not(.arc
 
 body.skin-anime:not(.light-mode):not(.high-contrast) .btn-primary:active:not(:disabled),
 body.skin-anime:not(.light-mode):not(.high-contrast) button.btn-primary:active:not(:disabled) {
-  transform: translate(3px, 3px) skewX(-3deg) !important;
+  transform: translate(3px, 3px) !important;
   box-shadow: 1px 1px 0px 0px #000000 !important;
 }
 
@@ -297,7 +284,7 @@ body.skin-anime.light-mode .arcade-btn-secondary * {
 
 body.skin-anime.light-mode .btn-primary:active:not(:disabled),
 body.skin-anime.light-mode button.btn-primary:active:not(:disabled) {
-  transform: translate(3px, 3px) skewX(-3deg) !important;
+  transform: translate(3px, 3px) !important;
   box-shadow: 1px 1px 0px 0px #111827 !important;
 }
 

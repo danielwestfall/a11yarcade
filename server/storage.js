@@ -5,7 +5,10 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DB_FILE = path.join(__dirname, '..', 'data', 'game_history.json');
+const DATA_DIR = process.env.A11Y_DATA_DIR
+  ? path.resolve(process.env.A11Y_DATA_DIR)
+  : path.join(__dirname, '..', 'data');
+const DB_FILE = path.join(DATA_DIR, 'game_history.json');
 
 const RESERVED_KEYS = new Set([
   '__proto__',
@@ -136,7 +139,12 @@ function loadData() {
   }
 }
 
-function saveData(data) {
+let pendingWriteTimer = null;
+let writeInFlight = false;
+let needsAnotherWrite = false;
+let latestSerialized = null;
+
+function saveDataSync(data) {
   try {
     const dir = path.dirname(DB_FILE);
     if (!fs.existsSync(dir)) {
@@ -156,6 +164,47 @@ function saveData(data) {
   }
 }
 
+async function drainAsyncWrites() {
+  if (writeInFlight || latestSerialized === null) return;
+  writeInFlight = true;
+  try {
+    do {
+      needsAnotherWrite = false;
+      const payload = latestSerialized;
+      const dir = path.dirname(DB_FILE);
+      await fs.promises.mkdir(dir, { recursive: true });
+      const tmpFile = `${DB_FILE}.${process.pid}.async.tmp`;
+      await fs.promises.writeFile(tmpFile, payload, 'utf8');
+      await fs.promises.rename(tmpFile, DB_FILE);
+    } while (needsAnotherWrite);
+  } catch (err) {
+    console.error('Async DB save error:', err);
+  } finally {
+    writeInFlight = false;
+  }
+}
+
+function saveData(data) {
+  try {
+    latestSerialized = JSON.stringify(data, null, 2);
+  } catch (err) {
+    console.error('Error serializing game history DB:', err);
+    return;
+  }
+  if (writeInFlight) {
+    needsAnotherWrite = true;
+    return;
+  }
+  if (pendingWriteTimer) clearTimeout(pendingWriteTimer);
+  pendingWriteTimer = setTimeout(() => {
+    pendingWriteTimer = null;
+    drainAsyncWrites();
+  }, 150);
+  if (typeof pendingWriteTimer.unref === 'function') {
+    pendingWriteTimer.unref();
+  }
+}
+
 // Get ISO Week string like "2026-W42"
 function getWeekKey(date = new Date()) {
   const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
@@ -168,7 +217,11 @@ function getWeekKey(date = new Date()) {
 
 export const gameStorage = {
   flush() {
-    if (cachedDb) saveData(cachedDb);
+    if (pendingWriteTimer) {
+      clearTimeout(pendingWriteTimer);
+      pendingWriteTimer = null;
+    }
+    if (cachedDb) saveDataSync(cachedDb);
   },
 
   isSafeNickname(nickname) {

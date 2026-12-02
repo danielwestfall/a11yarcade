@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useSkin, resolveQuestionMascot } from '../utils/useSkin';
 
 /**
@@ -22,11 +22,8 @@ export default function QuestionMascotCompanion({
     ? mascot.images.victory
     : scene.imageUrl;
 
-  const [imgSrc, setImgSrc] = useState(targetImg);
-
-  useEffect(() => {
-    setImgSrc(isAnswered && isCorrect ? mascot.images.victory : scene.imageUrl);
-  }, [skin, question, isAnswered, isCorrect, scene.imageUrl, mascot.images.victory]);
+  const [failedSrc, setFailedSrc] = useState(null);
+  const imgSrc = failedSrc === targetImg ? mascot.images.hero : targetImg;
 
   const statusText = isAnswered
     ? isCorrect
@@ -72,7 +69,7 @@ export default function QuestionMascotCompanion({
           loading="lazy"
           onError={() => {
             if (imgSrc !== mascot.images.hero) {
-              setImgSrc(mascot.images.hero);
+              setFailedSrc(targetImg);
             }
           }}
           style={{

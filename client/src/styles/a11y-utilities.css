@@ -15,16 +15,45 @@ html.font-scale-150 {
 /* ==========================================================================
    Font Families (WCAG 3.0 Cognitive & Dyslexia Readability)
    ========================================================================== */
-body.font-atkinson {
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body.font-atkinson,
+body.font-atkinson button,
+body.font-atkinson input,
+body.font-atkinson select,
+body.font-atkinson textarea {
   font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif !important;
 }
-body.font-opendyslexic {
-  font-family: 'OpenDyslexic', 'Comic Sans MS', cursive, sans-serif !important;
+body.font-opendyslexic,
+body.font-opendyslexic button,
+body.font-opendyslexic input,
+body.font-opendyslexic select,
+body.font-opendyslexic textarea {
+  font-family: 'OpenDyslexic', 'Atkinson Hyperlegible', system-ui, sans-serif !important;
 }
-body.font-mono {
+body.font-mono,
+body.font-mono button,
+body.font-mono input,
+body.font-mono select {
   font-family: 'Space Mono', 'Courier New', monospace !important;
 }
-body.font-system {
+body.font-system,
+body.font-system button,
+body.font-system input,
+body.font-system select {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
 

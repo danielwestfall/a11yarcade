@@ -4,6 +4,7 @@ import { Server } from 'socket.io';
 import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { gameStorage } from './storage.js';
 
@@ -136,8 +137,37 @@ function checkAuthRateLimit(key, maxAttempts = 20, windowMs = 5 * 60 * 1000) {
   return true;
 }
 
+function selectDiverseRoundQuestions(pool, count) {
+  const shuffled = shuffleFisherYates(pool);
+  const target = Math.min(Math.max(1, Number(count) || shuffled.length), shuffled.length);
+  const picked = [];
+  const seenGroups = new Set();
+  const deferred = [];
+
+  for (const q of shuffled) {
+    const groupKey = q.variant_group_id || q.concept_id || q.id;
+    if (!seenGroups.has(groupKey)) {
+      seenGroups.add(groupKey);
+      picked.push(q);
+      if (picked.length >= target) break;
+    } else {
+      deferred.push(q);
+    }
+  }
+  while (picked.length < target && deferred.length > 0) {
+    picked.push(deferred.shift());
+  }
+  return picked;
+}
+
+const HOST_RECONNECT_GRACE_MS = 30 * 1000;
+
 function clearRoomTimers(room) {
   if (!room) return;
+  if (room.hostGraceTimer) {
+    clearTimeout(room.hostGraceTimer);
+    room.hostGraceTimer = null;
+  }
   if (room.timer) {
     clearInterval(room.timer);
     room.timer = null;
@@ -261,6 +291,7 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
       domainName: resolvedDomainName,
       section_id: sectionId,
       concept_id: raw.concept_id || '',
+      variant_group_id: raw.variant_group_id || '',
       tags,
       certification: cert,
       citation: legacyCitation,
@@ -324,6 +355,7 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
     domainName: resolvedDomainName,
     section_id: sectionId,
     concept_id: raw.concept_id || '',
+    variant_group_id: raw.variant_group_id || '',
     tags,
     certification: cert,
     topic,
@@ -836,12 +868,12 @@ io.on('connection', (socket) => {
       let fallbackPool = questionBank.filter(q => certTrack === 'all' || q.certification?.toLowerCase() === certTrack);
       if (fallbackPool.length === 0) fallbackPool = [...questionBank];
       effectivePool = fallbackPool;
-      chosenQuestions = shuffleFisherYates(fallbackPool).slice(0, questionCount);
+      chosenQuestions = selectDiverseRoundQuestions(fallbackPool, questionCount);
     } else {
       if (pool.length < questionCount) {
         poolWarning = `Selected section(s)/subject(s) only contain ${pool.length} question(s). Round size adjusted to ${pool.length}.`;
       }
-      chosenQuestions = shuffleFisherYates(pool).slice(0, questionCount);
+      chosenQuestions = selectDiverseRoundQuestions(pool, questionCount);
     }
 
     const hostParticipates = Boolean(settings.hostParticipates);
@@ -869,9 +901,12 @@ io.on('connection', (socket) => {
       }
     }
 
+    const hostToken = crypto.randomBytes(16).toString('hex');
     const room = {
       pin,
       hostSocketId: socket.id,
+      hostToken,
+      hostGraceTimer: null,
       lastActivityAt: Date.now(),
       gameMode,
       settings: {
@@ -1054,10 +1089,47 @@ io.on('connection', (socket) => {
     safeAck(callback, {
       success: true,
       pin,
+      hostToken,
       gameMode,
       questionCount: chosenQuestions.length,
       settings: room.settings,
       players: publicPlayers
+    });
+  });
+
+  // Reclaim Host Session during 30s Host Reconnect Grace Window
+  socket.on('reclaim-host', (rawPayload, callback) => {
+    const { pin, hostToken } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
+    const cleanPin = String(pin || '').trim().toUpperCase();
+    const room = rooms.get(cleanPin);
+    if (!room || !hostToken || typeof hostToken !== 'string') {
+      return safeAck(callback, { success: false, error: 'Room not found or invalid host token.' });
+    }
+    const expectedBuf = Buffer.from(room.hostToken || '', 'utf8');
+    const providedBuf = Buffer.from(hostToken, 'utf8');
+    if (expectedBuf.length !== providedBuf.length || !crypto.timingSafeEqual(expectedBuf, providedBuf)) {
+      return safeAck(callback, { success: false, error: 'Host authentication failed.' });
+    }
+
+    if (room.hostGraceTimer) {
+      clearTimeout(room.hostGraceTimer);
+      room.hostGraceTimer = null;
+    }
+    room.hostSocketId = socket.id;
+    room.lastActivityAt = Date.now();
+    socket.join(cleanPin);
+    socket.data.isHost = true;
+    socket.data.roomPin = cleanPin;
+
+    io.to(cleanPin).emit('host-reconnected', { pin: cleanPin });
+    console.log(`Host reclaimed room ${cleanPin} within grace window (${socket.id})`);
+    return safeAck(callback, {
+      success: true,
+      pin: cleanPin,
+      gameMode: room.gameMode,
+      status: room.status,
+      settings: room.settings,
+      players: sanitizePlayerList(room)
     });
   });
 
@@ -1337,12 +1409,12 @@ io.on('connection', (socket) => {
       let fallbackPool = questionBank.filter(q => certTrack === 'all' || q.certification?.toLowerCase() === certTrack);
       if (fallbackPool.length === 0) fallbackPool = [...questionBank];
       effectivePool = fallbackPool;
-      chosenQuestions = shuffleFisherYates(fallbackPool).slice(0, questionCount);
+      chosenQuestions = selectDiverseRoundQuestions(fallbackPool, questionCount);
     } else {
       if (pool.length < questionCount) {
         poolWarning = `Selected section(s)/subject(s) only contain ${pool.length} question(s). Round size adjusted to ${pool.length}.`;
       }
-      chosenQuestions = shuffleFisherYates(pool).slice(0, questionCount);
+      chosenQuestions = selectDiverseRoundQuestions(pool, questionCount);
     }
 
     room.gameMode = gameMode;
@@ -4252,10 +4324,24 @@ io.on('connection', (socket) => {
     if (!room) return;
 
     if (socket.data.isHost) {
-      console.log(`Host disconnected from room ${pin}`);
-      io.to(pin).emit('host-disconnected');
-      clearRoomTimers(room);
-      rooms.delete(pin);
+      // Only start grace period if this socket is still the active host
+      if (room.hostSocketId !== socket.id) return;
+      console.log(`Host disconnected from room ${pin} (${room.players.size} active players)`);
+      if (room.players.size === 0) {
+        clearRoomTimers(room);
+        rooms.delete(pin);
+      } else {
+        io.to(pin).emit('host-reconnecting', { graceSeconds: Math.round(HOST_RECONNECT_GRACE_MS / 1000) });
+        if (room.hostGraceTimer) clearTimeout(room.hostGraceTimer);
+        room.hostGraceTimer = setTimeout(() => {
+          const stillRoom = rooms.get(pin);
+          if (!stillRoom || stillRoom.hostSocketId !== socket.id) return;
+          console.log(`Host grace window expired for room ${pin}. Closing room.`);
+          io.to(pin).emit('host-disconnected');
+          clearRoomTimers(stillRoom);
+          rooms.delete(pin);
+        }, HOST_RECONNECT_GRACE_MS);
+      }
     } else if (socket.data.isPlayer) {
       console.log(`Player ${socket.id} left room ${pin}`);
       const player = room.players.get(socket.id);

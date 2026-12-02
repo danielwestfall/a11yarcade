@@ -101,13 +101,13 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Principle 2 (Operable) — specifically WCAG 2.5.4 (Motion Actuation), which requires that functions triggered by device motion must also be operable by standard user interface components.',
-        isCorrect: true
+        text: 'Principle 1 (Perceivable) — because shaking a phone produces no visual text.',
+        isCorrect: false
       },
       {
         id: 'B',
-        text: 'Principle 1 (Perceivable) — because shaking a phone produces no visual text.',
-        isCorrect: false
+        text: 'Principle 2 (Operable) — specifically WCAG 2.5.4 (Motion Actuation), which requires that functions triggered by device motion must also be operable by standard user interface components.',
+        isCorrect: true
       },
       {
         id: 'C',
@@ -133,18 +133,18 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Principle 3 (Understandable) — specifically WCAG 3.3.1 (Error Identification), which requires that if an input error is detected, the item in error is identified and the error is described to the user in text.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Principle 2 (Operable) — because the user is required to press the Enter key.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Principle 1 (Perceivable) — because red banners are illegal under international law.',
         isCorrect: false
+      },
+      {
+        id: 'C',
+        text: 'Principle 3 (Understandable) — specifically WCAG 3.3.1 (Error Identification), which requires that if an input error is detected, the item in error is identified and the error is described to the user in text.',
+        isCorrect: true
       },
       {
         id: 'D',
@@ -165,23 +165,23 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Because assistive technologies rely on programmatic Name, Role, and Value (WCAG 4.1.2) exposed through the accessibility API. When custom div soup lacks ARIA roles and states, it fails the robustness mandate to be reliably interpreted by user agents.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Because HTML <div> elements are deprecated in modern web standards.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Because dropdowns are only permitted on mobile phones.',
         isCorrect: false
       },
       {
-        id: 'D',
+        id: 'C',
         text: 'Because canvas elements must be watermarked with a copyright symbol.',
         isCorrect: false
+      },
+      {
+        id: 'D',
+        text: 'Because assistive technologies rely on programmatic Name, Role, and Value (WCAG 4.1.2) exposed through the accessibility API. When custom div soup lacks ARIA roles and states, it fails the robustness mandate to be reliably interpreted by user agents.',
+        isCorrect: true
       }
     ],
     explanation:

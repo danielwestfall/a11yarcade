@@ -459,6 +459,35 @@ if (parityOk) {
   passedChecks.push('Client & server quiz banks (CPACC, WAS, ADS) are in 100% parity with zero file:// URLs.');
 }
 
+// Check no interactive lab has 100% single-letter answer bias
+const biasedLabHits = [];
+for (const file of fs.readdirSync(labsDir).filter(f => f.endsWith('.jsx'))) {
+  const src = fs.readFileSync(path.join(labsDir, file), 'utf8');
+  const matches = [...src.matchAll(/id:\s*['"]([A-D])['"][^}]*?isCorrect:\s*true/gs)];
+  if (matches.length >= 3) {
+    const uniq = new Set(matches.map(m => m[1]));
+    if (uniq.size === 1) biasedLabHits.push(`${file} (100% ${[...uniq][0]})`);
+  }
+}
+if (biasedLabHits.length === 0) {
+  passedChecks.push('Zero 100% single-letter answer bias across all interactive Academy labs.');
+} else {
+  issues.push(`Single-letter answer bias in labs: ${biasedLabHits.join(', ')}`);
+}
+
+// Check all mascot assets referenced in useSkin.js exist on disk in client/public
+const useSkinSrc = fs.readFileSync(path.join('client', 'src', 'utils', 'useSkin.js'), 'utf8');
+const missingMascots = [];
+for (const m of useSkinSrc.matchAll(/['"](\/mascots\/[^'"]+)['"]/g)) {
+  const diskPath = path.join('client', 'public', m[1].replace(/^\//, ''));
+  if (!fs.existsSync(diskPath)) missingMascots.push(m[1]);
+}
+if (missingMascots.length === 0) {
+  passedChecks.push('All mascot image assets referenced in useSkin.js exist on disk.');
+} else {
+  issues.push(`Missing mascot assets: ${missingMascots.join(', ')}`);
+}
+
 console.log('\n--- PASSED CHECKS ---');
 passedChecks.forEach(p => console.log('  [PASS] ' + p));
 

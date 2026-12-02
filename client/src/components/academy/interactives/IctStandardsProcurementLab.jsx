@@ -106,13 +106,13 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'RTT transmits characters instantly as they are typed without requiring users to press a "Send" button, enabling conversational parity, simultaneous two-way dialogue, and vital 911 emergency communication for deaf and speech-disabled individuals.',
-        isCorrect: true
+        text: 'RTT is an encryption protocol designed to block spam telephone calls.',
+        isCorrect: false
       },
       {
         id: 'B',
-        text: 'RTT is an encryption protocol designed to block spam telephone calls.',
-        isCorrect: false
+        text: 'RTT transmits characters instantly as they are typed without requiring users to press a "Send" button, enabling conversational parity, simultaneous two-way dialogue, and vital 911 emergency communication for deaf and speech-disabled individuals.',
+        isCorrect: true
       },
       {
         id: 'C',
@@ -138,18 +138,18 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'W3C Web Content Accessibility Guidelines (WCAG) 2.1 Level AA.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Microsoft Windows 95 Display Guidelines.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'ISO 9001 Manufacturing Quality Standards.',
         isCorrect: false
+      },
+      {
+        id: 'C',
+        text: 'W3C Web Content Accessibility Guidelines (WCAG) 2.1 Level AA.',
+        isCorrect: true
       },
       {
         id: 'D',
@@ -170,23 +170,23 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'An Accessibility Warranty and Remediation Service Level Agreement (SLA) requiring the vendor to remediate identified WCAG defects within 30-60 days at the vendor\'s sole expense, or face contract termination and full refund.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'A clause requiring the enterprise to fire all employees who report software bugs.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'An agreement that accessibility standards only apply during leap years.',
         isCorrect: false
       },
       {
-        id: 'D',
+        id: 'C',
         text: 'A verbal handshake without written documentation.',
         isCorrect: false
+      },
+      {
+        id: 'D',
+        text: 'An Accessibility Warranty and Remediation Service Level Agreement (SLA) requiring the vendor to remediate identified WCAG defects within 30-60 days at the vendor\'s sole expense, or face contract termination and full refund.',
+        isCorrect: true
       }
     ],
     explanation:

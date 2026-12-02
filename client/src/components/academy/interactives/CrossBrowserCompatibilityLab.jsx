@@ -174,13 +174,13 @@ const BUGS_DEBUGGER = [
     options: [
       {
         id: 'A',
-        text: 'The developer completely wiped and recreated the container <div aria-live="polite"> element in the DOM on every fetch instead of mutating only the inner textContent of a pre-existing live container.',
-        isCorrect: true
+        text: 'Safari does not support the polite setting; only aria-live="assertive" is permitted by Apple.',
+        isCorrect: false
       },
       {
         id: 'B',
-        text: 'Safari does not support the polite setting; only aria-live="assertive" is permitted by Apple.',
-        isCorrect: false
+        text: 'The developer completely wiped and recreated the container <div aria-live="polite"> element in the DOM on every fetch instead of mutating only the inner textContent of a pre-existing live container.',
+        isCorrect: true
       },
       {
         id: 'C',
@@ -205,18 +205,18 @@ const BUGS_DEBUGGER = [
     options: [
       {
         id: 'A',
-        text: 'The input is missing aria-activedescendant pointing to the unique ID of the currently focused option (or roving tabindex is missing).',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'The combobox requires CSS property outline: none !important.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'JAWS only supports native HTML <select> elements and will never announce ARIA listboxes.',
         isCorrect: false
+      },
+      {
+        id: 'C',
+        text: 'The input is missing aria-activedescendant pointing to the unique ID of the currently focused option (or roving tabindex is missing).',
+        isCorrect: true
       },
       {
         id: 'D',
@@ -236,23 +236,23 @@ const BUGS_DEBUGGER = [
     options: [
       {
         id: 'A',
-        text: 'Use a native <button type="button" aria-label="Shopping Cart">, or at minimum provide role="button", tabindex="0", and an explicit accessible name.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Wrap the span in an <i> tag and add an HTML comment explaining its purpose.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Add title="cart" only, leaving the span as a non-interactive element.',
         isCorrect: false
       },
       {
-        id: 'D',
+        id: 'C',
         text: 'Disable TalkBack touch exploration by setting pointer-events: none on the body.',
         isCorrect: false
+      },
+      {
+        id: 'D',
+        text: 'Use a native <button type="button" aria-label="Shopping Cart">, or at minimum provide role="button", tabindex="0", and an explicit accessible name.',
+        isCorrect: true
       }
     ],
     explanation:

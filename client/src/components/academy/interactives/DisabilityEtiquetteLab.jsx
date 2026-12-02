@@ -27,15 +27,15 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Walk over, crouch down, pet the dog warmly, and offer a small piece of bagel to make the dog feel welcome in the office.',
-        isCorrect: false,
-        feedback: 'Incorrect. You must NEVER pet, feed, speak to, or distract a working service dog. The dog is on active duty monitoring the handler\'s safety or medical cues (e.g. seizure detection or navigation).'
-      },
-      {
-        id: 'B',
         text: 'Greet the colleague directly, address them as you would any other colleague, completely ignore the working dog, and do not pet or distract the animal.',
         isCorrect: true,
         feedback: 'Correct! Working service animals are actively performing essential assistive tasks. Always greet the human handler directly and ignore the working animal so their focus remains on the handler.'
+      },
+      {
+        id: 'B',
+        text: 'Walk over, crouch down, pet the dog warmly, and offer a small piece of bagel to make the dog feel welcome in the office.',
+        isCorrect: false,
+        feedback: 'Incorrect. You must NEVER pet, feed, speak to, or distract a working service dog. The dog is on active duty monitoring the handler\'s safety or medical cues (e.g. seizure detection or navigation).'
       },
       {
         id: 'C',
@@ -87,15 +87,15 @@ const SCENARIOS = [
       },
       {
         id: 'B',
-        text: 'Look directly at the Deaf candidate, maintain direct eye contact with them, and speak directly in the first person ("What is your experience with React?").',
-        isCorrect: true,
-        feedback: 'Correct! Always address the person with the disability directly ("you") and maintain eye contact with them. The interpreter will voice what the candidate signs and sign what you speak.'
-      },
-      {
-        id: 'C',
         text: 'Speak in an exaggeratedly loud shouting voice and over-enunciate your lips while ignoring both the candidate and interpreter.',
         isCorrect: false,
         feedback: 'Incorrect. Shouting does not assist a Deaf individual and distorts natural lip shapes, making lip reading harder while being disrespectful.'
+      },
+      {
+        id: 'C',
+        text: 'Look directly at the Deaf candidate, maintain direct eye contact with them, and speak directly in the first person ("What is your experience with React?").',
+        isCorrect: true,
+        feedback: 'Correct! Always address the person with the disability directly ("you") and maintain eye contact with them. The interpreter will voice what the candidate signs and sign what you speak.'
       }
     ]
   },
@@ -108,15 +108,15 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Use polite euphemisms such as "differently abled", "special needs", or "handi-capable" because they sound more positive than the word "disabled".',
-        isCorrect: false,
-        feedback: 'Incorrect. Disability advocacy communities and the IAAP strongly reject patronizing euphemisms like "special needs" or "differently abled". "Disabled" and "disability" are neutral, factual descriptors.'
-      },
-      {
-        id: 'B',
         text: 'Understand that preferences vary: many in the Autism and Deaf communities prefer Identity-First ("Autistic person", "Deaf person"), while many others prefer Person-First ("person with a disability"); respect individual and community preferences and avoid euphemisms.',
         isCorrect: true,
         feedback: 'Correct! There is no single universal rule. Many Autistic and Deaf people embrace Identity-First language as integral to their culture, while others prefer Person-First. When in doubt, ask the individual their preference.'
+      },
+      {
+        id: 'B',
+        text: 'Use polite euphemisms such as "differently abled", "special needs", or "handi-capable" because they sound more positive than the word "disabled".',
+        isCorrect: false,
+        feedback: 'Incorrect. Disability advocacy communities and the IAAP strongly reject patronizing euphemisms like "special needs" or "differently abled". "Disabled" and "disability" are neutral, factual descriptors.'
       },
       {
         id: 'C',

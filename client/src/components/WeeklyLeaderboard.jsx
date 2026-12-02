@@ -13,13 +13,12 @@ export default function WeeklyLeaderboard({ onNavigate }) {
   const [fetchError, setFetchError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const fetchLeaderboard = useCallback(async () => {
-    setLoading(true);
+  const fetchLeaderboard = useCallback(async (signal) => {
     setFetchError('');
     try {
       const [weekResp, allResp] = await Promise.all([
-        fetch(apiUrl('/api/leaderboard/weekly')),
-        fetch(apiUrl('/api/leaderboard/all-time'))
+        fetch(apiUrl('/api/leaderboard/weekly'), { signal }),
+        fetch(apiUrl('/api/leaderboard/all-time'), { signal })
       ]);
       if (!weekResp.ok || !allResp.ok) {
         throw new Error(`Server returned HTTP ${weekResp.status}/${allResp.status}`);
@@ -28,15 +27,18 @@ export default function WeeklyLeaderboard({ onNavigate }) {
       setWeeklyData(weekRes.leaderboard || []);
       setAllTimeData(allRes.leaderboard || []);
     } catch (err) {
+      if (err?.name === 'AbortError') return;
       console.error('Failed to load leaderboard data:', err);
       setFetchError('Unable to reach the leaderboard server right now. You can retry or play offline in Solo & Academy modes.');
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchLeaderboard();
+    const controller = new AbortController();
+    fetchLeaderboard(controller.signal);
+    return () => controller.abort();
   }, [fetchLeaderboard]);
 
   const currentUser = (() => {

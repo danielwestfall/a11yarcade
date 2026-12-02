@@ -69,7 +69,7 @@ const SHAPE_NAMES = {
 
 const AVATARS = ['🐱', '🐶', '🦊', '🦉', '🐼', '🚀', '💡', '🥑', '⚡', '🌟', '🦄', '🐙'];
 
-export const ARCADE_CABINETS = [
+const ARCADE_CABINETS = [
   {
     id: 'HOT_POTATO',
     num: '01',
@@ -424,10 +424,71 @@ export default function LiveMode() {
       setLiveAnnouncement('Match paused by host and squad returned to Lobby.');
     });
 
+    newSocket.on('host-reconnecting', ({ graceSeconds = 30 } = {}) => {
+      setLiveAnnouncement(`Host connection interrupted. Waiting up to ${graceSeconds} seconds for Host to reconnect...`);
+      setErrorMessage(`Host connection interrupted — waiting up to ${graceSeconds}s for Host to return...`);
+    });
+
+    newSocket.on('host-reconnected', () => {
+      setErrorMessage('');
+      setLiveAnnouncement('Host reconnected! Match continuing.');
+    });
+
     newSocket.on('host-disconnected', () => {
+      try {
+        sessionStorage.removeItem('a11yarcade_host_session');
+        sessionStorage.removeItem('a11yarcade_player_session');
+      } catch { /* ignore */ }
       resetToModeSelection();
       setErrorMessage('The Host has ended the game session.');
       setLiveAnnouncement('The Host has ended the game session.');
+    });
+
+    // Auto-reclaim host room or auto-rejoin player session on socket reconnect
+    newSocket.on('connect', () => {
+      try {
+        const hostRaw = sessionStorage.getItem('a11yarcade_host_session');
+        if (hostRaw) {
+          const { pin, hostToken } = JSON.parse(hostRaw);
+          if (pin && hostToken) {
+            newSocket.emit('reclaim-host', { pin, hostToken }, (res) => {
+              if (res?.success) {
+                setRoomPin(res.pin);
+                setGameMode(res.gameMode || 'CLASSIC');
+                if (res.settings) setRoomSettings(res.settings);
+                if (res.players) setPlayers(res.players);
+                setRole('HOST');
+                setHostGameState(res.status === 'LOBBY' ? 'LOBBY' : 'IN_GAME');
+                setErrorMessage('');
+                setLiveAnnouncement(`Reconnected as Host for room ${res.pin}.`);
+              } else {
+                sessionStorage.removeItem('a11yarcade_host_session');
+              }
+            });
+            return;
+          }
+        }
+        const playerRaw = sessionStorage.getItem('a11yarcade_player_session');
+        if (playerRaw) {
+          const saved = JSON.parse(playerRaw);
+          if (saved?.pin && saved?.nickname) {
+            newSocket.emit('join-room', saved, (res) => {
+              if (res?.success) {
+                setRole('PLAYER');
+                setRoomPin(saved.pin);
+                setPlayerInfo(res.player);
+                setGameMode(res.gameMode || 'CLASSIC');
+                if (res.roomSettings) setRoomSettings(res.roomSettings);
+                setPlayerState(res.reconnected ? 'QUESTION' : 'LOBBY');
+                setErrorMessage('');
+                setLiveAnnouncement(`Reconnected to room ${saved.pin} as ${res.player?.nickname || saved.nickname}.`);
+              } else {
+                sessionStorage.removeItem('a11yarcade_player_session');
+              }
+            });
+          }
+        }
+      } catch { /* ignore sessionStorage errors */ }
     });
 
     // Room-wide taunts & winner celebration soundboard events (toasts handle their own aria-live announcements)
@@ -591,6 +652,11 @@ export default function LiveMode() {
     socket.emit('create-room', payload, (res) => {
       if (res && res.success) {
         setRoomPin(res.pin);
+        if (res.hostToken) {
+          try {
+            sessionStorage.setItem('a11yarcade_host_session', JSON.stringify({ pin: res.pin, hostToken: res.hostToken }));
+          } catch { /* ignore */ }
+        }
         setGameMode(res.gameMode || hostSettings.gameMode || 'CLASSIC');
         if (res.settings) {
           setRoomSettings(res.settings);
@@ -689,30 +755,34 @@ export default function LiveMode() {
       return;
     }
     const cleanPasscode = String(userPasscode || '').trim();
-    if (!/^\d{4}$/.test(cleanPasscode)) {
-      setErrorMessage('Please enter a 4-digit secret passcode (e.g. 1234) to protect your scores!');
+    if (cleanPasscode && !/^\d{4}$/.test(cleanPasscode)) {
+      setErrorMessage('Passcode must be exactly 4 digits (e.g. 1234), or leave blank to join as a Guest.');
       return;
     }
 
-    socket.emit('join-room', {
+    const joinPayload = {
       pin: playerPinInput.trim().toUpperCase(),
       nickname: playerNickname.trim(),
       avatar: playerAvatar,
       userPin: cleanPasscode
-    }, (res) => {
+    };
+
+    socket.emit('join-room', joinPayload, (res) => {
       if (res && res.success) {
-        // Cache user credentials locally for zero-friction future sessions
+        // Cache user credentials locally & persist reconnect session
         try {
           localStorage.setItem('a11yarcade_user', JSON.stringify({
             nickname: playerNickname.trim(),
             avatar: playerAvatar,
             passcode: cleanPasscode
           }));
+          sessionStorage.setItem('a11yarcade_player_session', JSON.stringify(joinPayload));
         } catch (err) {
           console.error('Failed to save user credentials locally:', err);
         }
 
         setRole('PLAYER');
+        setRoomPin(joinPayload.pin);
         setPlayerInfo(res.player);
         setGameMode(res.gameMode || 'CLASSIC');
         if (res.roomSettings) {
@@ -751,6 +821,10 @@ export default function LiveMode() {
   };
 
   const resetToModeSelection = () => {
+    try {
+      sessionStorage.removeItem('a11yarcade_host_session');
+      sessionStorage.removeItem('a11yarcade_player_session');
+    } catch { /* ignore */ }
     setRole(null);
     setHostGameState('LOBBY');
     setPlayerState('JOIN_FORM');
@@ -1519,7 +1593,7 @@ export default function LiveMode() {
                 <div style={{ marginBottom: '1.25rem' }}>
                   <label htmlFor="role-passcode-input" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 800, fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.4rem' }}>
                     <Lock size={15} color="#38bdf8" />
-                    <span>4-Digit Secret Passcode:</span>
+                    <span>4-Digit Passcode (Optional for Guests):</span>
                   </label>
                   <input
                     id="role-passcode-input"
@@ -3042,7 +3116,7 @@ export default function LiveMode() {
             <div style={{ marginBottom: '1.25rem' }}>
               <label htmlFor="passcode-input" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700, marginBottom: '0.4rem' }}>
                 <Lock size={15} color="#38bdf8" />
-                <span>4-Digit Secret Passcode:</span>
+                <span>4-Digit Passcode (Optional for Guests):</span>
               </label>
               <input
                 id="passcode-input"

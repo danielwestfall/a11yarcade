@@ -102,13 +102,13 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'The user must wait through approximately 97 seconds (65 links × 1.5s) of scanning on every single page load before reaching product details. A Skip Link allows the user to bypass the header on the very first scan stop.',
-        isCorrect: true
+        text: 'Switch users are legally prohibited from browsing shopping websites without a guardian.',
+        isCorrect: false
       },
       {
         id: 'B',
-        text: 'Switch users are legally prohibited from browsing shopping websites without a guardian.',
-        isCorrect: false
+        text: 'The user must wait through approximately 97 seconds (65 links × 1.5s) of scanning on every single page load before reaching product details. A Skip Link allows the user to bypass the header on the very first scan stop.',
+        isCorrect: true
       },
       {
         id: 'C',
@@ -134,18 +134,18 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Pair visible feedback near the trigger element or move focus to the alert confirmation, and expose status updates via an ARIA live region (role="status" or aria-live="polite") so screen magnifiers with speech announce it regardless of viewport position.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Prohibit magnification levels higher than 125% via CSS viewport meta tags.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Play a piercing 120-decibel siren every time any button is clicked.',
         isCorrect: false
+      },
+      {
+        id: 'C',
+        text: 'Pair visible feedback near the trigger element or move focus to the alert confirmation, and expose status updates via an ARIA live region (role="status" or aria-live="polite") so screen magnifiers with speech announce it regardless of viewport position.',
+        isCorrect: true
       },
       {
         id: 'D',
@@ -166,23 +166,23 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Provide an explicit transparent border (e.g. border: 1px solid transparent). In forced-colors mode, the OS automatically renders transparent borders using the system ButtonText or CanvasText color.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Use forced-color-adjust: none on the entire <body> to completely disable high contrast mode.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Replace all buttons with animated Flash widgets.',
         isCorrect: false
       },
       {
-        id: 'D',
+        id: 'C',
         text: 'High contrast mode is obsolete and should be rejected with an HTTP 403 error.',
         isCorrect: false
+      },
+      {
+        id: 'D',
+        text: 'Provide an explicit transparent border (e.g. border: 1px solid transparent). In forced-colors mode, the OS automatically renders transparent borders using the system ButtonText or CanvasText color.',
+        isCorrect: true
       }
     ],
     explanation:

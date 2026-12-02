@@ -128,13 +128,13 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Over 70% to 80% of disabilities are acquired during working-age adulthood or later life due to illness, accidents, repetitive stress, or the aging process, rather than being present at birth.',
-        isCorrect: true
+        text: '95% of disabilities are strictly congenital and genetic; adult onset is statistically negligible.',
+        isCorrect: false
       },
       {
         id: 'B',
-        text: '95% of disabilities are strictly congenital and genetic; adult onset is statistically negligible.',
-        isCorrect: false
+        text: 'Over 70% to 80% of disabilities are acquired during working-age adulthood or later life due to illness, accidents, repetitive stress, or the aging process, rather than being present at birth.',
+        isCorrect: true
       },
       {
         id: 'C',
@@ -160,18 +160,18 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Binary "disabled" questions trigger social stigma and medical self-denial, causing massive underreporting, whereas functional questions measure real-world performance limitations without requiring self-identification.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Country B paid respondents $100 per checkmark, inflating the census numbers artificially.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'The Washington Group method only counts children under age 5.',
         isCorrect: false
+      },
+      {
+        id: 'C',
+        text: 'Binary "disabled" questions trigger social stigma and medical self-denial, causing massive underreporting, whereas functional questions measure real-world performance limitations without requiring self-identification.',
+        isCorrect: true
       },
       {
         id: 'D',
@@ -192,23 +192,23 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Accessibility solutions designed for permanent disabilities naturally benefit massive populations with temporary impairments (ear infection) and situational constraints (noisy commute or quiet library).',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'The analytics software had a tracking cookie malfunction that falsified the metrics.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Non-disabled users only use captions when required by criminal law.',
         isCorrect: false
       },
       {
-        id: 'D',
+        id: 'C',
         text: 'Captions consume less wireless cellular data than raw audio, so users use them to save battery.',
         isCorrect: false
+      },
+      {
+        id: 'D',
+        text: 'Accessibility solutions designed for permanent disabilities naturally benefit massive populations with temporary impairments (ear infection) and situational constraints (noisy commute or quiet library).',
+        isCorrect: true
       }
     ],
     explanation:

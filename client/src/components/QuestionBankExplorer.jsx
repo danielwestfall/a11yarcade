@@ -23,7 +23,9 @@ const SHAPE_CONFIG = {
   square: { icon: '■', color: '#10b981', label: 'Emerald Square' }
 };
 
-export default function QuestionBankExplorer({ onNavigate }) {
+const PAGE_SIZE = 25;
+
+export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) {
   const [selectedTrack, setSelectedTrack] = useState('all'); // 'all', 'cpacc', 'was', 'ads'
   const [searchTerm, setSearchTerm] = useState('');
   const [domainFilter, setDomainFilter] = useState('all');
@@ -31,6 +33,8 @@ export default function QuestionBankExplorer({ onNavigate }) {
   const [subjectFilter, setSubjectFilter] = useState('all');
   const [expandedIds, setExpandedIds] = useState(new Set());
   const [showAuditPanel, setShowAuditPanel] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [showAllPages, setShowAllPages] = useState(false);
 
   const activePool = selectedTrack === 'cpacc'
     ? CPACC_QUESTIONS
@@ -61,6 +65,13 @@ export default function QuestionBankExplorer({ onNavigate }) {
       return matchesDomain && matchesSection && matchesSubject && matchesSearch;
     });
   }, [activePool, domainFilter, sectionFilter, subjectFilter, searchTerm]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const visibleQuestions = showAllPages
+    ? filteredQuestions
+    : filteredQuestions.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const pageStartIndex = showAllPages ? 0 : (safePage - 1) * PAGE_SIZE;
 
   const toggleExpand = (id) => {
     soundManager.playClick();
@@ -550,7 +561,60 @@ export default function QuestionBankExplorer({ onNavigate }) {
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {filteredQuestions.map((q, idx) => {
+            {/* Top Pagination & Practice Bridge Bar */}
+            <div className="card" style={{ padding: '0.85rem 1.25rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+              <div style={{ fontSize: '0.82rem', fontFamily: "'Space Mono', monospace", color: 'var(--text-secondary)' }}>
+                Showing <strong>{pageStartIndex + 1}–{Math.min(pageStartIndex + visibleQuestions.length, filteredQuestions.length)}</strong> of <strong>{filteredQuestions.length}</strong> questions
+                {!showAllPages && totalPages > 1 && ` (Page ${safePage} of ${totalPages})`}
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                {sectionFilter !== 'all' && typeof onPracticeSection === 'function' && (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => onPracticeSection({ certTrack: selectedTrack, sectionId: sectionFilter, title: sectionFilter })}
+                    style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem', minHeight: '40px' }}
+                  >
+                    🎯 Practice {sectionFilter}
+                  </button>
+                )}
+                {!showAllPages && totalPages > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      disabled={safePage <= 1}
+                      onClick={() => { soundManager.playClick(); setCurrentPage(Math.max(1, safePage - 1)); }}
+                      style={{ padding: '0.35rem 0.8rem', fontSize: '0.8rem', minHeight: '40px' }}
+                    >
+                      ← Prev
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      disabled={safePage >= totalPages}
+                      onClick={() => { soundManager.playClick(); setCurrentPage(Math.min(totalPages, safePage + 1)); }}
+                      style={{ padding: '0.35rem 0.8rem', fontSize: '0.8rem', minHeight: '40px' }}
+                    >
+                      Next →
+                    </button>
+                  </>
+                )}
+                {filteredQuestions.length > PAGE_SIZE && (
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => { soundManager.playClick(); setShowAllPages((v) => !v); }}
+                    style={{ padding: '0.35rem 0.8rem', fontSize: '0.8rem', minHeight: '40px' }}
+                  >
+                    {showAllPages ? `Paginate (${PAGE_SIZE}/page)` : `Show All (${filteredQuestions.length})`}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {visibleQuestions.map((q, rawIdx) => {
+              const idx = pageStartIndex + rawIdx;
               const isExpanded = expandedIds.has(q.id);
               const domainMeta = currentDomainMeta[q.domain] || currentDomainMeta[1];
               const certCode = (q.certification || (q.id?.startsWith('was-') ? 'WAS' : q.id?.startsWith('ads-') ? 'ADS' : 'CPACC')).toUpperCase();
@@ -756,11 +820,50 @@ export default function QuestionBankExplorer({ onNavigate }) {
                           </div>
                         </div>
                       )}
+
+                      {q.section_id && typeof onPracticeSection === 'function' && (
+                        <div style={{ marginTop: '0.85rem', display: 'flex', justifyContent: 'flex-end' }}>
+                          <button
+                            type="button"
+                            className="btn-primary"
+                            onClick={() => onPracticeSection({ certTrack: certCode.toLowerCase(), sectionId: q.section_id, title: q.topic })}
+                            style={{ padding: '0.45rem 1rem', fontSize: '0.82rem', minHeight: '40px' }}
+                          >
+                            🎯 Practice Section {q.section_id}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
                 </article>
               );
             })}
+
+            {!showAllPages && totalPages > 1 && (
+              <nav aria-label="Question bank pagination" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0' }}>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  disabled={safePage <= 1}
+                  onClick={() => { soundManager.playClick(); setCurrentPage(Math.max(1, safePage - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  style={{ minHeight: '44px', padding: '0.5rem 1.1rem' }}
+                >
+                  ← Previous Page
+                </button>
+                <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', fontWeight: 700 }}>
+                  Page {safePage} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  disabled={safePage >= totalPages}
+                  onClick={() => { soundManager.playClick(); setCurrentPage(Math.min(totalPages, safePage + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  style={{ minHeight: '44px', padding: '0.5rem 1.1rem' }}
+                >
+                  Next Page →
+                </button>
+              </nav>
+            )}
           </div>
         )}
       </section>

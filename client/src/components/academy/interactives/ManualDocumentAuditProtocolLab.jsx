@@ -106,13 +106,13 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Failure: Heading levels do not reflect logical structure. The tip was tagged with <H4> merely to make the text smaller visually. Remediation: Re-tag Subsection as <H2> and tag the tip as a regular <P> or semantic blockquote.',
-        isCorrect: true
+        text: 'Pass: Skipping heading levels is encouraged by PDF/UA to create whitespace in audio speech.',
+        isCorrect: false
       },
       {
         id: 'B',
-        text: 'Pass: Skipping heading levels is encouraged by PDF/UA to create whitespace in audio speech.',
-        isCorrect: false
+        text: 'Failure: Heading levels do not reflect logical structure. The tip was tagged with <H4> merely to make the text smaller visually. Remediation: Re-tag Subsection as <H2> and tag the tip as a regular <P> or semantic blockquote.',
+        isCorrect: true
       },
       {
         id: 'C',
@@ -138,18 +138,18 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Press Ctrl+D -> Initial View tab -> Under "Window Options", change the "Show" dropdown from "File Name" to "Document Title", then save the PDF.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Rename the file in Windows File Explorer and re-upload it.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Set the PDF password protection to read-only.',
         isCorrect: false
+      },
+      {
+        id: 'C',
+        text: 'Press Ctrl+D -> Initial View tab -> Under "Window Options", change the "Show" dropdown from "File Name" to "Document Title", then save the PDF.',
+        isCorrect: true
       },
       {
         id: 'D',
@@ -170,23 +170,23 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'The decorative background vector shape was not properly tagged as an /Artifact or has an opaque non-standard blending mode. In high contrast mode, it obscures foreground text. Remediation: Mark decorative background graphics as /Artifact and verify transparency/contrast across inverted themes.',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Users who need high contrast mode are not supported in PDF/UA specifications.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'Convert all text into a static JPEG image so it cannot invert.',
         isCorrect: false
       },
       {
-        id: 'D',
+        id: 'C',
         text: 'Remove all charts and diagrams from all accessible publications.',
         isCorrect: false
+      },
+      {
+        id: 'D',
+        text: 'The decorative background vector shape was not properly tagged as an /Artifact or has an opaque non-standard blending mode. In high contrast mode, it obscures foreground text. Remediation: Mark decorative background graphics as /Artifact and verify transparency/contrast across inverted themes.',
+        isCorrect: true
       }
     ],
     explanation:

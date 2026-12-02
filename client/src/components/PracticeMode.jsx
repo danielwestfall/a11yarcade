@@ -24,8 +24,10 @@ import {
   getAllSections,
   getAllSubjects,
   getFilteredQuestions,
-  getQuestionsByTrack
+  getQuestionsByTrack,
+  selectDiverseRoundQuestions
 } from '../utils/questionBanks';
+import { recordQuestionAttempt } from '../utils/learnerProfile';
 
 const SHAPE_CONFIG = {
   triangle: { icon: '▲', color: '#ef4444', label: 'Red Triangle' },
@@ -34,16 +36,30 @@ const SHAPE_CONFIG = {
   square: { icon: '■', color: '#10b981', label: 'Emerald Square' }
 };
 
-export default function PracticeMode({ onBack }) {
-  const [selectedTrack, setSelectedTrack] = useState('all'); // 'all', 'cpacc', 'was'
+export default function PracticeMode({ onBack, initialPracticeTarget = null, onConsumePracticeTarget = null }) {
+  const [selectedTrack, setSelectedTrack] = useState(() => initialPracticeTarget?.certTrack || 'all'); // 'all', 'cpacc', 'was', 'ads'
   const [selectedDomain, setSelectedDomain] = useState('all');
-  const [filterType, setFilterType] = useState('domain'); // 'domain', 'sections', 'subjects'
-  const [selectedSections, setSelectedSections] = useState([]);
+  const [filterType, setFilterType] = useState(() => (initialPracticeTarget?.sectionId ? 'sections' : 'domain')); // 'domain', 'sections', 'subjects'
+  const [selectedSections, setSelectedSections] = useState(() => (initialPracticeTarget?.sectionId ? [initialPracticeTarget.sectionId] : []));
   const [selectedSubjects, setSelectedSubjects] = useState([]);
 
   const [questionCount, setQuestionCount] = useState(10);
-  const [isStarted, setIsStarted] = useState(false);
-  const [currentQuestions, setCurrentQuestions] = useState([]);
+  const [isStarted, setIsStarted] = useState(() => {
+    if (!initialPracticeTarget?.sectionId) return false;
+    const targetPool = getFilteredQuestions({
+      certTrack: initialPracticeTarget.certTrack || 'all',
+      sections: [initialPracticeTarget.sectionId]
+    });
+    return targetPool.length > 0;
+  });
+  const [currentQuestions, setCurrentQuestions] = useState(() => {
+    if (!initialPracticeTarget?.sectionId) return [];
+    const targetPool = getFilteredQuestions({
+      certTrack: initialPracticeTarget.certTrack || 'all',
+      sections: [initialPracticeTarget.sectionId]
+    });
+    return selectDiverseRoundQuestions(targetPool, 10);
+  });
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [isAnswered, setIsAnswered] = useState(false);
@@ -54,6 +70,12 @@ export default function PracticeMode({ onBack }) {
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
 
   const nextButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (initialPracticeTarget && typeof onConsumePracticeTarget === 'function') {
+      onConsumePracticeTarget();
+    }
+  }, [initialPracticeTarget, onConsumePracticeTarget]);
 
   const availableQuestions = React.useMemo(() => {
     return getFilteredQuestions({
@@ -122,8 +144,7 @@ export default function PracticeMode({ onBack }) {
       setIsReviewingMissed(true);
     } else {
       setIsReviewingMissed(false);
-      pool = [...availableQuestions];
-      pool = pool.sort(() => 0.5 - Math.random()).slice(0, questionCount);
+      pool = selectDiverseRoundQuestions(availableQuestions, questionCount);
     }
 
     if (pool.length === 0) return;
@@ -167,6 +188,14 @@ export default function PracticeMode({ onBack }) {
         isCorrect
       }
     ]);
+
+    recordQuestionAttempt({
+      question: q,
+      isCorrect,
+      chosenId: choice.id,
+      chosenText: choice.text,
+      sourceMode: 'PRACTICE'
+    });
   }, [isAnswered, currentQuestions, currentIndex]);
 
   // Keyboard navigation for answers (1-4 or A-D) — ignores modifier combos & open modals (WCAG 2.1.4)

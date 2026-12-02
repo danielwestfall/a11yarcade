@@ -101,13 +101,13 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'The PDF will create three separate unlinked <Story> or <Part> tag structures in the order the boxes were drawn or arranged on the visual layer, breaking sentence continuity when text flows across column breaks.',
-        isCorrect: true
+        text: 'Acrobat uses artificial intelligence to automatically re-stitch all unthreaded text into a single paragraph without error.',
+        isCorrect: false
       },
       {
         id: 'B',
-        text: 'Acrobat uses artificial intelligence to automatically re-stitch all unthreaded text into a single paragraph without error.',
-        isCorrect: false
+        text: 'The PDF will create three separate unlinked <Story> or <Part> tag structures in the order the boxes were drawn or arranged on the visual layer, breaking sentence continuity when text flows across column breaks.',
+        isCorrect: true
       },
       {
         id: 'C',
@@ -165,18 +165,18 @@ const SCENARIOS = [
     options: [
       {
         id: 'A',
-        text: 'Floating unanchored objects are placed at the end of the page\'s content stream. Remediation: Anchor the chart inline directly following the sentence referencing it (e.g. by dragging the anchor icon in InDesign, or setting text wrapping to "Inline with Text" in Word).',
-        isCorrect: true
-      },
-      {
-        id: 'B',
         text: 'Charts are prohibited in accessible documents under Section 508.',
         isCorrect: false
       },
       {
-        id: 'C',
+        id: 'B',
         text: 'The screen reader volume was too low to detect images at the top of the page.',
         isCorrect: false
+      },
+      {
+        id: 'C',
+        text: 'Floating unanchored objects are placed at the end of the page\'s content stream. Remediation: Anchor the chart inline directly following the sentence referencing it (e.g. by dragging the anchor icon in InDesign, or setting text wrapping to "Inline with Text" in Word).',
+        isCorrect: true
       },
       {
         id: 'D',
