@@ -62,11 +62,11 @@ export default function A11yMaturityModelAuditor() {
 
   const getMaturityStage = (avg) => {
     const val = Number(avg);
-    if (val < 1.8) return { stage: 'Level 1: Initial / Ad-Hoc', color: '#ef4444', desc: 'Reactive, uncoordinated, and legally vulnerable.' };
-    if (val < 2.6) return { stage: 'Level 2: Managed / Project-Level', color: '#f97316', desc: 'Individual teams run spot checks, but enterprise standards remain inconsistent.' };
-    if (val < 3.5) return { stage: 'Level 3: Defined & Systematic', color: '#f59e0b', desc: 'Consistent enterprise policies and established baseline testing workflows.' };
-    if (val < 4.4) return { stage: 'Level 4: Quantitatively Managed', color: '#38bdf8', desc: 'Accessibility metrics, VPAT SLAs, and automated gates tracked continuously across teams.' };
-    return { stage: 'Level 5: Optimizing & Inclusive Culture', color: '#10b981', desc: 'Industry-leading accessibility culture with pervasive proactive design.' };
+    if (val < 1.8) return { stage: 'Level 1: Initial / Ad-Hoc', color: 'var(--arcade-crimson)', desc: 'Reactive, uncoordinated, and legally vulnerable.' };
+    if (val < 2.6) return { stage: 'Level 2: Managed / Project-Level', color: 'var(--arcade-amber)', desc: 'Individual teams run spot checks, but enterprise standards remain inconsistent.' };
+    if (val < 3.5) return { stage: 'Level 3: Defined & Systematic', color: 'var(--arcade-gold)', desc: 'Consistent enterprise policies and established baseline testing workflows.' };
+    if (val < 4.4) return { stage: 'Level 4: Quantitatively Managed', color: 'var(--arcade-cyan)', desc: 'Accessibility metrics, VPAT SLAs, and automated gates tracked continuously across teams.' };
+    return { stage: 'Level 5: Optimizing & Inclusive Culture', color: 'var(--arcade-green)', desc: 'Industry-leading accessibility culture with pervasive proactive design.' };
   };
 
   const status = getMaturityStage(averageLevel);

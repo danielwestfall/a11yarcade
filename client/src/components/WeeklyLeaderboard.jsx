@@ -201,6 +201,7 @@ export default function WeeklyLeaderboard({ onNavigate }) {
           <div style={{ display: 'inline-flex', background: '#060e20', padding: '4px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)', gap: '4px' }}>
             <button
               type="button"
+              aria-pressed={activeTab === 'WEEKLY'}
               onClick={() => { soundManager.playClick(); setActiveTab('WEEKLY'); }}
               style={{
                 padding: '0.5rem 1.25rem',
@@ -223,6 +224,7 @@ export default function WeeklyLeaderboard({ onNavigate }) {
 
             <button
               type="button"
+              aria-pressed={activeTab === 'ALL_TIME'}
               onClick={() => { soundManager.playClick(); setActiveTab('ALL_TIME'); }}
               style={{
                 padding: '0.5rem 1.25rem',

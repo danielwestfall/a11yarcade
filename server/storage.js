@@ -130,7 +130,19 @@ function loadData() {
         }
       }
     }
+
+    // Eagerly migrate any legacy plaintext 4-digit PINs on disk to salted scrypt hashes
+    let migratedPins = false;
+    for (const user of Object.values(db.users)) {
+      if (user && typeof user.pin === 'string' && !user.pin.startsWith('scrypt$') && /^\d{4}$/.test(user.pin)) {
+        user.pin = hashPin(user.pin);
+        migratedPins = true;
+      }
+    }
     cachedDb = db;
+    if (migratedPins) {
+      saveDataSync(db);
+    }
     return cachedDb;
   } catch (err) {
     console.error('Error loading game history DB:', err);
@@ -337,8 +349,8 @@ export const gameStorage = {
       topic,
       domain,
       domainName,
-      selectedChoiceId,
-      correctChoiceId,
+      selectedChoiceId: typeof selectedChoiceId === 'string' ? selectedChoiceId.slice(0, 8) : null,
+      correctChoiceId: typeof correctChoiceId === 'string' ? correctChoiceId.slice(0, 8) : null,
       explanation,
       funNote,
       cpaccRef

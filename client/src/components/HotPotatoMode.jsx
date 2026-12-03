@@ -184,9 +184,12 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
       } else if (data.outcomeType === 'BOTH_CORRECT' || data.outcomeType === 'SOLO_CORRECT') {
         soundManager.playCorrect();
         setLiveAnnouncement(`Correctly answered! Points awarded.`);
+      } else if (data.outcomeType === 'SOLO_WRONG') {
+        soundManager.playIncorrect();
+        setLiveAnnouncement(`Solo attempt missed! Blunder penalty applied.`);
       } else {
         soundManager.playTick(1);
-        setLiveAnnouncement(`1 out of 2 correct.`);
+        setLiveAnnouncement(`1 out of 2 delegates answered correctly.`);
       }
     };
 

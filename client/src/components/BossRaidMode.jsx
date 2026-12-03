@@ -75,6 +75,13 @@ export default function BossRaidMode({ socket, role, roomPin, onLeave }) {
     // 4. Combat Resolved
     socket.on('boss-combat-resolved', (data) => {
       setCombatOutcome(data);
+      // Apply HP/shield deltas immediately instead of waiting for the next tech-tree sync
+      setTreeData((prev) => (prev ? {
+        ...prev,
+        shields: data.shields || prev.shields,
+        bossHp: typeof data.newBossHp === 'number' ? data.newBossHp : prev.bossHp,
+        teamHp: typeof data.newTeamHp === 'number' ? data.newTeamHp : prev.teamHp
+      } : prev));
       if (data.isCorrect) {
         soundManager.playBossDamage();
         if (data.shieldShattered) {
@@ -104,6 +111,10 @@ export default function BossRaidMode({ socket, role, roomPin, onLeave }) {
     // 6. Capstone Failed
     socket.on('boss-capstone-failed', (data) => {
       soundManager.playIncorrect();
+      setTreeData((prev) => (prev ? {
+        ...prev,
+        teamHp: typeof data.newTeamHp === 'number' ? data.newTeamHp : prev.teamHp
+      } : prev));
       setCombatOutcome({
         isCorrect: false,
         counterDmgTaken: 40,
@@ -170,10 +181,37 @@ export default function BossRaidMode({ socket, role, roomPin, onLeave }) {
   };
 
   const handleNextStage = () => {
-    if (!socket) return;
+    if (!socket || role !== 'HOST') return;
     soundManager.playClick();
     socket.emit('next-stage');
   };
+
+  // Keyboard shortcuts (1-4 / A-D during combat; Enter for Host on debrief) with modifier & modal guards
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+
+      if (activeQuestion && !combatOutcome && !playerChoice) {
+        const key = e.key.toUpperCase();
+        const idx = ['1', '2', '3', '4'].indexOf(key) !== -1
+          ? ['1', '2', '3', '4'].indexOf(key)
+          : ['A', 'B', 'C', 'D'].indexOf(key);
+        const target = idx >= 0 ? activeQuestion.choices?.[idx] : null;
+        if (target) {
+          e.preventDefault();
+          handleSubmitChoice(target.id);
+        }
+      } else if (combatOutcome && role === 'HOST' && e.key === 'Enter') {
+        if (['BUTTON', 'A'].includes(e.target?.tagName)) return;
+        e.preventDefault();
+        handleNextStage();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   // ==========================================
   // VIEW 1: GAME OVER / VICTORY / DEFEAT
@@ -402,19 +440,27 @@ export default function BossRaidMode({ socket, role, roomPin, onLeave }) {
                 </p>
               </div>
 
-              <button
-                type="button"
-                className="btn-primary arcade-btn-secondary"
-                onClick={handleStartCapstone}
-                style={{ padding: '0.85rem 2rem', fontSize: '1.05rem', fontWeight: 900, background: '#ec4899', borderColor: '#ec4899', color: '#ffffff' }}
-              >
-                <Sword size={20} />
-                <span>[ ⚔️ EXECUTE CAPSTONE STRIKE ]</span>
-              </button>
+              {role === 'HOST' ? (
+                <button
+                  type="button"
+                  className="btn-primary arcade-btn-secondary"
+                  onClick={handleStartCapstone}
+                  style={{ padding: '0.85rem 2rem', fontSize: '1.05rem', fontWeight: 900, background: '#ec4899', borderColor: '#ec4899', color: '#ffffff' }}
+                >
+                  <Sword size={20} />
+                  <span>[ ⚔️ EXECUTE CAPSTONE STRIKE ]</span>
+                </button>
+              ) : (
+                <div style={{ fontSize: '0.85rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: '#f472b6' }}>
+                  ⏳ Waiting for Host to launch the Capstone Strike...
+                </div>
+              )}
             </div>
           ) : (
             <div style={{ fontSize: '0.85rem', fontFamily: "'Space Mono', monospace", color: '#94a3b8' }}>
-              [SELECT AN AVAILABLE TECH NODE TO RESEARCH AND ATTACK]
+              {role === 'HOST'
+                ? '[SELECT AN AVAILABLE TECH NODE TO RESEARCH AND ATTACK]'
+                : '[WAITING FOR HOST TO SELECT THE NEXT TECH NODE TO ATTACK]'}
             </div>
           )}
 
@@ -481,23 +527,29 @@ export default function BossRaidMode({ socket, role, roomPin, onLeave }) {
                         </div>
 
                         {n.isAvailable && !n.isCompleted && (
-                          <button
-                            type="button"
-                            className="btn-primary"
-                            onClick={() => handleSelectNode(n.id)}
-                            style={{
-                              width: '100%',
-                              padding: '0.55rem',
-                              fontSize: '0.85rem',
-                              fontFamily: "'Space Mono', monospace",
-                              fontWeight: 800,
-                              background: b.color,
-                              borderColor: b.color,
-                              color: '#090d16'
-                            }}
-                          >
-                            [ ⚡ RESEARCH & ATTACK ]
-                          </button>
+                          role === 'HOST' ? (
+                            <button
+                              type="button"
+                              className="btn-primary"
+                              onClick={() => handleSelectNode(n.id)}
+                              style={{
+                                width: '100%',
+                                padding: '0.55rem',
+                                fontSize: '0.85rem',
+                                fontFamily: "'Space Mono', monospace",
+                                fontWeight: 800,
+                                background: b.color,
+                                borderColor: b.color,
+                                color: '#090d16'
+                              }}
+                            >
+                              [ ⚡ RESEARCH & ATTACK ]
+                            </button>
+                          ) : (
+                            <div style={{ fontSize: '0.78rem', fontFamily: "'Space Mono', monospace", color: b.color, fontWeight: 700, textAlign: 'center', padding: '0.4rem' }}>
+                              ⚡ AVAILABLE — HOST TO DEPLOY
+                            </div>
+                          )
                         )}
                       </div>
                     );
@@ -607,17 +659,23 @@ export default function BossRaidMode({ socket, role, roomPin, onLeave }) {
             )}
           </div>
 
-          {/* Next Action Button */}
+          {/* Next Action Button (Host Only) */}
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button
-              type="button"
-              className="btn-primary arcade-btn-secondary"
-              onClick={handleNextStage}
-              style={{ padding: '0.75rem 2rem', fontSize: '1rem', fontWeight: 900, background: '#38bdf8', borderColor: '#38bdf8', color: '#090d16' }}
-            >
-              <span>RETURN TO TECH TREE (ENTER)</span>
-              <ArrowRight size={18} />
-            </button>
+            {role === 'HOST' ? (
+              <button
+                type="button"
+                className="btn-primary arcade-btn-secondary"
+                onClick={handleNextStage}
+                style={{ padding: '0.75rem 2rem', fontSize: '1rem', fontWeight: 900, background: '#38bdf8', borderColor: '#38bdf8', color: '#090d16' }}
+              >
+                <span>RETURN TO TECH TREE (ENTER)</span>
+                <ArrowRight size={18} />
+              </button>
+            ) : (
+              <div role="status" style={{ fontSize: '0.88rem', fontFamily: "'Space Mono', monospace", color: 'var(--text-secondary)', fontWeight: 700 }}>
+                ⏳ Waiting for Host to return to the Tech Tree...
+              </div>
+            )}
           </div>
         </article>
       )}

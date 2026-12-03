@@ -289,6 +289,37 @@ export default function SoloHotPotato({ onBack }) {
     return undefined;
   }, [gameState, hotSeatPlayer, handleBotDecision]);
 
+  // Keyboard shortcuts: T/P during player Hot Seat teaser; 1-4 or A-D during Question (modifier & modal guarded)
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+
+      const key = e.key.toUpperCase();
+      if (gameState === 'TEASER' && hotSeatPlayer === 'player') {
+        if (key === 'T') {
+          e.preventDefault();
+          handlePlayerAction('TAKE');
+        } else if (key === 'P') {
+          e.preventDefault();
+          handlePlayerAction('PASS');
+        }
+      } else if (gameState === 'QUESTION' && currentQ && !selectedChoice) {
+        const idx = ['1', '2', '3', '4'].indexOf(key) !== -1
+          ? ['1', '2', '3', '4'].indexOf(key)
+          : ['A', 'B', 'C', 'D'].indexOf(key);
+        const choice = idx >= 0 ? currentQ.choices?.[idx] : null;
+        if (choice) {
+          e.preventDefault();
+          handlePlayerAnswer(choice.id);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [gameState, hotSeatPlayer, currentQ, selectedChoice, handlePlayerAction, handlePlayerAnswer]);
+
   const handleNextRound = () => {
     soundManager.playClick();
     if (roundIndex >= questions.length - 1) {

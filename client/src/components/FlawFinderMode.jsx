@@ -554,7 +554,7 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
           <p style={{ fontSize: '0.9rem', color: '#e2e8f0', margin: 0 }}>
             {myResult.isCorrect
               ? `You earned ${myResult.roundPoints} points! Total Score: ${myResult.totalScore} pts.`
-              : `Look at the main host screen to see why sentence was compliant.`}
+              : `Review the highlighted flaw, room heatmap breakdown, and BoK debrief below.`}
           </p>
         </div>
       )}
@@ -629,16 +629,35 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
                   </span>
                 )}
 
-                {stage === 'HEATMAP' && isFlawInHeatmap && (
-                  <span style={{ background: '#22c55e', color: '#000000', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 800, fontSize: '0.75rem' }}>
-                    ✓ ACTUAL FLAW
-                  </span>
+                {stage === 'HEATMAP' && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    {revealData?.heatmap?.[sent.id] && (
+                      <span style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid #94a3b8', color: '#f8fafc', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 800, fontSize: '0.75rem', fontFamily: "'Space Mono', monospace" }}>
+                        🔥 {revealData.heatmap[sent.id].percent ?? revealData.heatmap[sent.id].heatPercent ?? 0}% ({revealData.heatmap[sent.id].count ?? 0})
+                      </span>
+                    )}
+                    {isFlawInHeatmap && (
+                      <span style={{ background: '#22c55e', color: '#000000', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 800, fontSize: '0.75rem' }}>
+                        ✓ ACTUAL FLAW
+                      </span>
+                    )}
+                  </div>
                 )}
               </div>
 
               <div style={{ fontSize: '0.95rem', lineHeight: 1.5, color: '#f8fafc' }}>
                 {sent.text}
               </div>
+
+              {stage === 'HEATMAP' && revealData?.heatmap?.[sent.id] && (
+                <div aria-hidden="true" style={{ width: '100%', height: '6px', background: 'rgba(148, 163, 184, 0.25)', borderRadius: '9999px', overflow: 'hidden', marginTop: '0.25rem' }}>
+                  <div style={{
+                    width: `${Math.min(100, Math.max(0, revealData.heatmap[sent.id].percent ?? revealData.heatmap[sent.id].heatPercent ?? 0))}%`,
+                    height: '100%',
+                    background: isFlawInHeatmap ? '#22c55e' : '#ef4444'
+                  }} />
+                </div>
+              )}
             </button>
           );
         })}

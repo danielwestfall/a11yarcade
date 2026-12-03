@@ -14,6 +14,11 @@ import taxonomyRaw from '../data/quiz-bank/taxonomy.json';
 
 export const CERTIFICATION_TAXONOMY = taxonomyRaw;
 
+const SECTION_TOPIC_BY_ID = new Map(); // 'ADS-D1-A' -> 'Write accessible inclusive content'
+(taxonomyRaw?.certifications || []).forEach((cert) => (cert.domains || []).forEach((dom) => (dom.sections || []).forEach((sec) => {
+  if (sec.id && sec.label) SECTION_TOPIC_BY_ID.set(sec.id.toUpperCase(), sec.label.replace(/^[\d.]+\s+/, ''));
+})));
+
 export const CERTIFICATION_TRACKS = [
   {
     id: 'all',
@@ -208,8 +213,12 @@ export function normalizeQuestion(raw, defaultCert = 'CPACC') {
 
   const citationUrl = pickValidCitationUrl(raw);
 
+  // concept_id ends in a counter for ADS (e.g. 'ads-1-1-competency-1'), so a greedy prefix strip
+  // yields '1'. Prefer the taxonomy section label; reject purely numeric derivations.
+  const conceptTopic = raw.concept_id ? raw.concept_id.replace(/^([a-z0-9]+-)+/i, '').replace(/-/g, ' ').toUpperCase() : '';
   const topic = raw.topic ||
-                (raw.concept_id ? raw.concept_id.replace(/^([a-z0-9]+-)+/i, '').replace(/-/g, ' ').toUpperCase() : '') ||
+                SECTION_TOPIC_BY_ID.get(String(sectionId || raw.section_id || '').toUpperCase()) ||
+                (/^\d+$/.test(conceptTopic) ? '' : conceptTopic) ||
                 raw.section_id ||
                 'Accessibility Standard';
 

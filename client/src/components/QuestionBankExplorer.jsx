@@ -253,7 +253,9 @@ export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) 
               className="card domain-interactive-card"
               style={{
                 padding: '1.5rem',
-                border: `2px solid ${isSelected ? meta.accent : 'var(--border-color)'}`,
+                borderTop: `2px solid ${isSelected ? meta.accent : 'var(--border-color)'}`,
+                borderRight: `2px solid ${isSelected ? meta.accent : 'var(--border-color)'}`,
+                borderBottom: `2px solid ${isSelected ? meta.accent : 'var(--border-color)'}`,
                 borderLeft: `5px solid ${meta.accent}`,
                 background: isSelected ? meta.bg : 'var(--bg-surface)',
                 boxShadow: '4px 4px 0px 0px #040810',
@@ -355,6 +357,8 @@ export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) 
               </label>
               <select
                 id="explorer-section-select"
+                name="explorer-section-select"
+                aria-label="Filter by BoK Section"
                 className="input-field"
                 value={sectionFilter}
                 onChange={(e) => { soundManager.playClick(); setSectionFilter(e.target.value); }}
@@ -382,6 +386,8 @@ export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) 
               </label>
               <select
                 id="explorer-subject-select"
+                name="explorer-subject-select"
+                aria-label="Filter by Subject or Tag"
                 className="input-field"
                 value={subjectFilter}
                 onChange={(e) => { soundManager.playClick(); setSubjectFilter(e.target.value); }}
@@ -627,7 +633,9 @@ export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) 
                   className="card"
                   style={{
                     padding: '1.5rem',
-                    border: '2px solid var(--border-bright)',
+                    borderTop: '2px solid var(--border-bright)',
+                    borderRight: '2px solid var(--border-bright)',
+                    borderBottom: '2px solid var(--border-bright)',
                     borderLeft: `5px solid ${domainMeta.accent}`,
                     background: 'var(--bg-surface)',
                     boxShadow: '4px 4px 0px 0px #040810'
@@ -652,6 +660,7 @@ export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) 
                       gap: '1rem'
                     }}
                     aria-expanded={isExpanded}
+                    aria-controls={`explorer-q-detail-${q.id}`}
                     aria-label={`Question ${idx + 1}: ${q.question}. Click to toggle explanation and answers.`}
                   >
                     <div style={{ flex: 1 }}>
@@ -708,7 +717,7 @@ export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) 
 
                   {/* Expanded Syllabus Breakdown Drawer */}
                   {isExpanded && (
-                    <div style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                    <div id={`explorer-q-detail-${q.id}`} style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                       <QuestionMascotCompanion
                         question={q}
                         isAnswered={true}

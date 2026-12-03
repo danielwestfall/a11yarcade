@@ -427,4 +427,11 @@ body.skin-kawaii.high-contrast button {
   border: 3px solid #ff69b4 !important;
   border-radius: 9999px !important;
 }
+/* Card-style buttons (skin/theme/typeface/scale previews, game choice cards) keep a card radius:
+   a 9999px pill turned them into ovals with text crossing the border */
+body.skin-kawaii.high-contrast [role="dialog"] section button,
+body.skin-kawaii.high-contrast button[class*="skin-option"],
+body.skin-kawaii.high-contrast button[class*="theme-preview"] {
+  border-radius: 20px !important;
+}
 

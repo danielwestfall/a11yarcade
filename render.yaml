@@ -14,3 +14,9 @@ services:
         value: 22.14.0
       - key: PORT
         value: 10000
+      # Lock CORS + Socket.IO to the deployed origin (unset = any origin allowed).
+      # Render prompts for the value on first deploy, e.g. https://a11yarcade.onrender.com
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        value: "1"

@@ -194,12 +194,12 @@ export default function PdfTagTreeFixer() {
                 <tr style={{ borderBottom: '1px solid #e2e8f0' }}>
                   <td style={{ padding: '0.4rem' }}>E-Commerce Portal</td>
                   <td style={{ padding: '0.4rem' }}>0</td>
-                  <td style={{ padding: '0.4rem', color: '#16a34a' }}>Compliant</td>
+                  <td style={{ padding: '0.4rem', color: 'var(--arcade-green)' }}>Compliant</td>
                 </tr>
                 <tr>
                   <td style={{ padding: '0.4rem' }}>Employee Intranet</td>
                   <td style={{ padding: '0.4rem' }}>3</td>
-                  <td style={{ padding: '0.4rem', color: '#d97706' }}>In Progress</td>
+                  <td style={{ padding: '0.4rem', color: 'var(--arcade-amber)' }}>In Progress</td>
                 </tr>
               </tbody>
             </table>

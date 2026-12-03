@@ -19,10 +19,17 @@ process.on('unhandledRejection', (reason, promise) => {
 });
 
 const app = express();
+app.disable('x-powered-by');
+// Render/Heroku-style single reverse proxy: makes req.ip the real client IP (rate limits)
+app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS || 1));
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
   .split(',')
   .map((o) => o.trim())
   .filter(Boolean);
+
+if (process.env.NODE_ENV === 'production' && allowedOrigins.length === 0) {
+  console.warn('⚠️  ALLOWED_ORIGINS is not set: CORS and Socket.IO accept ANY origin. Set it to your deployed URL.');
+}
 
 const corsOptions = {
   origin: (origin, callback) => {
@@ -35,25 +42,57 @@ const corsOptions = {
   methods: ['GET', 'POST']
 };
 
-app.use(cors(corsOptions));
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'no-referrer');
   next();
 });
+app.use(cors(corsOptions));
 app.use(express.json({ limit: '100kb' }));
 app.use((err, req, res, next) => {
   if (err && err.type === 'entity.parse.failed') {
     return res.status(400).json({ success: false, error: 'Malformed JSON payload.' });
   }
-  return next(err);
+  if (err && err.type === 'entity.too.large') {
+    return res.status(413).json({ success: false, error: 'Payload too large.' });
+  }
+  if (err && err.message === 'Origin not allowed by CORS') {
+    return res.status(403).json({ success: false, error: 'Origin not allowed.' });
+  }
+  if (err) {
+    console.error('Unhandled Express error:', err);
+    return res.status(500).json({ success: false, error: 'Internal server error.' });
+  }
+  return next();
 });
 
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
-  cors: corsOptions
+  cors: corsOptions,
+  maxHttpBufferSize: 32 * 1024 // game events are tiny; blocks multi-MB payload abuse
 });
+
+// Anti-cheat helpers
+function isValidChoiceId(q, choiceId) {
+  return typeof choiceId === 'string' && Array.isArray(q?.choices) && q.choices.some((c) => c.id === choiceId);
+}
+const ANSWER_KEY_FIELDS = new Set(['isCorrect', 'correctAnswer', 'answer', 'isFlaw', 'explanation', 'rationale', 'quadrant', 'quadrantName', 'xPlacement', 'yPlacement', 'cpaccRef', 'funNote']);
+function stripAnswerKeys(value) {
+  if (Array.isArray(value)) return value.map(stripAnswerKeys);
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (!ANSWER_KEY_FIELDS.has(k)) out[k] = stripAnswerKeys(v);
+    }
+    return out;
+  }
+  return value;
+}
+function pushTerminalLog(room, entry) {
+  room.saboteur.terminalLogs.push(entry);
+  if (room.saboteur.terminalLogs.length > 50) room.saboteur.terminalLogs = room.saboteur.terminalLogs.slice(-50);
+}
 
 const VALID_GAME_MODES = new Set([
   'CLASSIC',
@@ -124,6 +163,18 @@ function sanitizePlayerList(room) {
 
 // Lightweight sliding-window rate limiter for PIN auth & profile lookups
 const authRateBuckets = new Map();
+// Prune stale buckets so random nicknames cannot grow memory unbounded
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, b] of authRateBuckets) {
+    if (!b.length || now - b[b.length - 1] > 15 * 60 * 1000) authRateBuckets.delete(k);
+  }
+}, 5 * 60 * 1000).unref();
+// One PIN-guess budget per nickname shared by /api/user/auth, /api/user/profile, create-room, and join-room
+function checkPinGuessBudget(nickname) {
+  const safeNick = typeof nickname === 'string' ? nickname.trim().toLowerCase() : '';
+  return checkAuthRateLimit(`pin:${safeNick}`, 10, 15 * 60 * 1000);
+}
 function checkAuthRateLimit(key, maxAttempts = 20, windowMs = 5 * 60 * 1000) {
   const now = Date.now();
   const bucket = authRateBuckets.get(key) || [];
@@ -196,6 +247,7 @@ function clearRoomTimers(room) {
 const taxonomyPath = path.join(__dirname, '..', 'data', 'quiz-bank', 'taxonomy.json');
 let taxonomyData = null;
 const domainLabelById = new Map();
+const SECTION_TOPIC_BY_ID = new Map(); // 'ADS-D1-A' -> 'Write accessible inclusive content'
 try {
   if (fs.existsSync(taxonomyPath)) {
     taxonomyData = JSON.parse(fs.readFileSync(taxonomyPath, 'utf8'));
@@ -204,6 +256,9 @@ try {
         if (dom.id && dom.label) {
           domainLabelById.set(dom.id.toUpperCase(), dom.label);
         }
+        (dom.sections || []).forEach((sec) => {
+          if (sec.id && sec.label) SECTION_TOPIC_BY_ID.set(sec.id.toUpperCase(), sec.label.replace(/^[\d.]+\s+/, ''));
+        });
       });
     });
   }
@@ -338,8 +393,12 @@ function normalizeQuestion(raw, defaultCert = 'CPACC') {
 
   const citationUrl = pickValidCitationUrl(raw);
 
+  // concept_id ends in a counter for ADS (e.g. 'ads-1-1-competency-1'), so a greedy prefix strip
+  // yields '1'. Prefer the taxonomy section label; reject purely numeric derivations.
+  const conceptTopic = raw.concept_id ? raw.concept_id.replace(/^([a-z0-9]+-)+/i, '').replace(/-/g, ' ').toUpperCase() : '';
   const topic = raw.topic ||
-                (raw.concept_id ? raw.concept_id.replace(/^([a-z0-9]+-)+/i, '').replace(/-/g, ' ').toUpperCase() : '') ||
+                SECTION_TOPIC_BY_ID.get(String(sectionId || raw.section_id || '').toUpperCase()) ||
+                (/^\d+$/.test(conceptTopic) ? '' : conceptTopic) ||
                 raw.section_id ||
                 'Accessibility Standard';
 
@@ -468,15 +527,15 @@ app.get('/api/health', (req, res) => {
 });
 
 app.get('/api/flaws', (req, res) => {
-  res.json(policyFlawsBank);
+  res.json(stripAnswerKeys(policyFlawsBank));
 });
 
 app.get('/api/boundary-cards', (req, res) => {
-  res.json(boundaryCardsBank);
+  res.json(stripAnswerKeys(boundaryCardsBank));
 });
 
 app.get('/api/boss-raids', (req, res) => {
-  res.json(bossRaidsBank);
+  res.json(stripAnswerKeys(bossRaidsBank));
 });
 
 // Taxonomy Endpoint (with real-time section question counts & health indicators)
@@ -630,7 +689,7 @@ app.get('/api/questions', (req, res) => {
     const lim = Math.min(200, Math.max(1, parseInt(limit, 10) || 10));
     filtered = shuffleFisherYates(filtered).slice(0, lim);
   }
-  res.json(filtered);
+  res.json(stripAnswerKeys(filtered));
 });
 
 app.get('/api/domains', (req, res) => {
@@ -682,19 +741,24 @@ app.get('/api/leaderboard/all-time', (req, res) => {
 });
 
 app.get('/api/study/missed', (req, res) => {
-  const nickname = req.query.nickname || 'all';
+  const nickname = String(req.query.nickname || '').trim();
+  // No cross-player dump: the cohort view ('all') leaked every player's misses without auth
+  if (!nickname || nickname.toLowerCase() === 'all') return res.json({ missed: [] });
   const missed = gameStorage.getMissedQuestions(nickname);
   res.json({ missed });
 });
 
 // 4-digit PIN Authentication & Profiles (rate-limited)
 app.post('/api/user/auth', (req, res) => {
-  const { nickname, pin, avatar } = req.body || {};
-  const rateKey = `auth:${req.ip}:${String(nickname || '').trim().toLowerCase()}`;
-  if (!checkAuthRateLimit(rateKey, 20, 5 * 60 * 1000)) {
+  const { nickname, pin, avatar } = req.body && typeof req.body === 'object' ? req.body : {};
+  if (typeof nickname !== 'string' || (pin !== undefined && typeof pin !== 'string' && typeof pin !== 'number')) {
+    return res.status(400).json({ success: false, error: 'Please choose a valid nickname.' });
+  }
+  const rateKey = `auth:${req.ip}`;
+  if (!checkAuthRateLimit(rateKey, 60, 5 * 60 * 1000) || !checkPinGuessBudget(nickname)) {
     return res.status(429).json({ success: false, error: 'Too many passcode attempts. Please wait a few minutes.' });
   }
-  const result = gameStorage.registerOrVerifyUser({ nickname, pin, avatar });
+  const result = gameStorage.registerOrVerifyUser({ nickname, pin: pin !== undefined ? String(pin) : '', avatar });
   if (!result.success) {
     return res.status(400).json(result);
   }
@@ -702,9 +766,12 @@ app.post('/api/user/auth', (req, res) => {
 });
 
 app.post('/api/user/profile', (req, res) => {
-  const { nickname, pin } = req.body || {};
-  const rateKey = `profile:${req.ip}:${String(nickname || '').trim().toLowerCase()}`;
-  if (!checkAuthRateLimit(rateKey, 20, 5 * 60 * 1000)) {
+  const { nickname, pin } = req.body && typeof req.body === 'object' ? req.body : {};
+  if (typeof nickname !== 'string' || (pin !== undefined && typeof pin !== 'string' && typeof pin !== 'number')) {
+    return res.status(400).json({ success: false, error: 'Please provide a valid nickname and 4-digit PIN.' });
+  }
+  const rateKey = `profile:${req.ip}`;
+  if (!checkAuthRateLimit(rateKey, 60, 5 * 60 * 1000) || !checkPinGuessBudget(nickname)) {
     return res.status(429).json({ success: false, error: 'Too many profile lookup attempts. Please wait.' });
   }
   const profile = gameStorage.getUserProfile(nickname, pin);
@@ -714,18 +781,7 @@ app.post('/api/user/profile', (req, res) => {
   res.json({ success: true, profile });
 });
 
-app.get('/api/user/profile', (req, res) => {
-  const { nickname, pin } = req.query || {};
-  const rateKey = `profile:${req.ip}:${String(nickname || '').trim().toLowerCase()}`;
-  if (!checkAuthRateLimit(rateKey, 20, 5 * 60 * 1000)) {
-    return res.status(429).json({ success: false, error: 'Too many profile lookup attempts. Please wait.' });
-  }
-  const profile = gameStorage.getUserProfile(nickname, pin);
-  if (!profile) {
-    return res.status(404).json({ success: false, error: 'User profile not found or PIN incorrect.' });
-  }
-  res.json({ success: true, profile });
-});
+// GET /api/user/profile removed: PINs must never travel in query strings (use POST).
 
 // Game Rooms State Management
 const rooms = new Map();
@@ -755,6 +811,30 @@ const roomSweeperInterval = setInterval(() => {
   }
 }, 15 * 60 * 1000);
 roomSweeperInterval.unref();
+
+// Per-round state is keyed by socket.id; move it to the new socket on reconnect so
+// "already answered / already wagered / already attempted" guards survive a reconnect.
+function remapSocketKeyedState(room, oldId, newId) {
+  if (!oldId || oldId === newId) return;
+  const moveMapKey = (m) => { if (m instanceof Map && m.has(oldId)) { m.set(newId, m.get(oldId)); m.delete(oldId); } };
+  const moveSet = (st) => { if (st instanceof Set && st.has(oldId)) { st.delete(oldId); st.add(newId); } };
+  moveMapKey(room.answersThisRound);
+  moveMapKey(room.hotPotato?.submissions);
+  moveMapKey(room.highRoller?.wagers);
+  moveMapKey(room.highRoller?.submissions);
+  moveMapKey(room.flawFinder?.submissions);
+  moveMapKey(room.bossRaid?.combatSubmissions);
+  moveSet(room.bossRaid?.capstoneAttemptedBy);
+  moveMapKey(room.saboteur?.activeStandup?.votes);
+  if (room.saboteur && room.saboteur.saboteurId === oldId) room.saboteur.saboteurId = newId;
+  const ch = room.boundaryBrawl?.activeChallenge;
+  if (ch) { moveSet(ch.thumbsUp); moveSet(ch.thumbsDown); }
+  for (const pl of room.boundaryBrawl?.placements?.values?.() || []) {
+    if (pl.placedBy?.id === oldId) pl.placedBy = { ...pl.placedBy, id: newId };
+  }
+  if (ch?.challenger?.id === oldId) ch.challenger = { ...ch.challenger, id: newId };
+  if (ch?.defender?.id === oldId) ch.defender = { ...ch.defender, id: newId };
+}
 
 function sanitizeQuestionForPlayers(q) {
   return {
@@ -877,17 +957,25 @@ io.on('connection', (socket) => {
     }
 
     const hostParticipates = Boolean(settings.hostParticipates);
-    let hostNick = (settings.hostNickname || 'Host (Player)').trim().slice(0, 18);
+    let hostNick = (typeof settings.hostNickname === 'string' ? settings.hostNickname : 'Host (Player)').trim().slice(0, 18);
     if (hostParticipates) {
       if (!gameStorage.isSafeNickname(hostNick)) {
         hostNick = 'Host (Player)';
       }
-      const hostPin = settings.hostPin || settings.userPin;
+      const rawHostPin = settings.hostPin ?? settings.userPin;
+      const hostPin = typeof rawHostPin === 'string' || typeof rawHostPin === 'number' ? String(rawHostPin).trim() : '';
       if (gameStorage.isUserRegistered(hostNick)) {
         if (!hostPin) {
           return safeAck(callback, {
             success: false,
             error: `Nickname '${hostNick}' is registered. Provide your 4-digit PIN or choose another host nickname.`
+          });
+        }
+        const hostIpKey = `host-auth:${socket.handshake.address}`;
+        if (!checkAuthRateLimit(hostIpKey, 60, 5 * 60 * 1000) || !checkPinGuessBudget(hostNick)) {
+          return safeAck(callback, {
+            success: false,
+            error: 'Too many passcode attempts. Please wait a few minutes.'
           });
         }
         const authResult = gameStorage.registerOrVerifyUser({
@@ -1115,6 +1203,15 @@ io.on('connection', (socket) => {
       clearTimeout(room.hostGraceTimer);
       room.hostGraceTimer = null;
     }
+    const prevHostId = room.hostSocketId;
+    if (room.settings?.hostParticipates && prevHostId && prevHostId !== socket.id && room.players.has(prevHostId)) {
+      const hostPlayer = room.players.get(prevHostId);
+      room.players.delete(prevHostId);
+      hostPlayer.id = socket.id;
+      room.players.set(socket.id, hostPlayer);
+      remapSocketKeyedState(room, prevHostId, socket.id);
+      socket.data.isPlayer = true;
+    }
     room.hostSocketId = socket.id;
     room.lastActivityAt = Date.now();
     socket.join(cleanPin);
@@ -1122,6 +1219,9 @@ io.on('connection', (socket) => {
     socket.data.roomPin = cleanPin;
 
     io.to(cleanPin).emit('host-reconnected', { pin: cleanPin });
+    if (room.settings?.hostParticipates) {
+      io.to(cleanPin).emit('player-list-update', sanitizePlayerList(room));
+    }
     console.log(`Host reclaimed room ${cleanPin} within grace window (${socket.id})`);
     return safeAck(callback, {
       success: true,
@@ -1146,22 +1246,36 @@ io.on('connection', (socket) => {
     }
 
     room.lastActivityAt = Date.now();
-    const cleanNick = String(nickname || 'Anonymous Player').trim().slice(0, 18);
+    if (nickname !== undefined && typeof nickname !== 'string') {
+      return safeAck(callback, { success: false, error: 'Please choose a valid nickname.' });
+    }
+    const cleanNick = (typeof nickname === 'string' && nickname.trim() ? nickname : 'Anonymous Player').trim().slice(0, 18);
     if (!gameStorage.isSafeNickname(cleanNick)) {
       return safeAck(callback, { success: false, error: 'Please choose a valid nickname.' });
     }
     const safeAvatar = sanitizeAvatar(avatar, '🐱');
 
-    // If nickname is registered in DB, require valid userPin
+    // Seat-ownership proof for reconnects: the per-session rejoinToken issued at first join
+    const reconnectedEntry = room.disconnectedPlayers?.get(cleanNick.toLowerCase());
+    const providedToken = typeof rawPayload?.rejoinToken === 'string' ? rawPayload.rejoinToken : '';
+    const expectedToken = reconnectedEntry?.player?.rejoinToken || '';
+    const tokenOk = Boolean(providedToken && expectedToken && providedToken.length === expectedToken.length &&
+      crypto.timingSafeEqual(Buffer.from(providedToken), Buffer.from(expectedToken)));
+
+    // If nickname is registered in DB, require valid userPin (a valid rejoinToken already proves ownership)
     const isRegistered = gameStorage.isUserRegistered(cleanNick);
-    if (isRegistered && !userPin) {
+    if (isRegistered && !userPin && !tokenOk) {
       return safeAck(callback, { success: false, error: `Nickname '${cleanNick}' is registered. 4-digit PIN required.` });
+    }
+    // A disconnected guest's seat can't be claimed (or its nickname registered) without the seat's token
+    if (reconnectedEntry && !tokenOk && !isRegistered) {
+      return safeAck(callback, { success: false, error: 'That nickname belongs to a player who is reconnecting. Pick another nickname.' });
     }
 
     // Check Passcode verification if userPin provided (rate-limited)
-    if (userPin) {
-      const rateKey = `join:${socket.handshake.address}:${cleanNick.toLowerCase()}`;
-      if (!checkAuthRateLimit(rateKey, 20, 5 * 60 * 1000)) {
+    if (userPin && !tokenOk) {
+      const rateKey = `join:${socket.handshake.address}`;
+      if (!checkAuthRateLimit(rateKey, 60, 5 * 60 * 1000) || !checkPinGuessBudget(cleanNick)) {
         return safeAck(callback, { success: false, error: 'Too many passcode attempts. Please wait a few minutes.' });
       }
       const authResult = gameStorage.registerOrVerifyUser({ nickname: cleanNick, pin: userPin, avatar: safeAvatar });
@@ -1170,9 +1284,8 @@ io.on('connection', (socket) => {
       }
     }
 
-    // Check if player is reconnecting with an existing session in this active room
-    const reconnectedEntry = room.disconnectedPlayers?.get(cleanNick.toLowerCase());
-    const isReconnecting = Boolean(userPin && reconnectedEntry);
+    // Reconnect: valid seat token, or a verified PIN for a nickname registered BEFORE this join
+    const isReconnecting = Boolean(reconnectedEntry && (tokenOk || (isRegistered && userPin)));
 
     if (room.status !== 'LOBBY' && !isReconnecting) {
       return safeAck(callback, { success: false, error: 'Game is already in progress!' });
@@ -1184,7 +1297,13 @@ io.on('connection', (socket) => {
 
     if (isReconnecting) {
       const restoredPlayer = reconnectedEntry.player;
+      const oldSocketId = restoredPlayer.id;
       restoredPlayer.id = socket.id;
+      remapSocketKeyedState(room, oldSocketId, socket.id);
+      if (restoredPlayer.inPit && !room.grandPrix?.pitTimers?.has(socket.id)) {
+        restoredPlayer.inPit = false; // pit interval died with the old socket; don't soft-lock
+        restoredPlayer.pitTimeLeft = 0;
+      }
       if (avatar) restoredPlayer.avatar = safeAvatar;
 
       room.players.set(socket.id, restoredPlayer);
@@ -1206,6 +1325,7 @@ io.on('connection', (socket) => {
         gameMode: room.gameMode,
         status: room.status,
         player: sanitizePlayerPublic(restoredPlayer),
+        rejoinToken: restoredPlayer.rejoinToken,
         players: publicPlayers
       });
 
@@ -1277,6 +1397,7 @@ io.on('connection', (socket) => {
 
     const player = {
       id: socket.id,
+      rejoinToken: crypto.randomBytes(16).toString('hex'),
       nickname: finalNick,
       avatar: safeAvatar,
       score: 0,
@@ -1325,6 +1446,7 @@ io.on('connection', (socket) => {
     safeAck(callback, {
       success: true,
       player: sanitizePlayerPublic(player),
+      rejoinToken: player.rejoinToken,
       gameMode: room.gameMode,
       roomSettings: room.settings
     });
@@ -1700,6 +1822,9 @@ io.on('connection', (socket) => {
     if (room.answersThisRound.has(socket.id) || Object.hasOwn(player.answers, q.id)) {
       return safeAck(callback, { success: false, error: 'Already answered this round!' });
     }
+    if (!isValidChoiceId(q, choiceId)) {
+      return safeAck(callback, { success: false, error: 'Invalid choice.' });
+    }
     const correctChoice = q.choices.find(c => c.isCorrect);
     const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
 
@@ -1927,6 +2052,9 @@ io.on('connection', (socket) => {
     }
 
     const q = room.questions[room.currentQuestionIndex];
+    if (!isValidChoiceId(q, choiceId)) {
+      return callback && callback({ success: false, error: 'Invalid choice.' });
+    }
     const correctChoice = q.choices.find(c => c.isCorrect);
     const isCorrect = correctChoice && correctChoice.id === choiceId;
 
@@ -2188,6 +2316,9 @@ io.on('connection', (socket) => {
     if (!player || player.finished || !player.currentQuestion) return;
 
     const q = player.currentQuestion;
+    if (!isValidChoiceId(q, choiceId)) {
+      return safeAck(callback, { success: false, error: 'Invalid choice.' });
+    }
     const correctChoice = q.choices.find(c => c.isCorrect);
     const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
 
@@ -2279,7 +2410,7 @@ io.on('connection', (socket) => {
     broadcastGrandPrixTelemetry(room, commentary);
 
     // If all players finished or top 3 finished in larger rooms
-    if (room.grandPrix.finishedCount >= room.players.size && room.players.size > 0) {
+    if (room.players.size > 0 && Array.from(room.players.values()).every(p => p.finished)) {
       finishGrandPrixRace(room);
     }
   });
@@ -2444,7 +2575,8 @@ io.on('connection', (socket) => {
     }, 1000);
   }
 
-  socket.on('hr-submit-wager', ({ wager }, callback) => {
+  socket.on('hr-submit-wager', (rawPayload, callback) => {
+    const { wager } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'HIGH_ROLLER' || room.status !== 'HR_TEASER') return;
@@ -2453,7 +2585,8 @@ io.on('connection', (socket) => {
     if (!player) return;
 
     const maxBet = player.chips || 1000;
-    const bet = Math.max(10, Math.min(maxBet, parseInt(wager, 10) || 100));
+    const parsedWager = parseInt(wager, 10);
+    const bet = Math.max(10, Math.min(maxBet, Number.isNaN(parsedWager) ? 100 : parsedWager));
     player.currentWager = bet;
     room.highRoller.wagers.set(socket.id, bet);
 
@@ -2533,6 +2666,9 @@ io.on('connection', (socket) => {
 
     const q = room.questions[room.currentQuestionIndex];
     if (!q) return;
+    if (!isValidChoiceId(q, choiceId)) {
+      return safeAck(callback, { success: false, error: 'Invalid choice.' });
+    }
     const choice = q.choices.find(c => c.id === choiceId);
     const isCorrect = choice ? choice.isCorrect : false;
 
@@ -3011,6 +3147,7 @@ io.on('connection', (socket) => {
     const randomQ = pool[Math.floor(Math.random() * pool.length)];
     if (!randomQ) return;
     player.currentSabQuestion = randomQ;
+    player.sabQuestionServedAt = Date.now();
 
     const apReward = randomQ.difficulty === 'hard' ? 3 : randomQ.difficulty === 'medium' ? 2 : 1;
 
@@ -3034,6 +3171,13 @@ io.on('connection', (socket) => {
     if (!player || player.isFrozen || !player.currentSabQuestion) return;
 
     const q = player.currentSabQuestion;
+    if (!isValidChoiceId(q, choiceId)) {
+      return safeAck(callback, { success: false, error: 'Invalid choice.' });
+    }
+    // Pacing: no human reads and answers a drill in < 1.5s; blocks scripted AP farming
+    if (player.sabQuestionServedAt && Date.now() - player.sabQuestionServedAt < 1500) {
+      return safeAck(callback, { success: false, error: 'Too fast — read the question first.' });
+    }
     const correctChoice = q.choices.find(c => c.isCorrect);
     const isCorrect = Boolean(correctChoice && correctChoice.id === choiceId);
 
@@ -3086,12 +3230,11 @@ io.on('connection', (socket) => {
       room.saboteur.compliancePercent = Math.max(0, room.saboteur.compliancePercent - 5);
       if (subsystem) subsystem.progress = Math.max(0, subsystem.progress - 5);
 
-      room.saboteur.terminalLogs.push({
+      pushTerminalLog(room, {
         text: `⚠️ [INTEGRITY CORRUPTED] Critical glitch injected into ${subsystem?.name || 'Subsystem'} (-5% Compliance)`,
         type: 'glitch',
         timestamp: Date.now()
       });
-      if (room.saboteur.terminalLogs.length > 50) room.saboteur.terminalLogs = room.saboteur.terminalLogs.slice(-50);
 
       safeAck(callback, { success: true, action: 'SABOTAGE', remainingAP: player.ap });
     } else {
@@ -3101,12 +3244,11 @@ io.on('connection', (socket) => {
       room.saboteur.compliancePercent = Math.min(100, room.saboteur.compliancePercent + 5);
       if (subsystem) subsystem.progress = Math.min(100, subsystem.progress + 20);
 
-      room.saboteur.terminalLogs.push({
+      pushTerminalLog(room, {
         text: `✓ ${player.nickname} patched ${subsystem?.name || 'Subsystem'} (+5% Compliance)`,
         type: 'patch',
         timestamp: Date.now()
       });
-      if (room.saboteur.terminalLogs.length > 50) room.saboteur.terminalLogs = room.saboteur.terminalLogs.slice(-50);
 
       safeAck(callback, { success: true, action: 'PATCH', remainingAP: player.ap });
     }
@@ -3148,7 +3290,7 @@ io.on('connection', (socket) => {
       else if (accuracy <= 66) suspicion = 'MEDIUM';
     }
 
-    room.saboteur.terminalLogs.push({
+    pushTerminalLog(room, {
       text: `📡 Audit Ping pinged ${target.nickname}: Accuracy Log ${accuracy}% (${suspicion} Suspicion)`,
       type: 'audit',
       timestamp: Date.now()
@@ -3191,7 +3333,7 @@ io.on('connection', (socket) => {
       votes: new Map()
     };
 
-    room.saboteur.terminalLogs.push({
+    pushTerminalLog(room, {
       text: `🚨 ${player.nickname} TRIGGERED AN EMERGENCY COMPLIANCE STANDUP!`,
       type: 'alarm',
       timestamp: Date.now()
@@ -3262,7 +3404,8 @@ io.on('connection', (socket) => {
     const votes = room.saboteur.activeStandup.votes;
     const voteCounts = Object.create(null);
     votes.forEach(suspectId => {
-      if (typeof suspectId === 'string' && suspectId !== 'SKIP' && room.players.has(suspectId)) {
+      const candidate = typeof suspectId === 'string' && suspectId !== 'SKIP' ? room.players.get(suspectId) : null;
+      if (candidate && !candidate.isFrozen) {
         voteCounts[suspectId] = (voteCounts[suspectId] || 0) + 1;
       }
     });
@@ -3291,7 +3434,7 @@ io.on('connection', (socket) => {
         finishSaboteurGame(room, 'AUDITORS_VOTED_SABOTEUR', `The Auditors successfully identified and ejected the Saboteur (${ejectedPlayer.nickname})!`);
         return;
       } else {
-        room.saboteur.terminalLogs.push({
+        pushTerminalLog(room, {
           text: `❌ ${ejectedPlayer.nickname} was ejected, but was an INNOCENT AUDITOR!`,
           type: 'alarm',
           timestamp: Date.now()
@@ -3429,6 +3572,9 @@ io.on('connection', (socket) => {
     if (!card) {
       return safeAck(callback, { success: false, error: 'Card is not in the active deck.' });
     }
+    if (room.boundaryBrawl.placements.get(cardId)?.isVerified) {
+      return safeAck(callback, { success: false, error: 'This card has been verified and is locked.' });
+    }
 
     const clampedX = typeof x === 'number' ? Math.max(5, Math.min(95, Math.round(x))) : 50;
     const clampedY = typeof y === 'number' ? Math.max(5, Math.min(95, Math.round(y))) : 50;
@@ -3557,7 +3703,7 @@ io.on('connection', (socket) => {
     if (!challenge) {
       return safeAck(callback, { success: false, error: 'No active challenge debate right now.' });
     }
-    if (room.players.size > 2 && (socket.id === challenge.challenger?.id || socket.id === challenge.defender?.id)) {
+    if (socket.id === challenge.challenger?.id || socket.id === challenge.defender?.id) {
       return safeAck(callback, { success: false, error: 'Challenger and defender cannot vote on their own debate.' });
     }
 
@@ -3795,8 +3941,8 @@ io.on('connection', (socket) => {
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOSS_RAID') return;
-    if (!room.players.has(socket.id) && room.hostSocketId !== socket.id) {
-      return safeAck(callback, { success: false, error: 'Unauthorized.' });
+    if (room.hostSocketId !== socket.id) {
+      return safeAck(callback, { success: false, error: 'Only the Host can activate Boss Raid nodes.' });
     }
 
     if (room.bossRaid.stage !== 'TECH_TREE') {
@@ -3886,6 +4032,9 @@ io.on('connection', (socket) => {
 
     const player = room.players.get(socket.id);
     if (!player) return;
+    if (!isValidChoiceId(br.activeNode, choiceId)) {
+      return safeAck(callback, { success: false, error: 'Invalid choice.' });
+    }
 
     br.combatSubmissions.set(socket.id, choiceId);
 
@@ -3995,11 +4144,14 @@ io.on('connection', (socket) => {
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOSS_RAID') return;
-    if (!room.players.has(socket.id) && room.hostSocketId !== socket.id) {
-      return safeAck(callback, { success: false, error: 'Unauthorized.' });
+    if (room.hostSocketId !== socket.id) {
+      return safeAck(callback, { success: false, error: 'Only the Host can launch the Boss Raid Capstone.' });
     }
 
     const br = room.bossRaid;
+    if (br.stage !== 'TECH_TREE') {
+      return safeAck(callback, { success: false, error: 'The Capstone can only be launched from the Tech Tree.' });
+    }
     const allShieldsBroken = Object.values(br.shields).every(s => s.hp <= 0);
     if (!allShieldsBroken) {
       return safeAck(callback, { success: false, error: 'All 3 shields must be broken before striking the Capstone!' });
@@ -4008,8 +4160,8 @@ io.on('connection', (socket) => {
     br.stage = 'CAPSTONE';
     br.activeNode = null;
     br.activeQuestion = br.scenario.capstone;
+    // Attempts persist across capstone cycles (one strike per participant per raid) — no brute force
     if (!br.capstoneAttemptedBy) br.capstoneAttemptedBy = new Set();
-    br.capstoneAttemptedBy.clear();
 
     const sanitizedChoices = br.scenario.capstone.choices.map(c => ({
       id: c.id,
@@ -4066,14 +4218,10 @@ io.on('connection', (socket) => {
         explanation: br.scenario.capstone.explanation,
         cpaccRef: br.scenario.capstone.cpaccRef
       });
-      if (br.teamHp <= 0) {
+      const participants = room.players.size + (room.players.has(room.hostSocketId) ? 0 : 1);
+      if (br.teamHp <= 0 || br.capstoneAttemptedBy.size >= participants) {
+        // Every participant has used their single Capstone strike: the Monolith holds
         finishBossRaidGame(room, false);
-      } else if (room.players.size > 0 && br.capstoneAttemptedBy.size >= room.players.size) {
-        // Return to Tech Tree so the squad regroups instead of infinitely brute-forcing A/B/C/D
-        br.stage = 'TECH_TREE';
-        br.activeQuestion = null;
-        br.capstoneAttemptedBy.clear();
-        transitionToBossTechTree(room);
       }
     }
 
@@ -4372,7 +4520,7 @@ io.on('connection', (socket) => {
         }
       } else if (room.gameMode === 'GRAND_PRIX' && room.status === 'GP_RACING') {
         broadcastGrandPrixTelemetry(room, `Player left the race.`);
-        if (room.players.size > 0 && room.grandPrix.finishedCount >= room.players.size) {
+        if (room.players.size > 0 && Array.from(room.players.values()).every(p => p.finished)) {
           finishGrandPrixRace(room);
         }
       } else if (room.gameMode === 'HOT_POTATO') {

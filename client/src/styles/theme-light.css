@@ -18,6 +18,7 @@ body.light-mode {
   --arcade-amber: #78350f; /* 8.28:1 AAA on #f1f5f9 */
   --arcade-purple: #581c87;
   --arcade-gold: #78350f;
+  --arcade-yellow: #713f12; /* was inheriting #facc15 (1.4:1 on light surfaces); 8.6:1 on #fef3c7 */
 
   --color-triangle: #991b1b;
   --color-diamond: #0c4a6e;

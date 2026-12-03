@@ -170,14 +170,16 @@ export default function PracticeMode({ onBack, initialPracticeTarget = null, onC
     setSelectedAnswer(choice.id);
     setIsAnswered(true);
 
+    const cleanChoiceText = String(choice.text || '').replace(/\.+$/, '');
     if (isCorrect) {
       soundManager.playCoachFeedback(true);
       setScore(prev => prev + 1);
-      setLiveAnnouncement(`Correct! ${choice.text}. ${q.explanation}`);
+      setLiveAnnouncement(`Correct! ${cleanChoiceText}. ${q.explanation}`);
     } else {
       soundManager.playCoachFeedback(false);
       const correctChoice = q.choices.find(c => c.isCorrect);
-      setLiveAnnouncement(`Incorrect. You chose ${choice.text}. The correct answer was ${correctChoice ? correctChoice.text : ''}. ${q.explanation}`);
+      const cleanCorrectText = String(correctChoice?.text || '').replace(/\.+$/, '');
+      setLiveAnnouncement(`Incorrect. You chose ${cleanChoiceText}. The correct answer was ${cleanCorrectText}. ${q.explanation}`);
     }
 
     setHistory(prev => [

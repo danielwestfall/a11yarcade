@@ -246,7 +246,6 @@ export default function LiveMode() {
         const parsed = JSON.parse(saved);
         if (parsed.nickname) setPlayerNickname(parsed.nickname);
         if (parsed.avatar) setPlayerAvatar(parsed.avatar);
-        if (parsed.passcode) setUserPasscode(parsed.passcode);
       }
     } catch (err) {
       console.error('Error reading localStorage user profile:', err);
@@ -500,6 +499,7 @@ export default function LiveMode() {
                 setPlayerState(res.reconnected ? 'QUESTION' : 'LOBBY');
                 setErrorMessage('');
                 setLiveAnnouncement(`Reconnected to room ${saved.pin} as ${res.player?.nickname || saved.nickname}.`);
+                if (res.rejoinToken) sessionStorage.setItem('a11yarcade_player_session', JSON.stringify({ ...saved, rejoinToken: res.rejoinToken }));
               } else {
                 sessionStorage.removeItem('a11yarcade_player_session');
               }
@@ -810,10 +810,11 @@ export default function LiveMode() {
         try {
           localStorage.setItem('a11yarcade_user', JSON.stringify({
             nickname: playerNickname.trim(),
-            avatar: playerAvatar,
-            passcode: cleanPasscode
+            avatar: playerAvatar
+            // passcode intentionally NOT persisted: localStorage is readable by any script on the origin
           }));
-          sessionStorage.setItem('a11yarcade_player_session', JSON.stringify(joinPayload));
+          // Persist the server-issued rejoinToken: required to reclaim this seat after a disconnect
+          sessionStorage.setItem('a11yarcade_player_session', JSON.stringify({ ...joinPayload, rejoinToken: res.rejoinToken }));
         } catch (err) {
           console.error('Failed to save user credentials locally:', err);
         }
@@ -826,6 +827,7 @@ export default function LiveMode() {
           setRoomSettings(res.roomSettings);
         }
         setPlayerState('LOBBY');
+        setLiveAnnouncement(`Joined room ${joinPayload.pin} as ${res.player?.nickname || joinPayload.nickname}.`);
         soundManager.playClick();
       } else {
         setErrorMessage(res?.error || 'Failed to join room.');
@@ -840,7 +842,7 @@ export default function LiveMode() {
     setPlayerChoice(choiceId);
     setPlayerState('SUBMITTED');
 
-    const choiceObj = currentQuestionData?.choices?.find(c => c.id === choiceId);
+    const choiceObj = (currentQuestionData?.question?.choices || currentQuestionData?.choices)?.find(c => c.id === choiceId);
     const shapeLabel = choiceObj?.shape === 'triangle' ? '▲ Triangle' : choiceObj?.shape === 'diamond' ? '◆ Diamond' : choiceObj?.shape === 'circle' ? '● Circle' : '■ Square';
     const choiceText = choiceObj?.text ? ` (${choiceObj.text})` : '';
     setLiveAnnouncement(`Answer submitted: Choice ${choiceId} ${shapeLabel}${choiceText}. Locked in!`);
@@ -1270,6 +1272,8 @@ export default function LiveMode() {
                                   }}
                                 >
                                   <input
+                                    id={`settings-sec-${sec.id}`}
+                                    name={`settings-sec-${sec.id}`}
                                     type="checkbox"
                                     checked={isChecked}
                                     onChange={() => handleToggleSection(sec.id)}
@@ -1595,11 +1599,13 @@ export default function LiveMode() {
               <form onSubmit={handlePlayerJoin} id="player-join-form">
                 <div style={{ marginBottom: '1rem' }}>
                   <label htmlFor="role-pin-input" style={{ display: 'block', fontWeight: 800, fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.4rem', fontFamily: "'Space Mono', monospace" }}>
-                    4-DIGIT ROOM PIN:
+                    ROOM CODE (4 CHARACTERS):
                   </label>
                   <input
                     id="role-pin-input"
+                    name="role-pin-input"
                     type="text"
+                    autoComplete="off"
                     maxLength={4}
                     className="input-field"
                     style={{ textAlign: 'center', fontSize: '1.8rem', letterSpacing: '0.3em', textTransform: 'uppercase', fontWeight: 900, fontFamily: "'Space Mono', monospace", color: '#38bdf8', background: '#090d16', border: '2px solid #38bdf8' }}
@@ -1616,7 +1622,9 @@ export default function LiveMode() {
                   </label>
                   <input
                     id="role-nick-input"
+                    name="role-nick-input"
                     type="text"
+                    autoComplete="username"
                     maxLength={18}
                     className="input-field"
                     placeholder="e.g. Captain Contrast"
@@ -1636,7 +1644,7 @@ export default function LiveMode() {
                     id="role-passcode-input"
                     name="role-passcode-input"
                     type="password"
-                    autoComplete="current-password"
+                    autoComplete="one-time-code"
                     inputMode="numeric"
                     pattern="[0-9]*"
                     maxLength={4}
@@ -1946,6 +1954,8 @@ export default function LiveMode() {
                                     >
                                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: 1 }}>
                                         <input
+                                          id={`setup-sec-${sec.id}`}
+                                          name={`setup-sec-${sec.id}`}
                                           type="checkbox"
                                           checked={isChecked}
                                           onChange={() => handleToggleSection(sec.id)}
@@ -2086,6 +2096,8 @@ export default function LiveMode() {
                 <div style={{ background: '#0b1326', padding: '0.85rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem', color: '#ffffff' }}>
                     <input
+                      id="host-participates-checkbox"
+                      name="host-participates-checkbox"
                       type="checkbox"
                       checked={hostSettings.hostParticipates || false}
                       onChange={(e) => setHostSettings({ ...hostSettings, hostParticipates: e.target.checked })}
@@ -2347,6 +2359,9 @@ export default function LiveMode() {
                     <Clock size={16} color="#38bdf8" />
                     <span>Timer:</span>
                     <select
+                      id="lobby-timer-select"
+                      name="lobby-timer-select"
+                      aria-label="Question timer duration"
                       className="input-field"
                       style={{ padding: '0.25rem 0.5rem', fontSize: '0.85rem', width: 'auto', minHeight: '44px' }}
                       value={hostSettings.timeLimit}
@@ -2362,6 +2377,9 @@ export default function LiveMode() {
                   <label style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', fontFamily: "'Space Mono', monospace", color: '#cbd5e1' }}>
                     <span>Track:</span>
                     <select
+                      id="lobby-track-select"
+                      name="lobby-track-select"
+                      aria-label="Certification track"
                       className="input-field"
                       style={{ padding: '0.25rem 0.5rem', fontSize: '0.85rem', width: 'auto', minHeight: '44px' }}
                       value={hostSettings.certTrack || 'all'}
@@ -2377,6 +2395,9 @@ export default function LiveMode() {
                   <label style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', fontFamily: "'Space Mono', monospace", color: '#cbd5e1' }}>
                     <span>Questions:</span>
                     <select
+                      id="lobby-count-select"
+                      name="lobby-count-select"
+                      aria-label="Questions per match"
                       className="input-field"
                       style={{ padding: '0.25rem 0.5rem', fontSize: '0.85rem', width: 'auto', minHeight: '44px' }}
                       value={hostSettings.questionCount}
@@ -3139,7 +3160,9 @@ export default function LiveMode() {
               </label>
               <input
                 id="nick-input"
+                name="nick-input"
                 type="text"
+                autoComplete="username"
                 maxLength={18}
                 className="input-field"
                 placeholder="e.g. Captain Contrast"
@@ -3159,7 +3182,7 @@ export default function LiveMode() {
                 id="passcode-input"
                 name="passcode-input"
                 type="password"
-                autoComplete="current-password"
+                autoComplete="one-time-code"
                 inputMode="numeric"
                 pattern="[0-9]*"
                 maxLength={4}
@@ -3285,9 +3308,9 @@ export default function LiveMode() {
           {/* Dynamic Answers Grid (Supports True/False 2-choice & Multiple Choice 4-choice) */}
           <div
             className="answers-grid"
-            style={currentQuestionData?.choices?.length === 2 ? { gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' } : {}}
+            style={(currentQuestionData?.question?.choices || currentQuestionData?.choices)?.length === 2 ? { gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' } : {}}
           >
-            {(currentQuestionData?.choices || [
+            {(currentQuestionData?.question?.choices || currentQuestionData?.choices || [
               { id: 'A', text: 'Option A', shape: 'triangle' },
               { id: 'B', text: 'Option B', shape: 'diamond' },
               { id: 'C', text: 'Option C', shape: 'circle' },
@@ -3295,7 +3318,7 @@ export default function LiveMode() {
             ]).map((c, idx) => {
               const shapeIcon = SHAPE_ICONS[c.shape] || '▲';
               const shapeName = SHAPE_NAMES[c.shape] || 'Shape';
-              const isTwoChoice = currentQuestionData?.choices?.length === 2;
+              const isTwoChoice = (currentQuestionData?.question?.choices || currentQuestionData?.choices)?.length === 2;
               const keyShortcut = isTwoChoice ? (idx === 0 ? '1 / T' : '2 / F') : `${idx + 1}`;
               return (
                 <button

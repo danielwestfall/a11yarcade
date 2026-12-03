@@ -4,14 +4,36 @@ import path from 'path';
 
 const SERVER_URL = 'http://localhost:3001';
 
-let questionsData = [];
-try {
-  const resp = await fetch(`${SERVER_URL}/api/questions?track=all`);
-  questionsData = await resp.json();
-} catch (e) {
-  const cpaccQuestions = JSON.parse(fs.readFileSync('./data/questions.json', 'utf8'));
-  const wasQuestions = fs.existsSync('./data/questions_was.json') ? JSON.parse(fs.readFileSync('./data/questions_was.json', 'utf8')) : [];
-  questionsData = [...cpaccQuestions, ...wasQuestions];
+// Load answer keys locally from data/ (GET /api/questions strips answer keys for anti-cheat)
+function normalizeBankItem(raw) {
+  if (Array.isArray(raw.choices)) return raw;
+  let choices = [];
+  if (raw.type === 'true_false' || typeof raw.answer === 'boolean') {
+    const isTrue = raw.answer === true || String(raw.answer).toLowerCase() === 'true';
+    choices = [
+      { id: 'A', text: 'True', isCorrect: isTrue },
+      { id: 'B', text: 'False', isCorrect: !isTrue }
+    ];
+  } else if (Array.isArray(raw.options)) {
+    const ans = typeof raw.answer === 'string' ? raw.answer.toUpperCase() : raw.answer;
+    choices = raw.options.map(o => ({ id: String(o.id).toUpperCase(), text: o.text, isCorrect: String(o.id).toUpperCase() === ans }));
+  }
+  return { ...raw, choices };
+}
+
+const localBankFiles = [
+  './data/quiz-bank/cpacc.json',
+  './data/quiz-bank/was.json',
+  './data/quiz-bank/ads.json',
+  './data/questions.json',
+  './data/questions_was.json'
+];
+const questionsData = [];
+for (const file of localBankFiles) {
+  if (fs.existsSync(file)) {
+    const items = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (Array.isArray(items)) questionsData.push(...items.map(normalizeBankItem));
+  }
 }
 
 function createSocket() {
@@ -188,8 +210,9 @@ async function runAllGameModeTests() {
     }
     const qData = await qPromise;
 
-    // 2. Submit intentionally wrong answer to lose entire bankroll
-    const wrongChoice = qData.question.choices.find(c => c.shape === 'square' || c.id === 'D' || c.id === 'B') || qData.question.choices[qData.question.choices.length - 1];
+    // 2. Submit intentionally wrong answer (looked up from local bank) to lose entire bankroll
+    const fullHrQ = questionsData.find(q => q.id === qData.question.id);
+    const wrongChoice = fullHrQ?.choices?.find(c => !c.isCorrect) || qData.question.choices[qData.question.choices.length - 1];
     const settlementPromise = waitForEvent(highRoller, 'hr-round-settlement');
     highRoller.emit('hr-submit-answer', { choiceId: wrongChoice.id });
     const settlement = await settlementPromise;
@@ -303,14 +326,15 @@ async function runAllGameModeTests() {
       throw new Error('Exploit: Called standup with 0 AP (requires 4 AP)');
     }
 
-    // 2. Auditor earns 4 AP by answering questions
+    // 2. Auditor earns 4 AP by answering questions (respecting 1.5s server anti-farm pacing)
     let auditorAP = 0;
     while (auditorAP < 4) {
       const qRes = await new Promise(res => auditorSocket.emit('sab-request-question', res));
+      await sleep(1600);
       const fullQ = questionsData.find(q => q.id === qRes.question.id);
       const correctChoice = fullQ?.choices.find(c => c.isCorrect) || fullQ?.choices[0];
       const ansRes = await new Promise(res => auditorSocket.emit('sab-submit-answer', { choiceId: correctChoice.id }, res));
-      auditorAP = ansRes.currentAP;
+      auditorAP = ansRes.currentAP ?? auditorAP;
     }
 
     // 3. Call Emergency Standup with >= 4 AP
@@ -353,12 +377,14 @@ async function runAllGameModeTests() {
     const host = createSocket();
     const b1 = createSocket();
     const b2 = createSocket();
-    await Promise.all([waitForEvent(host, 'connect'), waitForEvent(b1, 'connect'), waitForEvent(b2, 'connect')]);
+    const b3 = createSocket();
+    await Promise.all([waitForEvent(host, 'connect'), waitForEvent(b1, 'connect'), waitForEvent(b2, 'connect'), waitForEvent(b3, 'connect')]);
 
     const room = await new Promise(res => host.emit('create-room', { gameMode: 'BOUNDARY_BRAWL', timeLimit: 60 }, res));
     await Promise.all([
       new Promise(res => b1.emit('join-room', { pin: room.pin, nickname: 'BrawlP1', userPin: '8888' }, res)),
-      new Promise(res => b2.emit('join-room', { pin: room.pin, nickname: 'BrawlP2', userPin: '9999' }, res))
+      new Promise(res => b2.emit('join-room', { pin: room.pin, nickname: 'BrawlP2', userPin: '9999' }, res)),
+      new Promise(res => b3.emit('join-room', { pin: room.pin, nickname: 'BrawlVoter', userPin: '7777' }, res))
     ]);
 
     const bbStartPromise = waitForEvent(b1, 'bb-game-started');
@@ -386,19 +412,21 @@ async function runAllGameModeTests() {
     }
     await challengePromise;
 
-    // 3. Emoji Voting
-    const vote1 = await new Promise(res => b1.emit('bb-cast-emoji-vote', { vote: 'UP' }, res));
-    const vote2 = await new Promise(res => b2.emit('bb-cast-emoji-vote', { vote: 'DOWN' }, res));
-    if (!vote1.success || !vote2.success) {
-      throw new Error('Failed to cast community votes');
+    // 3. Emoji Voting: defender & challenger self-votes blocked; neutral spectator vote succeeds
+    const selfVote1 = await new Promise(res => b1.emit('bb-cast-emoji-vote', { vote: 'UP' }, res));
+    const selfVote2 = await new Promise(res => b2.emit('bb-cast-emoji-vote', { vote: 'DOWN' }, res));
+    const neutralVote = await new Promise(res => b3.emit('bb-cast-emoji-vote', { vote: 'UP' }, res));
+    if (selfVote1.success || selfVote2.success || !neutralVote.success) {
+      throw new Error(`Unexpected Boundary Brawl vote results: ${JSON.stringify({ selfVote1, selfVote2, neutralVote })}`);
     }
 
-    console.log(`✓ Boundary Brawl: Card "${card.title.slice(0, 35)}..." placed in Q1; challenged by opponent; 50/50 community votes recorded`);
+    console.log(`✓ Boundary Brawl: Card "${card.title.slice(0, 35)}..." placed in Q1; challenged; self-votes blocked & neutral vote recorded`);
     passedTests++;
 
     host.disconnect();
     b1.disconnect();
     b2.disconnect();
+    b3.disconnect();
   } catch (err) {
     console.error('❌ Boundary Brawl Test Failed:', err.message);
   }

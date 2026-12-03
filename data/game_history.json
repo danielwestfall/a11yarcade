@@ -1,4 +1,272 @@
 {
+  "users": {
+    "alice": {
+      "nickname": "Alice",
+      "avatar": "🦉",
+      "pin": "scrypt$ba1f2f9cd2824a97c5138bd192045160$13c652d4b9370fb87d6e124547cc45af6a612c0dd65f311a2d395df9e12e2f78",
+      "createdAt": "2026-10-17T00:28:20.168Z",
+      "lastActive": "2026-10-17T02:31:22.506Z"
+    },
+    "raidtester": {
+      "nickname": "RaidTester",
+      "avatar": "🐱",
+      "pin": "scrypt$dfd0c31a3ce6b88b7b73e30e65c2df45$1ea622de8a643278f796bb6b3f6f4e5b83fabec1679f81bb6a20d73fdaec5054",
+      "createdAt": "2026-10-17T02:14:05.576Z",
+      "lastActive": "2026-10-17T02:17:08.664Z"
+    },
+    "classictester": {
+      "nickname": "ClassicTester",
+      "avatar": "🐱",
+      "pin": "scrypt$7e9089eaf6d103f1ba94fd712c1566fa$4c285f1a76c3897b7955c3021af1a0d0fb470d6c459157e6a906aed89858f049",
+      "createdAt": "2026-10-17T02:16:05.856Z",
+      "lastActive": "2026-10-17T02:17:09.304Z"
+    },
+    "injecttester": {
+      "nickname": "InjectTester",
+      "avatar": "🐱",
+      "pin": "scrypt$893f622d2925a471eb1de20142a6ed06$d5408785f8c535410b98beb66c9a80247e8208282612603248c34e08e1227d9e",
+      "createdAt": "2026-10-17T02:16:05.898Z",
+      "lastActive": "2026-10-17T02:17:09.333Z"
+    },
+    "shadowauditor": {
+      "nickname": "ShadowAuditor",
+      "avatar": "🐱",
+      "pin": "scrypt$3ba8b941331bdf4fd07ec1cdfa65332e$2c55359dc04bbfd2d23c5762545add8d5ae3bf58d9a88239421977e16e143a20",
+      "createdAt": "2026-10-17T02:16:05.926Z",
+      "lastActive": "2026-10-17T02:17:09.350Z"
+    },
+    "survivorplayer": {
+      "nickname": "SurvivorPlayer",
+      "avatar": "🐱",
+      "pin": "scrypt$b2bd70431b41affd7676d50beeefd111$5fe6fc4b0cb6b2f976cd0a5dcc120e1bf310a215a845c98b392b98dc3917c032",
+      "createdAt": "2026-10-17T02:16:05.942Z",
+      "lastActive": "2026-10-17T02:17:09.365Z"
+    },
+    "reconnector": {
+      "nickname": "Reconnector",
+      "avatar": "🐱",
+      "pin": "scrypt$37e5d181117f3c6a5f957e443f49a1b1$c38287807e85c8963ca805bcfc122095b7d149814932440381f59c7f86cbeb3f",
+      "createdAt": "2026-10-17T02:16:06.471Z",
+      "lastActive": "2026-10-17T03:08:35.737Z"
+    },
+    "overflowtester": {
+      "nickname": "OverflowTester",
+      "avatar": "🐱",
+      "pin": "scrypt$3fd5b1d8b9a039b80c07d5aca5fa09db$9b8f57582096baa2613eefbb95e80a4accfcc81dd4b68aa0ddb4865f92f7e9a4",
+      "createdAt": "2026-10-17T02:16:09.506Z",
+      "lastActive": "2026-10-17T02:17:12.912Z"
+    },
+    "brokegambler": {
+      "nickname": "BrokeGambler",
+      "avatar": "🐱",
+      "pin": "scrypt$d35d2eab54651ddc845fd67c0cb14a5f$513865317d18a4804425b5f169b5244b64f9fe97a4d7c4139bcf106825a30771",
+      "createdAt": "2026-10-17T02:17:42.017Z",
+      "lastActive": "2026-10-17T02:19:32.571Z"
+    },
+    "pitracer": {
+      "nickname": "PitRacer",
+      "avatar": "🐱",
+      "pin": "scrypt$27419c867b0ac82c81c51995d3d4b052$4d7ce4c2de857ee03956aa49f344e314d5009c386a9477086160394c9be29e2c",
+      "createdAt": "2026-10-17T02:18:31.728Z",
+      "lastActive": "2026-10-17T02:19:32.592Z"
+    },
+    "defenderp1": {
+      "nickname": "DefenderP1",
+      "avatar": "🐱",
+      "pin": "scrypt$240f1cf7e160c933b25279a456216513$8822e60f4fc77c27b1a51bb8e2ab65f77721dfd5c7450829a4b07c081bc1027c",
+      "createdAt": "2026-10-17T02:18:31.755Z",
+      "lastActive": "2026-10-17T02:19:32.611Z"
+    },
+    "challengerp2": {
+      "nickname": "ChallengerP2",
+      "avatar": "🐱",
+      "pin": "scrypt$abba1a2063db94fad1d520b5d37130fd$2431042e6bf09e720d09819d7547be4a66b9f11303fe13310c00c7a1e163e127",
+      "createdAt": "2026-10-17T02:18:31.757Z",
+      "lastActive": "2026-10-17T02:19:32.612Z"
+    },
+    "agenta": {
+      "nickname": "AgentA",
+      "avatar": "🐱",
+      "pin": "scrypt$805a4be6536b9fdaf91a3a489b5f1a68$0bd8392f1e33c55f5f4cddfdc49fbe01629ef8ca8285f2c38232fc379bae0e97",
+      "createdAt": "2026-10-17T02:19:52.830Z",
+      "lastActive": "2026-10-17T02:19:52.830Z"
+    },
+    "agentb": {
+      "nickname": "AgentB",
+      "avatar": "🐱",
+      "pin": "scrypt$a4b1efdc3f27d30c9747a7292be08506$10b94a97b9275942acd8d5acd268ea870484c7a53752f1b66a06b158f31a471d",
+      "createdAt": "2026-10-17T02:19:52.835Z",
+      "lastActive": "2026-10-17T02:19:52.835Z"
+    },
+    "vipcadet": {
+      "nickname": "VipCadet",
+      "avatar": "🐱",
+      "pin": "scrypt$16ff1c2514a4c0c688d2b23024944971$fbfce66b9809bcd4207789df899d9494b84ef07b1b4d67bc62e9df77efb56b26",
+      "createdAt": "2026-10-17T02:29:57.931Z",
+      "lastActive": "2026-10-17T03:08:35.179Z"
+    },
+    "raider1": {
+      "nickname": "Raider1",
+      "avatar": "🐱",
+      "pin": "scrypt$46be872134c73d4bbb0c8c4f0f9929f6$52326efb0e1d9503de66fcf4c56ef61894fa3c90ed303ea88d31b432d8ac5813",
+      "createdAt": "2026-10-17T02:29:58.684Z",
+      "lastActive": "2026-10-17T03:08:35.906Z"
+    },
+    "bettor1": {
+      "nickname": "Bettor1",
+      "avatar": "🐱",
+      "pin": "scrypt$a054f907fd435bc1d7a54562b49d961e$6fb8d7237091bc8a5b215bff6e2a0f0be3767fc79eb3151c2addcf779c263458",
+      "createdAt": "2026-10-17T02:31:16.653Z",
+      "lastActive": "2026-10-17T03:08:36.062Z"
+    },
+    "raidleader": {
+      "nickname": "RaidLeader",
+      "avatar": "🐱",
+      "pin": "scrypt$53c8638a4a952d200a96102e6d8193fd$2359c12c054b9eec530b554f04e347affb4c9ada39604d35bd194dc0260f2f7e",
+      "createdAt": "2026-10-17T02:54:53.930Z",
+      "lastActive": "2026-10-17T04:20:52.876Z"
+    },
+    "sarahhotseat": {
+      "nickname": "SarahHotSeat",
+      "avatar": "🥔",
+      "pin": "scrypt$addc1a5dca61569abdf8495a9dcc79d6$df83bfb1921cabba223a15da5d59fd84051b32e452851de66a54776fb729afb1",
+      "createdAt": "2026-10-17T03:33:07.096Z",
+      "lastActive": "2026-10-17T03:38:24.174Z"
+    },
+    "marcusdel": {
+      "nickname": "MarcusDel",
+      "avatar": "⚡",
+      "pin": "scrypt$b42edcbfdf241f4c8b54f9c7a02c7192$2fa1cb1d2aee0713f75eefe4262c48c6cffb6696e79acfdefb98b8a291c45cf1",
+      "createdAt": "2026-10-17T03:33:07.100Z",
+      "lastActive": "2026-10-17T03:38:24.178Z"
+    },
+    "samaudience": {
+      "nickname": "SamAudience",
+      "avatar": "🦉",
+      "pin": "scrypt$920243d1165c5686496c05a1332a766b$fd0a887b5dc333651eb8a677ceda369003528542f8897e01987b22b69a022672",
+      "createdAt": "2026-10-17T03:33:07.104Z",
+      "lastActive": "2026-10-17T03:38:24.183Z"
+    },
+    "elenaspectator": {
+      "nickname": "ElenaSpectator",
+      "avatar": "🍿",
+      "pin": "scrypt$5949390401810b6314b45d6d9b9bf073$271a18d902ce018c7907e7f44c7b0b65e69e086d365080458dedf9ba77528189",
+      "createdAt": "2026-10-17T03:33:07.107Z",
+      "lastActive": "2026-10-17T03:38:24.188Z"
+    },
+    "classicace": {
+      "nickname": "ClassicAce",
+      "avatar": "🐱",
+      "pin": "scrypt$44bb2ae3465498cbe629ebc966d0dfaf$a8db4dabe512afad902fe431809088fedc46b8457b8db3dd5fc8f367578ff51a",
+      "createdAt": "2026-10-17T04:13:12.479Z",
+      "lastActive": "2026-10-19T04:18:06.818Z"
+    },
+    "classicbob": {
+      "nickname": "ClassicBob",
+      "avatar": "🐱",
+      "pin": "scrypt$9c1404620f15679a1c599f2bafb1cbd1$e27dd697504f09fca87ad72d70e6b3074aa239ab072d6c5f85784e6677420305",
+      "createdAt": "2026-10-17T04:13:12.481Z",
+      "lastActive": "2026-10-19T04:18:06.821Z"
+    },
+    "speeddemon": {
+      "nickname": "SpeedDemon",
+      "avatar": "🐱",
+      "pin": "scrypt$0bc5c6323e41c634e436cc0617e77a83$5a5879b574d2c5bba99cf3294fc92524a135dffa0c573abd1e9422004b2f64d5",
+      "createdAt": "2026-10-17T04:13:20.813Z",
+      "lastActive": "2026-10-19T04:18:07.158Z"
+    },
+    "casinoking": {
+      "nickname": "CasinoKing",
+      "avatar": "🐱",
+      "pin": "scrypt$4949b4c68b10716744ad6b61185c4e0f$c14219cb5af3c0b7efcb1388d95ef468302583c1419c7bd9fc6f30fab8f83c27",
+      "createdAt": "2026-10-17T04:13:21.140Z",
+      "lastActive": "2026-10-19T04:18:07.498Z"
+    },
+    "policysniper": {
+      "nickname": "PolicySniper",
+      "avatar": "🐱",
+      "pin": "scrypt$feead9df528532fc29ca35a9161cc1db$8562a2aac0c4cf3e9224e8d196a8fbcf1168fc1308fdd46165442193e9fa9566",
+      "createdAt": "2026-10-17T04:13:21.469Z",
+      "lastActive": "2026-10-19T04:18:07.851Z"
+    },
+    "agentone": {
+      "nickname": "AgentOne",
+      "avatar": "🐱",
+      "pin": "scrypt$157c944a839bc92dd3400ad4a87f43e0$bfe810fdad761345103f47464de017cf8d9027d1240c3b3ccb46b18703d753e0",
+      "createdAt": "2026-10-17T04:13:29.809Z",
+      "lastActive": "2026-10-19T04:18:08.189Z"
+    },
+    "agenttwo": {
+      "nickname": "AgentTwo",
+      "avatar": "🐱",
+      "pin": "scrypt$e0902c2bc405f85f25fc2ecf704b64b7$e436fbd6547ba37822bba110d1030b38cf80c4f48748010329202745b08f3f9c",
+      "createdAt": "2026-10-17T04:13:29.812Z",
+      "lastActive": "2026-10-19T04:18:08.195Z"
+    },
+    "brawlp1": {
+      "nickname": "BrawlP1",
+      "avatar": "🐱",
+      "pin": "scrypt$500c57fed153f9b8fd8d5d578c968664$4dea81b61bdfcdc066d9347eefe09a26a68b8b32d1cf9c6690888368eb1e5fc2",
+      "createdAt": "2026-10-17T04:13:30.137Z",
+      "lastActive": "2026-10-19T04:18:08.553Z"
+    },
+    "brawlp2": {
+      "nickname": "BrawlP2",
+      "avatar": "🐱",
+      "pin": "scrypt$46409c1017cd7775aaee6b6e75bfaf8c$a8ce33e49b5f07e5eb72e69d6dee8ff94180ad996b0db996174398230e9185d2",
+      "createdAt": "2026-10-17T04:13:30.139Z",
+      "lastActive": "2026-10-19T04:18:08.558Z"
+    },
+    "alphacadet": {
+      "nickname": "AlphaCadet",
+      "avatar": "🦉",
+      "pin": "scrypt$31e570230085c3b471bc5b012e7275e2$dccec0ec88e5e5f2f0c6bd2708719c0211021dffc95ef88c2a0ad57152585fc5",
+      "createdAt": "2026-10-17T04:22:28.303Z",
+      "lastActive": "2026-10-17T04:22:28.303Z"
+    },
+    "betacadet": {
+      "nickname": "BetaCadet",
+      "avatar": "🐱",
+      "pin": "scrypt$16ca4a93469975e6211eebb611f4563b$936c77f3a1730985b8550feb6a7dc7d434328a97b9994ed81f025811ce89f03c",
+      "createdAt": "2026-10-17T04:23:06.365Z",
+      "lastActive": "2026-10-17T04:23:06.366Z"
+    },
+    "cadettestwas": {
+      "nickname": "CadetTestWAS",
+      "avatar": "🚀",
+      "pin": "scrypt$d1db498b7b8c809dd0b4b67ff3265c62$b43a294e59c32f713b1819532b1453e8daffa366d27301ee6061395b85f96559",
+      "createdAt": "2026-10-18T01:47:40.346Z",
+      "lastActive": "2026-10-19T03:21:25.878Z"
+    },
+    "cadetalpha": {
+      "nickname": "CadetAlpha",
+      "avatar": "🛡️",
+      "pin": "scrypt$2bc0e30c15ef47a72f29f0aa6f2a896d$ab1bb4a6e738c6b2e57e4d25dfdd3ab0182b353b4a02a06c015938e3108a5d5b",
+      "createdAt": "2026-10-18T03:04:06.089Z",
+      "lastActive": "2026-10-19T03:38:36.240Z"
+    },
+    "cadetbravo": {
+      "nickname": "CadetBravo",
+      "avatar": "⚡",
+      "pin": "scrypt$ce8e47b73de61bd143f0fa34a7ff0c56$7804b2b7bf9ebb68fa33c4ffc3f6f30c27071638287ccf51f7f2a9604701d053",
+      "createdAt": "2026-10-18T03:04:06.093Z",
+      "lastActive": "2026-10-19T03:38:36.246Z"
+    },
+    "cadet1": {
+      "nickname": "Cadet1",
+      "avatar": "🐱",
+      "pin": "scrypt$c843fa8c41a1dc6a1d662e3169e84dbb$37590b7d7bfcd44c9f3052c79c56128b451699b3d35a3d69fff6149774105646",
+      "createdAt": "2026-10-19T03:21:14.667Z",
+      "lastActive": "2026-10-19T03:38:31.825Z"
+    },
+    "cadet2": {
+      "nickname": "Cadet2",
+      "avatar": "🐱",
+      "pin": "scrypt$c82fc34a157bed594d61f0239277090f$854ef3849d1eb50c14db5828c10a8375f7acde701be3b4514561275da7d322dd",
+      "createdAt": "2026-10-19T03:21:14.680Z",
+      "lastActive": "2026-10-19T03:38:31.831Z"
+    }
+  },
   "games": [
     {
       "id": "1792206486867-AGRC",
@@ -341,7 +609,7 @@
   ],
   "weeklyLeaderboard": {
     "2026-W42": {
-      "RaidLeader": {
+      "raidleader": {
         "nickname": "RaidLeader",
         "avatar": "🐱",
         "totalScore": 900,
@@ -349,7 +617,7 @@
         "wins": 1,
         "bestScore": 900
       },
-      "AgentTwo": {
+      "agenttwo": {
         "nickname": "AgentTwo",
         "avatar": "🐱",
         "totalScore": 2300,
@@ -357,7 +625,7 @@
         "wins": 7,
         "bestScore": 400
       },
-      "AgentOne": {
+      "agentone": {
         "nickname": "AgentOne",
         "avatar": "🐱",
         "totalScore": 2450,
@@ -368,7 +636,7 @@
     }
   },
   "allTimeLeaderboard": {
-    "RaidLeader": {
+    "raidleader": {
       "nickname": "RaidLeader",
       "avatar": "🐱",
       "totalScore": 900,
@@ -376,7 +644,7 @@
       "wins": 1,
       "bestScore": 900
     },
-    "AgentTwo": {
+    "agenttwo": {
       "nickname": "AgentTwo",
       "avatar": "🐱",
       "totalScore": 2300,
@@ -384,7 +652,7 @@
       "wins": 7,
       "bestScore": 400
     },
-    "AgentOne": {
+    "agentone": {
       "nickname": "AgentOne",
       "avatar": "🐱",
       "totalScore": 2450,
@@ -2185,273 +2453,5 @@
       "funNote": "Targeted Sentence: \"Horizon Air is committed to accessible travel for ...\"",
       "cpaccRef": "CPACC BoK Domain 3: Air Carrier Access Act (ACAA) Non-Discrimination & Surcharge Prohibitions"
     }
-  ],
-  "users": {
-    "alice": {
-      "nickname": "Alice",
-      "avatar": "🦉",
-      "pin": "1234",
-      "createdAt": "2026-10-17T00:28:20.168Z",
-      "lastActive": "2026-10-17T02:31:22.506Z"
-    },
-    "raidtester": {
-      "nickname": "RaidTester",
-      "avatar": "🐱",
-      "pin": "1111",
-      "createdAt": "2026-10-17T02:14:05.576Z",
-      "lastActive": "2026-10-17T02:17:08.664Z"
-    },
-    "classictester": {
-      "nickname": "ClassicTester",
-      "avatar": "🐱",
-      "pin": "2222",
-      "createdAt": "2026-10-17T02:16:05.856Z",
-      "lastActive": "2026-10-17T02:17:09.304Z"
-    },
-    "injecttester": {
-      "nickname": "InjectTester",
-      "avatar": "🐱",
-      "pin": "3333",
-      "createdAt": "2026-10-17T02:16:05.898Z",
-      "lastActive": "2026-10-17T02:17:09.333Z"
-    },
-    "shadowauditor": {
-      "nickname": "ShadowAuditor",
-      "avatar": "🐱",
-      "pin": "9876",
-      "createdAt": "2026-10-17T02:16:05.926Z",
-      "lastActive": "2026-10-17T02:17:09.350Z"
-    },
-    "survivorplayer": {
-      "nickname": "SurvivorPlayer",
-      "avatar": "🐱",
-      "pin": "7777",
-      "createdAt": "2026-10-17T02:16:05.942Z",
-      "lastActive": "2026-10-17T02:17:09.365Z"
-    },
-    "reconnector": {
-      "nickname": "Reconnector",
-      "avatar": "🐱",
-      "pin": "4321",
-      "createdAt": "2026-10-17T02:16:06.471Z",
-      "lastActive": "2026-10-17T03:08:35.737Z"
-    },
-    "overflowtester": {
-      "nickname": "OverflowTester",
-      "avatar": "🐱",
-      "pin": "6666",
-      "createdAt": "2026-10-17T02:16:09.506Z",
-      "lastActive": "2026-10-17T02:17:12.912Z"
-    },
-    "brokegambler": {
-      "nickname": "BrokeGambler",
-      "avatar": "🐱",
-      "pin": "4444",
-      "createdAt": "2026-10-17T02:17:42.017Z",
-      "lastActive": "2026-10-17T02:19:32.571Z"
-    },
-    "pitracer": {
-      "nickname": "PitRacer",
-      "avatar": "🐱",
-      "pin": "5555",
-      "createdAt": "2026-10-17T02:18:31.728Z",
-      "lastActive": "2026-10-17T02:19:32.592Z"
-    },
-    "defenderp1": {
-      "nickname": "DefenderP1",
-      "avatar": "🐱",
-      "pin": "1212",
-      "createdAt": "2026-10-17T02:18:31.755Z",
-      "lastActive": "2026-10-17T02:19:32.611Z"
-    },
-    "challengerp2": {
-      "nickname": "ChallengerP2",
-      "avatar": "🐱",
-      "pin": "3434",
-      "createdAt": "2026-10-17T02:18:31.757Z",
-      "lastActive": "2026-10-17T02:19:32.612Z"
-    },
-    "agenta": {
-      "nickname": "AgentA",
-      "avatar": "🐱",
-      "pin": "7878",
-      "createdAt": "2026-10-17T02:19:52.830Z",
-      "lastActive": "2026-10-17T02:19:52.830Z"
-    },
-    "agentb": {
-      "nickname": "AgentB",
-      "avatar": "🐱",
-      "pin": "8989",
-      "createdAt": "2026-10-17T02:19:52.835Z",
-      "lastActive": "2026-10-17T02:19:52.835Z"
-    },
-    "vipcadet": {
-      "nickname": "VipCadet",
-      "avatar": "🐱",
-      "pin": "7788",
-      "createdAt": "2026-10-17T02:29:57.931Z",
-      "lastActive": "2026-10-17T03:08:35.179Z"
-    },
-    "raider1": {
-      "nickname": "Raider1",
-      "avatar": "🐱",
-      "pin": "1111",
-      "createdAt": "2026-10-17T02:29:58.684Z",
-      "lastActive": "2026-10-17T03:08:35.906Z"
-    },
-    "bettor1": {
-      "nickname": "Bettor1",
-      "avatar": "🐱",
-      "pin": "2222",
-      "createdAt": "2026-10-17T02:31:16.653Z",
-      "lastActive": "2026-10-17T03:08:36.062Z"
-    },
-    "raidleader": {
-      "nickname": "RaidLeader",
-      "avatar": "🐱",
-      "pin": "9988",
-      "createdAt": "2026-10-17T02:54:53.930Z",
-      "lastActive": "2026-10-17T04:20:52.876Z"
-    },
-    "sarahhotseat": {
-      "nickname": "SarahHotSeat",
-      "avatar": "🥔",
-      "pin": "1111",
-      "createdAt": "2026-10-17T03:33:07.096Z",
-      "lastActive": "2026-10-17T03:38:24.174Z"
-    },
-    "marcusdel": {
-      "nickname": "MarcusDel",
-      "avatar": "⚡",
-      "pin": "2222",
-      "createdAt": "2026-10-17T03:33:07.100Z",
-      "lastActive": "2026-10-17T03:38:24.178Z"
-    },
-    "samaudience": {
-      "nickname": "SamAudience",
-      "avatar": "🦉",
-      "pin": "3333",
-      "createdAt": "2026-10-17T03:33:07.104Z",
-      "lastActive": "2026-10-17T03:38:24.183Z"
-    },
-    "elenaspectator": {
-      "nickname": "ElenaSpectator",
-      "avatar": "🍿",
-      "pin": "4444",
-      "createdAt": "2026-10-17T03:33:07.107Z",
-      "lastActive": "2026-10-17T03:38:24.188Z"
-    },
-    "classicace": {
-      "nickname": "ClassicAce",
-      "avatar": "🐱",
-      "pin": "1111",
-      "createdAt": "2026-10-17T04:13:12.479Z",
-      "lastActive": "2026-10-19T04:18:06.818Z"
-    },
-    "classicbob": {
-      "nickname": "ClassicBob",
-      "avatar": "🐱",
-      "pin": "2222",
-      "createdAt": "2026-10-17T04:13:12.481Z",
-      "lastActive": "2026-10-19T04:18:06.821Z"
-    },
-    "speeddemon": {
-      "nickname": "SpeedDemon",
-      "avatar": "🐱",
-      "pin": "3333",
-      "createdAt": "2026-10-17T04:13:20.813Z",
-      "lastActive": "2026-10-19T04:18:07.158Z"
-    },
-    "casinoking": {
-      "nickname": "CasinoKing",
-      "avatar": "🐱",
-      "pin": "4444",
-      "createdAt": "2026-10-17T04:13:21.140Z",
-      "lastActive": "2026-10-19T04:18:07.498Z"
-    },
-    "policysniper": {
-      "nickname": "PolicySniper",
-      "avatar": "🐱",
-      "pin": "5555",
-      "createdAt": "2026-10-17T04:13:21.469Z",
-      "lastActive": "2026-10-19T04:18:07.851Z"
-    },
-    "agentone": {
-      "nickname": "AgentOne",
-      "avatar": "🐱",
-      "pin": "6666",
-      "createdAt": "2026-10-17T04:13:29.809Z",
-      "lastActive": "2026-10-19T04:18:08.189Z"
-    },
-    "agenttwo": {
-      "nickname": "AgentTwo",
-      "avatar": "🐱",
-      "pin": "7777",
-      "createdAt": "2026-10-17T04:13:29.812Z",
-      "lastActive": "2026-10-19T04:18:08.195Z"
-    },
-    "brawlp1": {
-      "nickname": "BrawlP1",
-      "avatar": "🐱",
-      "pin": "8888",
-      "createdAt": "2026-10-17T04:13:30.137Z",
-      "lastActive": "2026-10-19T04:18:08.553Z"
-    },
-    "brawlp2": {
-      "nickname": "BrawlP2",
-      "avatar": "🐱",
-      "pin": "9999",
-      "createdAt": "2026-10-17T04:13:30.139Z",
-      "lastActive": "2026-10-19T04:18:08.558Z"
-    },
-    "alphacadet": {
-      "nickname": "AlphaCadet",
-      "avatar": "🦉",
-      "pin": "7711",
-      "createdAt": "2026-10-17T04:22:28.303Z",
-      "lastActive": "2026-10-17T04:22:28.303Z"
-    },
-    "betacadet": {
-      "nickname": "BetaCadet",
-      "avatar": "🐱",
-      "pin": "8822",
-      "createdAt": "2026-10-17T04:23:06.365Z",
-      "lastActive": "2026-10-17T04:23:06.366Z"
-    },
-    "cadettestwas": {
-      "nickname": "CadetTestWAS",
-      "avatar": "🚀",
-      "pin": "9988",
-      "createdAt": "2026-10-18T01:47:40.346Z",
-      "lastActive": "2026-10-19T03:21:25.878Z"
-    },
-    "cadetalpha": {
-      "nickname": "CadetAlpha",
-      "avatar": "🛡️",
-      "pin": "1234",
-      "createdAt": "2026-10-18T03:04:06.089Z",
-      "lastActive": "2026-10-19T03:38:36.240Z"
-    },
-    "cadetbravo": {
-      "nickname": "CadetBravo",
-      "avatar": "⚡",
-      "pin": "5678",
-      "createdAt": "2026-10-18T03:04:06.093Z",
-      "lastActive": "2026-10-19T03:38:36.246Z"
-    },
-    "cadet1": {
-      "nickname": "Cadet1",
-      "avatar": "🐱",
-      "pin": "1111",
-      "createdAt": "2026-10-19T03:21:14.667Z",
-      "lastActive": "2026-10-19T03:38:31.825Z"
-    },
-    "cadet2": {
-      "nickname": "Cadet2",
-      "avatar": "🐱",
-      "pin": "2222",
-      "createdAt": "2026-10-19T03:21:14.680Z",
-      "lastActive": "2026-10-19T03:38:31.831Z"
-    }
-  }
+  ]
 }

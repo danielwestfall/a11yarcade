@@ -604,8 +604,26 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
               </div>
             )}
 
-            {/* Next Step CTA */}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '0.5rem' }}>
+            {/* Next Step CTA + Practice Section Bridge */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', paddingTop: '0.5rem' }}>
+              {module.sectionId && typeof onPracticeSection === 'function' ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onPracticeSection({
+                      certTrack: (module.cert || 'all').toLowerCase(),
+                      sectionId: module.sectionId,
+                      title: module.title
+                    });
+                  }}
+                  className="secondary-btn"
+                  style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem', borderColor: 'var(--arcade-cyan)' }}
+                >
+                  🎯 Practice {module.sectionId} Questions
+                </button>
+              ) : <span />}
+
               <button
                 type="button"
                 onClick={() => handleTabChange('LAB')}
@@ -765,108 +783,118 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
                       compact={true}
                     />
 
-                    {/* Options */}
+                    {/* Options (deterministically rotated per question index so modules never cluster all answers on one letter) */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.25rem' }}>
-                      {q.options.map((opt, optIdx) => {
-                        const isOptionSelected = selected === opt.id;
-                        const isOptionCorrect = q.answer === opt.id;
-                        // Roving tabindex: if an option is selected, only that option has tabIndex=0. Otherwise opt 0 has tabIndex=0.
-                        const isFocusable = selected ? isOptionSelected : optIdx === 0;
+                      {(() => {
+                        const rawOpts = Array.isArray(q.options) ? q.options : [];
+                        const seed = String(module.id || '').split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+                        const shift = rawOpts.length > 1 ? (seed + qIdx) % rawOpts.length : 0;
+                        const displayOptions = shift === 0
+                          ? rawOpts
+                          : [...rawOpts.slice(shift), ...rawOpts.slice(0, shift)];
+                        const slotLetters = ['A', 'B', 'C', 'D'];
+                        return displayOptions.map((opt, optIdx) => {
+                          const isOptionSelected = selected === opt.id;
+                          const isOptionCorrect = q.answer === opt.id;
+                          // Roving tabindex: if an option is selected, only that option has tabIndex=0. Otherwise opt 0 has tabIndex=0.
+                          const isFocusable = selected ? isOptionSelected : optIdx === 0;
+                          const displayLetter = slotLetters[optIdx] || opt.id;
 
-                        let bg = 'var(--bg-surface-elevated)';
-                        let border = '1px solid var(--border-color)';
-                        let color = 'var(--text-secondary)';
+                          let bg = 'var(--bg-surface-elevated)';
+                          let border = '1px solid var(--border-color)';
+                          let color = 'var(--text-secondary)';
 
-                        if (quizSubmitted) {
-                          if (isOptionCorrect) {
-                            bg = 'rgba(16, 185, 129, 0.2)';
-                            border = '2px solid #10b981';
-                            color = '#10b981';
-                          } else if (isOptionSelected && !isCorrect) {
-                            bg = 'rgba(239, 68, 68, 0.2)';
-                            border = '2px solid #ef4444';
-                            color = '#ef4444';
+                          if (quizSubmitted) {
+                            if (isOptionCorrect) {
+                              bg = 'rgba(16, 185, 129, 0.2)';
+                              border = '2px solid #10b981';
+                              color = '#10b981';
+                            } else if (isOptionSelected && !isCorrect) {
+                              bg = 'rgba(239, 68, 68, 0.2)';
+                              border = '2px solid #ef4444';
+                              color = '#ef4444';
+                            }
+                          } else if (isOptionSelected) {
+                            bg = `${certColor}20`;
+                            border = `2px solid ${certColor}`;
+                            color = certColor;
                           }
-                        } else if (isOptionSelected) {
-                          bg = `${certColor}20`;
-                          border = `2px solid ${certColor}`;
-                          color = certColor;
-                        }
 
-                        return (
-                          <button
-                            key={opt.id}
-                            id={`quiz-opt-${q.id}-${opt.id}`}
-                            type="button"
-                            role="radio"
-                            aria-checked={isOptionSelected}
-                            tabIndex={isFocusable ? 0 : -1}
-                            onClick={() => handleSelectQuizOption(q.id, opt.id)}
-                            onKeyDown={(e) => handleQuizOptionKeyDown(e, q.id, q.options, optIdx)}
-                            disabled={quizSubmitted}
-                            style={{
-                              padding: '0.75rem 1rem',
-                              borderRadius: '6px',
-                              background: bg,
-                              border: border,
-                              color: color,
-                              textAlign: 'left',
-                              cursor: quizSubmitted ? 'default' : 'pointer',
-                              fontSize: '0.85rem',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '0.75rem',
-                              transition: 'all 0.15s ease'
-                            }}
-                          >
-                            <span style={{ fontWeight: 800, width: '20px' }}>
-                              {opt.id}.
-                            </span>
-                            <span style={{ flex: 1, lineHeight: 1.4 }}>
-                              {opt.text}
-                            </span>
+                          return (
+                            <button
+                              key={opt.id}
+                              id={`quiz-opt-${q.id}-${opt.id}`}
+                              type="button"
+                              role="radio"
+                              aria-checked={isOptionSelected}
+                              tabIndex={isFocusable ? 0 : -1}
+                              onClick={() => handleSelectQuizOption(q.id, opt.id)}
+                              onKeyDown={(e) => handleQuizOptionKeyDown(e, q.id, displayOptions, optIdx)}
+                              disabled={quizSubmitted}
+                              style={{
+                                padding: '0.75rem 1rem',
+                                borderRadius: '6px',
+                                background: bg,
+                                border: border,
+                                color: color,
+                                textAlign: 'left',
+                                cursor: quizSubmitted ? 'default' : 'pointer',
+                                fontSize: '0.85rem',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '0.75rem',
+                                transition: 'all 0.15s ease'
+                              }}
+                            >
+                              <span style={{ fontWeight: 800, width: '20px' }}>
+                                {displayLetter}.
+                              </span>
+                              <span style={{ flex: 1, lineHeight: 1.4 }}>
+                                {opt.text}
+                              </span>
 
-                            {/* Accessible Non-Color Indicators */}
-                            {quizSubmitted && isOptionCorrect && (
-                              <span
-                                style={{
-                                  marginLeft: 'auto',
-                                  fontWeight: 800,
-                                  fontSize: '0.8rem',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.3rem',
-                                  color: '#10b981',
-                                  padding: '0.2rem 0.5rem',
-                                  background: 'rgba(16, 185, 129, 0.15)',
-                                  borderRadius: '4px'
-                                }}
-                              >
-                                <CheckCircle2 size={15} aria-hidden="true" />
-                                <span>{isOptionSelected ? 'Your Choice (Correct)' : 'Correct Answer'}</span>
-                              </span>
-                            )}
-                            {quizSubmitted && isOptionSelected && !isOptionCorrect && (
-                              <span
-                                style={{
-                                  marginLeft: 'auto',
-                                  fontWeight: 800,
-                                  fontSize: '0.8rem',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '0.3rem',
-                                  color: '#ef4444',
-                                  padding: '0.2rem 0.5rem',
-                                  background: 'rgba(239, 68, 68, 0.15)',
-                                  borderRadius: '4px'
-                                }}
-                              >
-                                <span>✕ Your Choice</span>
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
+                              {/* Accessible Non-Color Indicators */}
+                              {quizSubmitted && isOptionCorrect && (
+                                <span
+                                  style={{
+                                    marginLeft: 'auto',
+                                    fontWeight: 800,
+                                    fontSize: '0.8rem',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.3rem',
+                                    color: '#10b981',
+                                    padding: '0.2rem 0.5rem',
+                                    background: 'rgba(16, 185, 129, 0.15)',
+                                    borderRadius: '4px'
+                                  }}
+                                >
+                                  <CheckCircle2 size={15} aria-hidden="true" />
+                                  <span>{isOptionSelected ? 'Your Choice (Correct)' : 'Correct Answer'}</span>
+                                </span>
+                              )}
+                              {quizSubmitted && isOptionSelected && !isOptionCorrect && (
+                                <span
+                                  style={{
+                                    marginLeft: 'auto',
+                                    fontWeight: 800,
+                                    fontSize: '0.8rem',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.3rem',
+                                    color: '#ef4444',
+                                    padding: '0.2rem 0.5rem',
+                                    background: 'rgba(239, 68, 68, 0.15)',
+                                    borderRadius: '4px'
+                                  }}
+                                >
+                                  <span>✕ Your Choice</span>
+                                </span>
+                              )}
+                            </button>
+                          );
+                        });
+                      })()}
                     </div>
 
                     {/* Explanation Reveal */}

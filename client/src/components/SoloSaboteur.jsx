@@ -633,7 +633,7 @@ export default function SoloSaboteur({ onBack }) {
             />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#38bdf8' }}>
-                {currentQuestion.domainName || 'CPACC Drill'}
+                {currentQuestion.domainName || `${currentQuestion.certification || 'IAAP'} Drill`}
               </span>
               <span style={{ background: '#334155', color: '#ffffff', padding: '0.15rem 0.5rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 800 }}>
                 +{currentQuestion.difficulty === 'hard' ? 3 : currentQuestion.difficulty === 'medium' ? 2 : 1} AP

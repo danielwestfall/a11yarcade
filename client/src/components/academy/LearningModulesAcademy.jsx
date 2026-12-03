@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import {
   BookOpen,
   FlaskConical,
@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../../utils/sound';
 import { recordAcademyMilestone } from '../../utils/learnerProfile';
+import { useFocusTrap } from '../../utils/useFocusTrap';
 import { ACADEMY_TRACKS, LEARNING_MODULES } from '../../data/learningModulesData';
 import ModuleDetailModal from './ModuleDetailModal';
 import ThemeMascotBanner from '../ThemeMascotBanner';
@@ -52,6 +53,9 @@ export default function LearningModulesAcademy({ onPracticeSection }) {
   const [interactiveFilter, setInteractiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeModule, setActiveModule] = useState(null);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const resetModalRef = useRef(null);
+  useFocusTrap(showResetConfirm, resetModalRef, () => setShowResetConfirm(false));
   const [completedModules, setCompletedModules] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -77,10 +81,14 @@ export default function LearningModulesAcademy({ onPracticeSection }) {
   };
 
   const handleResetProgress = () => {
-    if (window.confirm('Are you sure you want to reset your academy module progress?')) {
-      soundManager.playClick();
-      setCompletedModules([]);
-    }
+    soundManager.playClick();
+    setShowResetConfirm(true);
+  };
+
+  const confirmResetProgress = () => {
+    soundManager.playClick();
+    setCompletedModules([]);
+    setShowResetConfirm(false);
   };
 
   const filteredModules = useMemo(() => {
@@ -666,6 +674,59 @@ export default function LearningModulesAcademy({ onPracticeSection }) {
           onComplete={handleCompleteModule}
           onPracticeSection={onPracticeSection}
         />
+      )}
+
+      {/* Accessible Focus-Trapped Reset Progress Confirmation Dialog */}
+      {showResetConfirm && (
+        <div
+          role="presentation"
+          onClick={(e) => { if (e.target === e.currentTarget) setShowResetConfirm(false); }}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.78)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem',
+            zIndex: 10000
+          }}
+        >
+          <div
+            ref={resetModalRef}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="academy-reset-title"
+            aria-describedby="academy-reset-desc"
+            className="card"
+            style={{ width: '100%', maxWidth: '460px', padding: '1.75rem', border: '2px solid var(--arcade-crimson)' }}
+          >
+            <h2 id="academy-reset-title" style={{ margin: '0 0 0.65rem 0', fontSize: '1.25rem', fontWeight: 900 }}>
+              Reset Academy Module Progress?
+            </h2>
+            <p id="academy-reset-desc" style={{ margin: '0 0 1.5rem 0', fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              This will clear your completed Academy module checkmarks on this browser so you can study them fresh.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => { soundManager.playClick(); setShowResetConfirm(false); }}
+                style={{ minHeight: '44px', padding: '0.5rem 1.1rem' }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={confirmResetProgress}
+                style={{ minHeight: '44px', padding: '0.5rem 1.25rem', background: 'var(--arcade-crimson)', borderColor: 'var(--arcade-crimson)', color: '#ffffff' }}
+              >
+                Reset Progress
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

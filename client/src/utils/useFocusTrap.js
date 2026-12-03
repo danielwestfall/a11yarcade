@@ -91,7 +91,13 @@ export function useFocusTrap(isOpen, containerRef, onClose) {
       window.removeEventListener('keydown', handleKeyDown, true);
       if (container && prevFocusRef.current && typeof prevFocusRef.current.focus === 'function') {
         try {
-          prevFocusRef.current.focus();
+          // If the trigger was removed (e.g. a redeemed retake card), focusing it is a silent no-op and
+          // focus drops to <body>; land on the visible tab panel / main region instead (WCAG 2.4.3)
+          const target = prevFocusRef.current.isConnected
+            ? prevFocusRef.current
+            : (document.querySelector('[role="tabpanel"]:not([hidden])') || document.getElementById('main-content'));
+          if (target && !target.hasAttribute('tabindex') && target.getAttribute('role') === 'tabpanel') target.setAttribute('tabindex', '-1');
+          target?.focus();
         } catch {
           // ignore if previous node was unmounted
         }
