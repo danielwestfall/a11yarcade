@@ -106,4 +106,3 @@ export function useFocusTrap(isOpen, containerRef, onClose) {
   }, [isOpen, containerRef]);
 }
 
-export default useFocusTrap;

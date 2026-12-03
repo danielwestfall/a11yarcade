@@ -3,13 +3,8 @@ import {
   Server,
   CheckCircle2,
   XCircle,
-  AlertTriangle,
-  Play,
   RotateCcw,
-  Sparkles,
-  Terminal,
-  Settings,
-  Cpu
+  Terminal
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

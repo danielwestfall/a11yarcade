@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, CheckCircle2, ShieldCheck, RefreshCw, BarChart2, Sparkles } from 'lucide-react';
+import { BarChart2 } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const DIMENSIONS = [

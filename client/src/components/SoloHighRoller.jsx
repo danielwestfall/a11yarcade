@@ -1,31 +1,12 @@
 import React, { useState } from 'react';
 import { fireConfetti } from '../utils/confetti';
-import {
-  Coins,
-  Flame,
-  Zap,
-  ArrowRight,
-  RotateCcw,
-  Sparkles,
-  Award,
-  Clock,
-  TrendingUp,
-  AlertCircle
-} from 'lucide-react';
+import { Coins, ArrowRight, RotateCcw } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
 import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
-function shuffleQuestions(list) {
-  const arr = [...list];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
 
 const SHAPE_ICONS = {
   triangle: '▲',

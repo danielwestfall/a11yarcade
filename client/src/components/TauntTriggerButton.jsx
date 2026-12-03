@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Flame, Dice5, ChevronDown, ChevronUp, Send, Check } from 'lucide-react';
+import { Flame, Dice5, ChevronDown, ChevronUp, Check } from 'lucide-react';
 import { TAUNT_QUOTES, getRandomTaunt } from '../utils/taunts';
 import { soundManager } from '../utils/sound';
 

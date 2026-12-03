@@ -3,12 +3,8 @@ import {
   Layers,
   CheckCircle2,
   XCircle,
-  AlertTriangle,
   RotateCcw,
-  Sparkles,
   ShieldCheck,
-  Globe,
-  Sliders,
   Laptop
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';

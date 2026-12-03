@@ -1,19 +1,15 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import policyFlawsData from '../data/policy_flaws.json';
 import {
   Crosshair,
-  Clock,
-  Award,
   RotateCcw,
-  Sparkles,
   BookOpen,
   ArrowRight,
   ShieldCheck,
   Zap,
   CheckCircle2,
   XCircle,
-  HelpCircle,
   UserCheck
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';

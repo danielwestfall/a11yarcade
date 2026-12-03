@@ -1,18 +1,11 @@
 import React, { useState } from 'react';
 import {
-  GraduationCap,
   CheckCircle2,
   XCircle,
-  HelpCircle,
   RotateCcw,
   Sparkles,
-  ShieldCheck,
   Brain,
-  Layers,
-  Eye,
-  Sliders,
-  Award,
-  BookOpen
+  Award
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

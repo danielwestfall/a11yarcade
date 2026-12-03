@@ -1,17 +1,12 @@
 import React, { useState } from 'react';
 import {
   FileEdit,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
   RotateCcw,
   Sparkles,
-  ShieldCheck,
   Table,
   Link,
   Layers,
-  Check,
-  Tag
+  Check
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

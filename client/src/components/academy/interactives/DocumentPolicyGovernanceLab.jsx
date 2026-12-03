@@ -3,11 +3,6 @@ import {
   Scale,
   CheckCircle2,
   XCircle,
-  FileText,
-  RotateCcw,
-  Sparkles,
-  Shield,
-  Clock,
   Landmark
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';

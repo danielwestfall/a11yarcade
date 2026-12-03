@@ -1,16 +1,9 @@
 import React, { useState } from 'react';
 import {
   FileSearch,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  RotateCcw,
   Sparkles,
-  ShieldCheck,
-  Eye,
   Bot,
   UserCheck,
-  HelpCircle,
   Check
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';

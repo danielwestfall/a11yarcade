@@ -2,11 +2,7 @@ import React, { useState } from 'react';
 import {
   BookOpen,
   CheckCircle2,
-  XCircle,
   FileCheck,
-  RotateCcw,
-  Sparkles,
-  Download,
   Palette,
   Type,
   Table as TableIcon
@@ -98,7 +94,6 @@ export default function AuthoringReferenceGuideLab() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem' }}>
           {GUIDE_RULES.map(rule => {
             const isChecked = !!activeRules[rule.id];
-            const Icon = rule.icon;
             return (
               <label
                 key={rule.id}

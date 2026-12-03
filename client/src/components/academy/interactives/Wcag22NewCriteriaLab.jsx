@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, CheckCircle2, AlertTriangle, ArrowRight, RefreshCw, Eye, Move, HelpCircle, Layers } from 'lucide-react';
+import { Sparkles, HelpCircle } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const CRITERIA = [

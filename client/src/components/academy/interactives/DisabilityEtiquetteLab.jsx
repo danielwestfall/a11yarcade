@@ -3,16 +3,11 @@ import {
   Users,
   CheckCircle2,
   XCircle,
-  HelpCircle,
   RotateCcw,
-  Sparkles,
-  ShieldCheck,
   MessageSquare,
   Heart,
   Dog,
-  Eye,
-  VolumeX,
-  Info
+  VolumeX
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
@@ -136,7 +131,6 @@ export default function DisabilityEtiquetteLab() {
   const selectedOptionId = userChoices[currentScenario.id];
   const selectedOption = currentScenario.options.find(o => o.id === selectedOptionId);
 
-  const completedCount = Object.keys(userChoices).length;
   const correctCount = SCENARIOS.filter(s => {
     const chosenId = userChoices[s.id];
     const opt = s.options.find(o => o.id === chosenId);
@@ -147,7 +141,6 @@ export default function DisabilityEtiquetteLab() {
 
   const handleSelectOption = (scenarioId, optionId) => {
     soundManager.playClick();
-    const isNew = !userChoices[scenarioId];
     const targetOption = currentScenario.options.find(o => o.id === optionId);
 
     setUserChoices(prev => {

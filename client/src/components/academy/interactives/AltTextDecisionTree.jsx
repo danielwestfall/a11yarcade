@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, CheckCircle2, HelpCircle, ArrowRight, RefreshCw, FileText, Sparkles } from 'lucide-react';
+import { Image, CheckCircle2, RefreshCw } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const EXHIBITS = [

@@ -3,13 +3,7 @@ import {
   Workflow,
   CheckCircle2,
   XCircle,
-  FileText,
-  RotateCcw,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Split,
-  FileCheck
+  RotateCcw
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

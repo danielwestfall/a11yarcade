@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2, ShieldAlert, ArrowRight, RefreshCw } from 'lucide-react';
+import { CheckCircle2, ShieldAlert, ArrowRight, RefreshCw } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const DEFECTS = [

@@ -2,7 +2,7 @@
 // In local dev and full Render deployments, VITE_SERVER_URL is empty, so relative paths and origin are used.
 // If frontend is hosted on GitHub Pages and backend on Render, set VITE_SERVER_URL to backend URL.
 
-export const SERVER_URL = import.meta.env.VITE_SERVER_URL || '';
+const SERVER_URL = import.meta.env.VITE_SERVER_URL || '';
 
 export function apiUrl(path) {
   if (!SERVER_URL) return path;

@@ -3,12 +3,7 @@ import {
   Users,
   CheckCircle2,
   AlertTriangle,
-  RotateCcw,
-  Sparkles,
-  Shield,
-  HeartHandshake,
-  DollarSign,
-  Laptop2
+  HeartHandshake
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

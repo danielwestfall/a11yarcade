@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Eye, Move, RefreshCw, Volume2, Sparkles, Sliders, Radio, Zap } from 'lucide-react';
+import { Zap } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 // Grade 1 Braille mapping

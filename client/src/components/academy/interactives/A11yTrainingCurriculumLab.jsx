@@ -2,12 +2,8 @@ import React, { useState } from 'react';
 import {
   GraduationCap,
   CheckCircle2,
-  Users,
   Award,
-  RotateCcw,
-  Sparkles,
-  BarChart,
-  Lightbulb
+  BarChart
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

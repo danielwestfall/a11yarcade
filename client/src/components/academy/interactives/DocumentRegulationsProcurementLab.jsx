@@ -2,13 +2,8 @@ import React, { useState } from 'react';
 import {
   FileBadge,
   CheckCircle2,
-  XCircle,
   AlertTriangle,
-  RotateCcw,
-  Sparkles,
-  ShieldAlert,
-  Scale,
-  Award
+  Scale
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

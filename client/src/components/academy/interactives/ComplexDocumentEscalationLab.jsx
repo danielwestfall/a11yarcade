@@ -1,14 +1,5 @@
 import React, { useState } from 'react';
-import {
-  PieChart,
-  CheckCircle2,
-  Sigma,
-  FileSpreadsheet,
-  RotateCcw,
-  Sparkles,
-  SlidersHorizontal,
-  Table
-} from 'lucide-react';
+import { PieChart, Sigma, SlidersHorizontal } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 

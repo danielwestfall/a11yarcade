@@ -1,17 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
   Gauge,
   Flame,
   Wrench,
-  AlertTriangle,
-  Award,
-  RotateCcw,
-  Sparkles,
-  ChevronRight,
-  Shield,
-  Zap,
-  Flag
+  RotateCcw
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 
@@ -103,7 +96,7 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
     });
 
     // Race finished
-    socket.on('gp-race-finished', ({ podium, allPlayers }) => {
+    socket.on('gp-race-finished', ({ podium }) => {
       setPodiumData(podium);
       setGameState('PODIUM');
       soundManager.playFanfare();
@@ -146,7 +139,7 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
   }, [role, gameState, inPit, hasFinished, currentQuestion, playerDistance]);
 
   // Live Slipstream detection (trailing leader by 1-15m when >= 50m)
-  const leaderDist = racers.length > 0 ? Math.max(...racers.map(r => r.distance || 0)) : 0;
+  const leaderDist = telemetry.players.length > 0 ? Math.max(...telemetry.players.map(r => r.distance || 0)) : 0;
   const slipstreamActive = playerDistance >= 50 && leaderDist > playerDistance && (leaderDist - playerDistance) <= 15;
   const hairpinApproaching = playerDistance >= 20 && playerDistance < 25;
   const hairpinActive = playerDistance >= 25 && playerDistance < 35;
@@ -288,7 +281,7 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
               Waiting for drivers to start their engines...
             </div>
           ) : (
-            telemetry.players.map((p, idx) => {
+            telemetry.players.map((p) => {
               const pct = Math.min(100, Math.max(0, (p.distance / targetDistance) * 100));
               const isSelf = p.id === socket?.id;
 

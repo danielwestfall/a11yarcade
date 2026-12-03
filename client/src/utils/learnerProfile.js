@@ -20,7 +20,7 @@ function getYesterdayIso() {
   return `${y}-${m}-${day}`;
 }
 
-export const UNLOCKABLE_REWARDS = [
+const UNLOCKABLE_REWARDS = [
   { id: 'BOSS_SLAYER_CPACC', label: 'CPACC Boss Slayer', title: 'Monolith Breaker', avatar: '🛡️', desc: 'Defeat the GigaCorp Compliance Monolith (CPACC)' },
   { id: 'BOSS_SLAYER_WAS', label: 'WAS Boss Slayer', title: 'Hydra Tamer', avatar: '🐉', desc: 'Defeat the Legacy SPA Hydration Hydra (WAS)' },
   { id: 'BOSS_SLAYER_ADS', label: 'ADS Boss Slayer', title: 'PDF/UA Grandmaster', avatar: '📜', desc: 'Defeat the Un-Tagged PDF Megolith (ADS)' },
@@ -254,13 +254,6 @@ export function getUnlockedRewards(profileInput = null) {
   }));
 }
 
-export function setEquippedCosmetics({ title, avatar }) {
-  const profile = getLearnerProfile();
-  if (typeof title === 'string') profile.equippedTitle = title;
-  if (typeof avatar === 'string') profile.equippedAvatar = avatar;
-  saveLearnerProfile(profile);
-  return profile;
-}
 
 export function buildWeakSpotDrill(allQuestions, count = 10) {
   const pool = Array.isArray(allQuestions) ? allQuestions : [];

@@ -4,11 +4,8 @@ import {
   XCircle,
   ArrowRight,
   RotateCcw,
-  Award,
   Lightbulb,
   BookOpen,
-  Sparkles,
-  Layers,
   GraduationCap,
   Play
 } from 'lucide-react';
@@ -20,7 +17,6 @@ import QuestionMascotCompanion from './QuestionMascotCompanion';
 import {
   CERTIFICATION_TRACKS,
   CERTIFICATION_DOMAINS,
-  CERTIFICATION_TAXONOMY,
   getAllSections,
   getAllSubjects,
   getFilteredQuestions,
@@ -73,7 +69,6 @@ export default function PracticeMode({ onBack, initialPracticeTarget = null, onC
   const [score, setScore] = useState(0);
   const [history, setHistory] = useState([]);
   const [isFinished, setIsFinished] = useState(false);
-  const [isReviewingMissed, setIsReviewingMissed] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
 
   const nextButtonRef = useRef(null);
@@ -148,9 +143,7 @@ export default function PracticeMode({ onBack, initialPracticeTarget = null, onC
     if (reviewMissedOnly) {
       const missedIds = history.filter(h => !h.isCorrect).map(h => h.question.id);
       pool = getQuestionsByTrack(selectedTrack).filter(q => missedIds.includes(q.id));
-      setIsReviewingMissed(true);
     } else {
-      setIsReviewingMissed(false);
       pool = selectDiverseRoundQuestions(availableQuestions, questionCount);
     }
 
@@ -806,7 +799,7 @@ export default function PracticeMode({ onBack, initialPracticeTarget = null, onC
 
           {/* Solo Celebration Soundboard for High Accuracy */}
           {percentage >= 70 && (
-            <WinnerCelebrationSoundboard isWinner={true} />
+            <WinnerCelebrationSoundboard />
           )}
 
           {/* Action Buttons */}

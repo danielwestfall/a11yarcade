@@ -2,14 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
   Crosshair,
-  Flame,
   CheckCircle2,
-  XCircle,
   Clock,
   Award,
   RotateCcw,
-  Sparkles,
-  AlertTriangle,
   BookOpen,
   ArrowRight,
   ShieldCheck,
@@ -23,7 +19,6 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
   const [scenarioIndex, setScenarioIndex] = useState(0);
   const [totalScenarios, setTotalScenarios] = useState(5);
   const [timerLeft, setTimerLeft] = useState(30);
-  const [totalTime, setTotalTime] = useState(30);
   const [snipesLocked, setSnipesLocked] = useState(0);
   const [totalPlayers, setTotalPlayers] = useState(0);
 
@@ -48,7 +43,6 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
       setScenarioIndex(data.scenarioIndex);
       setTotalScenarios(data.totalScenarios);
       setTimerLeft(data.timeLimit);
-      setTotalTime(data.timeLimit);
       setTotalPlayers(data.totalPlayers);
       setSnipesLocked(0);
       setStage('SNIPING');

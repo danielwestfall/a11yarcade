@@ -1,18 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Globe,
-  CheckCircle2,
-  XCircle,
-  HelpCircle,
-  RotateCcw,
-  Sparkles,
-  ShieldCheck,
-  Scale,
-  Calendar,
-  AlertTriangle,
-  Info,
-  MapPin
-} from 'lucide-react';
+import { Globe, Calendar } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
@@ -134,7 +121,6 @@ export default function GlobalLegalCompassLab() {
   const isAnswered = !!selectedChoice;
   const isCorrect = selectedChoice === currentScenario.answer;
 
-  const totalAnswered = Object.keys(userAnswers).length;
   const correctCount = SCENARIOS.filter(s => userAnswers[s.id] === s.answer).length;
   const isAllMastered = correctCount === SCENARIOS.length;
 

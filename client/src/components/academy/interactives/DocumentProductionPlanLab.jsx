@@ -1,22 +1,11 @@
 import React, { useState } from 'react';
-import {
-  Calendar,
-  CheckCircle2,
-  Clock,
-  Calculator,
-  RotateCcw,
-  Sparkles,
-  DollarSign,
-  FileSpreadsheet,
-  AlertTriangle
-} from 'lucide-react';
+import { Calendar, Calculator, FileSpreadsheet } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
 export default function DocumentProductionPlanLab() {
   const [pageCount, setPageCount] = useState(120);
   const [complexityLevel, setComplexityLevel] = useState('medium'); // 'simple' | 'medium' | 'complex'
-  const [vendorOutsourcing, setVendorOutsourcing] = useState(false);
   const [calculated, setCalculated] = useState(false);
 
   // Rate estimates

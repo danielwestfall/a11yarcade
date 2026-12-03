@@ -1,7 +1,7 @@
 // Maps all 55 IAAP Academy modules (CPACC, WAS, ADS) to bespoke 16:9 WebP educational illustrations
 // stored in client/public/lessons/*.webp with rich WCAG 1.1.1 alt text and study captions.
 
-export const LESSON_ILLUSTRATIONS = {
+const LESSON_ILLUSTRATIONS = {
   disabilityModels: {
     src: '/lessons/lesson-disability-models.webp',
     alt: 'Split-panel illustration comparing the Medical Model—depicted as steep stairs leading to a locked door—against the Social Model, where a wheelchair user rolls smoothly up an integrated ramp with curb cuts into automatic glass doors surrounded by inclusive access icons.',

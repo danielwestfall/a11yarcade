@@ -3,15 +3,9 @@ import {
   Code,
   CheckCircle2,
   XCircle,
-  AlertTriangle,
-  RotateCcw,
   Sparkles,
-  ShieldCheck,
-  Terminal,
   GitPullRequest,
-  Check,
-  FileCode,
-  Layers
+  Check
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

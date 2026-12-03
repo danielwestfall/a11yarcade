@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, AlertCircle, CheckCircle2, Play, RefreshCw, Zap, ShieldAlert, Sparkles } from 'lucide-react';
+import { Volume2, Zap } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const EVENT_PRESETS = [

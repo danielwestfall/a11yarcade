@@ -6,7 +6,6 @@ import {
   Volume2,
   VolumeX,
   Zap,
-  Sliders,
   Sparkles,
   HelpCircle,
   RotateCcw,
@@ -14,7 +13,6 @@ import {
   Sun,
   Moon,
   Compass,
-  FileText,
   Palette
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';

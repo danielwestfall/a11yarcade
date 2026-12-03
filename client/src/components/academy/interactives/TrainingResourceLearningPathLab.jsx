@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  FolderKanban,
-  CheckCircle2,
-  Bookmark,
-  Users,
-  Search,
-  RotateCcw,
-  Sparkles,
-  ExternalLink,
-  ShieldCheck,
-  FileSpreadsheet
-} from 'lucide-react';
+import { FolderKanban, CheckCircle2 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 

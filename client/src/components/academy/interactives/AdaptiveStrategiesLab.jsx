@@ -3,22 +3,15 @@ import {
   Sliders,
   ZoomIn,
   Mic,
-  MousePointer,
   ToggleLeft,
-  CheckCircle2,
-  XCircle,
-  HelpCircle,
   RotateCcw,
-  Sparkles,
-  ShieldCheck,
   Contrast,
-  Volume2,
-  AlertTriangle,
   Play,
   Square
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
+import { ScenarioOptions, ScenarioRationale } from './shared/ScenarioDrill';
 
 const STRATEGY_MODES = [
   {
@@ -195,7 +188,6 @@ export default function AdaptiveStrategiesLab() {
   const [zoomLevel, setZoomLevel] = useState(100);
   const [isScanningActive, setIsScanningActive] = useState(false);
   const [currentScanIdx, setCurrentScanIdx] = useState(0);
-  const [speechCommand, setSpeechCommand] = useState('');
   const [speechStatus, setSpeechStatus] = useState('');
   const [isForcedColorsActive, setIsForcedColorsActive] = useState(false);
   const [activeScenarioIdx, setActiveScenarioIdx] = useState(0);
@@ -238,7 +230,6 @@ export default function AdaptiveStrategiesLab() {
   };
 
   const handleTestVoiceCommand = (cmd) => {
-    setSpeechCommand(cmd);
     if (cmd.toLowerCase() === 'click checkout') {
       soundManager.playIncorrect();
       setSpeechStatus('❌ Command Failed: Visual label "Checkout" does not match programmatic name "Proceed to Secure Payment Gateway" (WCAG 2.5.3 Violation)');
@@ -256,7 +247,6 @@ export default function AdaptiveStrategiesLab() {
     setZoomLevel(100);
     setIsScanningActive(false);
     setCurrentScanIdx(0);
-    setSpeechCommand('');
     setSpeechStatus('');
     setIsForcedColorsActive(false);
   };
@@ -744,80 +734,12 @@ export default function AdaptiveStrategiesLab() {
 
         {/* Options */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          {currentScenario.options.map((opt) => {
-            const isChosen = selectedOption === opt.id;
-            let optBorder = 'var(--border-color)';
-            let optBg = 'var(--bg-secondary)';
-
-            if (isAnswered) {
-              if (opt.isCorrect) {
-                optBorder = 'var(--arcade-green)';
-                optBg = 'rgba(16, 185, 129, 0.12)';
-              } else if (isChosen && !opt.isCorrect) {
-                optBorder = '#ef4444';
-                optBg = 'rgba(239, 68, 68, 0.12)';
-              }
-            }
-
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleSelectOption(opt.id)}
-                disabled={isAnswered}
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '0.75rem',
-                  padding: '0.75rem 1rem',
-                  borderRadius: '6px',
-                  background: optBg,
-                  border: `1px solid ${optBorder}`,
-                  textAlign: 'left',
-                  cursor: isAnswered ? 'default' : 'pointer',
-                  transition: 'all 0.15s ease'
-                }}
-              >
-                <div
-                  style={{
-                    width: '24px',
-                    height: '24px',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 700,
-                    fontSize: '0.75rem',
-                    flexShrink: 0,
-                    background: isAnswered && opt.isCorrect ? 'var(--arcade-green)' : isAnswered && isChosen ? '#ef4444' : 'rgba(255,255,255,0.1)',
-                    color: isAnswered && (opt.isCorrect || isChosen) ? '#ffffff' : 'var(--text-primary)'
-                  }}
-                >
-                  {opt.id}
-                </div>
-                <div style={{ fontSize: '0.85rem', lineHeight: 1.45, color: 'var(--text-primary)' }}>
-                  {opt.text}
-                </div>
-              </button>
-            );
-          })}
+          <ScenarioOptions options={currentScenario.options} selectedOption={selectedOption} isAnswered={isAnswered} onSelect={handleSelectOption} />
         </div>
 
         {/* Feedback Rationale */}
         {isAnswered && (
-          <div
-            style={{
-              padding: '0.85rem',
-              borderRadius: '6px',
-              background: isCorrect ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)',
-              border: `1px solid ${isCorrect ? 'var(--arcade-green)' : '#ef4444'}`,
-              fontSize: '0.85rem',
-              lineHeight: 1.5,
-              color: 'var(--text-primary)'
-            }}
-          >
-            <strong>{isCorrect ? '✓ Correct Strategy Analysis:' : '✗ Incorrect Diagnosis:'}</strong> {currentScenario.explanation}
-          </div>
+          <ScenarioRationale isCorrect={isCorrect} correctLabel='✓ Correct Strategy Analysis:' incorrectLabel='✗ Incorrect Diagnosis:' explanation={currentScenario.explanation} />
         )}
 
         {/* Stepper Footer */}

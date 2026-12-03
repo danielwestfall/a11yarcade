@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
   Shield,
-  ShieldAlert,
   Terminal,
   Activity,
   Zap,
@@ -10,12 +9,7 @@ import {
   Award,
   RotateCcw,
   AlertTriangle,
-  Radio,
-  CheckCircle2,
-  XCircle,
-  HelpCircle,
-  Flame,
-  UserX
+  Radio
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 
@@ -23,7 +17,6 @@ export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
   const [stage, setStage] = useState('DRILL'); // 'DRILL', 'STANDUP', 'PODIUM'
   const [isSaboteur, setIsSaboteur] = useState(false);
   const [ap, setAp] = useState(0);
-  const [score, setScore] = useState(0);
 
   // Global Telemetry
   const [compliancePercent, setCompliancePercent] = useState(0);
@@ -163,7 +156,6 @@ export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
       if (res?.success) {
         setAnsweredFeedback(res);
         setAp(res.currentAP);
-        setScore(res.score);
 
         if (res.isCorrect) {
           soundManager.playCorrect();

@@ -3,41 +3,12 @@ import {
   GitPullRequest,
   CheckCircle2,
   XCircle,
-  AlertCircle,
   Play,
-  RotateCcw,
-  Sparkles,
-  Shield,
-  Terminal,
-  Cpu,
-  UserCheck
+  RotateCcw
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 
-const PIPELINE_GATES = [
-  {
-    id: 'lint-gate',
-    name: 'Pre-Commit Linter Gate (eslint-plugin-jsx-a11y)',
-    coverage: '10-15% of WCAG criteria',
-    detects: 'Missing alt tags, duplicate IDs, invalid ARIA attributes, non-interactive handlers',
-    misses: 'Meaningful alt quality, keyboard trap states, color contrast on rendered canvas'
-  },
-  {
-    id: 'ci-axe-gate',
-    name: 'CI/CD Automated DOM Scanner (axe-core / Playwright)',
-    coverage: '30-40% of WCAG criteria',
-    detects: 'DOM contrast ratios, missing form labels, ARIA hierarchy errors, landmark nesting',
-    misses: 'Screen reader announcement timing, logical focus order after modal open, video caption accuracy'
-  },
-  {
-    id: 'manual-qa-gate',
-    name: 'Staging Manual Protocol (Keyboard + Screen Reader)',
-    coverage: '60-70% of WCAG criteria',
-    detects: 'Keyboard trap loops, screen reader focus order, zoom reflow up to 400%, dynamic aria-live announcements',
-    misses: 'Fast PR turnarounds if unassisted by automated pre-screening'
-  }
-];
 
 export default function A11yQaRegressionMatrixLab() {
   const [activeGates, setActiveGates] = useState({

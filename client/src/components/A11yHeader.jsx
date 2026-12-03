@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, Eye, Zap, Sliders, Sun, Moon, Sparkles } from 'lucide-react';
+import { Volume2, VolumeX, Zap, Sliders, Sun, Moon } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import A11yFeaturesModal from './A11yFeaturesModal';
 import { THEME_ICONS, THEME_MASCOTS } from '../utils/useSkin';
@@ -17,7 +17,7 @@ const DEFAULT_PREFS = {
   focusRingEnhanced: false
 };
 
-export default function A11yHeader({ activeMode, setActiveMode }) {
+export default function A11yHeader() {
   const [preferences, setPreferences] = useState(() => {
     try {
       const saved = localStorage.getItem('a11yarcade_preferences');

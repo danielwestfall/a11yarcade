@@ -1,16 +1,12 @@
 import React, { useState } from 'react';
 import {
   FileCode,
-  CheckCircle2,
-  AlertTriangle,
   RotateCcw,
   Sparkles,
-  ShieldCheck,
   Type,
   Table,
   Image,
   Layers,
-  ArrowRight,
   Download
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { useSkin, THEME_MASCOTS, THEME_ICONS } from '../utils/useSkin';
 import { soundManager } from '../utils/sound';
 

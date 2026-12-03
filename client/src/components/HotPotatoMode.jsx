@@ -2,18 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
   Users,
-  Play,
   ArrowRight,
   Clock,
   Award,
-  Flame,
-  CheckCircle2,
-  XCircle,
   RotateCcw,
-  Sparkles,
-  Coins,
-  ShieldAlert,
-  UserCheck
+  Coins
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import CoachFeedbackCard from './CoachFeedbackCard';
@@ -27,12 +20,6 @@ const SHAPE_ICONS = {
   square: '■'
 };
 
-const SHAPE_NAMES = {
-  triangle: 'Red Triangle',
-  diamond: 'Blue Diamond',
-  circle: 'Amber Circle',
-  square: 'Green Square'
-};
 
 export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
   // Common State
@@ -513,7 +500,7 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
-                {questionData.choices.map((c, idx) => (
+                {questionData.choices.map((c) => (
                   <button
                     key={c.id}
                     type="button"
@@ -767,7 +754,7 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
 
           {/* Winner's Celebration Soundboard for 1st Place */}
           {podiumData[0]?.id === socket?.id && (
-            <WinnerCelebrationSoundboard socket={socket} isWinner={true} />
+            <WinnerCelebrationSoundboard socket={socket} />
           )}
 
           <button

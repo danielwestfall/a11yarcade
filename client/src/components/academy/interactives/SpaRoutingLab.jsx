@@ -1,16 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Globe,
-  Radio,
   Focus,
   CheckCircle2,
   XCircle,
   Volume2,
-  RefreshCw,
   Code,
-  ArrowRight,
-  ShieldAlert,
-  Sparkles
+  ShieldAlert
 } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
@@ -52,7 +48,6 @@ export default function SpaRoutingLab() {
   const [focusedElementLabel, setFocusedElementLabel] = useState('Nav Link: Dashboard');
 
   const headingRef = useRef(null);
-  const liveAnnouncerRef = useRef(null);
 
   const activeRoute = ROUTES.find(r => r.id === activeRouteId) || ROUTES[0];
   const allRemediated = enableTitleSync && enableFocusManagement && enableLiveAnnouncer;

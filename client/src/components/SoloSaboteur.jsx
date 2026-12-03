@@ -1,20 +1,12 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
-  Shield,
-  ShieldAlert,
   Terminal,
-  Activity,
   Zap,
   Clock,
-  Award,
   RotateCcw,
   AlertTriangle,
-  Radio,
-  CheckCircle2,
-  XCircle,
-  ArrowRight,
-  UserCheck
+  Radio
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
@@ -22,14 +14,6 @@ import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
-function shuffleBank(list) {
-  const arr = [...list];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
 
 const AI_CREW = [
   { id: 'ai-1', name: 'Auditor Ava', avatar: '👩‍💼', role: 'Auditor', accuracy: 0.85, patchesApplied: 0, ap: 0 },
@@ -43,16 +27,8 @@ export default function SoloSaboteur({ onBack }) {
   const [compliancePercent, setCompliancePercent] = useState(0);
   const [serverTimeLeft, setServerTimeLeft] = useState(150);
   const [playerAp, setPlayerAp] = useState(0);
-  const [playerScore, setPlayerScore] = useState(0);
-  const [patchesApplied, setPatchesApplied] = useState(0);
 
   // Subsystems
-  const [subsystems, setSubsystems] = useState([
-    { id: 'auth', name: 'Authentication & SSO (WCAG 3.3.8)', progress: 0 },
-    { id: 'nav', name: 'Keyboard Landmarks & Focus (WCAG 2.4.7)', progress: 0 },
-    { id: 'forms', name: 'Form Labels & Error Prevention (WCAG 3.3.2)', progress: 0 },
-    { id: 'contrast', name: 'Color Contrast & Semantics (WCAG 1.4.3)', progress: 0 }
-  ]);
 
   const [terminalLogs, setTerminalLogs] = useState([]);
   const [crew, setCrew] = useState([]);
@@ -64,7 +40,6 @@ export default function SoloSaboteur({ onBack }) {
   const [answeredFeedback, setAnsweredFeedback] = useState(null);
 
   // Standup State
-  const [standupTimeLeft, setStandupTimeLeft] = useState(40);
   const [votedSuspectId, setVotedSuspectId] = useState(null);
   const [standupOutcomeMessage, setStandupOutcomeMessage] = useState(null);
 
@@ -106,8 +81,6 @@ export default function SoloSaboteur({ onBack }) {
     setCompliancePercent(0);
     setServerTimeLeft(150);
     setPlayerAp(0);
-    setPlayerScore(0);
-    setPatchesApplied(0);
     setTerminalLogs([
       { text: '🖥️ System Boot: Corporate Accessibility Subsystems Online.', type: 'info' },
       { text: '⚠️ Threat Warning: Rogue Saboteur detected on internal network.', type: 'alarm' }
@@ -176,12 +149,10 @@ export default function SoloSaboteur({ onBack }) {
     recordQuestionAttempt({ question: currentQuestion, isCorrect, chosenId: choiceId, sourceMode: 'SOLO_SABOTEUR' });
 
     const apEarned = currentQuestion.difficulty === 'hard' ? 3 : currentQuestion.difficulty === 'medium' ? 2 : 1;
-    const pts = currentQuestion.difficulty === 'hard' ? 250 : currentQuestion.difficulty === 'medium' ? 150 : 100;
 
     if (isCorrect) {
       soundManager.playCorrect();
       setPlayerAp(ap => ap + apEarned);
-      setPlayerScore(s => s + pts);
     } else {
       soundManager.playIncorrect();
     }
@@ -212,8 +183,6 @@ export default function SoloSaboteur({ onBack }) {
       ]);
     } else {
       soundManager.playPatchApplied();
-      setPatchesApplied(p => p + 1);
-      setPlayerScore(s => s + 75);
       setCompliancePercent(cp => {
         const newCp = Math.min(100, cp + 5);
         if (newCp >= 100) {
@@ -260,7 +229,6 @@ export default function SoloSaboteur({ onBack }) {
     setPlayerAp(ap => ap - 4);
     soundManager.playEmergencyAlarm();
     setStage('STANDUP');
-    setStandupTimeLeft(30);
     setVotedSuspectId(null);
     setStandupOutcomeMessage(null);
   };

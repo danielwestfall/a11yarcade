@@ -1,21 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
-  Scale,
   Swords,
-  ShieldCheck,
-  Flame,
   Clock,
-  Award,
   ThumbsUp,
   ThumbsDown,
   RotateCcw,
-  CheckCircle2,
-  AlertTriangle,
-  Move,
-  Info,
-  BookOpen,
-  Sparkles
+  CheckCircle2
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import TauntTriggerButton from './TauntTriggerButton';
@@ -26,7 +17,6 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
   const [timeLeft, setTimeLeft] = useState(75);
   const [cards, setCards] = useState([]);
   const [placements, setPlacements] = useState([]);
-  const [playerScores, setPlayerScores] = useState([]);
   const [selectedCardId, setSelectedCardId] = useState(null);
 
   // Active Challenge Debate
@@ -68,7 +58,6 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
 
     socket.on('bb-card-moved', (data) => {
       setPlacements(data.placements || []);
-      if (data.playerScores) setPlayerScores(data.playerScores);
       soundManager.playCardDrop();
     });
 
@@ -94,7 +83,6 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
 
     socket.on('bb-challenge-settled', (data) => {
       setPlacements(data.updatedPlacements || []);
-      if (data.playerScores) setPlayerScores(data.playerScores);
       setActiveChallenge(null);
       setSettledReport(data);
 
@@ -261,7 +249,7 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
 
         {/* Winner's Celebration Soundboard for 1st Place Champion */}
         {finalData.podium[0]?.id === socket?.id && (
-          <WinnerCelebrationSoundboard socket={socket} isWinner={true} />
+          <WinnerCelebrationSoundboard socket={socket} />
         )}
 
         <button
@@ -279,7 +267,6 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
 
   const placedCardIds = new Set(placements.map((p) => p.cardId));
   const unplacedCards = cards.filter((c) => !placedCardIds.has(c.id));
-  const activeSelectedCard = cards.find((c) => c.id === selectedCardId);
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0.5rem' }}>

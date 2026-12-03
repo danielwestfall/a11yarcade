@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, CheckCircle2, AlertTriangle, RefreshCw, Sparkles, Layers, ShieldCheck, ArrowRight } from 'lucide-react';
+import { FileText, RefreshCw, Sparkles, ShieldCheck } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 

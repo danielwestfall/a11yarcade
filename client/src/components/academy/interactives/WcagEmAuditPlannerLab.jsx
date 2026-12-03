@@ -2,16 +2,8 @@ import React, { useState } from 'react';
 import {
   ClipboardList,
   CheckCircle2,
-  AlertTriangle,
-  RotateCcw,
-  Sparkles,
   ShieldCheck,
-  FileCheck,
-  ListOrdered,
-  Search,
-  ExternalLink,
-  ChevronRight,
-  Info
+  FileCheck
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
@@ -32,11 +24,6 @@ export default function WcagEmAuditPlannerLab() {
   const [scopeBoundary, setScopeBoundary] = useState('full-domain'); // 'full-domain' | 'custom-exclude'
 
   // Step 2 State: Identified elements
-  const [exploredProcesses, setExploredProcesses] = useState({
-    checkout: true,
-    login: true,
-    dataGrid: false
-  });
 
   // Step 3 State: Representative Sample
   const [selectedPages, setSelectedPages] = useState({
@@ -84,23 +71,6 @@ export default function WcagEmAuditPlannerLab() {
     fireConfetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
   };
 
-  const handleReset = () => {
-    soundManager.playClick();
-    setCurrentStep(1);
-    setTargetStandard('wcag22-aa');
-    setScopeBoundary('full-domain');
-    setSelectedPages({
-      home: true,
-      catalog: true,
-      productDetail: true,
-      cart: true,
-      payment: true,
-      confirmation: true,
-      randomPage1: false,
-      randomPage2: false
-    });
-    setStatementGenerated(false);
-  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>

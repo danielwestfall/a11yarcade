@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Eye, ShieldCheck, AlertTriangle, RefreshCw, Sparkles, Layers, Sliders } from 'lucide-react';
+import { Eye, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 // Relative Luminance calculation per WCAG 2.1 / 2.2 specs (including 0.04045 erratum)
@@ -67,7 +67,7 @@ export default function VisionContrastSimulator() {
   const [visionMode, setVisionMode] = useState('normal');
   const [fgColor, setFgColor] = useState('#38bdf8');
   const [bgColor, setBgColor] = useState('#090d16');
-  const [textSize, setTextSize] = useState('normal'); // 'normal' | 'large'
+ // 'normal' | 'large'
 
   const ratio = useMemo(() => getContrastRatio(fgColor, bgColor), [fgColor, bgColor]);
   const isValidHex = ratio !== null;
@@ -76,7 +76,6 @@ export default function VisionContrastSimulator() {
   const passesAaNormal = isValidHex && ratio >= 4.5;
   const passesAaLarge = isValidHex && ratio >= 3.0;
   const passesAaaNormal = isValidHex && ratio >= 7.0;
-  const passesAaaLarge = isValidHex && ratio >= 4.5;
   const passesUi = isValidHex && ratio >= 3.0;
 
   const handleModeChange = (modeId) => {

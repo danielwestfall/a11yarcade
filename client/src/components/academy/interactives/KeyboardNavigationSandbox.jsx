@@ -1,12 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Keyboard, CheckCircle2, AlertTriangle, X, ShieldCheck, RefreshCw, Sparkles, ArrowRight } from 'lucide-react';
+import { Keyboard, X, Sparkles } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 export default function KeyboardNavigationSandbox() {
   const [modalOpen, setModalOpen] = useState(false);
   const [focusStyle, setFocusStyle] = useState('wcag-halo'); // 'none' | 'browser' | 'wcag-halo'
   const [skipLinkFocused, setSkipLinkFocused] = useState(false);
-  const [lastFocusedElement, setLastFocusedElement] = useState(null);
 
   const openModalBtnRef = useRef(null);
   const modalFirstInputRef = useRef(null);
@@ -44,7 +43,6 @@ export default function KeyboardNavigationSandbox() {
 
   const openModal = () => {
     soundManager.playClick();
-    setLastFocusedElement(document.activeElement);
     setModalOpen(true);
     setTimeout(() => {
       modalFirstInputRef.current?.focus();

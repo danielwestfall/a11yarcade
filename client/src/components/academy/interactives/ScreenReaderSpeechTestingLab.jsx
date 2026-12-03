@@ -2,12 +2,7 @@ import React, { useState } from 'react';
 import {
   Volume2,
   List,
-  Navigation,
-  ArrowRight,
-  RotateCcw,
-  Sparkles,
   CheckCircle2,
-  HelpCircle,
   Hash,
   Link as LinkIcon,
   CheckSquare
@@ -33,7 +28,6 @@ export default function ScreenReaderSpeechTestingLab() {
   const [activeElementIndex, setActiveElementIndex] = useState(0);
   const [activeRotorCategory, setActiveRotorCategory] = useState('headings'); // 'headings' | 'links' | 'forms' | 'landmarks'
   const [speechLog, setSpeechLog] = useState([SAMPLE_PAGE_ELEMENTS[0].speech]);
-  const [speechRate, setSpeechRate] = useState(1);
   const [completedTour, setCompletedTour] = useState(false);
 
   const activeElement = SAMPLE_PAGE_ELEMENTS[activeElementIndex];

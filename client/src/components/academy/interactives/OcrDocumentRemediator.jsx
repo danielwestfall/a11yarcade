@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import {
   FileText,
   Scan,
-  CheckCircle2,
-  AlertTriangle,
   Volume2,
   Sparkles,
   ShieldCheck,

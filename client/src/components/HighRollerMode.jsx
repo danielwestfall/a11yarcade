@@ -2,16 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
   Coins,
-  Flame,
-  Zap,
   ArrowRight,
   RotateCcw,
-  Sparkles,
-  Award,
-  AlertTriangle,
-  Clock,
-  TrendingUp,
-  ShieldAlert
+  Sparkles
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 
@@ -118,7 +111,7 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
     };
 
     // Final podium
-    const handleGameFinished = ({ podium, allPlayers }) => {
+    const handleGameFinished = ({ podium }) => {
       setPodiumData(podium);
       setStage('HR_PODIUM');
       soundManager.playFanfare();

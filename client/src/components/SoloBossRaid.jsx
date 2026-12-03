@@ -1,11 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
-  Shield,
   Heart,
-  Zap,
   Sword,
-  Sparkles,
   CheckCircle2,
   XCircle,
   ArrowRight,
@@ -18,6 +15,7 @@ import bossRaidsData from '../data/boss_raids.json';
 import { recordAchievement } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
+import { BossHpMeter, ShieldStatusGrid } from './bossRaid/BossStatusBars';
 
 const SHAPE_CONFIG = {
   triangle: { icon: '▲', color: '#ef4444', label: 'Red Triangle' },
@@ -458,41 +456,9 @@ export default function SoloBossRaid({ onBack }) {
           </div>
         </div>
 
-        {/* Boss HP Bar */}
-        <div style={{ marginBottom: '1.25rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem', fontSize: '0.82rem', fontFamily: "'Space Mono', monospace" }}>
-            <span style={{ color: '#ec4899', fontWeight: 800 }}>MONOLITH VULNERABILITY METER</span>
-            <span style={{ color: '#ffffff', fontWeight: 900 }}>{bossHp} / {scenario.maxHp} HP</span>
-          </div>
-          <div style={{ background: '#060e20', border: '1px solid var(--border-color)', height: '22px', borderRadius: '4px', overflow: 'hidden' }}>
-            <div style={{ background: 'linear-gradient(90deg, #ec4899 0%, #ef4444 100%)', height: '100%', width: `${Math.max(0, (bossHp / scenario.maxHp) * 100)}%`, transition: 'width 0.3s ease' }} />
-          </div>
-        </div>
+        <BossHpMeter hp={bossHp} maxHp={scenario.maxHp} />
 
-        {/* 3 Shields */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.85rem' }}>
-          {Object.entries(shields).map(([key, s]) => {
-            const isBroken = s.hp <= 0;
-            return (
-              <div key={key} style={{ background: isBroken ? 'rgba(16, 185, 129, 0.08)' : 'var(--bg-surface-elevated)', border: `2px solid ${isBroken ? '#10b981' : s.color}`, padding: '0.75rem 1rem', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <span style={{ fontSize: '1.6rem' }}>{s.icon}</span>
-                <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 800, color: isBroken ? '#10b981' : s.color, fontFamily: "'Space Grotesk', sans-serif" }}>
-                      {s.name}
-                    </span>
-                    <span style={{ fontSize: '0.75rem', fontFamily: "'Space Mono', monospace", fontWeight: 900, color: isBroken ? '#10b981' : '#ffffff' }}>
-                      {isBroken ? '[SHATTERED]' : `${s.hp}/${s.maxHp} HP`}
-                    </span>
-                  </div>
-                  <div style={{ background: '#060e20', height: '8px', borderRadius: '2px', overflow: 'hidden', marginTop: '0.35rem' }}>
-                    <div style={{ background: isBroken ? '#10b981' : s.color, height: '100%', width: `${Math.max(0, (s.hp / s.maxHp) * 100)}%` }} />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <ShieldStatusGrid shields={shields} />
 
         {/* AI Squadmates Roster */}
         <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>

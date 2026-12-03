@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Code, CheckCircle2, AlertTriangle, ArrowRight, Play, RefreshCw, Eye, Sparkles, Volume2 } from 'lucide-react';
+import { Code, CheckCircle2, ArrowRight, Play, RefreshCw, Sparkles, Volume2 } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const CHALLENGES = [

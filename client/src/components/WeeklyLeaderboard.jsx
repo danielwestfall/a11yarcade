@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Award, Trophy, Calendar, Sparkles, Flame, RotateCcw, Search, Shield, Zap } from 'lucide-react';
+import { Award, Trophy, Calendar, RotateCcw, Search } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { apiUrl } from '../utils/api';
 import { CADET_SPECIALTIES } from '../utils/constants';

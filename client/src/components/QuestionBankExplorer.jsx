@@ -1,16 +1,13 @@
 import React, { useState, useMemo } from 'react';
-import { Search, BookOpen, Lightbulb, CheckCircle2, ChevronDown, ChevronUp, Layers, Award, Sparkles, Filter, ExternalLink, Code, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { Search, BookOpen, Lightbulb, CheckCircle2, ChevronDown, ChevronUp, Layers, Award, ExternalLink, Code } from 'lucide-react';
 import {
   COMBINED_QUESTIONS,
   CPACC_QUESTIONS,
   WAS_QUESTIONS,
   ADS_QUESTIONS,
   CERTIFICATION_TRACKS,
-  CERTIFICATION_DOMAINS,
-  CERTIFICATION_TAXONOMY,
   getAllSections,
-  getAllSubjects,
-  getFilteredQuestions
+  getAllSubjects
 } from '../utils/questionBanks';
 import { soundManager } from '../utils/sound';
 import ThemeMascotBanner from './ThemeMascotBanner';
@@ -47,9 +44,6 @@ export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) 
   const allSectionsList = useMemo(() => getAllSections(selectedTrack), [selectedTrack]);
   const allSubjectsList = useMemo(() => getAllSubjects(selectedTrack), [selectedTrack]);
 
-  const d1Count = activePool.filter(q => q.domain === 1).length;
-  const d2Count = activePool.filter(q => q.domain === 2).length;
-  const d3Count = activePool.filter(q => q.domain === 3).length;
 
   const filteredQuestions = useMemo(() => {
     return activePool.filter((q) => {

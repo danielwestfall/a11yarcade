@@ -12,7 +12,7 @@ import adsBankPart2Raw from '../data/quiz-bank/ads-2.json';
 const adsBankRaw = [...adsBankPart1Raw, ...adsBankPart2Raw];
 import taxonomyRaw from '../data/quiz-bank/taxonomy.json';
 
-export const CERTIFICATION_TAXONOMY = taxonomyRaw;
+const CERTIFICATION_TAXONOMY = taxonomyRaw;
 
 const SECTION_TOPIC_BY_ID = new Map(); // 'ADS-D1-A' -> 'Write accessible inclusive content'
 (taxonomyRaw?.certifications || []).forEach((cert) => (cert.domains || []).forEach((dom) => (dom.sections || []).forEach((sec) => {
@@ -142,7 +142,7 @@ function pickValidCitationUrl(raw) {
  * Universal question record normalizer.
  * Supports legacy quiz format (question, choices) and structured quiz-bank schema (stem, options, answer).
  */
-export function normalizeQuestion(raw, defaultCert = 'CPACC') {
+function normalizeQuestion(raw, defaultCert = 'CPACC') {
   if (!raw) return null;
 
   const cert = raw.certification_id || (raw.id?.startsWith('was-') ? 'WAS' : raw.id?.startsWith('ads-') ? 'ADS' : defaultCert);
@@ -359,18 +359,6 @@ export function getAllSections(track = 'all') {
 /**
  * Returns a flat array of all sections across certifications.
  */
-export function getAllFlatSections(track = 'all') {
-  const grouped = getAllSections(track);
-  const flat = [];
-  grouped.forEach(c => {
-    (c.domains || []).forEach(d => {
-      (d.sections || []).forEach(s => {
-        flat.push(s);
-      });
-    });
-  });
-  return flat;
-}
 
 /**
  * Returns distinct subjects / tags with question counts.
@@ -425,7 +413,7 @@ export function getAllSubjects(track = 'all') {
   });
 
   return Object.entries(subjectMap)
-    .filter(([_, count]) => count >= 4) // Only show subjects with at least 4 items
+    .filter(([, count]) => count >= 4) // Only show subjects with at least 4 items
     .sort((a, b) => b[1] - a[1])
     .map(([tagId, count]) => {
       const meta = SUBJECT_DISPLAY_NAMES[tagId] || {
@@ -446,20 +434,6 @@ export function getAllSubjects(track = 'all') {
 /**
  * Returns an audit report of sections with low question counts.
  */
-export function getSectionAuditReport() {
-  const allSections = getAllFlatSections('all');
-  const critical = allSections.filter(s => s.status === 'critical');
-  const low = allSections.filter(s => s.status === 'low');
-  const healthy = allSections.filter(s => s.status === 'healthy');
-
-  return {
-    totalSections: allSections.length,
-    critical,
-    low,
-    healthy,
-    summaryText: `Found ${critical.length} critical section(s) (< 5 questions) and ${low.length} low section(s) (< 10 questions) out of ${allSections.length} syllabus sections.`
-  };
-}
 
 /**
  * Returns questions filtered by track.

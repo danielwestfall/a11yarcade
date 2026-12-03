@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Code2,
-  CheckCircle2,
-  Eye,
-  FileCode,
-  Search,
-  Sparkles,
-  Layers,
-  ChevronRight,
-  Info
-} from 'lucide-react';
+import { Code2, Layers } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 

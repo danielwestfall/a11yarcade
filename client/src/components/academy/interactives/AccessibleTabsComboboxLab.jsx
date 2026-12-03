@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Layers, CheckCircle2, ChevronDown, Sparkles, Code } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { Layers } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const TABS = [
@@ -10,7 +10,6 @@ const TABS = [
 
 export default function AccessibleTabsComboboxLab() {
   const [activeTabId, setActiveTabId] = useState('tab-1');
-  const [focusedTabIdx, setFocusedTabIdx] = useState(0);
 
   const tabRefs = useRef([]);
 
@@ -32,16 +31,14 @@ export default function AccessibleTabsComboboxLab() {
 
     if (nextIdx !== index) {
       soundManager.playClick();
-      setFocusedTabIdx(nextIdx);
       setActiveTabId(TABS[nextIdx].id);
       tabRefs.current[nextIdx]?.focus();
     }
   };
 
-  const handleSelectTab = (id, index) => {
+  const handleSelectTab = (id) => {
     soundManager.playClick();
     setActiveTabId(id);
-    setFocusedTabIdx(index);
   };
 
   return (
@@ -82,7 +79,7 @@ export default function AccessibleTabsComboboxLab() {
                 aria-selected={isSelected}
                 aria-controls={`panel-${tab.id}`}
                 tabIndex={isSelected ? 0 : -1}
-                onClick={() => handleSelectTab(tab.id, idx)}
+                onClick={() => handleSelectTab(tab.id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
                 style={{
                   padding: '0.75rem 1.25rem',

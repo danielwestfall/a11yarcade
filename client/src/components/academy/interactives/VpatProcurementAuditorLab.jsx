@@ -1,18 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Briefcase,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  RotateCcw,
-  Sparkles,
-  ShieldCheck,
-  FileText,
-  Search,
-  ExternalLink,
-  Award,
-  Scale
-} from 'lucide-react';
+import { Briefcase, Scale } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
 

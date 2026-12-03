@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { fireConfetti } from '../utils/confetti';
-import { Gauge, Flame, Wrench, RotateCcw, ArrowRight, Zap, Trophy, Shield } from 'lucide-react';
+import { Wrench, RotateCcw } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { getQuestionsByTrack } from '../utils/questionBanks';
 import { recordQuestionAttempt } from '../utils/learnerProfile';

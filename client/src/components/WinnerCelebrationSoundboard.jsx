@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { fireConfetti } from '../utils/confetti';
-import { Volume2, Award, Sparkles } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { SOUNDBOARD_EFFECTS } from '../utils/taunts';
 import { soundManager } from '../utils/sound';
 
-export default function WinnerCelebrationSoundboard({ socket, isWinner = true, onTriggerLocal }) {
+export default function WinnerCelebrationSoundboard({ socket, onTriggerLocal }) {
   const [activeEffect, setActiveEffect] = useState(null);
   const [cooldown, setCooldown] = useState(false);
   const cooldownTimerRef = useRef(null);

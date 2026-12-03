@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Scale, CheckCircle2, AlertTriangle, HelpCircle, ArrowRight, ShieldCheck, FileText, Globe2, Building } from 'lucide-react';
+import { Scale, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const LEGAL_SCENARIOS = [

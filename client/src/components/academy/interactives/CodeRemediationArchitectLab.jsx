@@ -2,12 +2,7 @@ import React, { useState } from 'react';
 import {
   Wrench,
   CheckCircle2,
-  XCircle,
   AlertTriangle,
-  RotateCcw,
-  Sparkles,
-  TrendingDown,
-  Building,
   Zap
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';

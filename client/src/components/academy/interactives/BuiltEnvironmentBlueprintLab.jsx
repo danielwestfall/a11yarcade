@@ -4,11 +4,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   RotateCcw,
-  Sparkles,
-  ShieldCheck,
-  Maximize2,
-  Sliders,
-  Ruler
+  Sparkles
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';

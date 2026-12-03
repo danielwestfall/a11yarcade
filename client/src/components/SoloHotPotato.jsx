@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { fireConfetti } from '../utils/confetti';
-import { Award, Users, Clock, RotateCcw, ArrowRight, Coins, Bot, Sparkles } from 'lucide-react';
+import { RotateCcw, ArrowRight } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
 import { recordQuestionAttempt } from '../utils/learnerProfile';
@@ -40,7 +40,7 @@ export default function SoloHotPotato({ onBack }) {
   const [hotSeatStreak, setHotSeatStreak] = useState(0);
   const [hotSeatPlayer, setHotSeatPlayer] = useState('player'); // 'player', 'bot-1', 'bot-2', 'bot-3'
   const [delegates, setDelegates] = useState([]); // [{ id, nickname, avatar }]
-  const [actionTaken, setActionTaken] = useState(null); // 'TAKE' | 'PASS'
+ // 'TAKE' | 'PASS'
   const [selectedChoice, setSelectedChoice] = useState(null);
   const [settlementInfo, setSettlementInfo] = useState(null);
   const delegateTimerRef = useRef(null);
@@ -60,7 +60,6 @@ export default function SoloHotPotato({ onBack }) {
     setScores({ player: 0, 'bot-1': 0, 'bot-2': 0, 'bot-3': 0 });
     setHotSeatPlayer('player');
     setDelegates([]);
-    setActionTaken(null);
     setSelectedChoice(null);
     setSettlementInfo(null);
     setTimerLeft(20);
@@ -173,7 +172,6 @@ export default function SoloHotPotato({ onBack }) {
     const takes = isSpecialty ? Math.random() < 0.65 : Math.random() < 0.35;
 
     if (takes) {
-      setActionTaken('TAKE');
       soundManager.playClick();
       const isCorrect = Math.random() < (isSpecialty ? 0.8 : 0.45);
       const delta = isCorrect ? 100 : -50;
@@ -186,7 +184,6 @@ export default function SoloHotPotato({ onBack }) {
       });
       setGameState('SETTLEMENT');
     } else {
-      setActionTaken('PASS');
       soundManager.playSlotSpin();
       const otherRoster = [
         { id: 'player', nickname: 'You (Player)', avatar: '👤' },
@@ -212,7 +209,6 @@ export default function SoloHotPotato({ onBack }) {
 
   const handlePlayerAction = useCallback((action) => {
     soundManager.playClick();
-    setActionTaken(action);
 
     if (action === 'TAKE') {
       setGameState('QUESTION');
@@ -340,7 +336,6 @@ export default function SoloHotPotato({ onBack }) {
       setGameState('TEASER');
       setTimerLeft(20);
       setSelectedChoice(null);
-      setActionTaken(null);
       setSettlementInfo(null);
     }
   };

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
+import { sanitizeAvatar } from './lib/sanitize.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,13 +34,6 @@ function toSafeDict(obj) {
     }
   }
   return dict;
-}
-
-function sanitizeAvatar(avatar, fallback = '🐱') {
-  if (typeof avatar !== 'string') return fallback;
-  const trimmed = avatar.trim();
-  if (!trimmed || trimmed.length > 16) return fallback;
-  return trimmed;
 }
 
 function hashPin(pin) {

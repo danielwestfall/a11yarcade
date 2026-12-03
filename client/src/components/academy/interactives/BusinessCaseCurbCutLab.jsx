@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TrendingUp, Users, DollarSign, ShieldAlert, Sparkles, Sun, VolumeX, ShoppingBag, Car, CheckCircle2 } from 'lucide-react';
+import { TrendingUp, Users, ShieldAlert, Sparkles, Sun, VolumeX, ShoppingBag, Car } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const CURB_CUT_SCENARIOS = [

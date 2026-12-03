@@ -4,11 +4,7 @@ import {
   CheckCircle2,
   Mic,
   Maximize2,
-  Radio,
-  Eye,
-  RotateCcw,
-  Sparkles,
-  Command
+  Radio
 } from 'lucide-react';
 import { fireConfetti } from '../../../utils/confetti';
 import { soundManager } from '../../../utils/sound';
@@ -61,7 +57,6 @@ export default function PlatformAtCompatibilityLab() {
   const [zoomLevel, setZoomLevel] = useState(100);
   const [switchScanIndex, setSwitchScanIndex] = useState(0);
   const [voiceCommandSpoken, setVoiceCommandSpoken] = useState(false);
-  const [tested, setTested] = useState(false);
 
   const activeAt = AT_MODES.find(m => m.id === selectedAtId) || AT_MODES[0];
 
@@ -69,7 +64,6 @@ export default function PlatformAtCompatibilityLab() {
     soundManager.playClick();
     setSelectedAtId(id);
     setVoiceCommandSpoken(false);
-    setTested(false);
   };
 
   const handleStepSwitch = () => {
@@ -80,7 +74,6 @@ export default function PlatformAtCompatibilityLab() {
   const handleSimulateVoice = () => {
     soundManager.playAuditPing();
     setVoiceCommandSpoken(true);
-    setTested(true);
     soundManager.playCorrect();
     fireConfetti({ particleCount: 35, spread: 60 });
   };
@@ -88,7 +81,6 @@ export default function PlatformAtCompatibilityLab() {
   const handleToggleZoom = () => {
     soundManager.playClick();
     setZoomLevel(prev => (prev === 100 ? 400 : 100));
-    setTested(true);
   };
 
   return (

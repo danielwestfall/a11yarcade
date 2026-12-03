@@ -2,22 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import boundaryCardsData from '../data/boundary_cards.json';
 import {
-  Scale,
   Swords,
-  ShieldCheck,
-  Flame,
-  Clock,
-  Award,
   ThumbsUp,
   ThumbsDown,
   RotateCcw,
-  CheckCircle2,
-  AlertTriangle,
-  Move,
-  Info,
-  BookOpen,
-  Sparkles,
-  Bot
+  CheckCircle2
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
@@ -129,7 +118,6 @@ export default function SoloBoundaryBrawl({ onBack }) {
   const [cards, setCards] = useState(() => pickBoundaryCards('ALL'));
   const [placements, setPlacements] = useState([]);
   const [playerScore, setPlayerScore] = useState(0);
-  const [botScores, setBotScores] = useState({ 'bot-1': 100, 'bot-2': 100, 'bot-3': 100 });
   const [selectedCardId, setSelectedCardId] = useState(null);
   const [stage, setStage] = useState('SCRAMBLE'); // 'SCRAMBLE', 'CHALLENGE', 'PODIUM'
   const [activeChallenge, setActiveChallenge] = useState(null);
@@ -168,7 +156,6 @@ export default function SoloBoundaryBrawl({ onBack }) {
 
       const nextAfterBot = [...latestPlacements.filter((p) => p.cardId !== randomCard.id), botPlacement];
       setPlacements(nextAfterBot);
-      setBotScores((prev) => ({ ...prev, [randomBot.id]: prev[randomBot.id] + 50 }));
 
       if (nextAfterBot.length >= cards.length && stage === 'SCRAMBLE') {
         setStage('CHALLENGE');
@@ -291,7 +278,6 @@ export default function SoloBoundaryBrawl({ onBack }) {
     setCards(pickBoundaryCards(nextTrack));
     setPlacements([]);
     setPlayerScore(0);
-    setBotScores({ 'bot-1': 100, 'bot-2': 100, 'bot-3': 100 });
     setSelectedCardId(null);
     setStage('SCRAMBLE');
     setActiveChallenge(null);

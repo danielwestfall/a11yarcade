@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileSearch, CheckCircle2, XCircle, AlertTriangle, Volume2, ShieldCheck, ArrowRight, Eye, RefreshCw } from 'lucide-react';
+import { FileSearch, CheckCircle2, XCircle, Volume2, RefreshCw } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const AUDIT_ELEMENTS = [

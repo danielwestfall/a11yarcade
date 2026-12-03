@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Layers, CheckCircle2, XCircle, RefreshCw, Sparkles, ArrowRight } from 'lucide-react';
+import { Layers, CheckCircle2, XCircle, RefreshCw, ArrowRight } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const PRINCIPLES = [

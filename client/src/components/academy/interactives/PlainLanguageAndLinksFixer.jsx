@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, CheckCircle2, ArrowRight, RefreshCw, Sparkles, BookOpen, ExternalLink } from 'lucide-react';
+import { FileText, RefreshCw, Sparkles } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 const LINK_EXERCISES = [

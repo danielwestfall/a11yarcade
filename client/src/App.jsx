@@ -158,7 +158,7 @@ export default function App() {
       </a>
 
       {/* Global Header & A11y Toolbar */}
-      <A11yHeader activeMode={activeTab} setActiveMode={setActiveTab} />
+      <A11yHeader />
 
       {/* Primary Navigation Landmark containing WAI-ARIA Tablist */}
       <nav aria-label="Primary Game Mode">

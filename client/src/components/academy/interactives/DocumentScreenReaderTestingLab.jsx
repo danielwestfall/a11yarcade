@@ -2,11 +2,6 @@ import React, { useState } from 'react';
 import {
   FileText,
   Volume2,
-  CheckCircle2,
-  XCircle,
-  AlertCircle,
-  RotateCcw,
-  Sparkles,
   Columns,
   Table,
   FormInput
@@ -50,28 +45,21 @@ const PDF_AUDIT_TESTS = [
 export default function DocumentScreenReaderTestingLab() {
   const [activeTestIndex, setActiveTestIndex] = useState(0);
   const [useTaggedTree, setUseTaggedTree] = useState(true);
-  const [speechLog, setSpeechLog] = useState([PDF_AUDIT_TESTS[0].goodSpeech]);
-  const [completed, setCompleted] = useState(false);
 
   const activeTest = PDF_AUDIT_TESTS[activeTestIndex];
 
   const handleSelectTest = (idx) => {
     soundManager.playClick();
     setActiveTestIndex(idx);
-    const spoken = useTaggedTree ? PDF_AUDIT_TESTS[idx].goodSpeech : PDF_AUDIT_TESTS[idx].badSpeech;
-    setSpeechLog(prev => [spoken, ...prev.slice(0, 4)]);
   };
 
   const handleToggleTaggedTree = () => {
     soundManager.playClick();
     const nextState = !useTaggedTree;
     setUseTaggedTree(nextState);
-    const spoken = nextState ? activeTest.goodSpeech : activeTest.badSpeech;
-    setSpeechLog(prev => [spoken, ...prev.slice(0, 4)]);
     if (nextState) {
       soundManager.playCorrect();
       fireConfetti({ particleCount: 35, spread: 60 });
-      setCompleted(true);
     } else {
       soundManager.playIncorrect();
     }
