@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import { Wrench, RotateCcw } from 'lucide-react';
 import { soundManager } from '../utils/sound';
@@ -67,7 +67,7 @@ export default function SoloGrandPrix({ onBack }) {
     return () => clearTimeout(timer);
   }, [inPit, pitTimeLeft]);
 
-  const selectGear = (gear) => {
+  const selectGear = useCallback((gear) => {
     if (inPit || raceFinished) return;
     soundManager.playClick();
     setPlayerGear(gear);
@@ -88,7 +88,7 @@ export default function SoloGrandPrix({ onBack }) {
     setCurrentQ(chosen);
     setFeedback(null);
     soundManager.playTick(1);
-  };
+  }, [inPit, raceFinished, certTrack]);
 
   const advanceBots = (playerAlreadyWon = false) => {
     let botWinner = null;
@@ -211,7 +211,7 @@ export default function SoloGrandPrix({ onBack }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [raceFinished, inPit, currentQ, playerDist]);
+  }, [raceFinished, inPit, currentQ, playerDist, selectGear]);
 
   // Combine all 4 racers for the leaderboard
   const allRacers = [
@@ -233,6 +233,8 @@ export default function SoloGrandPrix({ onBack }) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
           <select
+            id="solo-gp-track-select"
+            name="solo-gp-track-select"
             aria-label="Filter certification exam track"
             className="input-field"
             value={certTrack}
@@ -344,19 +346,19 @@ export default function SoloGrandPrix({ onBack }) {
               </p>
 
               {hairpinApproaching && (
-                <div role="status" style={{ background: 'rgba(245, 158, 11, 0.15)', border: '2px solid #f59e0b', color: '#fde68a', padding: '0.5rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 800 }}>
+                <div role="status" style={{ background: 'var(--bg-surface-elevated)', border: '2px solid var(--arcade-yellow)', color: 'var(--arcade-yellow)', padding: '0.5rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 800 }}>
                   ⚠️ Approaching Hairpin Zone (25m–35m) — 3rd Gear locks inside the hairpin!
                 </div>
               )}
 
               {playerDist >= 25 && playerDist < 35 && (
-                <div role="status" style={{ background: 'rgba(245, 158, 11, 0.15)', border: '1px solid #f59e0b', color: '#fbbf24', padding: '0.5rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 700 }}>
+                <div role="status" style={{ background: 'var(--bg-surface-elevated)', border: '2px solid var(--arcade-yellow)', color: 'var(--arcade-yellow)', padding: '0.5rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 800 }}>
                   ⚠️ Hairpin Turn Active (25m–35m)! 3rd Gear is locked out.
                 </div>
               )}
 
               {slipstreamActive && (
-                <div role="status" style={{ background: 'rgba(14, 165, 233, 0.18)', border: '2px solid #38bdf8', color: '#bae6fd', padding: '0.55rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 900 }}>
+                <div role="status" style={{ background: 'var(--bg-surface-elevated)', border: '2px solid var(--arcade-cyan)', color: 'var(--arcade-cyan)', padding: '0.55rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 900 }}>
                   🌪️ SLIPSTREAM ACTIVE! Trailing leader by {maxBotDistNow - playerDist}m — Next correct answer gets +50% Distance Boost!
                 </div>
               )}

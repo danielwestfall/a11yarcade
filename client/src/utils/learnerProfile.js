@@ -63,20 +63,37 @@ function evaluateAutoAchievements(profile) {
   }
 }
 
+function isPlainObj(val) {
+  return Boolean(val && typeof val === 'object' && !Array.isArray(val));
+}
+
+function toSafeNonNegInt(val) {
+  const n = Number(val);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+
 export function getLearnerProfile() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createDefaultProfile();
     const parsed = JSON.parse(raw);
+    if (!isPlainObj(parsed)) return createDefaultProfile();
     return {
       ...createDefaultProfile(),
-      ...parsed,
-      domainStats: parsed.domainStats && typeof parsed.domainStats === 'object' ? parsed.domainStats : {},
-      modeCounts: parsed.modeCounts && typeof parsed.modeCounts === 'object' ? parsed.modeCounts : {},
-      missedQuestions: parsed.missedQuestions && typeof parsed.missedQuestions === 'object' ? parsed.missedQuestions : {},
+      xp: toSafeNonNegInt(parsed.xp),
+      dailyStreak: toSafeNonNegInt(parsed.dailyStreak),
+      bestStreak: toSafeNonNegInt(parsed.bestStreak),
+      lastStudyDate: typeof parsed.lastStudyDate === 'string' ? parsed.lastStudyDate : null,
+      totalAnswered: toSafeNonNegInt(parsed.totalAnswered),
+      totalCorrect: toSafeNonNegInt(parsed.totalCorrect),
+      domainStats: isPlainObj(parsed.domainStats) ? parsed.domainStats : {},
+      modeCounts: isPlainObj(parsed.modeCounts) ? parsed.modeCounts : {},
+      missedQuestions: isPlainObj(parsed.missedQuestions) ? parsed.missedQuestions : {},
       masteredFromMissed: Array.isArray(parsed.masteredFromMissed) ? parsed.masteredFromMissed : [],
       achievements: Array.isArray(parsed.achievements) ? parsed.achievements : [],
-      mockExamHistory: Array.isArray(parsed.mockExamHistory) ? parsed.mockExamHistory : []
+      mockExamHistory: Array.isArray(parsed.mockExamHistory) ? parsed.mockExamHistory : [],
+      equippedTitle: typeof parsed.equippedTitle === 'string' ? parsed.equippedTitle : '',
+      equippedAvatar: typeof parsed.equippedAvatar === 'string' ? parsed.equippedAvatar : ''
     };
   } catch {
     return createDefaultProfile();

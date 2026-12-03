@@ -702,3 +702,17 @@ select,
 
 
 
+
+/* Mock Exam Responsive Workspace (WCAG 1.4.10 Reflow) */
+.mock-exam-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .mock-exam-workspace {
+    grid-template-columns: 1fr;
+  }
+}

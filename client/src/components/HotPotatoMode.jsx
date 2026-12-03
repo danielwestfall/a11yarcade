@@ -615,12 +615,12 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
               <div>
                 <div style={{ fontSize: '3rem', marginBottom: '0.25rem' }}>🏆</div>
                 {settlementData.heroStreakBonus > 0 && (
-                  <div style={{ display: 'inline-block', background: 'rgba(245, 158, 11, 0.25)', border: '2px solid #f59e0b', color: '#fef08a', padding: '0.25rem 0.85rem', borderRadius: '9999px', fontWeight: 900, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
+                  <div style={{ display: 'inline-block', background: 'var(--bg-surface-elevated)', border: '2px solid var(--arcade-yellow)', color: 'var(--arcade-yellow)', padding: '0.25rem 0.85rem', borderRadius: '9999px', fontWeight: 900, fontSize: '0.85rem', marginBottom: '0.5rem' }}>
                     🔥 HOT SEAT HERO STREAK ×{settlementData.hotSeatStreak}! (+{settlementData.heroStreakBonus} BONUS!)
                   </div>
                 )}
                 <h3 style={{ fontSize: '1.8rem', fontWeight: 900, color: '#34d399' }}>
-                  SOLO GLORY! +100 POINTS!
+                  SOLO GLORY! +{100 + (settlementData.heroStreakBonus || 0)} POINTS!
                 </h3>
                 <p style={{ fontSize: '1.1rem', color: '#a7f3d0' }}>
                   {settlementData.activePlayer.nickname} backed themselves and took the full reward!

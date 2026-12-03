@@ -226,6 +226,8 @@ export default function SoloHighRoller({ onBack }) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
           <select
+            id="solo-hr-track-select"
+            name="solo-hr-track-select"
             aria-label="Filter certification exam track"
             className="input-field"
             value={certTrack}
@@ -251,9 +253,9 @@ export default function SoloHighRoller({ onBack }) {
         <div className="card" style={{ textAlign: 'center', padding: '2.5rem 1.5rem', border: '2px solid #eab308' }}>
           {questions.length > 1 && currentIdx === questions.length - 1 && (
             <div role="status" style={{
-              background: 'rgba(234, 179, 8, 0.2)',
-              border: '2px solid #f59e0b',
-              color: '#fef08a',
+              background: 'var(--bg-surface-elevated)',
+              border: '2px solid var(--arcade-yellow)',
+              color: 'var(--arcade-yellow)',
               borderRadius: 'var(--radius-md)',
               padding: '0.65rem 1rem',
               marginBottom: '1rem',

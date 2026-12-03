@@ -132,10 +132,13 @@ export function recordHumanGame(room, ranked, questionsCount) {
   gameStorage.recordGame({ roomPin: room.pin, gameMode: room.gameMode, players: humans, questionsCount });
 }
 
+const MAX_MATCH_LOG = 200;
+
 export function recordMatchRoundInsight(room, entry) {
   if (!room) return;
   if (!Array.isArray(room.matchLog)) room.matchLog = [];
   room.matchLog.push(entry);
+  if (room.matchLog.length > MAX_MATCH_LOG) room.matchLog = room.matchLog.slice(-MAX_MATCH_LOG);
 }
 
 export function buildMatchInsights(room) {

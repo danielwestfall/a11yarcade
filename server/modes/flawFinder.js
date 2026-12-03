@@ -134,21 +134,23 @@ function revealFlawFinderHeatmap(room) {
       p.streak += 1;
     } else {
       p.streak = 0;
-      // Log missed question / scenario
-      const flawSentence = s.sentences.find(sent => sent.isFlaw);
-      gameStorage.recordMissedQuestion({
-        nickname: p.nickname,
-        questionId: `${s.id}-${s.domain}`,
-        questionText: s.title + ': ' + s.context,
-        topic: s.topic,
-        domain: s.domain,
-        domainName: s.domainName,
-        selectedChoiceId: targetedId || 'TIMEOUT',
-        correctChoiceId: flawSentence?.id,
-        explanation: s.flawSummary,
-        funNote: `Targeted Sentence: "${s.sentences.find(sent => sent.id === targetedId)?.text.slice(0, 50) || 'None'}..."`,
-        cpaccRef: s.cpaccRef
-      });
+      // Log missed question / scenario (humans only: never pollute study data with AI cadets)
+      if (!p.isBot) {
+        const flawSentence = s.sentences.find(sent => sent.isFlaw);
+        gameStorage.recordMissedQuestion({
+          nickname: p.nickname,
+          questionId: `${s.id}-${s.domain}`,
+          questionText: s.title + ': ' + s.context,
+          topic: s.topic,
+          domain: s.domain,
+          domainName: s.domainName,
+          selectedChoiceId: targetedId || 'TIMEOUT',
+          correctChoiceId: flawSentence?.id,
+          explanation: s.flawSummary,
+          funNote: `Targeted Sentence: "${s.sentences.find(sent => sent.id === targetedId)?.text.slice(0, 50) || 'None'}..."`,
+          cpaccRef: s.cpaccRef
+        });
+      }
     }
 
     results.push({

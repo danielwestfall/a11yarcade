@@ -450,9 +450,9 @@ export function registerSaboteurHandlers(socket) {
     room.saboteur.activeStandup.votes.set(socket.id, suspectId);
     safeAck(callback, { success: true });
 
-    // Check if all non-frozen players have voted
+    // Settle once every non-frozen human has voted
     const activeCount = humanPlayers(room).filter(p => !p.isFrozen).length;
-    if (room.saboteur.activeStandup.votes.size >= activeCount) {
+    if (activeCount > 0 && room.saboteur.activeStandup.votes.size >= activeCount) {
       settleEmergencyStandup(room);
     }
   });

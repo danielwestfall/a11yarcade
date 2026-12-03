@@ -2,7 +2,7 @@
 import crypto from 'crypto';
 import { HOST_RECONNECT_GRACE_MS, MAX_ROOMS } from '../config.js';
 import { checkAuthRateLimit, checkPinGuessBudget, safeAck } from '../lib/security.js';
-import { clearRoomTimers, generatePin, io, remapSocketKeyedState, rooms, syncAiCadets } from '../rooms.js';
+import { clearRoomTimers, generatePin, humanPlayers, io, remapSocketKeyedState, rooms, syncAiCadets } from '../rooms.js';
 import { createModeStates, createPlayerState, parseRoomSettings, selectModeContent, selectRoomQuestions } from '../roomFactory.js';
 import { gameStorage } from '../storage.js';
 import { sanitizeAvatar, sanitizePlayerList, sanitizePlayerPublic } from '../lib/sanitize.js';
@@ -361,8 +361,9 @@ socket.on('disconnect', () => {
     if (socket.data.isHost) {
       // Only start grace period if this socket is still the active host
       if (room.hostSocketId !== socket.id) return;
-      console.log(`Host disconnected from room ${pin} (${room.players.size} active players)`);
-      if (room.players.size === 0) {
+      const remainingHumans = humanPlayers(room).filter(p => p.id !== socket.id).length;
+      console.log(`Host disconnected from room ${pin} (${remainingHumans} active human players)`);
+      if (remainingHumans === 0) {
         clearRoomTimers(room);
         rooms.delete(pin);
       } else {

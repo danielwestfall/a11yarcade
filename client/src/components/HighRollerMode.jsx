@@ -245,9 +245,9 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
           <div className="card" style={{ textAlign: 'center', padding: '2.5rem 1.5rem', border: '2px solid #eab308' }}>
             {teaserData.isDoubleStakes && (
               <div role="status" style={{
-                background: 'linear-gradient(90deg, rgba(234, 179, 8, 0.25), rgba(245, 158, 11, 0.25))',
-                border: '2px solid #f59e0b',
-                color: '#fef08a',
+                background: 'var(--bg-surface-elevated)',
+                border: '2px solid var(--arcade-yellow)',
+                color: 'var(--arcade-yellow)',
                 borderRadius: 'var(--radius-md)',
                 padding: '0.65rem 1rem',
                 marginBottom: '1rem',
@@ -537,9 +537,9 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
         <div className="card" style={{ textAlign: 'center', padding: '1.75rem 1.25rem' }}>
           {teaserData.isDoubleStakes && (
             <div role="status" style={{
-              background: 'rgba(234, 179, 8, 0.2)',
-              border: '2px solid #f59e0b',
-              color: '#fef08a',
+              background: 'var(--bg-surface-elevated)',
+              border: '2px solid var(--arcade-yellow)',
+              color: 'var(--arcade-yellow)',
               borderRadius: 'var(--radius-sm)',
               padding: '0.5rem 0.75rem',
               marginBottom: '0.85rem',

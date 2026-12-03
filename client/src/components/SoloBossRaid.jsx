@@ -263,6 +263,8 @@ export default function SoloBossRaid({ onBack }) {
 
   const resetForScenario = (targetScenario) => {
     if (!targetScenario) return;
+    timersRef.current.forEach((id) => clearTimeout(id));
+    timersRef.current = [];
     setBossHp(targetScenario.maxHp);
     setTeamHp(targetScenario.maxTeamHp);
     setShields(buildInitialShields(targetScenario));

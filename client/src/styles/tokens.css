@@ -19,6 +19,7 @@
 
   /* Neon Arcade Primaries (Strict WCAG AAA Conformance) */
   --arcade-cyan: #38bdf8;
+  --on-arcade-cyan: #090d16;
   --arcade-green: #10b981;
   --arcade-crimson: #f87171; /* 4.67:1 AA on #1e293b, 7.1:1 AAA on #090d16 */
   --arcade-amber: #f59e0b;

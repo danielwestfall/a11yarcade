@@ -58,6 +58,7 @@ export default function SoloHotPotato({ onBack }) {
     setQuestions(selectDiverseRoundQuestions(getQuestionsByTrack(trackId), 5));
     setRoundIndex(0);
     setScores({ player: 0, 'bot-1': 0, 'bot-2': 0, 'bot-3': 0 });
+    setHotSeatStreak(0);
     setHotSeatPlayer('player');
     setDelegates([]);
     setSelectedChoice(null);
@@ -360,6 +361,8 @@ export default function SoloHotPotato({ onBack }) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
           <select
+            id="solo-hp-track-select"
+            name="solo-hp-track-select"
             aria-label="Filter certification exam track"
             className="input-field"
             value={certTrack}
@@ -531,7 +534,7 @@ export default function SoloHotPotato({ onBack }) {
               {settlementInfo.outcomeType === 'NEITHER_CORRECT' ? '💥 TOTAL BACKFIRE!' : '✓ ROUND SETTLED!'}
             </h3>
             {settlementInfo.heroBonus > 0 && (
-              <div style={{ display: 'inline-block', marginTop: '0.45rem', background: 'rgba(245, 158, 11, 0.25)', border: '2px solid #f59e0b', color: '#fef08a', padding: '0.2rem 0.75rem', borderRadius: '9999px', fontWeight: 900, fontSize: '0.85rem' }}>
+              <div style={{ display: 'inline-block', marginTop: '0.45rem', background: 'var(--bg-surface-elevated)', border: '2px solid var(--arcade-yellow)', color: 'var(--arcade-yellow)', padding: '0.2rem 0.75rem', borderRadius: '9999px', fontWeight: 900, fontSize: '0.85rem' }}>
                 🔥 HOT SEAT HERO STREAK ×{settlementInfo.hotSeatStreak}! (+{settlementInfo.heroBonus} BONUS!)
               </div>
             )}

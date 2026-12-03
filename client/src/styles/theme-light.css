@@ -13,6 +13,7 @@ body.light-mode {
   --focus-ring: #0369a1;
 
   --arcade-cyan: #0c4a6e; /* 9.2:1 AAA contrast on #f1f5f9, 10.1:1 on #ffffff */
+  --on-arcade-cyan: #ffffff; /* 10.1:1 AAA text on #0c4a6e */
   --arcade-green: #065f46; /* 7.01:1 AAA on #f1f5f9 */
   --arcade-crimson: #991b1b; /* 7.59:1 AAA on #f1f5f9 */
   --arcade-amber: #78350f; /* 8.28:1 AAA on #f1f5f9 */

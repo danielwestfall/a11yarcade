@@ -54,6 +54,9 @@ function transitionToBoundaryChallengeStage(room) {
   });
 }
 
+const isNeutral = (p, challenge) => p.id !== challenge.challenger?.id && p.id !== challenge.defender?.id;
+const neutralHumanVoters = (room, challenge) => Array.from(room.players.values()).filter(p => !p.isBot && isNeutral(p, challenge));
+
 function settleBoundaryChallenge(room) {
   const challenge = room.boundaryBrawl.activeChallenge;
   if (!challenge) return;
@@ -63,10 +66,8 @@ function settleBoundaryChallenge(room) {
 
   const upCount = challenge.thumbsUp.size;
   const downCount = challenge.thumbsDown.size;
-  // Count neutral eligible voters (room players who are neither challenger nor defender)
-  const eligibleVoters = Array.from(room.players.values()).filter(
-    p => p.id !== challenge.challenger?.id && p.id !== challenge.defender?.id
-  ).length;
+  // Neutral eligible human voters (exclude challenger, defender and AI cadets)
+  const eligibleVoters = neutralHumanVoters(room, challenge).length;
 
   let arbiterVerdict = false;
   let defenderWasCorrect = Boolean(placement && card && placement.quadrant === card.quadrant);
@@ -309,10 +310,10 @@ export function registerBoundaryBrawlHandlers(socket) {
       }
     }, 1000);
 
-    // Schedule AI Cadet neutral votes during debate
-    const botVoters = Array.from(room.players.values()).filter(
-      p => p.isBot && p.id !== challenge.challenger?.id && p.id !== challenge.defender?.id
-    );
+    // AI cadets vote only when neutral humans also vote, so a 2-human duel still goes to the IAAP Arbiter tiebreaker
+    const botVoters = neutralHumanVoters(room, challenge).length > 0
+      ? Array.from(room.players.values()).filter(p => p.isBot && isNeutral(p, challenge))
+      : [];
     botVoters.forEach((bot, idx) => {
       scheduleBotTimer(room, () => {
         const active = room.boundaryBrawl.activeChallenge;
@@ -342,7 +343,9 @@ export function registerBoundaryBrawlHandlers(socket) {
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.gameMode !== 'BOUNDARY_BRAWL') return;
-    if (!room.players.has(socket.id) && room.hostSocketId !== socket.id) return;
+    if (!room.players.has(socket.id)) {
+      return safeAck(callback, { success: false, error: 'Only active players can vote on debates.' });
+    }
 
     const challenge = room.boundaryBrawl.activeChallenge;
     if (!challenge) {

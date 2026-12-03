@@ -217,6 +217,7 @@ export default function App() {
                   )}
                   {soloSubMode === 'CLASSIC' && (
                     <PracticeMode
+                      key={practiceTarget?.nonce || 'practice-default'}
                       onBack={() => setSoloSubMode('MENU')}
                       initialPracticeTarget={practiceTarget}
                       onConsumePracticeTarget={() => setPracticeTarget(null)}

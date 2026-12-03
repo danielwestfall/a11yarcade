@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import {
   Gauge,
@@ -113,39 +113,15 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
     };
   }, [socket]);
 
-  // Keyboard shortcuts: 1/2/3 for Gear Select when choosing gear
-  useEffect(() => {
-    if (role !== 'PLAYER' || gameState !== 'RACING' || inPit || hasFinished || currentQuestion) return;
-    const onKeyDown = (e) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
-      if (document.querySelector('[aria-modal="true"]')) return;
-      if (e.key === '1') {
-        e.preventDefault();
-        handleSelectGear(1);
-      } else if (e.key === '2') {
-        e.preventDefault();
-        handleSelectGear(2);
-      } else if (e.key === '3') {
-        const inHairpin = playerDistance >= 25 && playerDistance < 35;
-        if (!inHairpin) {
-          e.preventDefault();
-          handleSelectGear(3);
-        }
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [role, gameState, inPit, hasFinished, currentQuestion, playerDistance]);
-
   // Live Slipstream detection (trailing leader by 1-15m when >= 50m)
-  const leaderDist = telemetry.players.length > 0 ? Math.max(...telemetry.players.map(r => r.distance || 0)) : 0;
+  const racers = telemetry.players || [];
+  const leaderDist = racers.length > 0 ? Math.max(...racers.map(r => r.distance || 0)) : 0;
   const slipstreamActive = playerDistance >= 50 && leaderDist > playerDistance && (leaderDist - playerDistance) <= 15;
   const hairpinApproaching = playerDistance >= 20 && playerDistance < 25;
   const hairpinActive = playerDistance >= 25 && playerDistance < 35;
 
   // Actions
-  const handleSelectGear = (gear) => {
+  const handleSelectGear = useCallback((gear) => {
     if (inPit || hasFinished) return;
     setErrorMessage('');
     soundManager.playClick();
@@ -156,9 +132,9 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
         soundManager.playIncorrect();
       }
     });
-  };
+  }, [inPit, hasFinished, socket]);
 
-  const handleSubmitAnswer = (choiceId) => {
+  const handleSubmitAnswer = useCallback((choiceId) => {
     if (!currentQuestion) return;
     soundManager.playClick();
 
@@ -177,9 +153,9 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
         }
       }
     });
-  };
+  }, [currentQuestion, socket]);
 
-  const handleTakePitStop = () => {
+  const handleTakePitStop = useCallback(() => {
     if (!currentQuestion || !allowPitStop) return;
     soundManager.playClick();
 
@@ -194,33 +170,33 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
         setErrorMessage(res.error || 'Pit stop unavailable.');
       }
     });
-  };
+  }, [currentQuestion, allowPitStop, socket]);
 
-  // Keyboard shortcut for answers & gears
+  // Unified keyboard shortcuts for Player gears (1-3) & answers (1-4 / A-D / P)
   useEffect(() => {
+    if (role !== 'PLAYER' || gameState !== 'RACING') return undefined;
     const handleKeyDown = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
       if (document.querySelector('[aria-modal="true"]')) return;
       const key = e.key.toUpperCase();
 
-      // If choosing gear
       if (!currentQuestion && !inPit && !hasFinished) {
-        if (key === '1') handleSelectGear(1);
-        if (key === '2') handleSelectGear(2);
-        if (key === '3') handleSelectGear(3);
-      } else if (currentQuestion && !hasFinished) {
+        if (key === '1') { e.preventDefault(); handleSelectGear(1); }
+        else if (key === '2') { e.preventDefault(); handleSelectGear(2); }
+        else if (key === '3' && !hairpinActive) { e.preventDefault(); handleSelectGear(3); }
+      } else if (currentQuestion && !inPit && !hasFinished) {
         if (key === '1' || key === 'A') { e.preventDefault(); handleSubmitAnswer('A'); }
-        if (key === '2' || key === 'B') { e.preventDefault(); handleSubmitAnswer('B'); }
-        if (key === '3' || key === 'C') { e.preventDefault(); handleSubmitAnswer('C'); }
-        if (key === '4' || key === 'D') { e.preventDefault(); handleSubmitAnswer('D'); }
-        if (key === 'P') { e.preventDefault(); handleTakePitStop(); }
+        else if (key === '2' || key === 'B') { e.preventDefault(); handleSubmitAnswer('B'); }
+        else if (key === '3' || key === 'C') { e.preventDefault(); handleSubmitAnswer('C'); }
+        else if (key === '4' || key === 'D') { e.preventDefault(); handleSubmitAnswer('D'); }
+        else if (key === 'P') { e.preventDefault(); handleTakePitStop(); }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentQuestion, inPit, hasFinished]);
+  }, [role, gameState, currentQuestion, inPit, hasFinished, hairpinActive, handleSelectGear, handleSubmitAnswer, handleTakePitStop]);
 
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
@@ -415,19 +391,19 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
 
               {/* Hairpin Approaching & Active Warnings */}
               {hairpinApproaching && (
-                <div role="status" style={{ background: 'rgba(245, 158, 11, 0.16)', border: '2px solid #f59e0b', color: '#fde68a', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 800 }}>
+                <div role="status" style={{ background: 'var(--bg-surface-elevated)', border: '2px solid var(--arcade-yellow)', color: 'var(--arcade-yellow)', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 800 }}>
                   ⚠️ Approaching Hairpin Zone (25m–35m) — 3rd Gear locks inside the hairpin!
                 </div>
               )}
 
               {hairpinActive && (
-                <div role="status" style={{ background: 'rgba(245, 158, 11, 0.15)', border: '1px solid #f59e0b', color: '#fbbf24', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 700, display: 'inline-block' }}>
+                <div role="status" style={{ background: 'var(--bg-surface-elevated)', border: '2px solid var(--arcade-yellow)', color: 'var(--arcade-yellow)', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 800, display: 'inline-block' }}>
                   ⚠️ Hairpin Turn Active (25m–35m)! 3rd Gear is locked out.
                 </div>
               )}
 
               {slipstreamActive && (
-                <div role="status" style={{ background: 'rgba(14, 165, 233, 0.18)', border: '2px solid #38bdf8', color: '#bae6fd', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 900 }}>
+                <div role="status" style={{ background: 'var(--bg-surface-elevated)', border: '2px solid var(--arcade-cyan)', color: 'var(--arcade-cyan)', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 900 }}>
                   🌪️ SLIPSTREAM ACTIVE! Trailing leader by {leaderDist - playerDistance}m — Next correct answer gets +50% Distance Boost!
                 </div>
               )}

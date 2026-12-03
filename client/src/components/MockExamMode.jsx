@@ -144,6 +144,7 @@ export default function MockExamMode({ onBack, onPracticeWeakest }) {
   const [pastHistory, setPastHistory] = useState(() => getLearnerProfile().mockExamHistory || []);
 
   const submitDialogRef = useRef(null);
+  const hasGradedRef = useRef(false);
   useFocusTrap(showSubmitModal, submitDialogRef, () => setShowSubmitModal(false));
 
   const blueprint = EXAM_BLUEPRINTS[certId] || EXAM_BLUEPRINTS.cpacc;
@@ -152,7 +153,8 @@ export default function MockExamMode({ onBack, onPracticeWeakest }) {
 
   const gradeExam = useCallback(() => {
     setShowSubmitModal(false);
-    if (questions.length === 0) return;
+    if (hasGradedRef.current || questions.length === 0) return;
+    hasGradedRef.current = true;
 
     let correctCount = 0;
     const domainMap = {};
@@ -332,6 +334,7 @@ export default function MockExamMode({ onBack, onPracticeWeakest }) {
     const baseSec = Math.round((blueprint.baseMinutesPer100 * 60) * (assembled.length / 100));
     const allottedSec = accommodation.multiplier > 0 ? Math.round(baseSec * accommodation.multiplier) : 0;
 
+    hasGradedRef.current = false;
     setQuestions(assembled);
     setCurrentIndex(0);
     setAnswers({});
@@ -805,8 +808,8 @@ export default function MockExamMode({ onBack, onPracticeWeakest }) {
         </div>
       </header>
 
-      {/* Two-Column Stitch Workspace */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 330px', gap: '1.25rem', alignItems: 'start' }}>
+      {/* Two-Column Stitch Workspace (responsive collapse < 900px for WCAG 1.4.10 Reflow) */}
+      <div className="mock-exam-workspace">
         {/* Left: Question Card */}
         {currentQ && (
           <section className="card" style={{ padding: '1.75rem 2rem', border: '2px solid var(--border-color)' }} aria-label="Active Exam Question">
@@ -874,7 +877,7 @@ export default function MockExamMode({ onBack, onPracticeWeakest }) {
                       fontFamily: "'Space Mono', monospace",
                       fontWeight: 900,
                       background: isSelected ? 'var(--arcade-cyan)' : 'var(--bg-surface-elevated)',
-                      color: isSelected ? '#090d16' : 'var(--text-primary)',
+                      color: isSelected ? 'var(--on-arcade-cyan, #090d16)' : 'var(--text-primary)',
                       border: '1px solid var(--border-color)'
                     }}>
                       {choice.id || String.fromCharCode(65 + idx)}
@@ -959,7 +962,7 @@ export default function MockExamMode({ onBack, onPracticeWeakest }) {
                       borderRadius: '6px',
                       border: `2px solid ${isCurr ? 'var(--arcade-cyan)' : isFlag ? 'var(--arcade-yellow)' : isAns ? 'var(--arcade-green)' : 'var(--border-color)'}`,
                       background: isCurr ? 'var(--arcade-cyan)' : 'var(--bg-surface-elevated)',
-                      color: isCurr ? '#090d16' : 'var(--text-primary)',
+                      color: isCurr ? 'var(--on-arcade-cyan, #090d16)' : 'var(--text-primary)',
                       fontFamily: "'Space Mono', monospace",
                       fontWeight: 800,
                       fontSize: '0.78rem',

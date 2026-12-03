@@ -13,11 +13,23 @@ function triggerFileDownload(filename, content, mimeType) {
 }
 
 function escapeCsvCell(val) {
-  const s = String(val ?? '');
+  let s = String(val ?? '');
+  // Neutralize spreadsheet formula injection (CSV/Excel/Sheets)
+  if (/^[=+\-@\t\r]/.test(s)) {
+    s = `'${s}`;
+  }
   if (/[",\n\r]/.test(s)) {
     return `"${s.replace(/"/g, '""')}"`;
   }
   return s;
+}
+
+function escapeMdCell(val) {
+  return String(val ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\|/g, '\\|')
+    .replace(/[\r\n]+/g, ' ')
+    .trim();
 }
 
 export function exportMatchInsightsMarkdown({ matchInsights, podium = [], allPlayers = [], roomPin = '' }) {
@@ -27,9 +39,9 @@ export function exportMatchInsightsMarkdown({ matchInsights, podium = [], allPla
     `# A11y Arcade — Workshop Team Insights Report`,
     '',
     `- **Generated**: ${timestamp}`,
-    `- **Room PIN**: ${insights.roomPin || roomPin || 'N/A'}`,
-    `- **Game Mode**: ${insights.gameMode || 'CLASSIC'}`,
-    `- **Certification Track**: ${String(insights.certTrack || 'all').toUpperCase()}`,
+    `- **Room PIN**: ${escapeMdCell(insights.roomPin || roomPin || 'N/A')}`,
+    `- **Game Mode**: ${escapeMdCell(insights.gameMode || 'CLASSIC')}`,
+    `- **Certification Track**: ${escapeMdCell(String(insights.certTrack || 'all').toUpperCase())}`,
     `- **Rounds Completed**: ${insights.totalRounds ?? 0}`,
     `- **Overall Squad Accuracy**: ${insights.overallAccuracyPct ?? 0}%`,
     ''
@@ -39,7 +51,8 @@ export function exportMatchInsightsMarkdown({ matchInsights, podium = [], allPla
   if (roster.length > 0) {
     lines.push('## Final Squad Standings', '', '| Rank | Cadet | Score |', '| --- | --- | --- |');
     roster.forEach((p, idx) => {
-      lines.push(`| #${p.rank || idx + 1} | ${p.nickname}${p.isBot ? ' (AI)' : ''} | ${p.score ?? p.chips ?? 0} |`);
+      const safeName = escapeMdCell(`${p.nickname || 'Cadet'}${p.isBot ? ' (AI)' : ''}`);
+      lines.push(`| #${p.rank || idx + 1} | ${safeName} | ${p.score ?? p.chips ?? 0} |`);
     });
     lines.push('');
   }
@@ -48,7 +61,7 @@ export function exportMatchInsightsMarkdown({ matchInsights, podium = [], allPla
   if (domains.length > 0) {
     lines.push('## Accuracy by IAAP Domain', '', '| Domain | Correct / Total | Accuracy |', '| --- | --- | --- |');
     domains.forEach((d) => {
-      lines.push(`| ${d.domainName} | ${d.correct}/${d.total} | ${d.accuracyPct}% |`);
+      lines.push(`| ${escapeMdCell(d.domainName)} | ${d.correct}/${d.total} | ${d.accuracyPct}% |`);
     });
     lines.push('');
   }
@@ -57,9 +70,9 @@ export function exportMatchInsightsMarkdown({ matchInsights, podium = [], allPla
   if (missed.length > 0) {
     lines.push('## Top Missed Concepts (Recommended Workshop Debrief)', '');
     missed.forEach((m, idx) => {
-      lines.push(`${idx + 1}. **${m.domainName}** (${m.accuracyPct}% squad accuracy — ${m.correctCount}/${m.totalCount} right)`);
-      lines.push(`   - Question: ${m.question}`);
-      if (m.cpaccRef) lines.push(`   - BoK Reference: ${m.cpaccRef}`);
+      lines.push(`${idx + 1}. **${escapeMdCell(m.domainName)}** (${m.accuracyPct}% squad accuracy — ${m.correctCount}/${m.totalCount} right)`);
+      lines.push(`   - Question: ${escapeMdCell(m.question)}`);
+      if (m.cpaccRef) lines.push(`   - BoK Reference: ${escapeMdCell(m.cpaccRef)}`);
     });
     lines.push('');
   }
