@@ -1,6 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { soundManager } from '../utils/sound';
 import ThemeMascotBanner from './ThemeMascotBanner';
+import {
+  getLearnerProfile,
+  getUnlockedRewards,
+  subscribeLearnerProfile
+} from '../utils/learnerProfile';
 
 const SOLO_CABINETS = [
   {
@@ -134,6 +139,13 @@ const SOLO_CABINETS = [
 ];
 
 export default function SoloArcadeHub({ onSelectMode }) {
+  const [profile, setProfile] = useState(() => getLearnerProfile());
+  useEffect(() => subscribeLearnerProfile(setProfile), []);
+
+  const missedCount = Object.keys(profile.missedQuestions || {}).length;
+  const rewards = getUnlockedRewards(profile);
+  const unlockedCount = rewards.filter(r => r.unlocked).length;
+
   const handleLaunch = (mode) => {
     soundManager.playClick();
     onSelectMode(mode);
@@ -198,6 +210,100 @@ export default function SoloArcadeHub({ onSelectMode }) {
             </span>
           </div>
         </div>
+      </section>
+
+      {/* Exam Prep & Adaptive Study Bar (Pillar 3 & 4) */}
+      <section aria-labelledby="exam-prep-strip-title" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
+        <article className="card" style={{ padding: '1.35rem 1.5rem', border: '2px solid var(--arcade-cyan)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.85rem' }}>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.75rem', fontWeight: 900, color: 'var(--arcade-cyan)' }}>
+                [EXAM SIMULATOR // 200–800 SCALE]
+              </span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--arcade-green)' }}>CPACC · WAS · ADS</span>
+            </div>
+            <h2 id="exam-prep-strip-title" style={{ margin: '0 0 0.35rem 0', fontSize: '1.3rem', fontWeight: 900, color: 'var(--text-primary)' }}>
+              🎓 Timed IAAP Mock Exam
+            </h2>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              Official domain weights, 25/50/100Q lengths, 1.5×/2× Extended Time accommodations, Flag-for-Review, and scaled 200–800 score reports.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => handleLaunch('MOCK_EXAM')}
+            style={{ width: '100%', fontWeight: 900 }}
+          >
+            <span>Launch Timed Mock Exam →</span>
+          </button>
+        </article>
+
+        <article className="card" style={{ padding: '1.35rem 1.5rem', border: '2px solid var(--arcade-yellow)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.85rem' }}>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.75rem', fontWeight: 900, color: 'var(--arcade-yellow)' }}>
+                [ADAPTIVE AI DRILL // 10 QUESTIONS]
+              </span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-secondary)' }}>
+                {missedCount > 0 ? `${missedCount} missed queued` : 'Auto-targets weak domains'}
+              </span>
+            </div>
+            <h2 style={{ margin: '0 0 0.35rem 0', fontSize: '1.3rem', fontWeight: 900, color: 'var(--text-primary)' }}>
+              🎯 Weak-Spot Smart Drill
+            </h2>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              Assembles a personalized 10-question remediation set prioritizing your missed questions and lowest-accuracy IAAP BoK domains.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => handleLaunch('WEAK_SPOT')}
+            style={{ width: '100%', fontWeight: 900 }}
+          >
+            <span>Start Adaptive Weak-Spot Drill →</span>
+          </button>
+        </article>
+
+        <article className="card" style={{ padding: '1.35rem 1.5rem', border: '2px solid var(--arcade-green)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '0.75rem' }}>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.75rem', fontWeight: 900, color: 'var(--arcade-green)' }}>
+                [UNLOCKABLE TITLES &amp; AVATARS]
+              </span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                {unlockedCount} / {rewards.length} Unlocked
+              </span>
+            </div>
+            <h2 style={{ margin: '0 0 0.45rem 0', fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-primary)' }}>
+              🏆 Certification Milestones
+            </h2>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+              {rewards.map((r) => (
+                <span
+                  key={r.id}
+                  title={r.unlocked ? `Unlocked! ${r.desc}` : `Locked: ${r.desc}`}
+                  style={{
+                    fontSize: '0.74rem',
+                    fontWeight: 800,
+                    padding: '0.2rem 0.55rem',
+                    borderRadius: '9999px',
+                    background: 'var(--bg-surface-elevated)',
+                    border: `1px solid ${r.unlocked ? 'var(--arcade-green)' : 'var(--border-color)'}`,
+                    color: r.unlocked ? 'var(--arcade-green)' : 'var(--text-secondary)',
+                    opacity: r.unlocked ? 1 : 0.65
+                  }}
+                >
+                  {r.avatar} {r.title}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            Defeat CPACC/WAS/ADS Bosses or pass a 600+ Mock Exam to equip rare Live avatars &amp; titles!
+          </div>
+        </article>
       </section>
 
       {/* 8 Solo Arcade Cabinets */}

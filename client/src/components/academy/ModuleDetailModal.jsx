@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { X, BookOpen, FlaskConical, Award, CheckCircle2, ChevronRight, ShieldCheck } from 'lucide-react';
 import { fireConfetti } from '../../utils/confetti';
 import { soundManager } from '../../utils/sound';
+import { getLessonVisualForModule } from '../../utils/lessonVisuals';
 import QuestionMascotCompanion from '../QuestionMascotCompanion';
 
 const DisabilityModelClassifier = lazy(() => import('./interactives/DisabilityModelClassifier'));
@@ -536,6 +537,47 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
             hidden={activeTab !== 'STUDY'}
             style={{ display: activeTab === 'STUDY' ? 'flex' : 'none', flexDirection: 'column', gap: '1.5rem', outline: 'none' }}
           >
+            {/* Bespoke Lesson Visual Illustration */}
+            {(() => {
+              const visual = getLessonVisualForModule(module);
+              return (
+                <figure
+                  style={{
+                    margin: 0,
+                    background: 'var(--bg-surface)',
+                    border: '2px solid var(--border-color)',
+                    borderRadius: '10px',
+                    overflow: 'hidden'
+                  }}
+                >
+                  <img
+                    src={visual.src}
+                    alt={visual.alt}
+                    loading="lazy"
+                    style={{
+                      display: 'block',
+                      width: '100%',
+                      maxHeight: '290px',
+                      objectFit: 'cover',
+                      background: '#0b1326'
+                    }}
+                  />
+                  <figcaption
+                    style={{
+                      padding: '0.65rem 1rem',
+                      fontSize: '0.82rem',
+                      color: 'var(--text-secondary)',
+                      background: 'var(--bg-surface-elevated)',
+                      borderTop: '1px solid var(--border-color)',
+                      lineHeight: 1.45
+                    }}
+                  >
+                    <strong style={{ color: 'var(--text-primary)' }}>Visual Guide:</strong> {visual.caption}
+                  </figcaption>
+                </figure>
+              );
+            })()}
+
             {/* Summary Banner */}
             <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1.25rem' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 800, color: certColor, textTransform: 'uppercase', letterSpacing: '0.05em' }}>

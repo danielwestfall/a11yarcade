@@ -133,6 +133,7 @@ export default function SoloHighRoller({ onBack }) {
     ];
     const wrongCount = allSubs.filter(s => !s.isCorrect).length;
     const underdogTriggered = (wrongCount / allSubs.length) >= 0.50;
+    const isDoubleStakes = questions.length > 1 && currentIdx === questions.length - 1;
 
     // Calculate User delta
     let userDelta = 0;
@@ -140,7 +141,13 @@ export default function SoloHighRoller({ onBack }) {
     let userBailout = false;
 
     if (isUserCorrect) {
-      userDelta = underdogTriggered ? Math.round(myWager * 1.5) : myWager;
+      if (isDoubleStakes && underdogTriggered) {
+        userDelta = Math.round(myWager * 2.5);
+      } else if (isDoubleStakes) {
+        userDelta = myWager * 2;
+      } else {
+        userDelta = underdogTriggered ? Math.round(myWager * 1.5) : myWager;
+      }
       newUserChips += userDelta;
     } else {
       userDelta = -myWager;
@@ -158,7 +165,13 @@ export default function SoloHighRoller({ onBack }) {
       let bBailout = false;
 
       if (b.isCorrect) {
-        bDelta = underdogTriggered ? Math.round(b.currentWager * 1.5) : b.currentWager;
+        if (isDoubleStakes && underdogTriggered) {
+          bDelta = Math.round(b.currentWager * 2.5);
+        } else if (isDoubleStakes) {
+          bDelta = b.currentWager * 2;
+        } else {
+          bDelta = underdogTriggered ? Math.round(b.currentWager * 1.5) : b.currentWager;
+        }
         newBChips += bDelta;
       } else {
         bDelta = -b.currentWager;
@@ -195,6 +208,7 @@ export default function SoloHighRoller({ onBack }) {
 
     setRoundResults({
       underdogTriggered,
+      isDoubleStakes,
       userDelta,
       isUserCorrect,
       correctChoiceId: currentQ.choices.find(c => c.isCorrect)?.id,
@@ -254,6 +268,20 @@ export default function SoloHighRoller({ onBack }) {
       {/* STAGE A: TEASER & BLIND WAGERING */}
       {stage === 'TEASER' && (
         <div className="card" style={{ textAlign: 'center', padding: '2.5rem 1.5rem', border: '2px solid #eab308' }}>
+          {questions.length > 1 && currentIdx === questions.length - 1 && (
+            <div role="status" style={{
+              background: 'rgba(234, 179, 8, 0.2)',
+              border: '2px solid #f59e0b',
+              color: '#fef08a',
+              borderRadius: 'var(--radius-md)',
+              padding: '0.65rem 1rem',
+              marginBottom: '1rem',
+              fontWeight: 900,
+              fontSize: '0.95rem'
+            }}>
+              ⚡ FINAL ROUND: 2× CHAMPIONSHIP DOUBLE STAKES! Correct answers pay DOUBLE chips!
+            </div>
+          )}
           <div style={{ fontSize: '0.9rem', color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 800, marginBottom: '0.5rem' }}>
             🎲 Blind Wager Phase • Question {currentIdx + 1}
           </div>

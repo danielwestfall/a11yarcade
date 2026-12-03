@@ -110,16 +110,23 @@ const AI_BOTS = [
   { id: 'bot-3', nickname: 'Officer Ryan', avatar: '🛡️', style: 'Corporate Risk Specialist' }
 ];
 
+function pickBoundaryCards(track) {
+  let source = Array.isArray(boundaryCardsData) && boundaryCardsData.length > 0 ? boundaryCardsData : FALLBACK_CARDS;
+  if (track && track !== 'ALL') {
+    const filtered = source.filter(c => (c.certification || 'CPACC').toUpperCase() === track);
+    if (filtered.length > 0) source = filtered;
+  }
+  const arr = [...source];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr.slice(0, Math.min(6, arr.length));
+}
+
 export default function SoloBoundaryBrawl({ onBack }) {
-  const [cards] = useState(() => {
-    const source = Array.isArray(boundaryCardsData) && boundaryCardsData.length > 0 ? boundaryCardsData : FALLBACK_CARDS;
-    const arr = [...source];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr.slice(0, 6);
-  });
+  const [certTrack, setCertTrack] = useState('ALL');
+  const [cards, setCards] = useState(() => pickBoundaryCards('ALL'));
   const [placements, setPlacements] = useState([]);
   const [playerScore, setPlayerScore] = useState(0);
   const [botScores, setBotScores] = useState({ 'bot-1': 100, 'bot-2': 100, 'bot-3': 100 });
@@ -275,6 +282,23 @@ export default function SoloBoundaryBrawl({ onBack }) {
     }, 1200);
   };
 
+  const handleSwitchTrack = (nextTrack) => {
+    if (nextTrack === certTrack) return;
+    if (aiTimerRef.current) clearTimeout(aiTimerRef.current);
+    if (voteTimerRef.current) clearTimeout(voteTimerRef.current);
+    soundManager.playClick();
+    setCertTrack(nextTrack);
+    setCards(pickBoundaryCards(nextTrack));
+    setPlacements([]);
+    setPlayerScore(0);
+    setBotScores({ 'bot-1': 100, 'bot-2': 100, 'bot-3': 100 });
+    setSelectedCardId(null);
+    setStage('SCRAMBLE');
+    setActiveChallenge(null);
+    setSettledReport(null);
+    setUserVoted(null);
+  };
+
   const handleFinishGame = () => {
     setStage('PODIUM');
     soundManager.playWinnerFanfare();
@@ -422,6 +446,34 @@ export default function SoloBoundaryBrawl({ onBack }) {
             ← Back to Hub
           </button>
         </div>
+      </div>
+
+      {/* Certification Track Filter */}
+      <div
+        role="group"
+        aria-label="Filter Boundary Brawl cards by IAAP Certification Track"
+        style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1rem' }}
+      >
+        <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-secondary)', fontFamily: "'Space Mono', monospace" }}>
+          CARD DECK:
+        </span>
+        {[
+          { id: 'ALL', label: 'All Tracks (20)' },
+          { id: 'CPACC', label: 'CPACC (8)' },
+          { id: 'WAS', label: 'WAS (6)' },
+          { id: 'ADS', label: 'ADS (6)' }
+        ].map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-pressed={certTrack === t.id}
+            onClick={() => handleSwitchTrack(t.id)}
+            className={certTrack === t.id ? 'btn-primary' : 'btn-secondary'}
+            style={{ padding: '0.3rem 0.75rem', fontSize: '0.78rem', fontWeight: 800 }}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
 
       {/* Active Challenge Arena */}

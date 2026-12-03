@@ -120,6 +120,37 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
     };
   }, [socket]);
 
+  // Keyboard shortcuts: 1/2/3 for Gear Select when choosing gear
+  useEffect(() => {
+    if (role !== 'PLAYER' || gameState !== 'RACING' || inPit || hasFinished || currentQuestion) return;
+    const onKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+      if (e.key === '1') {
+        e.preventDefault();
+        handleSelectGear(1);
+      } else if (e.key === '2') {
+        e.preventDefault();
+        handleSelectGear(2);
+      } else if (e.key === '3') {
+        const inHairpin = playerDistance >= 25 && playerDistance < 35;
+        if (!inHairpin) {
+          e.preventDefault();
+          handleSelectGear(3);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [role, gameState, inPit, hasFinished, currentQuestion, playerDistance]);
+
+  // Live Slipstream detection (trailing leader by 1-15m when >= 50m)
+  const leaderDist = racers.length > 0 ? Math.max(...racers.map(r => r.distance || 0)) : 0;
+  const slipstreamActive = playerDistance >= 50 && leaderDist > playerDistance && (leaderDist - playerDistance) <= 15;
+  const hairpinApproaching = playerDistance >= 20 && playerDistance < 25;
+  const hairpinActive = playerDistance >= 25 && playerDistance < 35;
+
   // Actions
   const handleSelectGear = (gear) => {
     if (inPit || hasFinished) return;
@@ -385,14 +416,26 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
               <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '0.5rem' }}>
                 ⚙️ Choose Your Next Gear
               </h3>
-              <p style={{ color: '#94a3b8', marginBottom: '1.5rem', fontSize: '0.95rem' }}>
-                Higher gears grant turbo acceleration, but spun-out wrong answers slide you backwards!
+              <p style={{ color: '#94a3b8', marginBottom: '1rem', fontSize: '0.95rem' }}>
+                Higher gears grant turbo acceleration, but spun-out wrong answers slide you backwards! Press <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to shift gears.
               </p>
 
-              {/* Warning for Hairpin Turn */}
-              {playerDistance >= 25 && playerDistance < 35 && (
-                <div style={{ background: 'rgba(245, 158, 11, 0.15)', border: '1px solid #f59e0b', color: '#fbbf24', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '1.25rem', fontWeight: 700, display: 'inline-block' }}>
-                  ⚠️ Hairpin Turn Active! 3rd Gear is locked out.
+              {/* Hairpin Approaching & Active Warnings */}
+              {hairpinApproaching && (
+                <div role="status" style={{ background: 'rgba(245, 158, 11, 0.16)', border: '2px solid #f59e0b', color: '#fde68a', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 800 }}>
+                  ⚠️ Approaching Hairpin Zone (25m–35m) — 3rd Gear locks inside the hairpin!
+                </div>
+              )}
+
+              {hairpinActive && (
+                <div role="status" style={{ background: 'rgba(245, 158, 11, 0.15)', border: '1px solid #f59e0b', color: '#fbbf24', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 700, display: 'inline-block' }}>
+                  ⚠️ Hairpin Turn Active (25m–35m)! 3rd Gear is locked out.
+                </div>
+              )}
+
+              {slipstreamActive && (
+                <div role="status" style={{ background: 'rgba(14, 165, 233, 0.18)', border: '2px solid #38bdf8', color: '#bae6fd', padding: '0.6rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.9rem', fontWeight: 900 }}>
+                  🌪️ SLIPSTREAM ACTIVE! Trailing leader by {leaderDist - playerDistance}m — Next correct answer gets +50% Distance Boost!
                 </div>
               )}
 

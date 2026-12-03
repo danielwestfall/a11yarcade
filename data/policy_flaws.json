@@ -39,7 +39,8 @@
       }
     ],
     "flawSummary": "An undue burden defense relieves an entity from the specific cost-prohibitive modification, but DOES NOT excuse them from providing alternative auxiliary aids or accommodations that ensure equal access.",
-    "cpaccRef": "CPACC BoK Domain 3: Legal Mandates, ADA Title II & Section 504 Alternative Access Obligations"
+    "cpaccRef": "CPACC BoK Domain 3: Legal Mandates, ADA Title II & Section 504 Alternative Access Obligations",
+    "certification": "CPACC"
   },
   {
     "id": "flaw-02",
@@ -81,7 +82,8 @@
       }
     ],
     "flawSummary": "Section 508 applies directly to federal agency procurement of Commercial Off-The-Shelf (COTS) software. There is no 'Best-Efforts Safe Harbor' exempting COTS.",
-    "cpaccRef": "CPACC BoK Domain 3: Revised Section 508 Federal Procurement & Standards (COTS Coverage)"
+    "cpaccRef": "CPACC BoK Domain 3: Revised Section 508 Federal Procurement & Standards (COTS Coverage)",
+    "certification": "CPACC"
   },
   {
     "id": "flaw-03",
@@ -123,7 +125,8 @@
       }
     ],
     "flawSummary": "Undue hardship cannot be evaluated using an arbitrary fixed dollar ceiling ($500). Under ADA Title I, it requires individualized assessment against the employer's total financial resources and organizational size.",
-    "cpaccRef": "CPACC BoK Domain 3: ADA Title I Reasonable Accommodation & Undue Hardship Standards"
+    "cpaccRef": "CPACC BoK Domain 3: ADA Title I Reasonable Accommodation & Undue Hardship Standards",
+    "certification": "CPACC"
   },
   {
     "id": "flaw-04",
@@ -165,7 +168,8 @@
       }
     ],
     "flawSummary": "The Air Carrier Access Act (14 CFR Part 382) strictly prohibits air carriers from imposing surcharges or extra fees for providing required accommodations, service animal carriage, or assistive device handling.",
-    "cpaccRef": "CPACC BoK Domain 3: Air Carrier Access Act (ACAA) Non-Discrimination & Surcharge Prohibitions"
+    "cpaccRef": "CPACC BoK Domain 3: Air Carrier Access Act (ACAA) Non-Discrimination & Surcharge Prohibitions",
+    "certification": "CPACC"
   },
   {
     "id": "flaw-05",
@@ -207,7 +211,8 @@
       }
     ],
     "flawSummary": "Accessibility overlay widgets do not provide legal immunity under ADA Title III and cannot retroactively remediate underlying structural code defects (such as semantic HTML, ARIA states, or complex keyboard navigation).",
-    "cpaccRef": "CPACC BoK Domain 3: Digital Accessibility Legal Landscape, Overlay Limitations & ADA Case Law"
+    "cpaccRef": "CPACC BoK Domain 3: Digital Accessibility Legal Landscape, Overlay Limitations & ADA Case Law",
+    "certification": "CPACC"
   },
   {
     "id": "flaw-06",
@@ -249,7 +254,8 @@
       }
     ],
     "flawSummary": "The European Accessibility Act is a legally binding European Directive (transposed into national laws) that mandates Member States enforce compliance with rigorous penalties, not a voluntary charter.",
-    "cpaccRef": "CPACC BoK Domain 3: European Accessibility Act (Directive 2019/882) & International Frameworks"
+    "cpaccRef": "CPACC BoK Domain 3: European Accessibility Act (Directive 2019/882) & International Frameworks",
+    "certification": "CPACC"
   },
   {
     "id": "flaw-07",
@@ -291,7 +297,8 @@
       }
     ],
     "flawSummary": "Universal Design for Learning is a proactive instructional design framework, but it does NOT replace or invalidate legally mandated individual accommodations under the ADA and Section 504.",
-    "cpaccRef": "CPACC BoK Domain 2: Universal Design vs. Individual Accommodations (Distinct & Complementary)"
+    "cpaccRef": "CPACC BoK Domain 2: Universal Design vs. Individual Accommodations (Distinct & Complementary)",
+    "certification": "CPACC"
   },
   {
     "id": "flaw-08",
@@ -333,6 +340,609 @@
       }
     ],
     "flawSummary": "Auto-playing audio sounds on input focus clashes with screen reader speech synthesis (violating WCAG 2.1 SC 1.4.2 Audio Control) and causes severe cognitive and sensory disorientation.",
-    "cpaccRef": "CPACC BoK Domain 1: Screen Reader Mechanics & WCAG Audio Control Principles"
+    "cpaccRef": "CPACC BoK Domain 1: Screen Reader Mechanics & WCAG Audio Control Principles",
+    "certification": "CPACC"
+  },
+  {
+    "id": "flaw-was-01",
+    "certification": "WAS",
+    "title": "Design System Custom Button Component Spec",
+    "domain": 1,
+    "domainName": "Creating Accessible Web Solutions",
+    "topic": "WAI-ARIA Button Role & Keyboard Operability (WCAG 2.1.1 / 4.1.2)",
+    "context": "A front-end engineering team publishes its React component spec for interactive buttons. Snipe the sentence that breaks keyboard and ARIA compliance.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Standard actions use native HTML <button type=\"button\"> elements so browsers automatically provide role, focusability, and Space/Enter activation.",
+        "isFlaw": false,
+        "explanation": "Follows the First Rule of ARIA by using native interactive HTML elements."
+      },
+      {
+        "id": "s2",
+        "text": "Icon-only toolbar buttons include a descriptive aria-label attribute and a minimum 24x24 CSS pixel target area.",
+        "isFlaw": false,
+        "explanation": "Meets WCAG 4.1.2 Name, Role, Value and WCAG 2.2 SC 2.5.8 Target Size (Minimum)."
+      },
+      {
+        "id": "s3",
+        "text": "When styling requires a custom <div role=\"button\">, adding an onClick mouse handler alone is sufficient because modern browsers automatically synthesize Tab focus and Spacebar activation for any element with role=\"button\".",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Adding role=\"button\" to a <div> ONLY exposes the role to assistive technology; it does NOT add tabindex=\"0\" or keyboard Enter/Space event handlers."
+      },
+      {
+        "id": "s4",
+        "text": "Toggle buttons expose their pressed state programmatically using aria-pressed=\"true\" or aria-pressed=\"false\".",
+        "isFlaw": false,
+        "explanation": "Accurately communicates toggle button state to screen readers."
+      },
+      {
+        "id": "s5",
+        "text": "Focus outlines remain clearly visible with at least a 3:1 contrast ratio against adjacent colors on keyboard focus.",
+        "isFlaw": false,
+        "explanation": "Meets WCAG 2.4.7 Focus Visible and WCAG 1.4.11 Non-text Contrast."
+      }
+    ],
+    "flawSummary": "ARIA roles never add browser keyboard behavior. A <div role=\"button\"> requires explicit tabindex=\"0\" and Enter/Space keydown handlers — or better yet, should be a native <button>.",
+    "cpaccRef": "WAS BoK Domain 1: WAI-ARIA Roles vs. Keyboard Mechanics (WCAG 2.1.1 & 4.1.2)"
+  },
+  {
+    "id": "flaw-was-02",
+    "certification": "WAS",
+    "title": "Accessible Modal Dialog Engineering Standard",
+    "domain": 1,
+    "domainName": "Creating Accessible Web Solutions",
+    "topic": "Modal Focus Management & Inert Background (WCAG 2.4.3)",
+    "context": "A SaaS product team documents requirements for confirmation modals and settings dialogs. Find the accessibility defect.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Dialogs are rendered with native <dialog> or role=\"dialog\" and aria-modal=\"true\", linked to a visible heading via aria-labelledby.",
+        "isFlaw": false,
+        "explanation": "Establishes proper dialog semantics and accessible naming."
+      },
+      {
+        "id": "s2",
+        "text": "When a dialog opens, keyboard focus moves cleanly inside the dialog so screen-reader and keyboard users immediately perceive the prompt.",
+        "isFlaw": false,
+        "explanation": "Standard modal focus entry behavior per WAI-ARIA APG."
+      },
+      {
+        "id": "s3",
+        "text": "While open, keyboard Tab and Shift+Tab cycle within the dialog and background page controls are marked inert so focus cannot escape behind the backdrop.",
+        "isFlaw": false,
+        "explanation": "Prevents users from tabbing blindly into hidden background content."
+      },
+      {
+        "id": "s4",
+        "text": "Pressing the Escape key is intentionally disabled on all modals, and closing via the X button always resets keyboard focus to the top of the page logo.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: WAI-ARIA APG dialogs should support Escape dismissal (unless explicitly destructive), and focus MUST return to the triggering element — not jump to the top logo."
+      },
+      {
+        "id": "s5",
+        "text": "Backdrop click dismissal is paired with a clearly labeled visible Close button meeting 4.5:1 text contrast.",
+        "isFlaw": false,
+        "explanation": "Ensures keyboard and pointer users alike can reliably close the modal."
+      }
+    ],
+    "flawSummary": "Accessible dialogs should allow Escape to close and must restore keyboard focus back to the element that invoked the modal to preserve logical focus order (WCAG 2.4.3).",
+    "cpaccRef": "WAS BoK Domain 1: WAI-ARIA Dialog Pattern & Focus Restoration (WCAG 2.4.3)"
+  },
+  {
+    "id": "flaw-was-03",
+    "certification": "WAS",
+    "title": "Live Region & Real-Time Notification Policy",
+    "domain": 1,
+    "domainName": "Creating Accessible Web Solutions",
+    "topic": "WCAG 4.1.3 Status Messages & ARIA Live Regions",
+    "context": "A real-time analytics dashboard specifies how toast notifications and live counters announce updates to screen readers. Spot the anti-pattern.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Non-urgent save confirmations render inside a persistent role=\"status\" container with aria-live=\"polite\".",
+        "isFlaw": false,
+        "explanation": "Allows screen readers to finish speaking the current phrase before announcing status updates."
+      },
+      {
+        "id": "s2",
+        "text": "Critical session-expiration warnings use role=\"alert\" so users are immediately notified before data loss occurs.",
+        "isFlaw": false,
+        "explanation": "Appropriate use of assertive announcements for urgent time-sensitive warnings."
+      },
+      {
+        "id": "s3",
+        "text": "Every stock-ticker price tick and background auto-save timestamp is wrapped in aria-live=\"assertive\" with aria-atomic=\"true\" firing every 500 milliseconds to keep blind users continuously informed.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: High-frequency aria-live=\"assertive\" updates hijack the speech queue every half-second, interrupting navigation and making the entire application unusable for screen-reader users."
+      },
+      {
+        "id": "s4",
+        "text": "Empty live region containers are mounted in the DOM on initial page load before status messages are injected into them.",
+        "isFlaw": false,
+        "explanation": "Ensures assistive technologies register the live region reliably across browsers."
+      },
+      {
+        "id": "s5",
+        "text": "Visual toast banners provide a close button and stay visible long enough for users with low vision or cognitive disabilities to read.",
+        "isFlaw": false,
+        "explanation": "Supports WCAG 2.2.1 Timing Adjustable and 1.4.13 Content on Hover or Focus."
+      }
+    ],
+    "flawSummary": "Flooding aria-live=\"assertive\" with frequent background ticks interrupts screen-reader output continuously. Reserve assertive regions strictly for rare, urgent alerts.",
+    "cpaccRef": "WAS BoK Domain 1: Live Regions & WCAG 4.1.3 Status Messages"
+  },
+  {
+    "id": "flaw-was-04",
+    "certification": "WAS",
+    "title": "WCAG 2.2 Form Validation & Checkout Spec",
+    "domain": 1,
+    "domainName": "Creating Accessible Web Solutions",
+    "topic": "WCAG 3.3.1 Error Identification, 3.3.3 Suggestion & 3.3.8 Authentication",
+    "context": "An e-commerce platform updates its checkout and sign-in form architecture for WCAG 2.2 AA compliance. Find the failing requirement.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Every input control has a persistent visible <label for=\"...\"> element rather than relying solely on placeholder text that disappears on typing.",
+        "isFlaw": false,
+        "explanation": "Satisfies WCAG 3.3.2 Labels or Instructions and 1.3.1 Info and Relationships."
+      },
+      {
+        "id": "s2",
+        "text": "Invalid fields programmatically expose aria-invalid=\"true\" and link to specific inline error text via aria-describedby.",
+        "isFlaw": false,
+        "explanation": "Meets WCAG 3.3.1 Error Identification and 4.1.2 Name, Role, Value."
+      },
+      {
+        "id": "s3",
+        "text": "Password and one-time-code fields strictly block copy-paste functionality and disable password managers to prevent automated bots from signing in.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Blocking paste and password managers creates a cognitive function test barrier and directly violates WCAG 2.2 SC 3.3.8 Accessible Authentication (Minimum)."
+      },
+      {
+        "id": "s4",
+        "text": "Legal and financial submissions provide a final review screen allowing users to verify and correct entered data before submitting.",
+        "isFlaw": false,
+        "explanation": "Satisfies WCAG 3.3.4 Error Prevention (Legal, Financial, Data)."
+      },
+      {
+        "id": "s5",
+        "text": "Previously entered shipping address data is automatically carried over to the billing step unless the user opts to edit it.",
+        "isFlaw": false,
+        "explanation": "Satisfies WCAG 2.2 SC 3.3.7 Redundant Entry."
+      }
+    ],
+    "flawSummary": "Blocking paste or password managers on authentication forms violates WCAG 2.2 SC 3.3.8 Accessible Authentication (Minimum) by forcing users to memorize or transcribe complex strings.",
+    "cpaccRef": "WAS BoK Domain 1: WCAG 2.2 Accessible Authentication (3.3.8) & Form Accessibility"
+  },
+  {
+    "id": "flaw-was-05",
+    "certification": "WAS",
+    "title": "Enterprise Accessibility QA & Release Gate Policy",
+    "domain": 2,
+    "domainName": "Identify Accessibility Issues in Web Solutions",
+    "topic": "Automated Testing Limitations & Manual Verification",
+    "context": "A QA engineering director drafts the release-signoff standard for quarterly web deployments. Identify the flawed testing assumption.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "CI pipelines run automated axe-core and linting checks on every pull request to catch missing labels, contrast failures, and invalid ARIA early.",
+        "isFlaw": false,
+        "explanation": "Great shift-left practice for catching deterministic code issues automatically."
+      },
+      {
+        "id": "s2",
+        "text": "Because our CI automated accessibility scanner achieves a 100/100 Lighthouse score with zero violations, manual keyboard walkthroughs and screen-reader testing are redundant and officially waived before release.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Automated scanners detect roughly 30–40% of WCAG issues. Manual keyboard navigation, zoom/reflow checks, and screen-reader testing are mandatory to verify real-world conformance."
+      },
+      {
+        "id": "s3",
+        "text": "QA testers evaluate core user journeys using WCAG-EM representative page sampling across authentication, search, and checkout flows.",
+        "isFlaw": false,
+        "explanation": "Aligns with W3C WCAG-EM structured conformance evaluation methodology."
+      },
+      {
+        "id": "s4",
+        "text": "Defects are triaged by user impact severity — prioritizing complete blockers like keyboard traps ahead of minor visual polish issues.",
+        "isFlaw": false,
+        "explanation": "Follows WAS BoK Domain 3 remediation prioritization best practices."
+      },
+      {
+        "id": "s5",
+        "text": "Browser zoom is verified at 200% text resize and 320 CSS px viewport width (400% zoom) to ensure zero loss of content or horizontal scrolling.",
+        "isFlaw": false,
+        "explanation": "Validates WCAG 1.4.4 Resize Text and 1.4.10 Reflow."
+      }
+    ],
+    "flawSummary": "A 100/100 automated scan score never equals WCAG conformance. Automated tools miss 60%+ of criteria including meaningful alt text, keyboard flow, focus traps, and screen-reader usability.",
+    "cpaccRef": "WAS BoK Domain 2: Automated vs. Manual Conformance Testing & WCAG-EM"
+  },
+  {
+    "id": "flaw-was-06",
+    "certification": "WAS",
+    "title": "Single-Page Application (SPA) Routing & Zoom Guidelines",
+    "domain": 1,
+    "domainName": "Creating Accessible Web Solutions",
+    "topic": "Viewport Pinch-Zoom (WCAG 1.4.4) & SPA Navigation",
+    "context": "A mobile-first web team writes responsive layout rules for its customer portal. Snipe the CSS/HTML rule that blocks low-vision users.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Each client-side route change updates document.title to reflect the active view and shifts focus or announces the new page heading.",
+        "isFlaw": false,
+        "explanation": "Satisfies WCAG 2.4.2 Page Titled and helps screen-reader users orient during SPA navigation."
+      },
+      {
+        "id": "s2",
+        "text": "Typography uses relative rem and em units so user browser font-size preferences scale cleanly across cards and modals.",
+        "isFlaw": false,
+        "explanation": "Supports WCAG 1.4.4 Resize Text cleanly."
+      },
+      {
+        "id": "s3",
+        "text": "To preserve pixel-perfect mobile layouts, the root HTML viewport tag sets maximum-scale=1.0 and user-scalable=no so visitors cannot pinch-zoom the page.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Disabling pinch-zoom with user-scalable=no / maximum-scale=1.0 prevents low-vision mobile users from magnifying content and violates WCAG 1.4.4 Resize Text."
+      },
+      {
+        "id": "s4",
+        "text": "CSS media queries respect prefers-reduced-motion: reduce by disabling parallax transitions and decorative animations.",
+        "isFlaw": false,
+        "explanation": "Protects users with vestibular disorders (WCAG 2.3.3 Animation from Interactions)."
+      },
+      {
+        "id": "s5",
+        "text": "Responsive flexbox and grid layouts support both portrait and landscape orientations without locking display rotation.",
+        "isFlaw": false,
+        "explanation": "Complies with WCAG 1.3.4 Orientation."
+      }
+    ],
+    "flawSummary": "Setting user-scalable=no or maximum-scale=1.0 disables browser pinch-zoom for low-vision users, violating WCAG 1.4.4 Resize Text.",
+    "cpaccRef": "WAS BoK Domain 1: Mobile Viewport Zoom, Reflow & SPA Navigation (WCAG 1.4.4)"
+  },
+  {
+    "id": "flaw-was-07",
+    "certification": "WAS",
+    "title": "Interactive Drag-and-Drop & Pointer Spec (WCAG 2.2)",
+    "domain": 1,
+    "domainName": "Creating Accessible Web Solutions",
+    "topic": "WCAG 2.5.7 Dragging Movements & 2.5.1 Pointer Gestures",
+    "context": "A project-management web app introduces a Kanban board and timeline slider. Identify the WCAG 2.2 Level AA violation.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Every Kanban card includes a visible \"Move to Column\" dropdown menu so tasks can be reassigned with single clicks or keyboard navigation.",
+        "isFlaw": false,
+        "explanation": "Provides an accessible single-pointer and keyboard alternative for WCAG 2.5.7."
+      },
+      {
+        "id": "s2",
+        "text": "Interactive controls maintain at least 24x24 CSS pixel hit targets or equivalent spacing to reduce accidental taps.",
+        "isFlaw": false,
+        "explanation": "Meets WCAG 2.2 SC 2.5.8 Target Size (Minimum)."
+      },
+      {
+        "id": "s3",
+        "text": "The budget range slider requires holding the mouse button down and dragging continuously along the track with no click-to-step buttons or numeric input fallback, because sliders are considered inherently drag-only.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: WCAG 2.2 SC 2.5.7 Dragging Movements requires a single-pointer alternative (such as clicking the track, +/- step buttons, or typing a value) whenever dragging is not strictly essential."
+      },
+      {
+        "id": "s4",
+        "text": "Actions trigger on the pointer up-event rather than down-event so users can slide off a button to cancel an accidental press.",
+        "isFlaw": false,
+        "explanation": "Complies with WCAG 2.5.2 Pointer Cancellation."
+      },
+      {
+        "id": "s5",
+        "text": "All visible button text is included inside each button's accessible name so speech-input users can activate controls by voice.",
+        "isFlaw": false,
+        "explanation": "Complies with WCAG 2.5.3 Label in Name."
+      }
+    ],
+    "flawSummary": "Standard sliders and Kanban boards are NOT exempt from WCAG 2.2 SC 2.5.7 Dragging Movements; they must offer single-pointer alternatives such as track clicking, step buttons, or direct input.",
+    "cpaccRef": "WAS BoK Domain 1: WCAG 2.2 Pointer Operability & Dragging Movements (2.5.7)"
+  },
+  {
+    "id": "flaw-ads-01",
+    "certification": "ADS",
+    "title": "Municipal Public Records PDF Archiving Policy",
+    "domain": 2,
+    "domainName": "Accessible Document Creation & Remediation",
+    "topic": "Image-Only Scanned PDFs & OCR Remediation (PDF/UA)",
+    "context": "A city clerk office publishes instructions for digitizing paper zoning notices as downloadable PDFs. Snipe the critical PDF/UA violation.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Whenever possible, staff export notices directly from accessible Microsoft Word templates rather than printing and scanning paper copies.",
+        "isFlaw": false,
+        "explanation": "Follows shift-left born-accessible document best practices."
+      },
+      {
+        "id": "s2",
+        "text": "All exported PDFs include a meaningful Document Title configured to display in the viewer title bar (DisplayDocTitle).",
+        "isFlaw": false,
+        "explanation": "Required by PDF/UA-1 (Matterhorn Checkpoint 06-003 & 07-001)."
+      },
+      {
+        "id": "s3",
+        "text": "When legacy paper documents must be scanned, saving them as un-OCRed 300-DPI image-only PDFs is fully accessible because screen readers automatically read crisp high-resolution scanned text.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Screen readers cannot read rasterized image-only PDFs regardless of DPI. Scanned documents MUST undergo OCR, text error verification, and full semantic tagging."
+      },
+      {
+        "id": "s4",
+        "text": "Primary document language metadata (e.g., en-US) is set in the PDF properties so speech synthesizers select accurate pronunciation.",
+        "isFlaw": false,
+        "explanation": "Satisfies PDF/UA-1 natural language requirement (WCAG 3.1.1)."
+      },
+      {
+        "id": "s5",
+        "text": "Long multi-section notices include PDF bookmarks mirrored from the document heading hierarchy.",
+        "isFlaw": false,
+        "explanation": "Improves structural navigation for keyboard and screen-reader users."
+      }
+    ],
+    "flawSummary": "High-DPI scans remain inaccessible flat images to screen readers. Legacy paper scans require OCR, text proofing, and semantic PDF/UA tagging.",
+    "cpaccRef": "ADS BoK Domain 2: Scanned PDFs, OCR Verification & PDF/UA Structure"
+  },
+  {
+    "id": "flaw-ads-02",
+    "certification": "ADS",
+    "title": "Corporate Microsoft Word Report Style Guide",
+    "domain": 1,
+    "domainName": "Accessible Document Authoring Fundamentals",
+    "topic": "Semantic Heading Styles vs. Visual Formatting",
+    "context": "A communications department issues formatting instructions for annual investor reports in Microsoft Word. Identify the structural flaw.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Authors use true bulleted and numbered list formatting rather than manually typing dashes or asterisks.",
+        "isFlaw": false,
+        "explanation": "Exports cleanly as semantic <L> / <LI> list tags in PDF/UA."
+      },
+      {
+        "id": "s2",
+        "text": "Hyperlinks use descriptive anchor text indicating destination purpose rather than raw URLs or \"click here\".",
+        "isFlaw": false,
+        "explanation": "Satisfies WCAG 2.4.4 Link Purpose and accessible document standards."
+      },
+      {
+        "id": "s3",
+        "text": "To keep fonts looking clean without fighting Word themes, authors should leave all section titles in Normal style and simply make them 16pt bold navy with two blank Enter lines underneath for spacing.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Styling headings manually as Normal text destroys structural heading navigation (<H1>-<H6>), and empty Enter lines create annoying \"blank\" announcements for screen-reader users (use paragraph Spacing Before/After instead)."
+      },
+      {
+        "id": "s4",
+        "text": "Simple data tables designate the top row as \"Repeat as header row\" and avoid merged or split cells.",
+        "isFlaw": false,
+        "explanation": "Enables automatic <TH> header generation on PDF export."
+      },
+      {
+        "id": "s5",
+        "text": "Meaningful charts include concise alt text plus an adjacent data table or long description for complex trends.",
+        "isFlaw": false,
+        "explanation": "Provides equivalent non-text access per WCAG 1.1.1."
+      }
+    ],
+    "flawSummary": "Manually bolding Normal text produces flat <P> paragraphs instead of navigable headings, and blank Enter lines add empty spacing tags. Always use true Heading styles and paragraph spacing.",
+    "cpaccRef": "ADS BoK Domain 1: Accessible Microsoft Word Authoring — Styles & Whitespace"
+  },
+  {
+    "id": "flaw-ads-03",
+    "certification": "ADS",
+    "title": "PowerPoint Executive Deck Accessibility Standard",
+    "domain": 1,
+    "domainName": "Accessible Document Authoring Fundamentals",
+    "topic": "Slide Reading Order, Unique Titles & Selection Pane",
+    "context": "A training team sets authoring rules for company-wide PowerPoint slide decks shared as handouts. Spot the broken rule.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Every slide uses built-in Slide Master layouts and includes a unique slide title so screen-reader users can skim the deck outline.",
+        "isFlaw": false,
+        "explanation": "Ensures predictable heading structure and slide-level orientation."
+      },
+      {
+        "id": "s2",
+        "text": "Text over colored callout boxes maintains at least a 4.5:1 color contrast ratio for normal text and 3:1 for large headings.",
+        "isFlaw": false,
+        "explanation": "Satisfies WCAG 1.4.3 Contrast (Minimum)."
+      },
+      {
+        "id": "s3",
+        "text": "Because PowerPoint automatically reads floating text boxes from top-left to bottom-right visually, authors never need to check the Reading Order Pane or Selection Pane after rearranging objects.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: PowerPoint reads objects in z-order (creation/layering order), NOT visual position! Authors must explicitly verify and order elements in the Reading Order Pane (top-to-bottom) or Selection Pane (bottom-to-top)."
+      },
+      {
+        "id": "s4",
+        "text": "Decorative corner flourishes and background accent shapes are marked as decorative so assistive technology ignores them.",
+        "isFlaw": false,
+        "explanation": "Prevents repetitive noise and exports cleanly as PDF artifacts."
+      },
+      {
+        "id": "s5",
+        "text": "Embedded training videos include synchronized closed captions and a linked text transcript.",
+        "isFlaw": false,
+        "explanation": "Complies with WCAG 1.2.2 Captions and multimedia accessibility."
+      }
+    ],
+    "flawSummary": "PowerPoint reading order follows object z-order, not visual layout. Always audit and fix slide element sequence using the Reading Order Pane (top-to-bottom) or Selection Pane (bottom-to-top).",
+    "cpaccRef": "ADS BoK Domain 1 & 2: PowerPoint Reading Order & Slide Master Accessibility"
+  },
+  {
+    "id": "flaw-ads-04",
+    "certification": "ADS",
+    "title": "PDF/UA Tag Remediation & Security Permissions SOP",
+    "domain": 2,
+    "domainName": "Accessible Document Creation & Remediation",
+    "topic": "PDF Security Flags & Assistive Technology Access (Matterhorn 26-001)",
+    "context": "A legal compliance team prepares confidential PDF policy manuals for employee distribution. Snipe the clause that breaks screen-reader access.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Interactive PDF form fields include descriptive Tooltips (TU) matching visible labels and follow a logical Tab order aligned with document structure.",
+        "isFlaw": false,
+        "explanation": "Ensures screen readers announce form field names accurately."
+      },
+      {
+        "id": "s2",
+        "text": "Nested lists properly place each bullet glyph inside an <Lbl> tag and the list text inside an <LBody> tag within <LI>.",
+        "isFlaw": false,
+        "explanation": "Follows strict ISO 14289-1 PDF/UA list tagging syntax."
+      },
+      {
+        "id": "s3",
+        "text": "To prevent unauthorized copying of proprietary text, all encrypted PDFs must disable \"Enable text access for screen reader devices for the visually impaired\" in Acrobat Security Settings.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Disabling the accessibility content-extraction permission bit completely blocks assistive technology from reading the PDF and violates PDF/UA-1 (Matterhorn Checkpoint 26-001)."
+      },
+      {
+        "id": "s4",
+        "text": "Footnotes and endnotes are placed logically near their reference markers or tagged with proper <Note> and <Reference> relationships.",
+        "isFlaw": false,
+        "explanation": "Maintains coherent reading flow for assistive technology users."
+      },
+      {
+        "id": "s5",
+        "text": "All embedded fonts include valid ToUnicode character mappings so characters copy and vocalize accurately.",
+        "isFlaw": false,
+        "explanation": "Required by PDF/UA-1 so screen readers do not pronounce gibberish glyphs."
+      }
+    ],
+    "flawSummary": "Encrypted PDFs MUST keep the \"Enable text access for screen reader devices\" permission flag enabled (Matterhorn 26-001), or screen readers are completely locked out.",
+    "cpaccRef": "ADS BoK Domain 2 & 4: PDF/UA Security Permissions & Matterhorn 26-001"
+  },
+  {
+    "id": "flaw-ads-05",
+    "certification": "ADS",
+    "title": "Financial Spreadsheet & Data Visualization Policy",
+    "domain": 1,
+    "domainName": "Accessible Document Authoring Fundamentals",
+    "topic": "Excel Accessibility — Color-Only Status & Table Structure",
+    "context": "A finance analytics group distributes monthly budget workbooks in Microsoft Excel to 500 managers. Identify the accessibility barrier.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Every worksheet tab is given a unique, descriptive name (such as \"Q3 Operating Budget\") and empty unused sheets are removed.",
+        "isFlaw": false,
+        "explanation": "Helps screen-reader users orient quickly across workbook tabs."
+      },
+      {
+        "id": "s2",
+        "text": "Data ranges are formatted as official Excel Tables with named Header Rows and cell A1 summarizes the sheet title.",
+        "isFlaw": false,
+        "explanation": "Exposes table boundaries and column headers cleanly to assistive tech."
+      },
+      {
+        "id": "s3",
+        "text": "Over-budget line items are indicated solely by shading the cell red and applying red font with no status column, text indicator, or negative sign, keeping the grid uncluttered.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Conveying financial variance solely through red color fails WCAG 1.4.1 Use of Color for colorblind users and conveys zero status information to blind screen-reader users."
+      },
+      {
+        "id": "s4",
+        "text": "Merged cells are avoided inside data tables so keyboard arrow navigation and screen-reader row/column coordinates remain predictable.",
+        "isFlaw": false,
+        "explanation": "Prevents disorienting cell-coordinate jumps in spreadsheets."
+      },
+      {
+        "id": "s5",
+        "text": "Embedded Excel charts include descriptive alt text summarizing the key takeaway and keep their source data table accessible.",
+        "isFlaw": false,
+        "explanation": "Ensures visual charts have equivalent programmatic summaries."
+      }
+    ],
+    "flawSummary": "Using red cell shading or red text alone to signify negative or over-budget values fails WCAG 1.4.1 Use of Color and is completely invisible to screen readers. Add explicit text labels or signs.",
+    "cpaccRef": "ADS BoK Domain 1: Accessible Spreadsheets & Use of Color (WCAG 1.4.1)"
+  },
+  {
+    "id": "flaw-ads-06",
+    "certification": "ADS",
+    "title": "PDF/UA Table Tagging & Layout Grid Guidelines",
+    "domain": 2,
+    "domainName": "Accessible Document Creation & Remediation",
+    "topic": "Data Tables vs. Layout Tables in PDF/UA",
+    "context": "A publication remediation vendor writes guidelines for converting multi-column Adobe InDesign newsletters into PDF/UA files. Spot the defect.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Multi-column newsletter articles use InDesign Articles panel ordering so text flows cleanly column-by-column in the exported PDF Tags Tree.",
+        "isFlaw": false,
+        "explanation": "Preserves logical multi-column reading order without table hacks."
+      },
+      {
+        "id": "s2",
+        "text": "True statistical tables use <Table>, <TR>, <TH> (with explicit Scope), and <TD> tags reflecting exact row and column relationships.",
+        "isFlaw": false,
+        "explanation": "Conforms to PDF/UA-1 tabular data semantics."
+      },
+      {
+        "id": "s3",
+        "text": "Whenever a two-column visual newsletter layout is tricky to flow, remediators should wrap the entire page inside a <Table> tag with blank <TH> header cells so PAC passes table checks.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Using <Table> tags for visual page layout — and fabricating empty <TH> headers just to trick an automated checker — creates bogus row/column announcements and violates PDF/UA semantic integrity."
+      },
+      {
+        "id": "s4",
+        "text": "Table cells that span multiple columns or rows accurately declare ColSpan and RowSpan attributes in the PDF tag dictionary.",
+        "isFlaw": false,
+        "explanation": "Required by PDF/UA-1 (Matterhorn 15-003) for table grid regularity."
+      },
+      {
+        "id": "s5",
+        "text": "Table captions are tagged using <Caption> associated directly with the <Table> element.",
+        "isFlaw": false,
+        "explanation": "Properly associates descriptive titles with tabular data."
+      }
+    ],
+    "flawSummary": "Never wrap visual page layouts in <Table> tags or insert fake empty <TH> cells to silence an automated checker; untangle layout grids into logical <P>/<Sect> reading order instead.",
+    "cpaccRef": "ADS BoK Domain 2 & 4: Data vs. Layout Tables & Avoiding Automated-Checker Gaming"
+  },
+  {
+    "id": "flaw-ads-07",
+    "certification": "ADS",
+    "title": "Digital Publishing EPUB 3 & Conformance Validation Charter",
+    "domain": 4,
+    "domainName": "Validation, Testing & Quality Assurance",
+    "topic": "Matterhorn Protocol, EPUB Accessibility 1.1 & Human QA",
+    "context": "An academic publisher establishes its quality-assurance workflow for accessible PDFs and EPUB 3 textbooks. Find the invalid compliance claim.",
+    "sentences": [
+      {
+        "id": "s1",
+        "text": "Reflowable EPUB 3 textbooks include semantic HTML5 landmarks, ARIA epub:type/role mappings, and Schema.org accessibility metadata.",
+        "isFlaw": false,
+        "explanation": "Meets EPUB Accessibility 1.1 discoverability and structural criteria."
+      },
+      {
+        "id": "s2",
+        "text": "Mathematical equations are authored in accessible MathML rather than flattened bitmap screenshots so assistive tech can navigate sub-expressions.",
+        "isFlaw": false,
+        "explanation": "Best practice for STEM document accessibility."
+      },
+      {
+        "id": "s3",
+        "text": "Running Adobe Acrobat's built-in Accessibility Check alone guarantees full PDF/UA-1 compliance without needing PAC, VeraPDF, or manual screen-reader verification.",
+        "isFlaw": true,
+        "explanation": "CRITICAL FLAW: Acrobat's built-in checker does NOT validate full PDF/UA-1 (ISO 14289-1) syntax and cannot verify human-testable Matterhorn checkpoints like reading order, contrast, or meaningful alt text."
+      },
+      {
+        "id": "s4",
+        "text": "Complex textbook diagrams pair concise alt text with extended structured descriptions linked from the figure caption.",
+        "isFlaw": false,
+        "explanation": "Ensures full comprehension of dense instructional graphics."
+      },
+      {
+        "id": "s5",
+        "text": "Final QA combines automated validation (Ace by DAISY / PAC) with manual reading-order and assistive-technology spot checks.",
+        "isFlaw": false,
+        "explanation": "Gold-standard dual automated + human validation workflow."
+      }
+    ],
+    "flawSummary": "Adobe Acrobat's built-in Accessibility Check is only a baseline heuristic — it does NOT validate PDF/UA-1 conformance. Combine PAC/VeraPDF with manual human and screen-reader testing.",
+    "cpaccRef": "ADS BoK Domain 4: PDF/UA Validation Tools vs. Acrobat Checker & Human QA"
   }
 ]

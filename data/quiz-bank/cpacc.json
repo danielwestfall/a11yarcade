@@ -63,9 +63,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "Under the social model, an inaccessible service can create a disabling barrier even when a person's impairment is unrelated to the task.",
-    "answer": true,
-    "explanation": "The social model emphasizes how environmental, attitudinal and design barriers restrict participation. It does not require the impairment itself to be the direct cause of each access problem.",
+    "stem": "Under the social model of disability, barriers are caused solely by an individual's medical impairment rather than by inaccessible environments or service design.",
+    "answer": false,
+    "explanation": "False. That describes the medical model. The social model emphasizes that environmental, attitudinal, and design barriers disable people, not the impairment alone.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -640,13 +640,13 @@
     "section_id": "CPACC-D2-D",
     "concept_id": "cpacc-built-environment-inclusive-design",
     "variant_group_id": "cpacc-built-env-v1",
-    "variant_strategy": "different_reasoning",
+    "variant_strategy": "misconception_check",
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "An accessible entrance is more equitable when visitors can use it as part of the ordinary arrival route instead of having to request a separate route each time.",
-    "answer": true,
-    "explanation": "Equitable use favors useful access for people with diverse abilities and avoids unnecessary separation. The exact design still depends on the site and applicable requirements.",
+    "stem": "Directing wheelchair users to a locked rear service entrance is considered just as equitable under Universal Design as providing an integrated accessible main arrival route.",
+    "answer": false,
+    "explanation": "False. Universal Design Principle 1 (Equitable Use) favors the same means of use for all visitors whenever possible, avoiding segregating or stigmatizing separate entrances.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -1055,9 +1055,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "Using a consistent layout and clear, direct instructions can support people with cognitive disabilities as well as people without disabilities.",
-    "answer": true,
-    "explanation": "Consistency and clear instructions can reduce memory and interpretation demands and often improve usability for a wider audience.",
+    "stem": "Using a consistent layout and clear, direct instructions only helps users with cognitive disabilities and offers no usability benefit to anyone else.",
+    "answer": false,
+    "explanation": "False. Consistent navigation and clear instructions reduce cognitive load for everyone, including fatigued, stressed, non-native, and first-time users.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -1380,9 +1380,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "In UDL, options that support interest and persistence are an example of multiple means of engagement.",
-    "answer": true,
-    "explanation": "Engagement concerns recruiting and sustaining learner interest and effort. UDL also includes multiple means of representation and of action and expression.",
+    "stem": "In Universal Design for Learning (UDL), offering choices that sustain learner interest and persistence falls under Multiple Means of Representation rather than Engagement.",
+    "answer": false,
+    "explanation": "False. Sustaining interest, effort, and persistence is the core of Multiple Means of Engagement (the \"why\" of learning), whereas Representation addresses how information is presented.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -1454,9 +1454,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "Providing important public information through more than one sensory mode can support the Universal Design principle of Perceptible Information.",
-    "answer": true,
-    "explanation": "Multiple modes can make information available to people with different sensory abilities and under different environmental conditions.",
+    "stem": "Relying exclusively on a single sensory channel—such as color alone or uncaptioned audio alone—satisfies the Universal Design principle of Perceptible Information.",
+    "answer": false,
+    "explanation": "False. Perceptible Information calls for presenting essential information redundantly through multiple sensory modes (pictorial, verbal, tactile) so users with diverse sensory abilities perceive it.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -1757,9 +1757,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "A person who uses an augmentative communication device should be given time to compose and deliver their own response.",
-    "answer": true,
-    "explanation": "Allowing time respects the person's communication method and autonomy. Do not assume a companion should answer for them.",
+    "stem": "When speaking with someone who uses an augmentative and alternative communication (AAC) device, you should finish their sentences for them to speed up the conversation.",
+    "answer": false,
+    "explanation": "False. Respectful disability etiquette requires giving AAC users the time they need to compose and deliver their own message without interrupting or speaking over them.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -1920,9 +1920,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "Keyboard accessibility can benefit people with temporary limitations as well as people with permanent disabilities.",
-    "answer": true,
-    "explanation": "Accessible input methods can support people whose abilities change temporarily, episodically or permanently.",
+    "stem": "Keyboard accessibility exclusively benefits people with permanent disabilities and provides no value to people experiencing temporary limitations.",
+    "answer": false,
+    "explanation": "False. Keyboard access also benefits people with temporary injuries (such as a sprained wrist) as well as situational users and power users.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -1994,9 +1994,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "UDL's multiple means of action and expression concerns the different ways learners can demonstrate or communicate their learning.",
-    "answer": true,
-    "explanation": "This UDL principle addresses action and expression. Multiple means of representation and engagement address other dimensions of learning design.",
+    "stem": "UDL's Multiple Means of Action and Expression requires every student to demonstrate mastery through a single standardized timed essay format.",
+    "answer": false,
+    "explanation": "False. Multiple Means of Action and Expression encourages providing varied ways for learners to navigate, express knowledge, and demonstrate mastery (e.g., oral, written, multimedia).",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -2149,9 +2149,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "Consistent navigation and identification can help make web content more understandable.",
-    "answer": true,
-    "explanation": "Predictability and consistency support users in understanding how to navigate and interact with a site.",
+    "stem": "Randomizing navigation menus and button labels from page to page improves web understandability by keeping users alert.",
+    "answer": false,
+    "explanation": "False. Consistent navigation (WCAG 3.2.3) and consistent identification (WCAG 3.2.4) make interfaces predictable and understandable, especially for cognitive and screen-reader users.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -2490,9 +2490,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "Adding labels or patterns to a color-coded chart can make information available to people who do not distinguish the colors easily.",
-    "answer": true,
-    "explanation": "A second visual cue means users do not have to rely on color alone to identify categories or status.",
+    "stem": "Using red and green bars without text labels or distinct patterns is sufficient to make a chart accessible to people with red-green color vision deficiency.",
+    "answer": false,
+    "explanation": "False. Relying on color alone violates WCAG 1.4.1 Use of Color; adding direct data labels, shapes, or patterns makes chart categories distinguishable without color perception.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -2764,9 +2764,9 @@
     "type": "true_false",
     "cognitive_level": "comprehension",
     "difficulty": "easy",
-    "stem": "A communication partner should address a person with aphasia directly and allow them time to respond.",
-    "answer": true,
-    "explanation": "Direct communication and adequate response time respect the person's participation and autonomy.",
+    "stem": "When communicating with an adult who has aphasia, you should direct all questions to their companion instead of addressing the person directly.",
+    "answer": false,
+    "explanation": "False. Always address a person with aphasia directly, speak naturally, and allow adequate time for them to respond.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -3265,16 +3265,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "A person may identify as disabled, as a person with a disability, or use another preference; respectful communication follows the individual's stated preference.",
-    "answer": true,
-    "explanation": "Language preferences vary among people and communities, so ask and follow an individual's preference when practical.",
+    "stem": "Accessibility professionals should always override a disabled individual's stated language preference to enforce one universal phrasing rule.",
+    "answer": false,
+    "explanation": "False. Respectful communication follows the individual's stated preference, whether they use identity-first language (\"disabled person\"), person-first language (\"person with a disability\"), or another term.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Section E: Disability Etiquette"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-hearing-01",
@@ -3328,16 +3329,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "A screen magnifier user may see only a small portion of a page at once, so consistent navigation and meaningful headings can help preserve context.",
-    "answer": true,
-    "explanation": "Magnification reduces the visible viewport, making orientation and predictable structure especially valuable.",
+    "stem": "Because screen magnifier users view the entire webpage at once, consistent layout and semantic headings have no impact on how easily they stay oriented.",
+    "answer": false,
+    "explanation": "False. Screen magnifiers enlarge a small viewport window at a time, so predictable layouts, proximity of related controls, and clear headings are critical for maintaining context.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Sections B and C: Low Vision; Screen Magnification"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-speech-01",
@@ -3606,16 +3608,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "Universal Design for Learning encourages offering varied ways for learners to engage, access information, and demonstrate learning.",
-    "answer": true,
-    "explanation": "UDL anticipates learner variability through multiple means of engagement, representation, and action/expression.",
+    "stem": "Universal Design for Learning (UDL) replaces all legally mandated individual educational accommodations such as IEPs and Section 504 plans.",
+    "answer": false,
+    "explanation": "False. UDL proactively lowers barriers for diverse learners, but it is distinct from and never eliminates the legal right to individualized accommodations.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 2, Section F: Universal Design for Learning"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d3-policy-01",
@@ -3955,16 +3958,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "Flexible use can include offering choices in methods of use, such as left- or right-handed operation.",
-    "answer": true,
-    "explanation": "Flexibility accommodates a wide range of individual preferences and abilities.",
+    "stem": "The Universal Design principle of Flexibility in Use requires forcing all users into one rigid right-handed method of operation.",
+    "answer": false,
+    "explanation": "False. Flexibility in Use accommodates a wide range of individual preferences and abilities, including both left- and right-handed access and adaptable pacing.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 2, Section E: Principle 2, Flexibility in Use"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d2-ud-simple-01",
@@ -4248,9 +4252,9 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "Including disabled people in evaluation can reveal practical barriers that conformance checks alone may not expose.",
-    "answer": true,
-    "explanation": "People with disabilities bring direct experience with real tasks, assistive technologies, and contextual barriers.",
+    "stem": "Running a technical conformance checklist alone always uncovers every real-world usability barrier, making testing with disabled users unnecessary.",
+    "answer": false,
+    "explanation": "False. Including people with disabilities in usability evaluation reveals practical workflow and assistive-technology barriers that checklists alone frequently miss.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -4262,7 +4266,8 @@
         "url": "https://www.w3.org/WAI/planning/involving-users/"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-model-charity-01",
@@ -4311,16 +4316,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "A human-rights approach views disabled people as rights-holders and emphasizes participation, equality, and removal of discrimination.",
-    "answer": true,
-    "explanation": "The human-rights model grounds disability inclusion in inherent rights and duties to respect, protect, and fulfill those rights.",
+    "stem": "The human-rights model frames disabled people primarily as passive recipients of charity rather than equal rights-holders.",
+    "answer": false,
+    "explanation": "False. That describes the charity model. The human-rights model recognizes disabled people as rights-holders entitled to equality, dignity, and non-discriminatory participation.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Section A: Human Rights Model of Disability"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-model-relational-01",
@@ -4407,16 +4413,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "Assuming a disabled employee cannot take on a challenging assignment can be an attitudinal barrier, even when the physical workplace is accessible.",
-    "answer": true,
-    "explanation": "Attitudes, stereotypes, and low expectations can restrict participation independent of physical or technical access.",
+    "stem": "Once a workplace installs ramps and accessible restrooms, stereotypes or low expectations about a disabled employee's abilities cannot act as a barrier.",
+    "answer": false,
+    "explanation": "False. Assuming a disabled employee cannot handle challenging work is an attitudinal barrier that restricts opportunity even in physically accessible environments.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Section B: Attitudinal Barriers"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-barrier-systemic-01",
@@ -4642,9 +4649,9 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "Content should remain usable when users adjust text spacing within the specified WCAG thresholds.",
-    "answer": true,
-    "explanation": "WCAG 2.2 criterion 1.4.12 requires no loss of content or functionality when specified text-spacing overrides are applied.",
+    "stem": "Under WCAG 1.4.12 Text Spacing, websites are permitted to clip or overlap text whenever users increase line height or letter spacing within WCAG thresholds.",
+    "answer": false,
+    "explanation": "False. WCAG 1.4.12 requires that no loss of content or functionality occur when users override line height, paragraph spacing, letter spacing, and word spacing up to the defined thresholds.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -4656,7 +4663,8 @@
         "url": "https://www.w3.org/TR/WCAG22/#text-spacing"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d2-wcag-input-01",
@@ -4753,9 +4761,9 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "medium",
-    "stem": "Requiring users to solve a cognitive function test with no alternative can create an accessibility barrier during authentication.",
-    "answer": true,
-    "explanation": "WCAG 2.2 includes requirements to make authentication usable without requiring certain cognitive function tests unless an exception applies.",
+    "stem": "Forcing every user to solve a memorization puzzle or math riddle during login with no alternative complies with WCAG 2.2 Accessible Authentication.",
+    "answer": false,
+    "explanation": "False. WCAG 2.2 SC 3.3.8 Accessible Authentication (Minimum) prohibits requiring a cognitive function test (like memorizing passwords without paste/manager support or solving puzzles) unless an accessible alternative is provided.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -4767,7 +4775,8 @@
         "url": "https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d3-convention-01",
@@ -4821,9 +4830,9 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "CRPD Article 9 addresses accessibility, including access to information, communications, and facilities open to the public.",
-    "answer": true,
-    "explanation": "Article 9 calls for measures to identify and eliminate barriers to accessibility in multiple areas, including information and communications.",
+    "stem": "UN CRPD Article 9 applies only to physical sidewalks and excludes digital information, communications, and online public services.",
+    "answer": false,
+    "explanation": "False. UN CRPD Article 9 explicitly covers equal access to the physical environment, transportation, AND information and communications technologies (ICT) and systems.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -4835,7 +4844,8 @@
         "url": "https://www.ohchr.org/Documents/HRBodies/CRPD/CRPD_ENG.pdf"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d3-laws-policy-01",
@@ -4980,16 +4990,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "Switch access can let a person operate digital content using one or more switches rather than a standard keyboard or pointing device.",
-    "answer": true,
-    "explanation": "Switch devices provide alternative input for users with significant motor limitations.",
+    "stem": "Switch access devices require users to operate a traditional multi-button mouse with fine wrist dexterity in order to navigate digital interfaces.",
+    "answer": false,
+    "explanation": "False. Switch access enables users with limited motor control to operate software using one or more simple switches (e.g., head, sip-and-puff, or foot switches) via scanning or step navigation.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Section C: Alternative Input and Switch Access"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-reading-01",
@@ -5182,16 +5193,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "A broken wrist can create a temporary motor access need, even for someone who does not identify as disabled.",
-    "answer": true,
-    "explanation": "Temporary conditions can affect functioning and make accessible alternatives useful beyond a permanently disabled population.",
+    "stem": "A person with a broken wrist cannot benefit from keyboard or voice-input accessibility features because their limitation is temporary rather than permanent.",
+    "answer": false,
+    "explanation": "False. Temporary impairments like a broken arm create real motor access needs that directly benefit from keyboard navigation, voice control, and large click targets.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Section B: Temporary and Situational Disabilities"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d2-ud-equity-02",
@@ -5298,16 +5310,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "A control that requires prolonged force or repeated grasping may conflict with the Universal Design principle of low physical effort.",
-    "answer": true,
-    "explanation": "Low physical effort seeks efficient, comfortable use with minimized fatigue.",
+    "stem": "Requiring sustained twisting force or repeated tight pinching to open a door exemplifies the Universal Design principle of Low Physical Effort.",
+    "answer": false,
+    "explanation": "False. Low Physical Effort minimizes sustained physical force and repetitive strain—lever handles or automatic doors exemplify it, whereas tight twisting knobs conflict with it.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 2, Section E: Low Physical Effort"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d2-wcag-redundant-01",
@@ -5404,9 +5417,9 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "medium",
-    "stem": "A status message such as 'Your changes are saved' should be programmatically available to assistive technology without requiring focus to move to it.",
-    "answer": true,
-    "explanation": "Status messages can be exposed through role or properties so users receive updates without interruption or forced focus movement.",
+    "stem": "Under WCAG 4.1.3 Status Messages, an app must forcibly move keyboard focus onto every \"Saved\" toast banner so screen readers can announce it.",
+    "answer": false,
+    "explanation": "False. WCAG 4.1.3 requires status messages to be exposed programmatically (e.g., via role=\"status\" / aria-live=\"polite\") WITHOUT moving keyboard focus away from the user's task.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -5418,7 +5431,8 @@
         "url": "https://www.w3.org/TR/WCAG22/#status-messages"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d3-us-508-01",
@@ -5530,9 +5544,9 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "medium",
-    "stem": "An Accessibility Conformance Report is useful evidence about a product's accessibility conformance, but it does not guarantee that every use case or deployment is accessible.",
-    "answer": true,
-    "explanation": "A report documents conformance claims and findings for a product; implementation context, configuration, and user needs still matter.",
+    "stem": "Receiving a vendor's Accessibility Conformance Report (ACR / VPAT) legally guarantees that the deployed software has zero accessibility defects in every workflow.",
+    "answer": false,
+    "explanation": "False. An ACR is valuable procurement evidence, but it is a point-in-time vendor self-assessment (or audit snapshot) that may omit custom configurations or fail to cover every user workflow.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -5544,7 +5558,8 @@
         "url": "https://www.itic.org/policy/accessibility/vpat"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-access-combo-01",
@@ -5593,16 +5608,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "A parent holding a child may temporarily benefit from one-handed interaction, even without a permanent motor disability.",
-    "answer": true,
-    "explanation": "Situational constraints can affect how a person interacts and illustrate why flexible input benefits many people.",
+    "stem": "Situational limitations—such as holding a sleeping infant while trying to use a phone one-handed—never overlap with accessibility design solutions.",
+    "answer": false,
+    "explanation": "False. Accessible design solutions like one-handed layouts, captions in noisy rooms, and high contrast in bright sunlight routinely solve situational barriers as well.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Section B: Situational Disabilities"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-aging-02",
@@ -5727,16 +5743,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "An accessible alternative format should preserve the essential information and function of the original material as closely as possible.",
-    "answer": true,
-    "explanation": "Alternative formats are intended to provide equivalent access to content or service information, not merely a different file type.",
+    "stem": "An accessible alternative format is compliant even if it strips out half the charts, tables, and interactive steps found in the original document.",
+    "answer": false,
+    "explanation": "False. An accessible alternative format must preserve the essential information and equivalent functionality of the original material as closely as possible.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Section C: Assistive Technologies and Alternative Formats"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-communication-02",
@@ -5861,9 +5878,9 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "If audio on a webpage plays automatically for an extended period, users should have a way to pause or stop it or control its volume independently.",
-    "answer": true,
-    "explanation": "WCAG addresses control of automatically playing audio because it can interfere with screen-reader speech and other audio access.",
+    "stem": "Under WCAG 1.4.2 Audio Control, background audio that auto-plays for more than 3 seconds does not need any pause, stop, or independent volume control.",
+    "answer": false,
+    "explanation": "False. WCAG 1.4.2 requires a mechanism to pause or stop auto-playing audio lasting longer than 3 seconds, or to control its volume independently from the system volume.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -5875,7 +5892,8 @@
         "url": "https://www.w3.org/TR/WCAG22/#audio-control"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d2-wcag-orientation-01",
@@ -5972,9 +5990,9 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "Programmatically identifying the default language of a page can help assistive technologies pronounce text correctly.",
-    "answer": true,
-    "explanation": "The language of the page can be determined programmatically so user agents can select appropriate pronunciation rules.",
+    "stem": "Omitting the default programmatic language attribute (such as lang=\"en\") on a webpage has no effect on how screen readers pronounce text.",
+    "answer": false,
+    "explanation": "False. Without a programmatic page language (WCAG 3.1.1), screen readers may apply the wrong language pronunciation rules, making speech output difficult or impossible to understand.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
@@ -5986,7 +6004,8 @@
         "url": "https://www.w3.org/TR/WCAG22/#language-of-page"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d2-wcag-target-02",
@@ -6192,16 +6211,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "A remediation plan should assign owners and track accessibility issues through resolution rather than only documenting them.",
-    "answer": true,
-    "explanation": "Accountability and follow-through turn evaluation findings into sustained improvements.",
+    "stem": "An effective organizational accessibility remediation plan only needs to list defects in a spreadsheet without assigning owners, timelines, or verification steps.",
+    "answer": false,
+    "explanation": "False. Effective governance assigns clear ownership, prioritizes issues by user impact, sets target dates, and verifies fixes through retesting.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 3, Section D: Accessibility Remediation and Accountability"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d3-feedback-01",
@@ -6250,16 +6270,17 @@
     "type": "true_false",
     "cognitive_level": "understand",
     "difficulty": "easy",
-    "stem": "Neurodivergent people form a diverse group, so an accessibility feature that helps one person may not meet every person's preferences.",
-    "answer": true,
-    "explanation": "Neurodivergence covers varied experiences; provide flexibility and consult users rather than treating the group as uniform.",
+    "stem": "Because all neurodivergent users share identical sensory and cognitive preferences, a single fixed interface configuration will suit every neurodivergent user equally.",
+    "answer": false,
+    "explanation": "False. Neurodivergent people are highly diverse; offering user-controllable flexibility (contrast, motion reduction, clear structure, distraction minimization) respects varying needs.",
     "source_refs": [
       {
         "source_id": "cpacc-bok-v3",
         "locator": "Domain 1, Section B: Cognitive Disabilities and Neurodiversity"
       }
     ],
-    "status": "draft"
+    "status": "draft",
+    "variant_strategy": "misconception_check"
   },
   {
     "id": "cpacc-d1-memory-01",

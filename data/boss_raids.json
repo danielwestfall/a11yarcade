@@ -356,6 +356,747 @@
       ],
       "explanation": "Sustainable enterprise accessibility requires leadership support, centralized governance, procurement rigor, shift-left development pipelines, and universal design culture—never superficial overlay scripts or medicalized barriers.",
       "cpaccRef": "Domain 2 & 3 Capstone: Enterprise Governance & Shift-Left Strategy"
+    },
+    "certification": "CPACC"
+  },
+  {
+    "id": "boss-hydra-was-02",
+    "certification": "WAS",
+    "name": "The Legacy SPA Hydration Hydra",
+    "title": "Shadow-DOM Div-Soup Leviathan",
+    "avatar": "🐉",
+    "description": "A sprawling JavaScript Single-Page Application built entirely from nested clickable <div>s, silent route swaps, and trapped modal focus loops. Shatter all 3 WAS shields to unlock the Capstone Audit Strike!",
+    "maxHp": 500,
+    "maxTeamHp": 200,
+    "shields": {
+      "aria": {
+        "id": "aria",
+        "name": "ARIA & Semantics Shield",
+        "domain": 1,
+        "maxHp": 100,
+        "color": "#38bdf8",
+        "icon": "🧬",
+        "desc": "WAI-ARIA Authoring Practices, First Rule of ARIA, Name/Role/Value (WCAG 4.1.2)"
+      },
+      "keyboard": {
+        "id": "keyboard",
+        "name": "Keyboard & Focus Shield",
+        "domain": 1,
+        "maxHp": 100,
+        "color": "#a855f7",
+        "icon": "⌨️",
+        "desc": "Focus Management, Roving Tabindex, Modal Traps & WCAG 2.2 Focus Appearance"
+      },
+      "testing": {
+        "id": "testing",
+        "name": "Audit & Remediation Shield",
+        "domain": 2,
+        "maxHp": 100,
+        "color": "#10b981",
+        "icon": "🔬",
+        "desc": "Automated vs. Manual Screen Reader Verification, WCAG-EM & Prioritization"
+      }
+    },
+    "branches": [
+      {
+        "id": "branch-aria",
+        "name": "ARIA & Semantics Tree",
+        "domain": 1,
+        "color": "#38bdf8",
+        "shieldTarget": "aria",
+        "nodes": [
+          {
+            "id": "was-node-aria-1",
+            "tier": 1,
+            "title": "First Rule of ARIA Strike",
+            "concept": "Native HTML vs. Custom WAI-ARIA Roles",
+            "damage": 50,
+            "shieldDamage": 50,
+            "buff": null,
+            "question": "A custom React toolbar uses <div onClick={save}>Save</div>. According to the First Rule of ARIA Use, what is the preferred remediation?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Replace the <div> with a native HTML <button type=\"button\"> element",
+                "isCorrect": true
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "Keep the <div> and add role=\"application\" to the entire page wrapper",
+                "isCorrect": false
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Add aria-live=\"assertive\" so the label repeats every second",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Attach title=\"click here\" without adding keyboard event handlers",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "The First Rule of ARIA states: if you can use a native HTML element or attribute with built-in accessibility semantics and keyboard behavior (like <button>), do so instead of repurposing a <div> with ARIA.",
+            "cpaccRef": "WAS BoK Domain 1: WAI-ARIA First Rule & Native HTML Semantics (WCAG 4.1.2)"
+          },
+          {
+            "id": "was-node-aria-2",
+            "tier": 2,
+            "title": "Accessible Name Computation",
+            "concept": "AccName Precedence & Form Labeling",
+            "damage": 75,
+            "shieldDamage": 50,
+            "buff": {
+              "id": "buff-aegis",
+              "name": "Semantic Aegis",
+              "desc": "Blocks 1 boss counter-attack from a wrong strike!"
+            },
+            "question": "An icon-only search button has aria-label=\"Search catalog\", aria-labelledby=\"hdr-1\" (where #hdr-1 text is \"Find Courses\"), and visible text \"Go\". What accessible name does the Accessibility Tree compute?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "\"Go\" because visible text always overrides ARIA attributes",
+                "isCorrect": false
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "\"Find Courses\" because aria-labelledby takes highest precedence in AccName",
+                "isCorrect": true
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "\"Search catalog\" because aria-label overrides aria-labelledby",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "\"Search catalog Find Courses Go\" concatenated in DOM order",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "Per the W3C Accessible Name and Description Computation (AccName) specification, aria-labelledby takes highest precedence, overriding aria-label, native <label>, and inner text.",
+            "cpaccRef": "WAS BoK Domain 1: Accessible Name Computation (AccName 1.2)"
+          }
+        ]
+      },
+      {
+        "id": "branch-keyboard",
+        "name": "Keyboard & Focus Tree",
+        "domain": 1,
+        "color": "#a855f7",
+        "shieldTarget": "keyboard",
+        "nodes": [
+          {
+            "id": "was-node-kbd-1",
+            "tier": 1,
+            "title": "Roving Tabindex Pattern",
+            "concept": "Composite Widget Keyboard Navigation (APG)",
+            "damage": 50,
+            "shieldDamage": 50,
+            "buff": null,
+            "question": "In a WAI-ARIA tablist with 6 tabs, how should keyboard focus behave when a user presses the Tab key into the tablist and then presses Right Arrow?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Every tab uses tabindex=\"1\" through \"6\" so Tab visits each tab in order",
+                "isCorrect": false
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "Only the active tab has tabindex=\"0\" (others \"-1\"); Arrow keys move focus between tabs while Tab exits to the tabpanel",
+                "isCorrect": true
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Arrow keys scroll the page vertically while Enter switches tabs",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Tabs remain unfocusable to prevent keyboard clutter",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "WAI-ARIA Authoring Practices Guide (APG) recommends roving tabindex for composite widgets like tablists: the active tab has tabindex=\"0\" and inactive tabs have tabindex=\"-1\", allowing Arrow keys to navigate inside and Tab to move cleanly to the panel.",
+            "cpaccRef": "WAS BoK Domain 1: WAI-ARIA Authoring Practices & Keyboard Operability (WCAG 2.1.1)"
+          },
+          {
+            "id": "was-node-kbd-2",
+            "tier": 2,
+            "title": "WCAG 2.2 Focus Not Obscured",
+            "concept": "Sticky Headers & Modal Focus Restoration",
+            "damage": 75,
+            "shieldDamage": 50,
+            "buff": {
+              "id": "buff-insight",
+              "name": "DOM Inspector Lens",
+              "desc": "Adds +150 bonus score on every subsequent hit!"
+            },
+            "question": "When a user closes a modal dialog with the Escape key in a Single-Page Application, where must keyboard focus be programmatically moved?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Dropped to document.body so the user starts over from the top",
+                "isCorrect": false
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "Locked on the browser address bar to confirm closure",
+                "isCorrect": false
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Returned to the exact trigger button or element that opened the dialog",
+                "isCorrect": true
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Moved to the footer copyright link via autofocus",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "Returning focus to the triggering element preserves logical focus order (WCAG 2.4.3 Focus Order) and prevents keyboard and screen-reader users from losing their place in the page.",
+            "cpaccRef": "WAS BoK Domain 1: Focus Management in Modals & SPAs (WCAG 2.4.3 / 2.4.11)"
+          }
+        ]
+      },
+      {
+        "id": "branch-testing",
+        "name": "Audit & Remediation Tree",
+        "domain": 2,
+        "color": "#10b981",
+        "shieldTarget": "testing",
+        "nodes": [
+          {
+            "id": "was-node-test-1",
+            "tier": 1,
+            "title": "Automated vs. Manual Truth",
+            "concept": "Limitations of Automated Accessibility Scanners",
+            "damage": 50,
+            "shieldDamage": 50,
+            "buff": null,
+            "question": "An automated scanner (axe-core / WAVE) reports zero errors on a checkout flow. Which defect could STILL completely block a blind screen reader user?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "An <img> tag missing its alt attribute entirely",
+                "isCorrect": false
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "Unmeaningful alt text like alt=\"image_final_v2.png\" or broken custom keyboard focus order",
+                "isCorrect": true
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Missing document <html lang> attribute on the root tag",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Duplicate id attributes referenced by aria-labelledby",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "Automated rules reliably catch missing alt attributes, missing lang attributes, and invalid ARIA IDs, but only human manual testing can verify whether alt text is meaningful, keyboard flows make sense, and dynamic announcements work cleanly.",
+            "cpaccRef": "WAS BoK Domain 2: Automated vs. Manual Testing Scope & Limitations"
+          },
+          {
+            "id": "was-node-test-2",
+            "tier": 2,
+            "title": "Status Message Live Regions",
+            "concept": "WCAG 4.1.3 Status Messages & Polite Updates",
+            "damage": 75,
+            "shieldDamage": 50,
+            "buff": {
+              "id": "buff-legal-pierce",
+              "name": "WCAG-EM Precision Pierce",
+              "desc": "Boosts all squad node damage by +25%!"
+            },
+            "question": "When a user applies a filter and a results counter updates to \"14 courses found\" without moving keyboard focus, how do you satisfy WCAG 4.1.3 Status Messages?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Render the counter inside a pre-existing role=\"status\" (aria-live=\"polite\") container",
+                "isCorrect": true
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "Force focus onto the results paragraph every time a checkbox is clicked",
+                "isCorrect": false
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Use window.alert() after every filter click",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Inject a brand-new aria-live=\"assertive\" node with display:none",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "WCAG 4.1.3 requires status messages to be programmatically determinable through role or properties (such as role=\"status\" / aria-live=\"polite\") so screen readers announce updates without stealing focus.",
+            "cpaccRef": "WAS BoK Domain 1 & 3: WCAG 4.1.3 Status Messages & Live Region Best Practices"
+          }
+        ]
+      }
+    ],
+    "capstone": {
+      "id": "was-capstone-strike",
+      "title": "⚡ CAPSTONE STRIKE: Full-Stack WCAG 2.2 Architecture Purge",
+      "damage": 250,
+      "question": "An enterprise React SPA must fix 4 simultaneous blockers before launch: (1) a custom drag-and-drop Kanban board has no button alternative, (2) a sticky header hides focused inputs on Tab, (3) an error toast uses red color alone, and (4) route transitions never update document.title. Which WCAG 2.2 criteria set covers ALL FOUR defects?",
+      "choices": [
+        {
+          "id": "A",
+          "label": "A",
+          "shape": "triangle",
+          "text": "2.5.7 Dragging Movements, 2.4.11 Focus Not Obscured (Min), 1.4.1 Use of Color, and 2.4.2 Page Titled",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "shape": "diamond",
+          "text": "1.2.2 Captions, 1.4.2 Audio Control, 2.2.1 Timing Adjustable, and 3.1.1 Language of Page",
+          "isCorrect": false
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "shape": "circle",
+          "text": "1.1.1 Non-text Content, 2.1.2 No Keyboard Trap, 2.4.4 Link Purpose, and 3.3.8 Accessible Authentication",
+          "isCorrect": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "shape": "square",
+          "text": "1.3.4 Orientation, 1.4.10 Reflow, 2.5.4 Motion Actuation, and 4.1.1 Parsing",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "All four map directly to WCAG 2.2 Level A/AA: 2.5.7 Dragging Movements (single-pointer button alternative), 2.4.11 Focus Not Obscured (Minimum) (scroll-margin-top for sticky headers), 1.4.1 Use of Color (icon + text error message), and 2.4.2 Page Titled (unique route titles).",
+      "cpaccRef": "WAS BoK Domain 1–3: Integrated WCAG 2.2 Level AA Technical Remediation"
+    }
+  },
+  {
+    "id": "boss-megolith-ads-03",
+    "certification": "ADS",
+    "name": "The Un-Tagged PDF Megolith",
+    "title": "Image-Scan Flat-File Colossus",
+    "avatar": "📄",
+    "description": "A 400-page government report exported as flattened raster scans with broken reading order, nested layout tables, and zero PDF/UA metadata. Shatter all 3 ADS shields to unleash the Matterhorn Capstone Strike!",
+    "maxHp": 500,
+    "maxTeamHp": 200,
+    "shields": {
+      "tagtree": {
+        "id": "tagtree",
+        "name": "PDF/UA Tag Tree Shield",
+        "domain": 2,
+        "maxHp": 100,
+        "color": "#38bdf8",
+        "icon": "🏷️",
+        "desc": "ISO 14289-1 Structure Tree, Semantic Tags (<H1>, <L>, <Table>), Artifacts & OCR"
+      },
+      "authoring": {
+        "id": "authoring",
+        "name": "Source Authoring Shield",
+        "domain": 1,
+        "maxHp": 100,
+        "color": "#f59e0b",
+        "icon": "📝",
+        "desc": "Accessible Word Styles, PowerPoint Reading Order, Excel Tables & Color Contrast"
+      },
+      "validation": {
+        "id": "validation",
+        "name": "Matterhorn QA Shield",
+        "domain": 4,
+        "maxHp": 100,
+        "color": "#10b981",
+        "icon": "✅",
+        "desc": "PAC / Matterhorn Protocol Checkpoints, Human Verification & Remediation Governance"
+      }
+    },
+    "branches": [
+      {
+        "id": "branch-tagtree",
+        "name": "PDF/UA Structure Tree",
+        "domain": 2,
+        "color": "#38bdf8",
+        "shieldTarget": "tagtree",
+        "nodes": [
+          {
+            "id": "ads-node-tag-1",
+            "tier": 1,
+            "title": "Artifacting Decorative Clutter",
+            "concept": "PDF/UA Real Content vs. Artifacts",
+            "damage": 50,
+            "shieldDamage": 50,
+            "buff": null,
+            "question": "A 60-page PDF report repeats a decorative running header, footer rule line, and page number on every page. How must these repeating elements be handled in the PDF/UA Tag Tree?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Tag every page header as <H1> so screen readers announce it 60 times",
+                "isCorrect": false
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "Mark repeating running headers, footers, and decorative rule lines as Pagination/Layout Artifacts",
+                "isCorrect": true
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Delete them visually from the document so sighted users cannot see page numbers",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Wrap them inside a <Figure> tag with alt=\"page border line\"",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "Under ISO 14289-1 (PDF/UA-1), running headers, footers, page numbers, and decorative lines must be marked as Artifacts so assistive technology skips repetitive visual chrome while keeping it visible on screen.",
+            "cpaccRef": "ADS BoK Domain 2: PDF/UA Tagging & Artifact Classification"
+          },
+          {
+            "id": "ads-node-tag-2",
+            "tier": 2,
+            "title": "Tags Tree vs. Content Order",
+            "concept": "Screen Reader Reading Order in PDF/UA",
+            "damage": 75,
+            "shieldDamage": 50,
+            "buff": {
+              "id": "buff-aegis",
+              "name": "Tag-Tree Aegis",
+              "desc": "Blocks 1 boss counter-attack from a wrong strike!"
+            },
+            "question": "When a blind user reads a tagged PDF with NVDA or JAWS, which internal PDF structure primarily controls the logical reading order?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "The Structure / Tags Tree order (with the Content panel supporting Reflow/Order tools)",
+                "isCorrect": true
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "The alphabetical order of font filenames embedded in the PDF",
+                "isCorrect": false
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "The PDF Bookmarks panel exclusively",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "The XMP Author metadata field",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "Assistive technologies such as JAWS and NVDA rely primarily on the PDF Structure (Tags) Tree for semantic hierarchy and logical reading order, while the Content/Order panel governs visual reflow and z-order.",
+            "cpaccRef": "ADS BoK Domain 2: PDF Logical Reading Order & Structure Tree"
+          }
+        ]
+      },
+      {
+        "id": "branch-authoring",
+        "name": "Source Authoring Tree",
+        "domain": 1,
+        "color": "#f59e0b",
+        "shieldTarget": "authoring",
+        "nodes": [
+          {
+            "id": "ads-node-auth-1",
+            "tier": 1,
+            "title": "True Heading Styles Strike",
+            "concept": "Accessible Source Authoring in Word & PowerPoint",
+            "damage": 50,
+            "shieldDamage": 50,
+            "buff": null,
+            "question": "Why does formatting section titles in Microsoft Word by manually setting 18pt Bold Blue text instead of using built-in Heading 1 / Heading 2 styles fail document accessibility?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Blue text cannot be printed in grayscale",
+                "isCorrect": false
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "It conveys visual styling only and exports as plain <P> paragraphs instead of navigable <H1>/<H2> structural headings",
+                "isCorrect": true
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Word refuses to export PDFs that contain bold text",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Built-in Heading styles automatically translate documents into other languages",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "Using built-in Heading styles creates true structural hierarchy in both Word Navigation Pane and exported PDF/UA (<H1>–<H6>) tags, letting screen-reader users jump directly between sections.",
+            "cpaccRef": "ADS BoK Domain 1 & 2: Source Authoring — Headings & Export Mapping"
+          },
+          {
+            "id": "ads-node-auth-2",
+            "tier": 2,
+            "title": "Complex Data Table Headers",
+            "concept": "PDF/UA Table Scope & Headers/ID Attributes",
+            "damage": 75,
+            "shieldDamage": 50,
+            "buff": {
+              "id": "buff-insight",
+              "name": "PAC Inspector Lens",
+              "desc": "Adds +150 bonus score on every subsequent hit!"
+            },
+            "question": "A financial PDF contains a complex data table with multi-level spanning column headers and sub-headers. Which PDF/UA tagging technique guarantees screen readers announce every parent header for each data cell?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Rasterize the entire table as a PNG image with a 3-word alt text",
+                "isCorrect": false
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "Use <P> tags separated by spacebars instead of <Table>",
+                "isCorrect": false
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Assign unique IDs to <TH> header cells and link each <TD> cell via Associated Header Cell IDs (or simplify into multiple simple tables)",
+                "isCorrect": true
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Add Scope=\"Both\" to every <TD> cell",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "Simple tables can use <TH> with Scope=\"Column\"/\"Row\", but complex multi-level tables require explicit TH IDs linked to TD Header ID arrays (or redesigning into simpler flat tables) to meet PDF/UA.",
+            "cpaccRef": "ADS BoK Domain 2: Complex Table Tagging (TH Scope & Headers/ID)"
+          }
+        ]
+      },
+      {
+        "id": "branch-validation",
+        "name": "Matterhorn QA Tree",
+        "domain": 4,
+        "color": "#10b981",
+        "shieldTarget": "validation",
+        "nodes": [
+          {
+            "id": "ads-node-val-1",
+            "tier": 1,
+            "title": "Matterhorn Human Checkpoints",
+            "concept": "Machine-Testable vs. Human-Testable PDF/UA Rules",
+            "damage": 50,
+            "shieldDamage": 50,
+            "buff": null,
+            "question": "A PDF passes 100% of automated machine checks in PAC (PDF Accessibility Checker). Can the document be certified as fully PDF/UA-1 conformant without further review?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Yes — green checkmarks in PAC prove 100% PDF/UA-1 conformance",
+                "isCorrect": false
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "No — the Matterhorn Protocol includes 47 human-testable failure conditions (e.g., accurate alt text, logical reading order, semantic tag appropriateness)",
+                "isCorrect": true
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Yes, as long as the PDF/UA identifier flag is added to XMP metadata",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "No, because PAC only validates Microsoft Excel workbooks",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "The Matterhorn Protocol defines 136 failure conditions across 31 checkpoints: 89 are machine-testable and 47 REQUIRE human inspection (such as verifying alt-text accuracy, reading order, and color contrast).",
+            "cpaccRef": "ADS BoK Domain 4: Matterhorn Protocol & Manual QA Verification"
+          },
+          {
+            "id": "ads-node-val-2",
+            "tier": 2,
+            "title": "Born-Accessible Governance",
+            "concept": "Shift-Left Document Remediation Strategy",
+            "damage": 75,
+            "shieldDamage": 50,
+            "buff": {
+              "id": "buff-legal-pierce",
+              "name": "Shift-Left Pierce",
+              "desc": "Boosts all squad node damage by +25%!"
+            },
+            "question": "Which organizational workflow produces the lowest long-term cost and highest accessibility quality for recurring quarterly PDF reports?",
+            "choices": [
+              {
+                "id": "A",
+                "label": "A",
+                "shape": "triangle",
+                "text": "Fix accessibility at the source (accessible Word/InDesign templates & styles) before exporting tagged PDFs",
+                "isCorrect": true
+              },
+              {
+                "id": "B",
+                "label": "B",
+                "shape": "diamond",
+                "text": "Print the report to paper, scan it back as a TIFF, and run Auto-Tag in Acrobat every quarter",
+                "isCorrect": false
+              },
+              {
+                "id": "C",
+                "label": "C",
+                "shape": "circle",
+                "text": "Publish untagged PDFs and only remediate after receiving a legal complaint",
+                "isCorrect": false
+              },
+              {
+                "id": "D",
+                "label": "D",
+                "shape": "square",
+                "text": "Disable PDF security permissions so screen readers cannot copy text",
+                "isCorrect": false
+              }
+            ],
+            "explanation": "Shift-left (\"born-accessible\") authoring in accessible source templates preserves headings, lists, alt text, and tables automatically across every revision, dramatically reducing post-export PDF remediation cost.",
+            "cpaccRef": "ADS BoK Domain 5: Accessible Document Governance & Source-First Workflows"
+          }
+        ]
+      }
+    ],
+    "capstone": {
+      "id": "ads-capstone-strike",
+      "title": "⚡ CAPSTONE STRIKE: Full PDF/UA-1 Matterhorn Certification",
+      "damage": 250,
+      "question": "Before publishing a public PDF/UA-1 benefit guide, which complete remediation checklist guarantees full conformance for a scanned legacy PDF containing charts and multi-column layouts?",
+      "choices": [
+        {
+          "id": "A",
+          "label": "A",
+          "shape": "triangle",
+          "text": "Run OCR + verify text accuracy, build a clean semantic Tags Tree (<H1>-<H3>, <L>, <Table>), artifact running headers/footers, write meaningful <Figure> alt text, set Document Title + DisplayDocTitle + Lang + PDF/UA ID, and verify with both PAC and a screen reader",
+          "isCorrect": true
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "shape": "diamond",
+          "text": "Click \"Save As PDF\" with password copy-protection enabled and attach a disclaimer asking blind users to call a phone line",
+          "isCorrect": false
+        },
+        {
+          "id": "C",
+          "label": "C",
+          "shape": "circle",
+          "text": "Run Acrobat Auto-Tag once, ignore all human checkpoints, and manually flip the PDF/UA XMP flag to true",
+          "isCorrect": false
+        },
+        {
+          "id": "D",
+          "label": "D",
+          "shape": "square",
+          "text": "Convert every page into a high-resolution JPEG image and tag each full page as a single <Figure>",
+          "isCorrect": false
+        }
+      ],
+      "explanation": "Full PDF/UA-1 remediation requires accurate OCR text, a manually verified semantic tag tree with logical reading order, properly artifacted pagination, descriptive alt text, required metadata (Title, DisplayDocTitle, Primary Language, PDF/UA identifier), and both automated (PAC) + manual screen-reader QA.",
+      "cpaccRef": "ADS BoK Domains 1–5: End-to-End PDF/UA-1 Remediation & Verification"
     }
   }
 ]

@@ -32,6 +32,7 @@ import {
   Server
 } from 'lucide-react';
 import { soundManager } from '../../utils/sound';
+import { getLessonVisualForModule } from '../../utils/lessonVisuals';
 import { recordAcademyMilestone } from '../../utils/learnerProfile';
 import { useFocusTrap } from '../../utils/useFocusTrap';
 import { ACADEMY_TRACKS, LEARNING_MODULES } from '../../data/learningModulesData';
@@ -591,6 +592,26 @@ export default function LearningModulesAcademy({ onPracticeSection }) {
                     transition: 'transform 0.15s ease, box-shadow 0.15s ease'
                   }}
                 >
+                  {/* Card Visual Illustration Banner */}
+                  <div
+                    style={{
+                      margin: '-1.25rem -1.25rem 0 -1.25rem',
+                      height: '124px',
+                      overflow: 'hidden',
+                      borderBottom: '1px solid var(--border-color)',
+                      borderTopLeftRadius: '7px',
+                      borderTopRightRadius: '7px',
+                      background: '#0b1326'
+                    }}
+                  >
+                    <img
+                      src={getLessonVisualForModule(mod).src}
+                      alt=""
+                      loading="lazy"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  </div>
+
                   {/* Card Header */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>

@@ -27,7 +27,7 @@ import {
   getQuestionsByTrack,
   selectDiverseRoundQuestions
 } from '../utils/questionBanks';
-import { recordQuestionAttempt } from '../utils/learnerProfile';
+import { recordQuestionAttempt, buildWeakSpotDrill } from '../utils/learnerProfile';
 
 const SHAPE_CONFIG = {
   triangle: { icon: '▲', color: '#ef4444', label: 'Red Triangle' },
@@ -38,28 +38,35 @@ const SHAPE_CONFIG = {
 
 export default function PracticeMode({ onBack, initialPracticeTarget = null, onConsumePracticeTarget = null }) {
   const [selectedTrack, setSelectedTrack] = useState(() => initialPracticeTarget?.certTrack || 'all'); // 'all', 'cpacc', 'was', 'ads'
-  const [selectedDomain, setSelectedDomain] = useState('all');
+  const [selectedDomain, setSelectedDomain] = useState(() => (initialPracticeTarget?.domain ? String(initialPracticeTarget.domain) : 'all'));
   const [filterType, setFilterType] = useState(() => (initialPracticeTarget?.sectionId ? 'sections' : 'domain')); // 'domain', 'sections', 'subjects'
   const [selectedSections, setSelectedSections] = useState(() => (initialPracticeTarget?.sectionId ? [initialPracticeTarget.sectionId] : []));
   const [selectedSubjects, setSelectedSubjects] = useState([]);
 
   const [questionCount, setQuestionCount] = useState(10);
-  const [isStarted, setIsStarted] = useState(() => {
-    if (!initialPracticeTarget?.sectionId) return false;
-    const targetPool = getFilteredQuestions({
-      certTrack: initialPracticeTarget.certTrack || 'all',
-      sections: [initialPracticeTarget.sectionId]
-    });
-    return targetPool.length > 0;
-  });
-  const [currentQuestions, setCurrentQuestions] = useState(() => {
-    if (!initialPracticeTarget?.sectionId) return [];
-    const targetPool = getFilteredQuestions({
-      certTrack: initialPracticeTarget.certTrack || 'all',
-      sections: [initialPracticeTarget.sectionId]
-    });
-    return selectDiverseRoundQuestions(targetPool, 10);
-  });
+  const initialAutoPool = React.useMemo(() => {
+    if (!initialPracticeTarget) return [];
+    if (initialPracticeTarget.mode === 'WEAK_SPOT') {
+      return buildWeakSpotDrill(getQuestionsByTrack(initialPracticeTarget.certTrack || 'all'), 10);
+    }
+    if (initialPracticeTarget.sectionId) {
+      const targetPool = getFilteredQuestions({
+        certTrack: initialPracticeTarget.certTrack || 'all',
+        sections: [initialPracticeTarget.sectionId]
+      });
+      return selectDiverseRoundQuestions(targetPool, 10);
+    }
+    if (initialPracticeTarget.domain) {
+      const targetPool = getFilteredQuestions({
+        certTrack: initialPracticeTarget.certTrack || 'all',
+        domain: String(initialPracticeTarget.domain)
+      });
+      return selectDiverseRoundQuestions(targetPool, 10);
+    }
+    return [];
+  }, []);
+  const [isStarted, setIsStarted] = useState(() => initialAutoPool.length > 0);
+  const [currentQuestions, setCurrentQuestions] = useState(() => initialAutoPool);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [isAnswered, setIsAnswered] = useState(false);

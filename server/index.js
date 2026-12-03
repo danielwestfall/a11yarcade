@@ -153,7 +153,9 @@ function sanitizePlayerPublic(p) {
     patchesApplied: p.patchesApplied || 0,
     cardsPlaced: p.cardsPlaced || 0,
     damageDealt: p.damageDealt || 0,
-    nodesCompleted: p.nodesCompleted || 0
+    nodesCompleted: p.nodesCompleted || 0,
+    isBot: Boolean(p.isBot),
+    hotSeatStreak: p.hotSeatStreak || 0
   };
 }
 
@@ -241,6 +243,159 @@ function clearRoomTimers(room) {
     }
     room.grandPrix.pitTimers.clear();
   }
+  if (Array.isArray(room.botTimers)) {
+    for (const t of room.botTimers) clearTimeout(t);
+    room.botTimers = [];
+  }
+}
+
+function scheduleBotTimer(room, fn, delayMs) {
+  if (!room) return null;
+  if (!Array.isArray(room.botTimers)) room.botTimers = [];
+  const t = setTimeout(() => {
+    room.botTimers = room.botTimers.filter(id => id !== t);
+    if (!rooms.has(room.pin)) return;
+    fn();
+  }, delayMs);
+  room.botTimers.push(t);
+  return t;
+}
+
+function resolveBossScenario(bossId, certTrack) {
+  if (bossId && typeof bossId === 'string') {
+    const byId = bossRaidsBank.find(b => b.id === bossId);
+    if (byId) return byId;
+  }
+  const track = String(certTrack || '').toLowerCase();
+  if (track === 'was' || track === 'ads' || track === 'cpacc') {
+    const byTrack = bossRaidsBank.find(b => (b.certification || 'CPACC').toLowerCase() === track);
+    if (byTrack) return byTrack;
+  }
+  return bossRaidsBank[0] || null;
+}
+
+function buildBossShields(scenario) {
+  if (!scenario || !scenario.shields) return {};
+  const s = {};
+  Object.keys(scenario.shields).forEach(k => {
+    s[k] = { ...scenario.shields[k], hp: scenario.shields[k].maxHp };
+  });
+  return s;
+}
+
+function filterScenariosByCertAndDomain(bank, certTrack, selectedDomain) {
+  let pool = [...bank];
+  const track = String(certTrack || 'all').toLowerCase();
+  if (track !== 'all') {
+    const byCert = pool.filter(item => (item.certification || 'CPACC').toLowerCase() === track);
+    if (byCert.length > 0) pool = byCert;
+  }
+  if (selectedDomain && selectedDomain !== 'all') {
+    const byDom = pool.filter(item => item.domain === parseInt(selectedDomain, 10));
+    if (byDom.length > 0) pool = byDom;
+  }
+  return pool;
+}
+
+const AI_CADET_PROFILES = [
+  { id: 'bot-cadet-1', nickname: 'Ada Bot (AI)', avatar: '🤖', accuracy: 0.78 },
+  { id: 'bot-cadet-2', nickname: 'ARIA Bot (AI)', avatar: '⚡', accuracy: 0.60 }
+];
+
+function syncAiCadets(room, enabled) {
+  if (!room) return;
+  if (enabled) {
+    for (const bot of AI_CADET_PROFILES) {
+      if (!room.players.has(bot.id)) {
+        room.players.set(bot.id, {
+          id: bot.id,
+          nickname: bot.nickname,
+          avatar: bot.avatar,
+          isBot: true,
+          botAccuracy: bot.accuracy,
+          score: 0,
+          streak: 0,
+          hotSeatStreak: 0,
+          answers: {},
+          chips: 1000,
+          currentWager: 100,
+          distance: 0,
+          gear: 1,
+          currentGear: 1,
+          inPit: false,
+          pitTimeLeft: 0,
+          questionsAnswered: 0,
+          answeredQuestionIds: [],
+          finished: false,
+          finishRank: null,
+          ap: 0,
+          isSaboteur: false,
+          isFrozen: false,
+          patchesApplied: 0,
+          recentAnswers: [],
+          cardsPlaced: 0,
+          challengesInitiated: 0,
+          challengesWon: 0,
+          damageDealt: 0,
+          nodesCompleted: 0
+        });
+      }
+    }
+  } else {
+    for (const bot of AI_CADET_PROFILES) {
+      room.players.delete(bot.id);
+    }
+  }
+}
+
+function recordMatchRoundInsight(room, entry) {
+  if (!room) return;
+  if (!Array.isArray(room.matchLog)) room.matchLog = [];
+  room.matchLog.push(entry);
+}
+
+function buildMatchInsights(room) {
+  const rounds = Array.isArray(room?.matchLog) ? room.matchLog : [];
+  const byDomain = {};
+  let totalAnswers = 0;
+  let totalCorrect = 0;
+  for (const r of rounds) {
+    const domKey = r.domainName || `Domain ${r.domain || 1}`;
+    if (!byDomain[domKey]) {
+      byDomain[domKey] = { domainName: domKey, correct: 0, total: 0 };
+    }
+    byDomain[domKey].correct += r.correctCount || 0;
+    byDomain[domKey].total += r.totalCount || 0;
+    totalCorrect += r.correctCount || 0;
+    totalAnswers += r.totalCount || 0;
+  }
+  const domainBreakdown = Object.values(byDomain).map(d => ({
+    ...d,
+    accuracyPct: d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0
+  }));
+  const topMissed = rounds
+    .filter(r => (r.totalCount || 0) > 0 && (r.correctCount || 0) < (r.totalCount || 0))
+    .map(r => ({
+      question: r.question,
+      domainName: r.domainName,
+      topic: r.topic || '',
+      cpaccRef: r.cpaccRef || '',
+      accuracyPct: Math.round(((r.correctCount || 0) / r.totalCount) * 100),
+      correctCount: r.correctCount || 0,
+      totalCount: r.totalCount || 0
+    }))
+    .sort((a, b) => a.accuracyPct - b.accuracyPct)
+    .slice(0, 6);
+
+  return {
+    roomPin: room?.pin || '',
+    gameMode: room?.gameMode || 'CLASSIC',
+    certTrack: room?.settings?.certTrack || 'all',
+    totalRounds: rounds.length,
+    overallAccuracyPct: totalAnswers > 0 ? Math.round((totalCorrect / totalAnswers) * 100) : 0,
+    domainBreakdown,
+    topMissed
+  };
 }
 
 // Load Taxonomy early so normalizeQuestion can resolve domainName labels
@@ -783,6 +938,19 @@ app.post('/api/user/profile', (req, res) => {
 
 // GET /api/user/profile removed: PINs must never travel in query strings (use POST).
 
+app.get('/api/boss-raids', (req, res) => {
+  res.json(
+    bossRaidsBank.map(b => ({
+      id: b.id,
+      certification: b.certification || 'CPACC',
+      name: b.name,
+      title: b.title,
+      avatar: b.avatar,
+      description: b.description
+    }))
+  );
+});
+
 // Game Rooms State Management
 const rooms = new Map();
 
@@ -990,16 +1158,22 @@ io.on('connection', (socket) => {
     }
 
     const hostToken = crypto.randomBytes(16).toString('hex');
+    const selectedBoss = resolveBossScenario(settings.bossId, certTrack);
+    const addAiBots = Boolean(settings.addAiBots);
     const room = {
       pin,
       hostSocketId: socket.id,
       hostToken,
       hostGraceTimer: null,
+      botTimers: [],
+      matchLog: [],
       lastActivityAt: Date.now(),
       gameMode,
       settings: {
         gameMode,
         certTrack,
+        bossId: selectedBoss?.id || 'boss-monolith-01',
+        addAiBots,
         timeLimit,
         questionCount: chosenQuestions.length,
         domain: selectedDomain,
@@ -1051,11 +1225,7 @@ io.on('connection', (socket) => {
       flawFinder: {
         currentScenarioIndex: 0,
         scenarios: (function() {
-          let fPool = [...policyFlawsBank];
-          if (selectedDomain !== 'all') {
-            const filtered = fPool.filter(f => f.domain === parseInt(selectedDomain, 10));
-            if (filtered.length > 0) fPool = filtered;
-          }
+          const fPool = filterScenariosByCertAndDomain(policyFlawsBank, certTrack, selectedDomain);
           return shuffleFisherYates(fPool).slice(0, Math.min(fPool.length, questionCount || 5));
         })(),
         submissions: new Map(),
@@ -1087,11 +1257,7 @@ io.on('connection', (socket) => {
         timeLeft: typeof settings.timeLimit === 'number' && settings.timeLimit > 20 ? settings.timeLimit : 75,
         totalTime: typeof settings.timeLimit === 'number' && settings.timeLimit > 20 ? settings.timeLimit : 75,
         cards: (function() {
-          let cPool = [...boundaryCardsBank];
-          if (selectedDomain !== 'all') {
-            const filtered = cPool.filter(c => c.domain === parseInt(selectedDomain, 10));
-            if (filtered.length > 0) cPool = filtered;
-          }
+          const cPool = filterScenariosByCertAndDomain(boundaryCardsBank, certTrack, selectedDomain);
           return shuffleFisherYates(cPool).slice(0, Math.min(cPool.length, questionCount || 6));
         })(),
         placements: new Map(),
@@ -1102,18 +1268,12 @@ io.on('connection', (socket) => {
       // Boss Raid State (Mode 8: The Enterprise Boss Raid)
       bossRaid: {
         stage: 'TECH_TREE',
-        scenario: bossRaidsBank[0] || null,
-        bossHp: bossRaidsBank[0] ? bossRaidsBank[0].maxHp : 500,
-        maxBossHp: bossRaidsBank[0] ? bossRaidsBank[0].maxHp : 500,
-        teamHp: bossRaidsBank[0] ? bossRaidsBank[0].maxTeamHp : 200,
-        maxTeamHp: bossRaidsBank[0] ? bossRaidsBank[0].maxTeamHp : 200,
-        shields: bossRaidsBank[0] ? (function() {
-          const s = {};
-          Object.keys(bossRaidsBank[0].shields).forEach(k => {
-            s[k] = { ...bossRaidsBank[0].shields[k], hp: bossRaidsBank[0].shields[k].maxHp };
-          });
-          return s;
-        })() : {},
+        scenario: selectedBoss,
+        bossHp: selectedBoss ? selectedBoss.maxHp : 500,
+        maxBossHp: selectedBoss ? selectedBoss.maxHp : 500,
+        teamHp: selectedBoss ? selectedBoss.maxTeamHp : 200,
+        maxTeamHp: selectedBoss ? selectedBoss.maxTeamHp : 200,
+        shields: buildBossShields(selectedBoss),
         completedNodeIds: new Set(),
         capstoneAttemptedBy: new Set(),
         activeBuffs: [],
@@ -1125,6 +1285,10 @@ io.on('connection', (socket) => {
         logs: []
       }
     };
+
+    if (addAiBots) {
+      syncAiCadets(room, true);
+    }
 
     if (hostParticipates) {
       const hostPlayer = {
@@ -1539,6 +1703,9 @@ io.on('connection', (socket) => {
       chosenQuestions = selectDiverseRoundQuestions(pool, questionCount);
     }
 
+    const selectedBoss = resolveBossScenario(newSettings.bossId !== undefined ? newSettings.bossId : room.settings.bossId, certTrack);
+    const nextAddAiBots = newSettings.addAiBots !== undefined ? Boolean(newSettings.addAiBots) : Boolean(room.settings.addAiBots);
+
     room.gameMode = gameMode;
     room.questions = chosenQuestions;
     room.timeLeft = timeLimit;
@@ -1546,6 +1713,8 @@ io.on('connection', (socket) => {
       ...room.settings,
       gameMode,
       certTrack,
+      bossId: selectedBoss?.id || room.settings.bossId || 'boss-monolith-01',
+      addAiBots: nextAddAiBots,
       timeLimit,
       questionCount: chosenQuestions.length,
       domain: selectedDomain,
@@ -1561,21 +1730,27 @@ io.on('connection', (socket) => {
       room.saboteur.questionPool = effectivePool;
     }
     if (room.status === 'LOBBY') {
+      if (newSettings.addAiBots !== undefined) {
+        syncAiCadets(room, nextAddAiBots);
+        io.to(pin).emit('player-list-update', sanitizePlayerList(room));
+      }
       if (room.flawFinder) {
-        let fPool = [...policyFlawsBank];
-        if (selectedDomain !== 'all') {
-          const filtered = fPool.filter(f => f.domain === parseInt(selectedDomain, 10));
-          if (filtered.length > 0) fPool = filtered;
-        }
+        const fPool = filterScenariosByCertAndDomain(policyFlawsBank, certTrack, selectedDomain);
         room.flawFinder.scenarios = shuffleFisherYates(fPool).slice(0, Math.min(fPool.length, questionCount || 5));
       }
       if (room.boundaryBrawl) {
-        let cPool = [...boundaryCardsBank];
-        if (selectedDomain !== 'all') {
-          const filtered = cPool.filter(c => c.domain === parseInt(selectedDomain, 10));
-          if (filtered.length > 0) cPool = filtered;
-        }
+        const cPool = filterScenariosByCertAndDomain(boundaryCardsBank, certTrack, selectedDomain);
         room.boundaryBrawl.cards = shuffleFisherYates(cPool).slice(0, Math.min(cPool.length, questionCount || 6));
+      }
+      if (room.bossRaid && selectedBoss) {
+        room.bossRaid.scenario = selectedBoss;
+        room.bossRaid.bossHp = selectedBoss.maxHp;
+        room.bossRaid.maxBossHp = selectedBoss.maxHp;
+        room.bossRaid.teamHp = selectedBoss.maxTeamHp;
+        room.bossRaid.maxTeamHp = selectedBoss.maxTeamHp;
+        room.bossRaid.shields = buildBossShields(selectedBoss);
+        room.bossRaid.completedNodeIds.clear();
+        room.bossRaid.activeBuffs = [];
       }
     }
 
@@ -1594,6 +1769,30 @@ io.on('connection', (socket) => {
     });
   });
 
+  // Toggle AI Cadets in Lobby (Host-only)
+  socket.on('toggle-ai-bots', (rawPayload, callback) => {
+    const { enabled } = rawPayload && typeof rawPayload === 'object' ? rawPayload : {};
+    const pin = socket.data.roomPin;
+    const room = rooms.get(pin);
+    if (!room || room.hostSocketId !== socket.id) {
+      return safeAck(callback, { success: false, error: 'Unauthorized or room not found' });
+    }
+    if (room.status !== 'LOBBY') {
+      return safeAck(callback, { success: false, error: 'AI Cadets can only be toggled in the Lobby.' });
+    }
+    const nextEnabled = Boolean(enabled);
+    room.settings.addAiBots = nextEnabled;
+    syncAiCadets(room, nextEnabled);
+    const publicPlayers = sanitizePlayerList(room);
+    io.to(pin).emit('player-list-update', publicPlayers);
+    io.to(pin).emit('room-settings-updated', {
+      settings: room.settings,
+      gameMode: room.gameMode,
+      questionCount: room.questions.length
+    });
+    safeAck(callback, { success: true, addAiBots: nextEnabled, players: publicPlayers });
+  });
+
   // Return to Lobby (Host halts active match and brings squad back to Lobby to reconfigure/restart)
   socket.on('return-to-lobby', (callback) => {
     const pin = socket.data.roomPin;
@@ -1607,6 +1806,7 @@ io.on('connection', (socket) => {
     for (const p of room.players.values()) {
       p.score = 0;
       p.streak = 0;
+      p.hotSeatStreak = 0;
       p.answers = {};
       p.distance = 0;
       p.gear = 1;
@@ -1637,6 +1837,7 @@ io.on('connection', (socket) => {
     room.currentQuestionIndex = -1;
     room.answersThisRound.clear();
     room.disconnectedPlayers.clear();
+    room.matchLog = [];
     room.timeLeft = room.settings.timeLimit;
 
     if (room.hotPotato) {
@@ -1805,6 +2006,42 @@ io.on('connection', (socket) => {
         }
       }, 1000);
     }
+
+    // Schedule AI Cadet responses if bots are present
+    const bots = Array.from(room.players.values()).filter(p => p.isBot);
+    bots.forEach((bot, idx) => {
+      scheduleBotTimer(room, () => {
+        if (room.status !== 'QUESTION' || room.answersThisRound.has(bot.id)) return;
+        const currQ = room.questions[room.currentQuestionIndex];
+        if (!currQ || currQ.id !== q.id) return;
+        const correctChoice = currQ.choices.find(c => c.isCorrect);
+        const wrongChoices = currQ.choices.filter(c => !c.isCorrect);
+        const picksCorrect = Math.random() < (bot.botAccuracy || 0.7);
+        const picked = picksCorrect && correctChoice
+          ? correctChoice
+          : (wrongChoices[Math.floor(Math.random() * wrongChoices.length)] || correctChoice);
+        if (!picked) return;
+        const isCorrect = Boolean(picked.isCorrect);
+        let points = 0;
+        if (isCorrect) {
+          points = 500 + Math.round(250 + Math.random() * 200) + Math.min(bot.streak * 50, 250);
+          bot.streak += 1;
+          bot.score += points;
+        } else {
+          bot.streak = 0;
+        }
+        bot.answers[currQ.id] = { choiceId: picked.id, isCorrect, points };
+        room.answersThisRound.set(bot.id, { choiceId: picked.id, isCorrect, points });
+        io.to(room.pin).emit('answer-submitted-count', {
+          answeredCount: room.answersThisRound.size,
+          totalPlayers: room.players.size
+        });
+        if (room.answersThisRound.size >= room.players.size && room.players.size > 0) {
+          if (room.timer) clearInterval(room.timer);
+          revealRoundResults(room);
+        }
+      }, 1400 + idx * 900);
+    });
   }
 
   socket.on('submit-answer', (rawPayload, callback) => {
@@ -1888,11 +2125,23 @@ io.on('connection', (socket) => {
     const correctChoice = q.choices.find(c => c.isCorrect);
 
     const distribution = { A: 0, B: 0, C: 0, D: 0 };
+    let roundCorrectCount = 0;
     for (const ans of room.answersThisRound.values()) {
       if (Object.hasOwn(distribution, ans.choiceId)) {
         distribution[ans.choiceId] += 1;
       }
+      if (ans.isCorrect) roundCorrectCount += 1;
     }
+    recordMatchRoundInsight(room, {
+      questionId: q.id,
+      question: q.question,
+      domain: q.domain,
+      domainName: q.domainName,
+      topic: q.topic,
+      cpaccRef: q.cpaccRef,
+      correctCount: roundCorrectCount,
+      totalCount: room.answersThisRound.size
+    });
 
     const rankedPlayers = Array.from(room.players.values())
       .sort((a, b) => b.score - a.score)
@@ -1949,7 +2198,8 @@ io.on('connection', (socket) => {
         id: activePlayer.id,
         nickname: activePlayer.nickname,
         avatar: activePlayer.avatar,
-        score: activePlayer.score
+        score: activePlayer.score,
+        hotSeatStreak: activePlayer.hotSeatStreak || 0
       },
       conceptHeader: q.topic || q.domainName,
       domainName: q.domainName,
@@ -1969,6 +2219,16 @@ io.on('connection', (socket) => {
         handleHotPotatoAction(room, activePlayer.id, 'PASS');
       }
     }, 1000);
+
+    // If an AI Cadet is in the Hot Seat, auto-decide TAKE or PASS after a short pause
+    if (activePlayer.isBot) {
+      scheduleBotTimer(room, () => {
+        if (room.status !== 'HP_TEASER' || room.hotPotato.hotSeatPlayer?.id !== activePlayer.id) return;
+        if (room.timer) clearInterval(room.timer);
+        const botChoice = Math.random() < 0.65 ? 'TAKE' : 'PASS';
+        handleHotPotatoAction(room, activePlayer.id, botChoice);
+      }, 1500);
+    }
   }
 
   socket.on('hp-choose-action', (rawPayload, callback) => {
@@ -2008,6 +2268,26 @@ io.on('connection', (socket) => {
           settleHotPotatoRound(room);
         }
       }, 1000);
+
+      const hotPlayer = room.players.get(activePlayerId);
+      if (hotPlayer?.isBot) {
+        scheduleBotTimer(room, () => {
+          if (room.status !== 'HP_SOLO' || room.hotPotato.submissions.has(hotPlayer.id)) return;
+          const correctChoice = q.choices.find(c => c.isCorrect);
+          const wrongChoices = q.choices.filter(c => !c.isCorrect);
+          const picked = (Math.random() < (hotPlayer.botAccuracy || 0.7) && correctChoice)
+            ? correctChoice
+            : (wrongChoices[Math.floor(Math.random() * wrongChoices.length)] || correctChoice);
+          if (!picked) return;
+          room.hotPotato.submissions.set(hotPlayer.id, {
+            choiceId: picked.id,
+            isCorrect: Boolean(picked.isCorrect),
+            submittedAt: Date.now()
+          });
+          if (room.timer) clearInterval(room.timer);
+          settleHotPotatoRound(room);
+        }, 1600);
+      }
     } else {
       // PASS: Draft two delegates from other players
       room.status = 'HP_DELEGATES';
@@ -2041,6 +2321,35 @@ io.on('connection', (socket) => {
           settleHotPotatoRound(room);
         }
       }, 1000);
+
+      // Schedule AI Cadet delegate answers if any drafted delegate is a bot
+      room.hotPotato.delegates.forEach((del, idx) => {
+        if (!del?.isBot) return;
+        scheduleBotTimer(room, () => {
+          if (room.status !== 'HP_DELEGATES' || room.hotPotato.submissions.has(del.id)) return;
+          const correctChoice = q.choices.find(c => c.isCorrect);
+          const wrongChoices = q.choices.filter(c => !c.isCorrect);
+          const picked = (Math.random() < (del.botAccuracy || 0.7) && correctChoice)
+            ? correctChoice
+            : (wrongChoices[Math.floor(Math.random() * wrongChoices.length)] || correctChoice);
+          if (!picked) return;
+          room.hotPotato.submissions.set(del.id, {
+            choiceId: picked.id,
+            isCorrect: Boolean(picked.isCorrect),
+            submittedAt: Date.now()
+          });
+          io.to(room.pin).emit('hp-delegate-submitted', {
+            delegateId: del.id,
+            delegateNickname: del.nickname,
+            submittedCount: room.hotPotato.submissions.size,
+            totalDelegates: room.hotPotato.delegates.length
+          });
+          if (room.hotPotato.submissions.size >= room.hotPotato.delegates.length) {
+            if (room.timer) clearInterval(room.timer);
+            settleHotPotatoRound(room);
+          }
+        }, 1500 + idx * 800);
+      });
     }
   }
 
@@ -2114,21 +2423,32 @@ io.on('connection', (socket) => {
 
     let outcomeType = '';
     let dividendPerSpectator = 0;
+    let heroStreakBonus = 0;
 
     if (action === 'TAKE') {
       const sub = room.hotPotato.submissions.get(activePlayer.id);
       const isCorrect = sub && sub.isCorrect;
       if (isCorrect) {
         outcomeType = 'SOLO_CORRECT';
-        pointDeltas[activePlayer.id] = 100;
-        if (activePlayer) activePlayer.score = (activePlayer.score || 0) + 100;
+        if (activePlayer) {
+          activePlayer.hotSeatStreak = (activePlayer.hotSeatStreak || 0) + 1;
+          heroStreakBonus = activePlayer.hotSeatStreak >= 2 ? 50 : 0;
+          const totalAward = 100 + heroStreakBonus;
+          pointDeltas[activePlayer.id] = totalAward;
+          activePlayer.score = (activePlayer.score || 0) + totalAward;
+        }
       } else {
         outcomeType = 'SOLO_WRONG';
         const penalty = room.settings.blunderPenalty ? -50 : 0;
         pointDeltas[activePlayer.id] = penalty;
-        if (activePlayer) activePlayer.score = Math.max(0, (activePlayer.score || 0) + penalty);
+        if (activePlayer) {
+          activePlayer.hotSeatStreak = 0;
+          activePlayer.score = Math.max(0, (activePlayer.score || 0) + penalty);
+        }
       }
     } else {
+      // PASS resets personal Hot Seat Hero streak
+      if (activePlayer) activePlayer.hotSeatStreak = 0;
       // PASS: Evaluate delegates
       const correctDelegates = delegates.filter(d => room.hotPotato.submissions.get(d.id)?.isCorrect);
       const correctCount = correctDelegates.length;
@@ -2193,14 +2513,33 @@ io.on('connection', (socket) => {
         delta: pointDeltas[p.id] || 0
       }));
 
+    const hpSubValues = Object.values(submissions);
+    recordMatchRoundInsight(room, {
+      questionId: q?.id,
+      question: q?.question || '',
+      domain: q?.domain,
+      domainName: q?.domainName,
+      topic: q?.topic,
+      cpaccRef: q?.cpaccRef,
+      correctCount: hpSubValues.filter(s => s.isCorrect).length,
+      totalCount: hpSubValues.length
+    });
+
     io.to(room.pin).emit('hp-round-settlement', {
       question: q,
       actionTaken: action,
-      activePlayer: { id: activePlayer.id, nickname: activePlayer.nickname, avatar: activePlayer.avatar },
+      activePlayer: {
+        id: activePlayer.id,
+        nickname: activePlayer.nickname,
+        avatar: activePlayer.avatar,
+        hotSeatStreak: activePlayer.hotSeatStreak || 0
+      },
       delegates: delegates.map(d => ({ id: d.id, nickname: d.nickname, avatar: d.avatar })),
       submissions,
       outcomeType,
       pointDeltas,
+      heroStreakBonus,
+      hotSeatStreak: activePlayer.hotSeatStreak || 0,
       dividendPerSpectator,
       jackpotPot: room.hotPotato.jackpotPot,
       leaderboard: rankedPlayers
@@ -2506,12 +2845,15 @@ io.on('connection', (socket) => {
         questionsAnswered: p.questionsAnswered
       }));
 
-    gameStorage.recordGame({
-      roomPin: room.pin,
-      gameMode: room.gameMode,
-      players: ranked,
-      questionsCount: room.settings.questionCount || 10
-    });
+    const humanGpRanked = ranked.filter(p => !room.players.get(p.id)?.isBot);
+    if (humanGpRanked.length > 0) {
+      gameStorage.recordGame({
+        roomPin: room.pin,
+        gameMode: room.gameMode,
+        players: humanGpRanked,
+        questionsCount: room.settings.questionCount || 10
+      });
+    }
 
     io.to(room.pin).emit('gp-race-finished', {
       podium: ranked.slice(0, 3),
@@ -2546,9 +2888,13 @@ io.on('connection', (socket) => {
       p.currentWager = Math.min(p.chips, 100);
     });
 
+    const isDoubleStakes = room.questions.length > 1 && room.currentQuestionIndex === room.questions.length - 1;
+    room.highRoller.isDoubleStakes = isDoubleStakes;
+
     const teaserData = {
       questionIndex: room.currentQuestionIndex,
       totalQuestions: room.questions.length,
+      isDoubleStakes,
       domain: q.domain,
       domainName: q.domainName,
       topic: q.topic || 'Accessibility Concept',
@@ -2558,7 +2904,8 @@ io.on('connection', (socket) => {
         id: p.id,
         nickname: p.nickname,
         avatar: p.avatar,
-        chips: p.chips
+        chips: p.chips,
+        isBot: Boolean(p.isBot)
       }))
     };
 
@@ -2573,6 +2920,29 @@ io.on('connection', (socket) => {
         revealHighRollerQuestion(room);
       }
     }, 1000);
+
+    // Schedule AI Cadet wagers
+    const bots = Array.from(room.players.values()).filter(p => p.isBot);
+    bots.forEach((bot, idx) => {
+      scheduleBotTimer(room, () => {
+        if (room.status !== 'HR_TEASER' || room.highRoller.wagers.has(bot.id)) return;
+        const maxBet = bot.chips || 1000;
+        const pct = isDoubleStakes ? 0.45 : (0.15 + Math.random() * 0.25);
+        const bet = Math.max(10, Math.min(maxBet, Math.round((maxBet * pct) / 10) * 10 || 100));
+        bot.currentWager = bet;
+        room.highRoller.wagers.set(bot.id, bet);
+        io.to(room.pin).emit('hr-wager-update', {
+          playerId: bot.id,
+          wagerSubmitted: true,
+          totalWagersPlaced: room.highRoller.wagers.size,
+          totalPlayers: room.players.size
+        });
+        if (room.highRoller.wagers.size >= room.players.size && room.players.size > 0) {
+          if (room.timer) clearInterval(room.timer);
+          revealHighRollerQuestion(room);
+        }
+      }, 900 + idx * 500);
+    });
   }
 
   socket.on('hr-submit-wager', (rawPayload, callback) => {
@@ -2626,6 +2996,7 @@ io.on('connection', (socket) => {
     io.to(room.pin).emit('hr-question-started', {
       questionIndex: room.currentQuestionIndex,
       totalQuestions: room.questions.length,
+      isDoubleStakes: Boolean(room.highRoller.isDoubleStakes),
       question: sanitizeQuestionForPlayers(q),
       timeLimit,
       totalPlayers: room.players.size,
@@ -2634,6 +3005,7 @@ io.on('connection', (socket) => {
         nickname: p.nickname,
         avatar: p.avatar,
         chips: p.chips,
+        isBot: Boolean(p.isBot),
         wager: room.highRoller.wagers.get(p.id)
       }))
     });
@@ -2649,6 +3021,35 @@ io.on('connection', (socket) => {
         }
       }, 1000);
     }
+
+    // Schedule AI Cadet answers
+    const bots = Array.from(room.players.values()).filter(p => p.isBot);
+    bots.forEach((bot, idx) => {
+      scheduleBotTimer(room, () => {
+        if (room.status !== 'HR_QUESTION' || room.highRoller.submissions.has(bot.id)) return;
+        const currQ = room.questions[room.currentQuestionIndex];
+        if (!currQ || currQ.id !== q.id) return;
+        const correctChoice = currQ.choices.find(c => c.isCorrect);
+        const wrongChoices = currQ.choices.filter(c => !c.isCorrect);
+        const picked = (Math.random() < (bot.botAccuracy || 0.7) && correctChoice)
+          ? correctChoice
+          : (wrongChoices[Math.floor(Math.random() * wrongChoices.length)] || correctChoice);
+        if (!picked) return;
+        room.highRoller.submissions.set(bot.id, {
+          choiceId: picked.id,
+          isCorrect: Boolean(picked.isCorrect),
+          submittedAt: Date.now()
+        });
+        io.to(room.pin).emit('answer-submitted-count', {
+          answeredCount: room.highRoller.submissions.size,
+          totalPlayers: room.players.size
+        });
+        if (room.highRoller.submissions.size >= room.players.size && room.players.size > 0) {
+          if (room.timer) clearInterval(room.timer);
+          settleHighRollerRound(room);
+        }
+      }, 1400 + idx * 800);
+    });
   }
 
   socket.on('hr-submit-answer', (rawPayload, callback) => {
@@ -2713,7 +3114,19 @@ io.on('connection', (socket) => {
     const wrongSubs = totalSubs - correctSubs;
 
     const underdogTriggered = (totalSubs >= 2 && (wrongSubs / totalSubs) >= 0.50);
+    const isDoubleStakes = Boolean(room.highRoller.isDoubleStakes);
     room.highRoller.underdogTriggered = underdogTriggered;
+
+    recordMatchRoundInsight(room, {
+      questionId: q.id,
+      question: q.question,
+      domain: q.domain,
+      domainName: q.domainName,
+      topic: q.topic,
+      cpaccRef: q.cpaccRef,
+      correctCount: correctSubs,
+      totalCount: totalSubs
+    });
 
     const results = [];
     room.players.forEach(p => {
@@ -2725,7 +3138,13 @@ io.on('connection', (socket) => {
       let bailoutAwarded = false;
 
       if (isCorrect) {
-        chipDelta = underdogTriggered ? Math.round(wager * 1.5) : wager;
+        if (isDoubleStakes && underdogTriggered) {
+          chipDelta = Math.round(wager * 2.5);
+        } else if (isDoubleStakes) {
+          chipDelta = wager * 2;
+        } else {
+          chipDelta = underdogTriggered ? Math.round(wager * 1.5) : wager;
+        }
         p.chips += chipDelta;
         p.score = p.chips;
       } else {
@@ -2737,20 +3156,22 @@ io.on('connection', (socket) => {
         }
         p.score = p.chips;
 
-        // Log missed question
-        gameStorage.recordMissedQuestion({
-          nickname: p.nickname,
-          questionId: q.id,
-          questionText: q.question,
-          topic: q.topic,
-          domain: q.domain,
-          domainName: q.domainName,
-          selectedChoiceId: sub ? sub.choiceId : 'NONE',
-          correctChoiceId: correctChoice?.id,
-          explanation: q.explanation,
-          funNote: q.funNote,
-          cpaccRef: q.cpaccRef
-        });
+        // Log missed question (human players only)
+        if (!p.isBot) {
+          gameStorage.recordMissedQuestion({
+            nickname: p.nickname,
+            questionId: q.id,
+            questionText: q.question,
+            topic: q.topic,
+            domain: q.domain,
+            domainName: q.domainName,
+            selectedChoiceId: sub ? sub.choiceId : 'NONE',
+            correctChoiceId: correctChoice?.id,
+            explanation: q.explanation,
+            funNote: q.funNote,
+            cpaccRef: q.cpaccRef
+          });
+        }
       }
 
       results.push({
@@ -2781,6 +3202,7 @@ io.on('connection', (socket) => {
       question: q,
       correctChoiceId: correctChoice?.id,
       underdogTriggered,
+      isDoubleStakes,
       distribution,
       results,
       leaderboard: ranked,
@@ -2800,19 +3222,24 @@ io.on('connection', (socket) => {
         avatar: p.avatar,
         score: p.chips,
         chips: p.chips,
+        isBot: Boolean(p.isBot),
         rank: idx + 1
       }));
 
-    gameStorage.recordGame({
-      roomPin: room.pin,
-      gameMode: room.gameMode,
-      players: ranked,
-      questionsCount: room.questions.length
-    });
+    const humanRanked = ranked.filter(p => !p.isBot);
+    if (humanRanked.length > 0) {
+      gameStorage.recordGame({
+        roomPin: room.pin,
+        gameMode: room.gameMode,
+        players: humanRanked,
+        questionsCount: room.questions.length
+      });
+    }
 
     io.to(room.pin).emit('hr-game-finished', {
       podium: ranked.slice(0, 3),
-      allPlayers: ranked
+      allPlayers: ranked,
+      matchInsights: buildMatchInsights(room)
     });
   }
 
@@ -2869,6 +3296,35 @@ io.on('connection', (socket) => {
         }
       }, 1000);
     }
+
+    // Schedule AI Cadet snipes
+    const bots = Array.from(room.players.values()).filter(p => p.isBot);
+    bots.forEach((bot, idx) => {
+      scheduleBotTimer(room, () => {
+        if (room.status !== 'FF_SNIPING' || room.flawFinder.submissions.has(bot.id)) return;
+        const currS = room.flawFinder.scenarios[room.flawFinder.currentScenarioIndex];
+        if (!currS || currS.id !== s.id) return;
+        const flawSent = currS.sentences.find(sent => sent.isFlaw);
+        const safeSents = currS.sentences.filter(sent => !sent.isFlaw);
+        const picked = (Math.random() < (bot.botAccuracy || 0.7) && flawSent)
+          ? flawSent
+          : (safeSents[Math.floor(Math.random() * safeSents.length)] || flawSent);
+        if (!picked) return;
+        room.flawFinder.submissions.set(bot.id, {
+          sentenceId: picked.id,
+          isFlaw: Boolean(picked.isFlaw),
+          submittedAt: Date.now()
+        });
+        io.to(room.pin).emit('ff-snipe-count', {
+          snipesLocked: room.flawFinder.submissions.size,
+          totalPlayers: room.players.size
+        });
+        if (room.flawFinder.submissions.size >= room.players.size && room.players.size > 0) {
+          if (room.timer) clearInterval(room.timer);
+          revealFlawFinderHeatmap(room);
+        }
+      }, 1600 + idx * 900);
+    });
   }
 
   socket.on('ff-submit-snipe', (rawPayload, callback) => {
@@ -3033,12 +3489,15 @@ io.on('connection', (socket) => {
         rank: idx + 1
       }));
 
-    gameStorage.recordGame({
-      roomPin: room.pin,
-      gameMode: room.gameMode,
-      players: ranked,
-      questionsCount: room.flawFinder.scenarios.length
-    });
+    const humanFfRanked = ranked.filter(p => !room.players.get(p.id)?.isBot);
+    if (humanFfRanked.length > 0) {
+      gameStorage.recordGame({
+        roomPin: room.pin,
+        gameMode: room.gameMode,
+        players: humanFfRanked,
+        questionsCount: room.flawFinder.scenarios.length
+      });
+    }
 
     io.to(room.pin).emit('ff-game-finished', {
       podium: ranked.slice(0, 3),
@@ -3486,12 +3945,15 @@ io.on('connection', (socket) => {
         rank: idx + 1
       }));
 
-    gameStorage.recordGame({
-      roomPin: room.pin,
-      gameMode: room.gameMode,
-      players: ranked,
-      questionsCount: room.saboteur.compliancePercent
-    });
+    const humanSabRanked = ranked.filter(p => !room.players.get(p.id)?.isBot);
+    if (humanSabRanked.length > 0) {
+      gameStorage.recordGame({
+        roomPin: room.pin,
+        gameMode: room.gameMode,
+        players: humanSabRanked,
+        questionsCount: room.saboteur.compliancePercent
+      });
+    }
 
     io.to(room.pin).emit('sab-game-finished', {
       outcome,
@@ -3690,6 +4152,33 @@ io.on('connection', (socket) => {
         settleBoundaryChallenge(room);
       }
     }, 1000);
+
+    // Schedule AI Cadet neutral votes during debate
+    const botVoters = Array.from(room.players.values()).filter(
+      p => p.isBot && p.id !== challenge.challenger?.id && p.id !== challenge.defender?.id
+    );
+    botVoters.forEach((bot, idx) => {
+      scheduleBotTimer(room, () => {
+        const active = room.boundaryBrawl.activeChallenge;
+        if (!active || active.cardId !== challenge.cardId) return;
+        const cardObj = room.boundaryBrawl.cards.find(c => c.id === active.cardId);
+        const placedObj = room.boundaryBrawl.placements.get(active.cardId);
+        const isAccuratePlacement = Boolean(cardObj && placedObj && placedObj.quadrant === cardObj.quadrant);
+        const botSeesTruth = Math.random() < (bot.botAccuracy || 0.72);
+        const voteUp = botSeesTruth ? isAccuratePlacement : !isAccuratePlacement;
+        if (voteUp) {
+          active.thumbsUp.add(bot.id);
+          active.thumbsDown.delete(bot.id);
+        } else {
+          active.thumbsDown.add(bot.id);
+          active.thumbsUp.delete(bot.id);
+        }
+        io.to(room.pin).emit('bb-vote-update', {
+          thumbsUpCount: active.thumbsUp.size,
+          thumbsDownCount: active.thumbsDown.size
+        });
+      }, 1400 + idx * 900);
+    });
   });
 
   socket.on('bb-cast-emoji-vote', (rawPayload, callback) => {
@@ -3734,12 +4223,26 @@ io.on('connection', (socket) => {
 
     const upCount = challenge.thumbsUp.size;
     const downCount = challenge.thumbsDown.size;
-    const roomOverthrew = downCount > upCount;
+    // Count neutral eligible voters (room players who are neither challenger nor defender)
+    const eligibleVoters = Array.from(room.players.values()).filter(
+      p => p.id !== challenge.challenger?.id && p.id !== challenge.defender?.id
+    ).length;
+
+    let arbiterVerdict = false;
+    let defenderWasCorrect = Boolean(placement && card && placement.quadrant === card.quadrant);
+    let roomOverthrew = downCount > upCount;
+
+    // 2-Player IAAP Arbiter Tiebreaker: when no neutral jury exists and no jury votes were cast,
+    // judge directly against the official IAAP BoK quadrant!
+    if (eligibleVoters === 0 && upCount === 0 && downCount === 0 && card && placement) {
+      arbiterVerdict = true;
+      roomOverthrew = !defenderWasCorrect;
+    }
 
     if (roomOverthrew) {
       const challengerPlayer = room.players.get(challenge.challenger.id);
       if (challengerPlayer) {
-        challengerPlayer.score += 150;
+        challengerPlayer.score += arbiterVerdict ? 200 : 150;
         challengerPlayer.challengesWon = (challengerPlayer.challengesWon || 0) + 1;
       }
       for (const vid of challenge.thumbsDown) {
@@ -3757,7 +4260,7 @@ io.on('connection', (socket) => {
     } else {
       const defenderPlayer = room.players.get(challenge.defender.id);
       if (defenderPlayer) {
-        defenderPlayer.score += 200;
+        defenderPlayer.score += arbiterVerdict ? 150 : 200;
       }
       for (const vid of challenge.thumbsUp) {
         const v = room.players.get(vid);
@@ -3770,6 +4273,8 @@ io.on('connection', (socket) => {
 
     io.to(room.pin).emit('bb-challenge-settled', {
       winner: roomOverthrew ? 'CHALLENGER' : 'DEFENDER',
+      arbiterVerdict,
+      defenderWasCorrect,
       cardId: challenge.cardId,
       cardTitle: challenge.cardTitle,
       challenger: challenge.challenger,
@@ -3815,12 +4320,15 @@ io.on('connection', (socket) => {
         rank: idx + 1
       }));
 
-    gameStorage.recordGame({
-      roomPin: room.pin,
-      gameMode: room.gameMode,
-      players: ranked,
-      questionsCount: room.boundaryBrawl.cards.length
-    });
+    const humanBbRanked = ranked.filter(p => !room.players.get(p.id)?.isBot);
+    if (humanBbRanked.length > 0) {
+      gameStorage.recordGame({
+        roomPin: room.pin,
+        gameMode: room.gameMode,
+        players: humanBbRanked,
+        questionsCount: room.boundaryBrawl.cards.length
+      });
+    }
 
     io.to(room.pin).emit('bb-game-finished', {
       podium: ranked.slice(0, 3),
@@ -4246,12 +4754,15 @@ io.on('connection', (socket) => {
         rank: idx + 1
       }));
 
-    gameStorage.recordGame({
-      roomPin: room.pin,
-      gameMode: room.gameMode,
-      players: ranked,
-      questionsCount: room.bossRaid.completedNodeIds.size + (won ? 1 : 0)
-    });
+    const humanBossRanked = ranked.filter(p => !room.players.get(p.id)?.isBot);
+    if (humanBossRanked.length > 0) {
+      gameStorage.recordGame({
+        roomPin: room.pin,
+        gameMode: room.gameMode,
+        players: humanBossRanked,
+        questionsCount: room.bossRaid.completedNodeIds.size + (won ? 1 : 0)
+      });
+    }
 
     io.to(room.pin).emit('boss-game-finished', {
       won,
@@ -4357,19 +4868,24 @@ io.on('connection', (socket) => {
         avatar: p.avatar,
         score: p.score,
         streak: p.streak,
+        isBot: Boolean(p.isBot),
         rank: idx + 1
       }));
 
-    gameStorage.recordGame({
-      roomPin: room.pin,
-      gameMode: room.gameMode,
-      players: ranked,
-      questionsCount: room.questions?.length || (room.settings.questionCount || 10)
-    });
+    const humanRanked = ranked.filter(p => !p.isBot);
+    if (humanRanked.length > 0) {
+      gameStorage.recordGame({
+        roomPin: room.pin,
+        gameMode: room.gameMode,
+        players: humanRanked,
+        questionsCount: room.questions?.length || (room.settings.questionCount || 10)
+      });
+    }
 
     io.to(room.pin).emit('game-finished', {
       podium: ranked.slice(0, 3),
-      allPlayers: ranked
+      allPlayers: ranked,
+      matchInsights: buildMatchInsights(room)
     });
   }
 

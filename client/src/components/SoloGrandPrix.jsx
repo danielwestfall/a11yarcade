@@ -185,6 +185,34 @@ export default function SoloGrandPrix({ onBack }) {
     advanceBots(false);
   };
 
+  const maxBotDistNow = bots.length > 0 ? Math.max(...bots.map(b => b.dist)) : 0;
+  const slipstreamActive = playerDist >= 50 && maxBotDistNow > playerDist && (maxBotDistNow - playerDist) <= 15;
+  const hairpinApproaching = playerDist >= 20 && playerDist < 25;
+
+  // Keyboard shortcuts: 1/2/3 for Gear Select
+  useEffect(() => {
+    if (raceFinished || inPit || currentQ) return;
+    const onKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
+      if (document.querySelector('[aria-modal="true"]')) return;
+      if (e.key === '1') {
+        e.preventDefault();
+        selectGear(1);
+      } else if (e.key === '2') {
+        e.preventDefault();
+        selectGear(2);
+      } else if (e.key === '3') {
+        if (!(playerDist >= 25 && playerDist < 35)) {
+          e.preventDefault();
+          selectGear(3);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [raceFinished, inPit, currentQ, playerDist]);
+
   // Combine all 4 racers for the leaderboard
   const allRacers = [
     { id: 'player', nickname: 'You (Player)', avatar: '👤', dist: playerDist, isPlayer: true },
@@ -311,13 +339,25 @@ export default function SoloGrandPrix({ onBack }) {
           {!currentQ && !inPit && (
             <div className="card" style={{ padding: '2rem', textAlign: 'center' }}>
               <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '0.5rem' }}>⚙️ Choose Your Gear</h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-                Position: {playerDist}m / 100m • Streak: {playerStreak}
+              <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
+                Position: {playerDist}m / 100m • Streak: {playerStreak} • Press <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> to shift gears
               </p>
 
+              {hairpinApproaching && (
+                <div role="status" style={{ background: 'rgba(245, 158, 11, 0.15)', border: '2px solid #f59e0b', color: '#fde68a', padding: '0.5rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 800 }}>
+                  ⚠️ Approaching Hairpin Zone (25m–35m) — 3rd Gear locks inside the hairpin!
+                </div>
+              )}
+
               {playerDist >= 25 && playerDist < 35 && (
-                <div style={{ background: 'rgba(245, 158, 11, 0.15)', border: '1px solid #f59e0b', color: '#fbbf24', padding: '0.5rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '1rem', fontWeight: 700 }}>
-                  ⚠️ Hairpin Turn Active! 3rd Gear is locked out.
+                <div role="status" style={{ background: 'rgba(245, 158, 11, 0.15)', border: '1px solid #f59e0b', color: '#fbbf24', padding: '0.5rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 700 }}>
+                  ⚠️ Hairpin Turn Active (25m–35m)! 3rd Gear is locked out.
+                </div>
+              )}
+
+              {slipstreamActive && (
+                <div role="status" style={{ background: 'rgba(14, 165, 233, 0.18)', border: '2px solid #38bdf8', color: '#bae6fd', padding: '0.55rem 1rem', borderRadius: 'var(--radius-sm)', marginBottom: '0.85rem', fontWeight: 900 }}>
+                  🌪️ SLIPSTREAM ACTIVE! Trailing leader by {maxBotDistNow - playerDist}m — Next correct answer gets +50% Distance Boost!
                 </div>
               )}
 

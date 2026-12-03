@@ -37,6 +37,7 @@ export default function SoloHotPotato({ onBack }) {
   const [gameState, setGameState] = useState('TEASER'); // TEASER, QUESTION, SETTLEMENT, PODIUM
   const [timerLeft, setTimerLeft] = useState(20);
   const [scores, setScores] = useState({ player: 0, 'bot-1': 0, 'bot-2': 0, 'bot-3': 0 });
+  const [hotSeatStreak, setHotSeatStreak] = useState(0);
   const [hotSeatPlayer, setHotSeatPlayer] = useState('player'); // 'player', 'bot-1', 'bot-2', 'bot-3'
   const [delegates, setDelegates] = useState([]); // [{ id, nickname, avatar }]
   const [actionTaken, setActionTaken] = useState(null); // 'TAKE' | 'PASS'
@@ -217,6 +218,7 @@ export default function SoloHotPotato({ onBack }) {
       setGameState('QUESTION');
       setTimerLeft(30);
     } else {
+      setHotSeatStreak(0);
       soundManager.playSlotSpin();
       const draftedBots = shufflePool(BOTS).slice(0, 2);
       setDelegates(draftedBots);
@@ -238,12 +240,17 @@ export default function SoloHotPotato({ onBack }) {
     recordQuestionAttempt({ question: currentQ, isCorrect, chosenId: choiceId, sourceMode: 'SOLO_HOT_POTATO' });
 
     if (hotSeatPlayer === 'player') {
-      const delta = isCorrect ? 100 : -50;
+      const nextStreak = isCorrect ? hotSeatStreak + 1 : 0;
+      const heroBonus = isCorrect && nextStreak >= 2 ? 50 : 0;
+      const delta = isCorrect ? 100 + heroBonus : -50;
+      setHotSeatStreak(nextStreak);
       setScores(prev => ({ ...prev, player: Math.max(0, prev.player + delta) }));
       setSettlementInfo({
         outcomeType: isCorrect ? 'SOLO_CORRECT' : 'SOLO_WRONG',
         actor: 'You',
         delta,
+        heroBonus,
+        hotSeatStreak: nextStreak,
         explanation: currentQ.explanation
       });
       setGameState('SETTLEMENT');
@@ -254,7 +261,7 @@ export default function SoloHotPotato({ onBack }) {
       const otherBotCorrect = Math.random() < (otherBotSpecialty ? 0.75 : 0.45);
       settleDelegatesOutcome(isCorrect, otherBotCorrect, otherDel);
     }
-  }, [currentQ, hotSeatPlayer, delegates, settleDelegatesOutcome]);
+  }, [currentQ, hotSeatPlayer, delegates, settleDelegatesOutcome, hotSeatStreak]);
 
   // Countdown timer for both TEASER and QUESTION phases (no side effects inside state updaters)
   useEffect(() => {
@@ -528,6 +535,11 @@ export default function SoloHotPotato({ onBack }) {
             <h3 style={{ fontSize: '1.6rem', fontWeight: 900, color: settlementInfo.outcomeType === 'NEITHER_CORRECT' ? '#f59e0b' : '#34d399' }}>
               {settlementInfo.outcomeType === 'NEITHER_CORRECT' ? '💥 TOTAL BACKFIRE!' : '✓ ROUND SETTLED!'}
             </h3>
+            {settlementInfo.heroBonus > 0 && (
+              <div style={{ display: 'inline-block', marginTop: '0.45rem', background: 'rgba(245, 158, 11, 0.25)', border: '2px solid #f59e0b', color: '#fef08a', padding: '0.2rem 0.75rem', borderRadius: '9999px', fontWeight: 900, fontSize: '0.85rem' }}>
+                🔥 HOT SEAT HERO STREAK ×{settlementInfo.hotSeatStreak}! (+{settlementInfo.heroBonus} BONUS!)
+              </div>
+            )}
             <p style={{ color: '#e2e8f0', marginTop: '0.5rem', fontSize: '1rem' }}>
               {settlementInfo.outcomeType === 'NEITHER_CORRECT'
                 ? 'Both delegates missed! Points were awarded as dividends.'

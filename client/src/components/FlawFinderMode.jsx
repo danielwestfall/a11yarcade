@@ -37,6 +37,7 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
   const [leaderboard, setLeaderboard] = useState([]);
   const [podiumData, setPodiumData] = useState([]);
   const [activeDebriefSentenceId, setActiveDebriefSentenceId] = useState(null);
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
 
   useEffect(() => {
@@ -442,7 +443,28 @@ export default function FlawFinderMode({ socket, role, roomPin, onLeave }) {
 
             {/* CPACC Debrief Panel */}
             {stage === 'HEATMAP' && revealData && (
-              <div style={{ marginTop: '1.75rem', background: 'rgba(30, 41, 59, 0.9)', border: '1px solid #38bdf8', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
+              <div style={{
+                marginTop: '1.75rem',
+                background: spotlightOpen ? 'var(--bg-surface)' : 'rgba(30, 41, 59, 0.9)',
+                border: `${spotlightOpen ? '3px' : '1px'} solid var(--arcade-cyan, #38bdf8)`,
+                borderRadius: 'var(--radius-md)',
+                padding: spotlightOpen ? '1.75rem 2rem' : '1.25rem',
+                boxShadow: spotlightOpen ? '0 0 32px rgba(56, 189, 248, 0.25)' : 'none'
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.78rem', fontWeight: 900, color: 'var(--arcade-cyan, #38bdf8)' }}>
+                    {spotlightOpen ? '🔦 DISCUSSION SPOTLIGHT — PROJECTOR VIEW' : '📋 WORKSHOP AUDIT DEBRIEF'}
+                  </span>
+                  <button
+                    type="button"
+                    className={spotlightOpen ? 'btn-primary' : 'btn-secondary'}
+                    aria-pressed={spotlightOpen}
+                    onClick={() => setSpotlightOpen(prev => !prev)}
+                    style={{ padding: '0.35rem 0.8rem', fontSize: '0.8rem', minHeight: '44px' }}
+                  >
+                    {spotlightOpen ? 'Exit Spotlight' : '🔦 Discussion Spotlight'}
+                  </button>
+                </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#38bdf8', fontWeight: 800, fontSize: '0.9rem', marginBottom: '0.5rem' }}>
                   <ShieldCheck size={20} />
                   <span>Official CPACC Debrief & BoK Analysis</span>

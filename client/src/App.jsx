@@ -15,6 +15,7 @@ const SoloFlawFinder = lazy(() => import('./components/SoloFlawFinder'));
 const SoloSaboteur = lazy(() => import('./components/SoloSaboteur'));
 const SoloBoundaryBrawl = lazy(() => import('./components/SoloBoundaryBrawl'));
 const SoloBossRaid = lazy(() => import('./components/SoloBossRaid'));
+const MockExamMode = lazy(() => import('./components/MockExamMode'));
 const WeeklyLeaderboard = lazy(() => import('./components/WeeklyLeaderboard'));
 const MissedQuestionsReview = lazy(() => import('./components/MissedQuestionsReview'));
 const QuestionBankExplorer = lazy(() => import('./components/QuestionBankExplorer'));
@@ -91,17 +92,33 @@ export default function App() {
     }
   };
 
-  // Bridge from Academy & Question Bank Explorer directly into targeted Practice Mode
-  const handlePracticeSection = ({ certTrack = 'all', sectionId = null, title = '' } = {}) => {
+  // Bridge from Academy, Mock Exam & Question Bank Explorer directly into targeted Practice Mode
+  const handlePracticeSection = ({ certTrack = 'all', sectionId = null, domain = null, mode = null, title = '' } = {}) => {
     soundManager.playClick();
     setPracticeTarget({
       certTrack: String(certTrack || 'all').toLowerCase(),
       sectionId,
+      domain,
+      mode,
       title,
       nonce: Date.now()
     });
     setActiveTab('SOLO_HUB');
     setSoloSubMode('CLASSIC');
+  };
+
+  const handleSelectSoloMode = (mode) => {
+    if (mode === 'WEAK_SPOT') {
+      setPracticeTarget({
+        certTrack: 'all',
+        mode: 'WEAK_SPOT',
+        title: 'Adaptive Weak-Spot Smart Drill',
+        nonce: Date.now()
+      });
+      setSoloSubMode('CLASSIC');
+      return;
+    }
+    setSoloSubMode(mode);
   };
 
   // WAI-ARIA APG 1.2 Roving TabIndex Keyboard Navigation for Main Mode Tabs
@@ -189,7 +206,15 @@ export default function App() {
             <div role="tabpanel" id="panel-solo" aria-labelledby="tab-solo" tabIndex={0} hidden={activeTab !== 'SOLO_HUB'}>
               {activeTab === 'SOLO_HUB' && (
                 <>
-                  {soloSubMode === 'MENU' && <SoloArcadeHub onSelectMode={setSoloSubMode} />}
+                  {soloSubMode === 'MENU' && <SoloArcadeHub onSelectMode={handleSelectSoloMode} />}
+                  {soloSubMode === 'MOCK_EXAM' && (
+                    <MockExamMode
+                      onBack={() => setSoloSubMode('MENU')}
+                      onPracticeWeakest={({ certTrack, domain }) =>
+                        handlePracticeSection({ certTrack, domain, title: `${certTrack.toUpperCase()} Domain ${domain}` })
+                      }
+                    />
+                  )}
                   {soloSubMode === 'CLASSIC' && (
                     <PracticeMode
                       onBack={() => setSoloSubMode('MENU')}

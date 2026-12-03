@@ -26,15 +26,22 @@ const AI_SNIPERS = [
   { name: 'Rookie Riley', avatar: '🐣', accuracy: 0.30, style: 'Junior Developer' }
 ];
 
+function pickFlawScenarios(track) {
+  let arr = Array.isArray(policyFlawsData) ? [...policyFlawsData] : [];
+  if (track && track !== 'ALL') {
+    const filtered = arr.filter(s => (s.certification || 'CPACC').toUpperCase() === track);
+    if (filtered.length > 0) arr = filtered;
+  }
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr.slice(0, Math.min(5, arr.length));
+}
+
 export default function SoloFlawFinder({ onBack }) {
-  const [scenarios] = useState(() => {
-    const arr = Array.isArray(policyFlawsData) ? [...policyFlawsData] : [];
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr.slice(0, 5);
-  });
+  const [certTrack, setCertTrack] = useState('ALL');
+  const [scenarios, setScenarios] = useState(() => pickFlawScenarios('ALL'));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [stage, setStage] = useState('SNIPING'); // 'SNIPING', 'HEATMAP', 'PODIUM'
   const [selectedSentenceId, setSelectedSentenceId] = useState(null);
@@ -215,6 +222,25 @@ export default function SoloFlawFinder({ onBack }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [stage, isLocked, scenarios, currentIndex, selectedSentenceId]);
 
+  const handleSwitchTrack = (nextTrack) => {
+    if (nextTrack === certTrack) return;
+    soundManager.playClick();
+    setCertTrack(nextTrack);
+    setScenarios(pickFlawScenarios(nextTrack));
+    setCurrentIndex(0);
+    setStage('SNIPING');
+    setSelectedSentenceId(null);
+    setIsLocked(false);
+    setTimerLeft(30);
+    setPlayerScore(0);
+    setStreak(0);
+    setAiScores({ 'Eagle-Eye Emma': 0, 'Calculated Cal': 0, 'Rookie Riley': 0 });
+    setRoundHeatmap([]);
+    setDeadshotTriggered(false);
+    setUserOutcome(null);
+    setAiPicks([]);
+  };
+
   if (stage === 'LOADING') {
     return (
       <div className="card" style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center', padding: '3rem 1rem' }}>
@@ -329,6 +355,34 @@ export default function SoloFlawFinder({ onBack }) {
             </span>
           )}
         </div>
+      </div>
+
+      {/* Certification Track Filter */}
+      <div
+        role="group"
+        aria-label="Filter Flaw Finder scenarios by IAAP Certification Track"
+        style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '1rem' }}
+      >
+        <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-secondary)', fontFamily: "'Space Mono', monospace" }}>
+          TRACK:
+        </span>
+        {[
+          { id: 'ALL', label: 'All Tracks (22)' },
+          { id: 'CPACC', label: 'CPACC (8)' },
+          { id: 'WAS', label: 'WAS (7)' },
+          { id: 'ADS', label: 'ADS (7)' }
+        ].map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-pressed={certTrack === t.id}
+            onClick={() => handleSwitchTrack(t.id)}
+            className={certTrack === t.id ? 'btn-primary' : 'btn-secondary'}
+            style={{ padding: '0.3rem 0.75rem', fontSize: '0.78rem', fontWeight: 800 }}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
 
       {/* Deadshot Banner */}

@@ -283,6 +283,16 @@ export default function MissedQuestionsReview({ onNavigate, onPracticeSection })
               <span style={{ color: '#94a3b8' }}>Flagged: </span>
               <strong style={{ color: '#ef4444' }}>{uniqueQuestions.length} Drills</strong>
             </div>
+            {typeof onPracticeSection === 'function' && (
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => onPracticeSection({ certTrack: 'all', mode: 'WEAK_SPOT', title: 'Adaptive Weak-Spot Smart Drill' })}
+                style={{ padding: '0.45rem 0.95rem', fontSize: '0.82rem', fontWeight: 900, marginLeft: 'auto' }}
+              >
+                🎯 Launch Weak-Spot Smart Drill (10Q)
+              </button>
+            )}
           </div>
 
           {domainStatEntries.length > 0 && (

@@ -40,6 +40,7 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
   // Podium Data
   const [finalData, setFinalData] = useState(null);
   const [challengeError, setChallengeError] = useState('');
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
 
   useEffect(() => {
     if (!socket) return;
@@ -509,22 +510,50 @@ export default function BoundaryBrawlMode({ socket, role, roomPin, onLeave }) {
           role="region"
           aria-live="polite"
           style={{
-            background: settledReport.winner === 'CHALLENGER' ? 'rgba(14, 165, 233, 0.15)' : 'rgba(16, 185, 129, 0.15)',
-            border: `2px solid ${settledReport.winner === 'CHALLENGER' ? '#0ea5e9' : '#10b981'}`,
+            background: spotlightOpen ? 'var(--bg-surface)' : (settledReport.winner === 'CHALLENGER' ? 'rgba(14, 165, 233, 0.15)' : 'rgba(16, 185, 129, 0.15)'),
+            border: `${spotlightOpen ? '3px' : '2px'} solid ${settledReport.winner === 'CHALLENGER' ? '#0ea5e9' : '#10b981'}`,
             borderRadius: 'var(--radius-md)',
-            padding: '1rem 1.25rem',
-            marginBottom: '1rem'
+            padding: spotlightOpen ? '1.75rem 2rem' : '1rem 1.25rem',
+            marginBottom: '1rem',
+            boxShadow: spotlightOpen ? '0 0 36px rgba(56, 189, 248, 0.25)' : 'none'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-            <span style={{ fontSize: '1.4rem' }}>{settledReport.winner === 'CHALLENGER' ? '⚡' : '🛡️'}</span>
-            <strong style={{ fontSize: '1rem', color: '#ffffff' }}>
-              {settledReport.winner === 'CHALLENGER'
-                ? `CHALLENGER OVERTHREW! Moved to ${settledReport.correctQuadrantName || settledReport.correctQuadrant}`
-                : `DEFENDER PREVAILED! Placement confirmed in ${settledReport.correctQuadrantName || settledReport.correctQuadrant}`}
-            </strong>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: spotlightOpen ? '1.8rem' : '1.4rem' }}>{settledReport.winner === 'CHALLENGER' ? '⚡' : '🛡️'}</span>
+              {settledReport.arbiterVerdict && (
+                <span style={{
+                  background: '#0f172a',
+                  color: '#fbbf24',
+                  border: '2px solid #f59e0b',
+                  padding: '0.2rem 0.65rem',
+                  borderRadius: '9999px',
+                  fontSize: '0.78rem',
+                  fontWeight: 900,
+                  fontFamily: "'Space Mono', monospace"
+                }}>
+                  ⚖️ IAAP ARBITER VERDICT (2-PLAYER TIEBREAKER)
+                </span>
+              )}
+              <strong style={{ fontSize: spotlightOpen ? '1.35rem' : '1rem', color: 'var(--text-primary)' }}>
+                {settledReport.winner === 'CHALLENGER'
+                  ? `CHALLENGER OVERTHREW! Moved to ${settledReport.correctQuadrantName || settledReport.correctQuadrant}`
+                  : `DEFENDER PREVAILED! Placement confirmed in ${settledReport.correctQuadrantName || settledReport.correctQuadrant}`}
+              </strong>
+            </div>
+            {role === 'HOST' && (
+              <button
+                type="button"
+                className={spotlightOpen ? 'btn-primary' : 'btn-secondary'}
+                onClick={() => setSpotlightOpen(prev => !prev)}
+                aria-pressed={spotlightOpen}
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem', minHeight: '44px' }}
+              >
+                {spotlightOpen ? '🔦 Exit Spotlight' : '🔦 Discussion Spotlight'}
+              </button>
+            )}
           </div>
-          <p style={{ fontSize: '0.85rem', color: '#cbd5e1', margin: '0 0 0.4rem 0' }}>
+          <p style={{ fontSize: spotlightOpen ? '1.1rem' : '0.85rem', color: 'var(--text-secondary)', margin: '0 0 0.4rem 0', lineHeight: 1.55 }}>
             <strong>CPACC Rationale:</strong> {settledReport.rationale}
           </p>
           <div style={{ fontSize: '0.75rem', color: '#38bdf8' }}>

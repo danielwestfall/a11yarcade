@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import bossRaidsData from '../data/boss_raids.json';
+import { recordAchievement } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
@@ -31,18 +32,21 @@ const AI_SQUADMATES = [
   { id: 'bot-tina', nickname: 'Turbo Tina', role: 'Sprint Auditor', avatar: '🚀' }
 ];
 
+function buildInitialShields(targetScenario) {
+  if (!targetScenario) return {};
+  const s = {};
+  Object.keys(targetScenario.shields).forEach(k => {
+    s[k] = { ...targetScenario.shields[k], hp: targetScenario.shields[k].maxHp };
+  });
+  return s;
+}
+
 export default function SoloBossRaid({ onBack }) {
-  const scenario = bossRaidsData[0];
+  const [selectedBossId, setSelectedBossId] = useState(bossRaidsData[0]?.id || 'boss-monolith-01');
+  const scenario = bossRaidsData.find(b => b.id === selectedBossId) || bossRaidsData[0];
   const [bossHp, setBossHp] = useState(scenario ? scenario.maxHp : 500);
   const [teamHp, setTeamHp] = useState(scenario ? scenario.maxTeamHp : 200);
-  const [shields, setShields] = useState(() => {
-    if (!scenario) return {};
-    const s = {};
-    Object.keys(scenario.shields).forEach(k => {
-      s[k] = { ...scenario.shields[k], hp: scenario.shields[k].maxHp };
-    });
-    return s;
-  });
+  const [shields, setShields] = useState(() => buildInitialShields(scenario));
   const [completedNodeIds, setCompletedNodeIds] = useState(new Set());
   const [activeBuffs, setActiveBuffs] = useState([]);
   const [activeNode, setActiveNode] = useState(null);
@@ -110,6 +114,9 @@ export default function SoloBossRaid({ onBack }) {
         setIsFinished(true);
         setDamageDealtTotal(prev => prev + 200);
         setScore(prev => prev + 300);
+        if (scenario?.certification) {
+          recordAchievement(`BOSS_SLAYER_${scenario.certification.toUpperCase()}`);
+        }
       } else {
         soundManager.playIncorrect();
         const nextHp = Math.max(0, teamHp - 40);
@@ -256,25 +263,37 @@ export default function SoloBossRaid({ onBack }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeQuestion, isFinished, combatOutcome, playerChoice, handleSubmitAnswer, handleReturnToTechTree]);
 
-  const handleResetRaid = () => {
-    soundManager.playClick();
-    setBossHp(scenario.maxHp);
-    setTeamHp(scenario.maxTeamHp);
-    const s = {};
-    Object.keys(scenario.shields).forEach(k => {
-      s[k] = { ...scenario.shields[k], hp: scenario.shields[k].maxHp };
-    });
-    setShields(s);
+  const resetForScenario = (targetScenario) => {
+    if (!targetScenario) return;
+    setBossHp(targetScenario.maxHp);
+    setTeamHp(targetScenario.maxTeamHp);
+    setShields(buildInitialShields(targetScenario));
     setCompletedNodeIds(new Set());
     setActiveBuffs([]);
     setActiveNode(null);
     setActiveQuestion(null);
+    setIsCapstone(false);
+    setPlayerChoice(null);
     setCombatOutcome(null);
     setIsFinished(false);
     setWon(false);
     setScore(0);
     setDamageDealtTotal(0);
+    setLiveAnnouncement(`Switched boss raid target to ${targetScenario.name} (${targetScenario.certification || 'CPACC'}).`);
     soundManager.playBossRoar();
+  };
+
+  const handleSelectBoss = (bossId) => {
+    const next = bossRaidsData.find(b => b.id === bossId);
+    if (!next || next.id === selectedBossId) return;
+    soundManager.playClick();
+    setSelectedBossId(next.id);
+    resetForScenario(next);
+  };
+
+  const handleResetRaid = () => {
+    soundManager.playClick();
+    resetForScenario(scenario);
   };
 
   // ==========================================
@@ -355,6 +374,52 @@ export default function SoloBossRaid({ onBack }) {
     <div style={{ maxWidth: '1380px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: '1.75rem', paddingBottom: '7rem' }}>
       <div className="sr-only" role="status" aria-live="polite">
         {liveAnnouncement}
+      </div>
+
+      {/* Boss Certification Selector */}
+      <div
+        role="group"
+        aria-label="Choose Enterprise Boss Certification Track"
+        style={{
+          display: 'flex',
+          gap: '0.75rem',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          background: 'var(--bg-surface)',
+          border: '2px solid var(--border-color)',
+          borderRadius: 'var(--radius-md)',
+          padding: '0.85rem 1.15rem'
+        }}
+      >
+        <span style={{ fontSize: '0.8rem', fontWeight: 800, fontFamily: "'Space Mono', monospace", color: 'var(--text-secondary)', letterSpacing: '0.06em' }}>
+          🎯 SELECT RAID BOSS:
+        </span>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          {bossRaidsData.map((b) => {
+            const active = b.id === scenario.id;
+            return (
+              <button
+                key={b.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleSelectBoss(b.id)}
+                className={active ? 'btn-primary' : 'btn-secondary'}
+                style={{
+                  padding: '0.45rem 0.9rem',
+                  fontSize: '0.82rem',
+                  fontWeight: 800,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.45rem'
+                }}
+              >
+                <span aria-hidden="true">{b.avatar}</span>
+                <span>[{b.certification || 'CPACC'}] {b.name}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Top Boss HUD */}

@@ -488,6 +488,33 @@ if (missingMascots.length === 0) {
   issues.push(`Missing mascot assets: ${missingMascots.join(', ')}`);
 }
 
+// Check all lesson illustration WebP assets referenced in lessonVisuals.js exist on disk
+const lessonVisualsSrc = fs.readFileSync(path.join('client', 'src', 'utils', 'lessonVisuals.js'), 'utf8');
+const missingLessons = [];
+for (const m of lessonVisualsSrc.matchAll(/['"](\/lessons\/[^'"]+)['"]/g)) {
+  const diskPath = path.join('client', 'public', m[1].replace(/^\//, ''));
+  if (!fs.existsSync(diskPath)) missingLessons.push(m[1]);
+}
+if (missingLessons.length === 0) {
+  passedChecks.push('All lesson illustration WebP assets referenced in lessonVisuals.js exist on disk.');
+} else {
+  issues.push(`Missing lesson illustration assets: ${missingLessons.join(', ')}`);
+}
+
+// Check client/server scenario banks parity (boss_raids, policy_flaws, boundary_cards)
+let scenarioParityOk = true;
+for (const sFile of ['boss_raids.json', 'policy_flaws.json', 'boundary_cards.json']) {
+  const srv = fs.readFileSync(path.join('data', sFile), 'utf8').trim();
+  const cli = fs.readFileSync(path.join('client', 'src', 'data', sFile), 'utf8').trim();
+  if (srv !== cli) {
+    issues.push(`Scenario data drift between data/${sFile} and client/src/data/${sFile}`);
+    scenarioParityOk = false;
+  }
+}
+if (scenarioParityOk) {
+  passedChecks.push('Scenario banks (boss_raids, policy_flaws, boundary_cards) are in 100% client/server parity.');
+}
+
 console.log('\n--- PASSED CHECKS ---');
 passedChecks.forEach(p => console.log('  [PASS] ' + p));
 

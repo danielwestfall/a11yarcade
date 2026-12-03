@@ -28,6 +28,9 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { getSocketUrl } from '../utils/api';
+import { exportMatchInsightsMarkdown, exportMatchInsightsCsv } from '../utils/matchExport';
+import { getUnlockedRewards } from '../utils/learnerProfile';
+import bossRaidsData from '../data/boss_raids.json';
 import CoachFeedbackCard from './CoachFeedbackCard';
 import ThemeMascotBanner from './ThemeMascotBanner';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
@@ -213,6 +216,8 @@ export default function LiveMode() {
   const [roundResults, setRoundResults] = useState(null);
   const [leaderboard, setLeaderboard] = useState([]);
   const [podiumData, setPodiumData] = useState([]);
+  const [matchInsights, setMatchInsights] = useState(null);
+  const [discussionSpotlight, setDiscussionSpotlight] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);
   const [showQrModal, setShowQrModal] = useState(false);
@@ -389,9 +394,10 @@ export default function LiveMode() {
       setHostGameState('LEADERBOARD');
     });
 
-    newSocket.on('game-finished', ({ podium, allPlayers }) => {
+    newSocket.on('game-finished', ({ podium, allPlayers, matchInsights: insights }) => {
       setPodiumData(podium);
       setLeaderboard(allPlayers);
+      setMatchInsights(insights || null);
       setHostGameState('PODIUM');
       setPlayerState('PODIUM');
 
@@ -2427,6 +2433,50 @@ export default function LiveMode() {
                     <span style={{ fontSize: '0.72rem', opacity: 0.8 }}>(Customize)</span>
                   </button>
 
+                  {/* Live Lobby AI Cadets Backfill Toggle */}
+                  <button
+                    type="button"
+                    aria-pressed={Boolean(hostSettings.addAiBots)}
+                    className={hostSettings.addAiBots ? 'btn-primary' : 'btn-secondary'}
+                    style={{ minHeight: '44px', padding: '0.35rem 0.8rem', fontSize: '0.8rem', fontWeight: 800 }}
+                    onClick={() => {
+                      if (!socket) return;
+                      soundManager.playClick();
+                      const nextEnabled = !hostSettings.addAiBots;
+                      socket.emit('toggle-ai-bots', { enabled: nextEnabled }, (res) => {
+                        if (res && res.success) {
+                          setHostSettings(prev => ({ ...prev, addAiBots: res.addAiBots }));
+                          if (res.players) setPlayers(res.players);
+                          setLiveAnnouncement(res.addAiBots ? 'Added 2 AI Cadets to the lobby.' : 'Removed AI Cadets from the lobby.');
+                        }
+                      });
+                    }}
+                  >
+                    🤖 {hostSettings.addAiBots ? 'AI Cadets: ON (+2)' : '+2 AI Cadets'}
+                  </button>
+
+                  {/* Boss Target Selector when Boss Raid mode is active */}
+                  {gameMode === 'BOSS_RAID' && Array.isArray(bossRaidsData) && bossRaidsData.length > 0 && (
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.82rem', fontFamily: "'Space Mono', monospace", color: '#cbd5e1' }}>
+                      <span>Boss:</span>
+                      <select
+                        id="lobby-boss-select"
+                        name="lobby-boss-select"
+                        aria-label="Select Enterprise Raid Boss"
+                        className="input-field"
+                        style={{ padding: '0.25rem 0.5rem', fontSize: '0.82rem', width: 'auto', minHeight: '44px' }}
+                        value={hostSettings.bossId || bossRaidsData[0].id}
+                        onChange={(e) => handleUpdateSettings({ bossId: e.target.value })}
+                      >
+                        {bossRaidsData.map((b) => (
+                          <option key={b.id} value={b.id}>
+                            {b.avatar} [{b.certification || 'CPACC'}] {b.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', fontFamily: "'Space Mono', monospace", color: availableQuestions.length === 0 ? '#ef4444' : availableQuestions.length < hostSettings.questionCount ? '#f59e0b' : '#10b981' }}>
                     <span>{availableQuestions.length === 0 ? '🔴' : availableQuestions.length < hostSettings.questionCount ? '⚠️' : '🟢'}</span>
                     <span>{availableQuestions.length} Qs Pool</span>
@@ -2890,11 +2940,46 @@ export default function LiveMode() {
       const totalAnswers = Object.values(roundResults.distribution).reduce((a, b) => a + b, 0);
 
       return (
-        <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
+        <div style={{ maxWidth: discussionSpotlight ? '1220px' : '1000px', margin: '0 auto', width: '100%' }}>
           {renderHostInGameHeader()}
-          <div className="card">
-            <QuestionMascotCompanion question={q} isAnswered={true} isCorrect={true} compact={true} />
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '1.5rem' }}>
+          <div
+            className="card"
+            style={discussionSpotlight ? {
+              border: '3px solid var(--arcade-cyan)',
+              padding: '2.25rem 2.5rem',
+              boxShadow: '0 0 40px rgba(56, 189, 248, 0.22)'
+            } : undefined}
+          >
+            {/* Host Discussion Spotlight Bar */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+              <span style={{
+                fontFamily: "'Space Mono', monospace",
+                fontSize: '0.78rem',
+                fontWeight: 900,
+                padding: '0.25rem 0.75rem',
+                borderRadius: '9999px',
+                background: 'var(--bg-surface-elevated)',
+                border: `1px solid ${discussionSpotlight ? 'var(--arcade-cyan)' : 'var(--border-color)'}`,
+                color: discussionSpotlight ? 'var(--arcade-cyan)' : 'var(--text-secondary)'
+              }}>
+                {discussionSpotlight ? '🔦 DISCUSSION SPOTLIGHT — PROJECTOR VIEW' : 'ROUND DEBRIEF'}
+              </span>
+              <button
+                type="button"
+                className={discussionSpotlight ? 'btn-primary' : 'btn-secondary'}
+                aria-pressed={discussionSpotlight}
+                onClick={() => {
+                  soundManager.playClick();
+                  setDiscussionSpotlight(prev => !prev);
+                }}
+                style={{ minHeight: '44px', padding: '0.35rem 0.9rem', fontSize: '0.84rem', fontWeight: 800 }}
+              >
+                {discussionSpotlight ? 'Exit Spotlight View' : '🔦 Discussion Spotlight'}
+              </button>
+            </div>
+
+            {!discussionSpotlight && <QuestionMascotCompanion question={q} isAnswered={true} isCorrect={true} compact={true} />}
+            <h2 style={{ fontSize: discussionSpotlight ? '1.85rem' : '1.4rem', fontWeight: 800, lineHeight: 1.4, marginBottom: '1.5rem' }}>
               {q.question}
             </h2>
 
@@ -3082,6 +3167,77 @@ export default function LiveMode() {
               </div>
             </div>
 
+            {/* Post-Match Workshop Team Insights Panel */}
+            {matchInsights && matchInsights.totalRounds > 0 && (
+              <section
+                aria-label="Post-Match Workshop Team Insights"
+                style={{
+                  marginTop: '1.75rem',
+                  textAlign: 'left',
+                  padding: '1.25rem 1.5rem',
+                  borderRadius: 'var(--radius-md)',
+                  background: 'var(--bg-surface-elevated)',
+                  border: '2px solid var(--arcade-cyan)'
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
+                  <div>
+                    <div style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.75rem', fontWeight: 900, color: 'var(--arcade-cyan)' }}>
+                      📊 WORKSHOP TEAM INSIGHTS BRIEF
+                    </div>
+                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                      Squad Accuracy: {matchInsights.overallAccuracyPct}% across {matchInsights.totalRounds} round(s)
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn-primary"
+                      style={{ minHeight: '44px', padding: '0.4rem 0.9rem', fontSize: '0.82rem' }}
+                      onClick={() => {
+                        soundManager.playClick();
+                        exportMatchInsightsMarkdown({ matchInsights, podium: podiumData, allPlayers: leaderboard, roomPin });
+                      }}
+                    >
+                      📥 Export Insights (.MD)
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{ minHeight: '44px', padding: '0.4rem 0.9rem', fontSize: '0.82rem' }}
+                      onClick={() => {
+                        soundManager.playClick();
+                        exportMatchInsightsCsv({ matchInsights, podium: podiumData, allPlayers: leaderboard, roomPin });
+                      }}
+                    >
+                      📊 Export CSV
+                    </button>
+                  </div>
+                </div>
+                {matchInsights.domainBreakdown?.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {matchInsights.domainBreakdown.map((d) => (
+                      <span
+                        key={d.domainName}
+                        style={{
+                          fontSize: '0.78rem',
+                          fontFamily: "'Space Mono', monospace",
+                          fontWeight: 800,
+                          padding: '0.25rem 0.65rem',
+                          borderRadius: '6px',
+                          background: 'var(--bg-surface)',
+                          border: `1px solid ${d.accuracyPct >= 75 ? 'var(--arcade-green)' : d.accuracyPct >= 50 ? 'var(--arcade-yellow)' : 'var(--arcade-crimson)'}`,
+                          color: 'var(--text-primary)'
+                        }}
+                      >
+                        {d.domainName}: {d.accuracyPct}% ({d.correct}/{d.total})
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+
             <div style={{ marginTop: '2rem', display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
               <button type="button" className="btn-secondary" style={{ minHeight: '44px' }} onClick={handleReturnToLobby}>
                 <RotateCcw size={18} />
@@ -3202,10 +3358,17 @@ export default function LiveMode() {
                 Pick an Avatar:
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                {AVATARS.map((av) => (
+                {[
+                  ...AVATARS.map(av => ({ av, label: `Select avatar ${av}`, unlockedTitle: null })),
+                  ...getUnlockedRewards()
+                    .filter(r => r.unlocked && !AVATARS.includes(r.avatar))
+                    .map(r => ({ av: r.avatar, label: `Select rare unlocked avatar ${r.avatar} (${r.title})`, unlockedTitle: r.title }))
+                ].map(({ av, label, unlockedTitle }) => (
                   <button
                     key={av}
                     type="button"
+                    aria-label={label}
+                    title={unlockedTitle ? `Unlocked Reward: ${unlockedTitle}` : undefined}
                     onClick={() => {
                       soundManager.playClick();
                       setPlayerAvatar(av);
@@ -3214,7 +3377,7 @@ export default function LiveMode() {
                       fontSize: '1.5rem',
                       padding: '0.4rem',
                       borderRadius: '8px',
-                      border: playerAvatar === av ? '2px solid #38bdf8' : '1px solid transparent',
+                      border: playerAvatar === av ? '2px solid #38bdf8' : unlockedTitle ? '2px solid #10b981' : '1px solid transparent',
                       background: playerAvatar === av ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
                       cursor: 'pointer'
                     }}

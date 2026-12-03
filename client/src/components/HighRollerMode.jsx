@@ -250,6 +250,21 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
         {/* STAGE A: TEASER / WAGERING */}
         {stage === 'HR_TEASER' && teaserData && (
           <div className="card" style={{ textAlign: 'center', padding: '2.5rem 1.5rem', border: '2px solid #eab308' }}>
+            {teaserData.isDoubleStakes && (
+              <div role="status" style={{
+                background: 'linear-gradient(90deg, rgba(234, 179, 8, 0.25), rgba(245, 158, 11, 0.25))',
+                border: '2px solid #f59e0b',
+                color: '#fef08a',
+                borderRadius: 'var(--radius-md)',
+                padding: '0.65rem 1rem',
+                marginBottom: '1rem',
+                fontWeight: 900,
+                fontSize: '1.05rem',
+                letterSpacing: '0.06em'
+              }}>
+                ⚡ FINAL ROUND: 2× CHAMPIONSHIP DOUBLE STAKES! (Correct answers pay DOUBLE chips!)
+              </div>
+            )}
             <div style={{ fontSize: '1rem', color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 800, marginBottom: '0.5rem' }}>
               🎲 Blind Wager Phase • Question {teaserData.questionIndex + 1} of {teaserData.totalQuestions}
             </div>
@@ -527,6 +542,20 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
       {/* STAGE A: PLAYER TEASER & WAGERING */}
       {stage === 'HR_TEASER' && teaserData && (
         <div className="card" style={{ textAlign: 'center', padding: '1.75rem 1.25rem' }}>
+          {teaserData.isDoubleStakes && (
+            <div role="status" style={{
+              background: 'rgba(234, 179, 8, 0.2)',
+              border: '2px solid #f59e0b',
+              color: '#fef08a',
+              borderRadius: 'var(--radius-sm)',
+              padding: '0.5rem 0.75rem',
+              marginBottom: '0.85rem',
+              fontWeight: 900,
+              fontSize: '0.9rem'
+            }}>
+              ⚡ FINAL ROUND: 2× DOUBLE STAKES! Win 2× your bet!
+            </div>
+          )}
           <div style={{ fontSize: '0.85rem', color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 800, marginBottom: '0.25rem' }}>
             Blind Wager • {timeLeft}s remaining
           </div>
