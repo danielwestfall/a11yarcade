@@ -8,6 +8,7 @@ import { flawFinderEngine, registerFlawFinderHandlers } from './flawFinder.js';
 import { saboteurEngine, registerSaboteurHandlers } from './saboteur.js';
 import { boundaryBrawlEngine, registerBoundaryBrawlHandlers } from './boundaryBrawl.js';
 import { bossRaidEngine, registerBossRaidHandlers } from './bossRaid.js';
+import { raidRushEngine, registerRaidRushHandlers } from './raidRush.js';
 
 const MODE_ENGINES = {
   CLASSIC: classicEngine,
@@ -17,7 +18,8 @@ const MODE_ENGINES = {
   FLAW_FINDER: flawFinderEngine,
   SABOTEUR: saboteurEngine,
   BOUNDARY_BRAWL: boundaryBrawlEngine,
-  BOSS_RAID: bossRaidEngine
+  BOSS_RAID: bossRaidEngine,
+  RAID_RUSH: raidRushEngine
 };
 
 export const MODE_HANDLER_REGISTRARS = [
@@ -28,7 +30,8 @@ export const MODE_HANDLER_REGISTRARS = [
   registerFlawFinderHandlers,
   registerSaboteurHandlers,
   registerBoundaryBrawlHandlers,
-  registerBossRaidHandlers
+  registerBossRaidHandlers,
+  registerRaidRushHandlers
 ];
 
 export function engineFor(room) {

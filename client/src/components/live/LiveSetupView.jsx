@@ -3,9 +3,11 @@ import { CERTIFICATION_DOMAINS } from '../../utils/questionBanks';
 import { soundManager } from '../../utils/sound';
 import ThemeMascotBanner from '../ThemeMascotBanner';
 import { ARCADE_CABINETS, AVATARS } from './liveConstants';
-import { Lock, Play, Users } from 'lucide-react';
+import { HelpCircle, Lock, Play, Users } from 'lucide-react';
 
-export default function LiveSetupView({ allAvailableSections, allAvailableSubjects, availableQuestions, errorMessage, handleClearSections, handleClearSubjects, handleHostCreateRoom, handlePlayerJoin, handleSelectAllSections, handleSelectAllSubjects, handleSelectGameMode, handleToggleSection, handleToggleSubject, hostSettings, playerAvatar, playerNickname, playerPinInput, setHostSettings, setPlayerAvatar, setPlayerNickname, setPlayerPinInput, setUserPasscode, userPasscode }) {
+const CERT_OPTIONS = ['CPACC', 'WAS', 'ADS'];
+
+export default function LiveSetupView({ allAvailableSections, allAvailableSubjects, availableQuestions, errorMessage, handleClearSections, handleClearSubjects, handleHostCreateRoom, handlePlayerJoin, handleSelectAllSections, handleSelectAllSubjects, handleSelectGameMode, handleToggleSection, handleToggleSubject, hostSettings, onOpenGuide, playerAvatar, playerHeldCerts = [], playerNickname, playerPinInput, setHostSettings, setPlayerAvatar, setPlayerNickname, setPlayerPinInput, setUserPasscode, togglePlayerHeldCert, userPasscode }) {
   const activeCabinet = ARCADE_CABINETS.find(c => c.id === hostSettings.gameMode) || ARCADE_CABINETS[0];
 
   return (
@@ -165,6 +167,44 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                 </div>
               </div>
 
+              <div style={{ marginBottom: '1.15rem' }}>
+                <div style={{ display: 'block', fontWeight: 800, fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                  🎯 Already Certified? (Optional — Enables Giant-Slayer Bounty):
+                </div>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  {CERT_OPTIONS.map((cert) => {
+                    const checked = playerHeldCerts.includes(cert);
+                    return (
+                      <label
+                        key={cert}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem',
+                          minHeight: '44px',
+                          padding: '0.35rem 0.7rem',
+                          borderRadius: '8px',
+                          background: checked ? 'rgba(250, 204, 21, 0.18)' : 'var(--bg-surface-elevated)',
+                          border: `1.5px solid ${checked ? '#facc15' : 'var(--border-color)'}`,
+                          color: '#ffffff',
+                          fontSize: '0.82rem',
+                          fontWeight: 800,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => togglePlayerHeldCert?.(cert)}
+                          style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                        />
+                        <span>{cert}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
               <button
                 type="submit"
                 className="btn-primary arcade-btn-primary"
@@ -296,8 +336,8 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                       border: 'none',
                       borderRadius: '4px',
                       cursor: 'pointer',
-                      background: hostSettings.filterType === 'domain' ? '#38bdf8' : 'transparent',
-                      color: hostSettings.filterType === 'domain' ? '#090d16' : '#94a3b8',
+                      background: hostSettings.filterType === 'domain' ? 'var(--arcade-cyan, #38bdf8)' : 'transparent',
+                      color: hostSettings.filterType === 'domain' ? 'var(--on-arcade-cyan, #090d16)' : 'var(--text-secondary, #cbd5e1)',
                       transition: 'all 0.15s ease'
                     }}
                   >
@@ -318,8 +358,8 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                       border: 'none',
                       borderRadius: '4px',
                       cursor: 'pointer',
-                      background: hostSettings.filterType === 'sections' ? '#10b981' : 'transparent',
-                      color: hostSettings.filterType === 'sections' ? '#090d16' : '#94a3b8',
+                      background: hostSettings.filterType === 'sections' ? 'var(--arcade-green, #10b981)' : 'transparent',
+                      color: hostSettings.filterType === 'sections' ? 'var(--on-arcade-green, #090d16)' : 'var(--text-secondary, #cbd5e1)',
                       transition: 'all 0.15s ease'
                     }}
                   >
@@ -340,8 +380,8 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                       border: 'none',
                       borderRadius: '4px',
                       cursor: 'pointer',
-                      background: hostSettings.filterType === 'subjects' ? '#f59e0b' : 'transparent',
-                      color: hostSettings.filterType === 'subjects' ? '#090d16' : '#94a3b8',
+                      background: hostSettings.filterType === 'subjects' ? 'var(--arcade-yellow, #f59e0b)' : 'transparent',
+                      color: hostSettings.filterType === 'subjects' ? 'var(--on-arcade-yellow, #090d16)' : 'var(--text-secondary, #cbd5e1)',
                       transition: 'all 0.15s ease'
                     }}
                   >
@@ -581,7 +621,7 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                   <span>🎮 Play along as Host on this screen</span>
                 </label>
                 {hostSettings.hostParticipates && (
-                  <div style={{ marginTop: '0.6rem' }}>
+                  <div style={{ marginTop: '0.6rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                     <label htmlFor="host-nickname-input" className="visually-hidden">
                       Host Nickname
                     </label>
@@ -596,6 +636,35 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                       onChange={(e) => setHostSettings({ ...hostSettings, hostNickname: e.target.value })}
                       style={{ padding: '0.4rem 0.6rem', fontSize: '0.85rem' }}
                     />
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px', fontSize: '0.82rem', color: 'var(--text-secondary, #cbd5e1)', cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={hostSettings.autoAdvance !== false}
+                        onChange={(e) => setHostSettings({ ...hostSettings, autoAdvance: e.target.checked })}
+                        style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                      />
+                      <span>⏱️ Hands-Free Auto-Pilot (auto-advances reveals &amp; leaderboards)</span>
+                    </label>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', fontSize: '0.78rem', color: 'var(--text-secondary, #cbd5e1)' }}>
+                      <span>🎯 Host Certs:</span>
+                      {CERT_OPTIONS.map((cert) => {
+                        const list = hostSettings.hostHeldCerts || [];
+                        const active = list.includes(cert);
+                        return (
+                          <label key={cert} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', minHeight: '44px', padding: '0.35rem 0.7rem', borderRadius: '6px', background: active ? 'rgba(250, 204, 21, 0.2)' : 'var(--bg-surface-elevated)', border: `1.5px solid ${active ? 'var(--arcade-yellow)' : 'var(--border-color)'}`, color: 'var(--text-primary)', cursor: 'pointer' }}>
+                            <input
+                              type="checkbox"
+                              checked={active}
+                              onChange={() => {
+                                const next = active ? list.filter((c) => c !== cert) : [...list, cert];
+                                setHostSettings({ ...hostSettings, hostHeldCerts: next });
+                              }}
+                            />
+                            <span>{cert}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
               </div>
@@ -700,29 +769,59 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
                   <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", color: '#94a3b8' }}>
                     Domain: {cab.domain}
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleSelectGameMode(cab.id);
-                    }}
-                    className={isSelected ? "btn-primary live-cab-select-btn" : "btn-secondary"}
-                    style={{
-                      padding: '0.3rem 0.75rem',
-                      fontSize: '0.75rem',
-                      fontFamily: "'Space Mono', monospace",
-                      fontWeight: 800,
-                      background: isSelected ? cab.color : undefined,
-                      borderColor: isSelected ? cab.color : undefined,
-                      color: isSelected ? '#090d16' : '#ffffff'
-                    }}
-                  >
-                    {isSelected ? '✓ SELECTED' : 'INSERT TOKEN'}
-                  </button>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    {onOpenGuide && (
+                      <button
+                        type="button"
+                        aria-label={`How to Play ${cab.title}`}
+                        title={`How to Play ${cab.title}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          soundManager.playClick();
+                          onOpenGuide(cab.id);
+                        }}
+                        className="btn-secondary"
+                        style={{
+                          minHeight: '44px',
+                          minWidth: '44px',
+                          padding: '0.3rem 0.55rem',
+                          fontSize: '0.74rem',
+                          fontFamily: "'Space Mono', monospace",
+                          fontWeight: 800,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem'
+                        }}
+                      >
+                        <HelpCircle size={14} aria-hidden="true" />
+                        <span>Guide</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSelectGameMode(cab.id);
+                      }}
+                      className={isSelected ? "btn-primary live-cab-select-btn" : "btn-secondary"}
+                      style={{
+                        minHeight: '44px',
+                        padding: '0.3rem 0.75rem',
+                        fontSize: '0.75rem',
+                        fontFamily: "'Space Mono', monospace",
+                        fontWeight: 800,
+                        background: isSelected ? cab.color : undefined,
+                        borderColor: isSelected ? cab.color : undefined,
+                        color: isSelected ? '#090d16' : '#ffffff'
+                      }}
+                    >
+                      {isSelected ? '✓ SELECTED' : 'INSERT TOKEN'}
+                    </button>
+                  </div>
                 </div>
               </article>
             );

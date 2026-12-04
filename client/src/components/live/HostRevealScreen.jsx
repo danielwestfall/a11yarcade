@@ -6,9 +6,11 @@ import HostInGameHeader from './HostInGameHeader';
 import { SHAPE_ICONS } from './liveConstants';
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 
-export default function HostRevealScreen({ discussionSpotlight, gameMode, handleHostNextStage, handleReturnToLobby, hostGameState, players, role, roomPin, roundResults, setDiscussionSpotlight, setShowSettingsModal, setShowStopHostingConfirm }) {
+export default function HostRevealScreen({ autoAdvanceSeconds, discussionSpotlight, gameMode, handleHostNextStage, handleReturnToLobby, hostGameState, players, role, roomPin, roundResults, setDiscussionSpotlight, setShowSettingsModal, setShowStopHostingConfirm }) {
   const q = roundResults.question;
-  const totalAnswers = Object.values(roundResults.distribution).reduce((a, b) => a + b, 0);
+  const totalAnswers = Object.values(roundResults.distribution || {}).reduce((a, b) => a + b, 0);
+  const correctVotes = roundResults.correctChoiceId ? (roundResults.distribution?.[roundResults.correctChoiceId] || 0) : 0;
+  const percentCorrect = totalAnswers > 0 ? (correctVotes / totalAnswers) * 100 : 0;
 
   return (
     <div style={{ maxWidth: discussionSpotlight ? '1220px' : '1000px', margin: '0 auto', width: '100%' }}>
@@ -100,10 +102,15 @@ export default function HostRevealScreen({ discussionSpotlight, gameMode, handle
           </div>
         )}
 
-        {/* Coach McGuirk's Sideline Pep Talk on Host Display */}
-        <CoachFeedbackCard isCorrect={roundResults?.summary?.percentCorrect >= 50} />
+        {/* Bit-Bot SFW A11y Meme Reaction on Host Display */}
+        <CoachFeedbackCard isCorrect={percentCorrect >= 50} />
 
-        <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'flex-end' }}>
+        <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+          {autoAdvanceSeconds > 0 ? (
+            <span style={{ fontSize: '0.85rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: 'var(--arcade-cyan)' }}>
+              ⏱️ Auto-Pilot advancing in {autoAdvanceSeconds}s...
+            </span>
+          ) : <span />}
           <button type="button" className="btn-primary" onClick={handleHostNextStage}>
             <span>Show Leaderboard</span>
             <ArrowRight size={18} />

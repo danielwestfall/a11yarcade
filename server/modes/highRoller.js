@@ -1,8 +1,9 @@
 // High-Roller Gauntlet
-import { buildMatchInsights, io, pickBotChoice, recordHumanGame, recordMatchRoundInsight, rooms, scheduleBotTimer } from '../rooms.js';
+import { buildMatchInsights, io, pickBotChoice, recordHumanGame, recordMatchRoundInsight, rooms, scheduleAutoAdvance, scheduleBotTimer } from '../rooms.js';
 import { gameStorage } from '../storage.js';
 import { isValidChoiceId, safeAck } from '../lib/security.js';
 import { sanitizeQuestionForPlayers } from '../lib/sanitize.js';
+import { evaluatePodiumBounties, evaluateRoundUpsetBounties } from '../lib/bounty.js';
 
 
 // ========================================================
@@ -256,6 +257,25 @@ function settleHighRollerRound(room) {
     });
   });
 
+  const correctnessMap = new Map();
+  room.players.forEach(p => {
+    correctnessMap.set(p.id, Boolean(room.highRoller.submissions.get(p.id)?.isCorrect));
+  });
+  const roundBounties = evaluateRoundUpsetBounties(room, correctnessMap, {
+    bonusChips: 100,
+    reason: 'Outsmarted a Certified Champion at the High-Roller table!'
+  });
+  // Sync post-bounty chip totals into `results` so settlement payload matches `leaderboard`
+  for (const award of roundBounties) {
+    const entry = results.find((r) => r.id === award.claimerId);
+    const full = room.players.get(award.claimerId);
+    if (entry && full) {
+      entry.bountyChips = (entry.bountyChips || 0) + award.amount;
+      entry.chipDelta += award.amount;
+      entry.chips = full.chips;
+    }
+  }
+
   const ranked = Array.from(room.players.values())
     .sort((a, b) => b.chips - a.chips)
     .map((p, idx) => ({
@@ -264,6 +284,7 @@ function settleHighRollerRound(room) {
       avatar: p.avatar,
       chips: p.chips,
       score: p.chips,
+      bountiesClaimed: p.bountiesClaimed || 0,
       rank: idx + 1
     }));
 
@@ -274,13 +295,24 @@ function settleHighRollerRound(room) {
     isDoubleStakes,
     distribution,
     results,
+    roundBounties,
     leaderboard: ranked,
     isLastQuestion: room.currentQuestionIndex >= room.questions.length - 1
   });
+
+  if (room.settings?.autoAdvance) {
+    scheduleAutoAdvance(room, 6, () => {
+      if (room.status === 'HR_REVEAL') highRollerEngine.nextStage(room);
+    });
+  }
 }
 
 function finishHighRollerGame(room) {
   if (room.timer) clearInterval(room.timer);
+  if (room.autoAdvanceTimer) {
+    clearTimeout(room.autoAdvanceTimer);
+    room.autoAdvanceTimer = null;
+  }
   room.status = 'HR_PODIUM';
 
   const ranked = Array.from(room.players.values())
@@ -292,15 +324,18 @@ function finishHighRollerGame(room) {
       score: p.chips,
       chips: p.chips,
       isBot: Boolean(p.isBot),
+      bountiesClaimed: p.bountiesClaimed || 0,
       rank: idx + 1
     }));
 
+  const bountyOutcomes = evaluatePodiumBounties(room, ranked, { bonusPoints: 150, useChips: true });
   recordHumanGame(room, ranked, room.questions.length);
 
   io.to(room.pin).emit('hr-game-finished', {
     podium: ranked.slice(0, 3),
     allPlayers: ranked,
-    matchInsights: buildMatchInsights(room)
+    matchInsights: buildMatchInsights(room),
+    ...bountyOutcomes
   });
 }
 
@@ -384,6 +419,10 @@ export const highRollerEngine = {
     startHighRollerTeaser(room);
   },
   nextStage(room) {
+    if (room.autoAdvanceTimer) {
+      clearTimeout(room.autoAdvanceTimer);
+      room.autoAdvanceTimer = null;
+    }
     if (room.status === 'HR_TEASER') {
       revealHighRollerQuestion(room);
     } else if (room.status === 'HR_REVEAL') {

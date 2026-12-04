@@ -10,6 +10,10 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])'
 ].join(',');
 
+// Global stack of active modal traps so nested dialogs (e.g., HowToPlayModal over LobbyVoteModal)
+// route Escape and Tab strictly to the topmost open modal.
+const activeTrapStack = [];
+
 function getVisibleFocusable(container) {
   if (!container) return [];
   return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter((el) => {
@@ -34,12 +38,16 @@ export function useFocusTrap(isOpen, containerRef, onClose) {
   useEffect(() => {
     if (!isOpen) return undefined;
 
+    const trapToken = Symbol('focus-trap');
+    activeTrapStack.push(trapToken);
+
     prevFocusRef.current = document.activeElement;
     const container = containerRef.current;
 
     const focusTimer = setTimeout(() => {
       const targetContainer = containerRef.current;
       if (!targetContainer) return;
+      if (activeTrapStack[activeTrapStack.length - 1] !== trapToken) return;
       const focusables = getVisibleFocusable(targetContainer);
       if (focusables.length > 0) {
         focusables[0].focus();
@@ -50,9 +58,13 @@ export function useFocusTrap(isOpen, containerRef, onClose) {
     }, 0);
 
     const handleKeyDown = (e) => {
+      // Only the topmost active modal handles Escape / Tab
+      if (activeTrapStack[activeTrapStack.length - 1] !== trapToken) return;
+
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
+        e.stopImmediatePropagation?.();
         if (typeof onCloseRef.current === 'function') {
           onCloseRef.current();
         }
@@ -89,10 +101,11 @@ export function useFocusTrap(isOpen, containerRef, onClose) {
     return () => {
       clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown, true);
+      const idx = activeTrapStack.lastIndexOf(trapToken);
+      if (idx !== -1) activeTrapStack.splice(idx, 1);
+
       if (container && prevFocusRef.current && typeof prevFocusRef.current.focus === 'function') {
         try {
-          // If the trigger was removed (e.g. a redeemed retake card), focusing it is a silent no-op and
-          // focus drops to <body>; land on the visible tab panel / main region instead (WCAG 2.4.3)
           const target = prevFocusRef.current.isConnected
             ? prevFocusRef.current
             : (document.querySelector('[role="tabpanel"]:not([hidden])') || document.getElementById('main-content'));
@@ -105,4 +118,3 @@ export function useFocusTrap(isOpen, containerRef, onClose) {
     };
   }, [isOpen, containerRef]);
 }
-

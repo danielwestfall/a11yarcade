@@ -68,10 +68,39 @@ export function clearRoomTimers(room) {
     }
     room.grandPrix.pitTimers.clear();
   }
+  if (room.raidRush?.timer) {
+    clearInterval(room.raidRush.timer);
+    room.raidRush.timer = null;
+  }
+  if (room.gameVote?.timer) {
+    clearInterval(room.gameVote.timer);
+    room.gameVote.timer = null;
+  }
+  if (room.autoAdvanceTimer) {
+    clearTimeout(room.autoAdvanceTimer);
+    room.autoAdvanceTimer = null;
+  }
   if (Array.isArray(room.botTimers)) {
     for (const t of room.botTimers) clearTimeout(t);
     room.botTimers = [];
   }
+}
+
+export function scheduleAutoAdvance(room, delaySeconds, fn) {
+  if (!room || !room.settings?.autoAdvance) return null;
+  if (room.autoAdvanceTimer) {
+    clearTimeout(room.autoAdvanceTimer);
+    room.autoAdvanceTimer = null;
+  }
+  const secs = Math.max(1, Math.round(Number(delaySeconds) || 5));
+  io.to(room.pin).emit('auto-advance-countdown', { seconds: secs });
+  const t = setTimeout(() => {
+    if (room.autoAdvanceTimer === t) room.autoAdvanceTimer = null;
+    if (!rooms.has(room.pin)) return;
+    fn();
+  }, secs * 1000);
+  room.autoAdvanceTimer = t;
+  return t;
 }
 
 export function scheduleBotTimer(room, fn, delayMs) {
@@ -199,6 +228,7 @@ export function remapSocketKeyedState(room, oldId, newId) {
   moveMapKey(room.bossRaid?.combatSubmissions);
   moveSet(room.bossRaid?.capstoneAttemptedBy);
   moveMapKey(room.saboteur?.activeStandup?.votes);
+  moveMapKey(room.gameVote?.votes);
   if (room.saboteur && room.saboteur.saboteurId === oldId) room.saboteur.saboteurId = newId;
   const ch = room.boundaryBrawl?.activeChallenge;
   if (ch) { moveSet(ch.thumbsUp); moveSet(ch.thumbsDown); }

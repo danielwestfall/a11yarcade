@@ -977,7 +977,7 @@ export default function PracticeMode({ onBack, initialPracticeTarget = null, onC
               </div>
             )}
 
-            {/* Coach McGuirk's Sideline Pep Talk */}
+            {/* Bit-Bot A11y Meme Reaction */}
             <CoachFeedbackCard isCorrect={q.choices.find(c => c.id === selectedAnswer)?.isCorrect} />
 
             {/* Next Question Button */}

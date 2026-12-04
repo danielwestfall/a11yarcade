@@ -1,4 +1,5 @@
 // Pure helpers: shuffling, round selection and public (answer-free) projections
+import { hasActiveBounty } from './bounty.js';
 
 export function shuffleFisherYates(list) {
   const arr = [...list];
@@ -16,7 +17,7 @@ export function sanitizeAvatar(avatar, fallback = '🐱') {
   return trimmed;
 }
 
-export function sanitizePlayerPublic(p) {
+export function sanitizePlayerPublic(p, certTrack = 'all', hostSocketId = null) {
   if (!p) return null;
   return {
     id: p.id,
@@ -37,12 +38,20 @@ export function sanitizePlayerPublic(p) {
     damageDealt: p.damageDealt || 0,
     nodesCompleted: p.nodesCompleted || 0,
     isBot: Boolean(p.isBot),
-    hotSeatStreak: p.hotSeatStreak || 0
+    isHost: Boolean(hostSocketId && p.id === hostSocketId),
+    hotSeatStreak: p.hotSeatStreak || 0,
+    heldCerts: Array.isArray(p.heldCerts) ? p.heldCerts : [],
+    hasBounty: hasActiveBounty(p, certTrack),
+    bountiesClaimed: p.bountiesClaimed || 0,
+    raidClass: p.raidClass || 'STRIKER',
+    healingDone: p.healingDone || 0
   };
 }
 
 export function sanitizePlayerList(room) {
-  return Array.from(room.players.values()).map(sanitizePlayerPublic);
+  const certTrack = room?.settings?.certTrack || 'all';
+  const hostSocketId = room?.hostSocketId || null;
+  return Array.from(room.players.values()).map((p) => sanitizePlayerPublic(p, certTrack, hostSocketId));
 }
 
 export function selectDiverseRoundQuestions(pool, count) {

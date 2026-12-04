@@ -42,6 +42,27 @@ setInterval(() => {
   }
 }, 5 * 60 * 1000).unref();
 
+// Unified client IP extraction across Express & Socket.IO.
+// Only honors X-Forwarded-For when TRUST_PROXY_HOPS > 0 (blocks header spoofing in direct/local deployments).
+export function getClientIp(reqOrSocket) {
+  const hops = Math.max(0, parseInt(process.env.TRUST_PROXY_HOPS || '0', 10) || 0);
+  const headers = reqOrSocket?.headers || reqOrSocket?.handshake?.headers || {};
+  let raw = '';
+  if (hops > 0 && typeof headers['x-forwarded-for'] === 'string') {
+    const parts = headers['x-forwarded-for'].split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) {
+      raw = parts[Math.max(0, parts.length - hops)] || parts[0];
+    }
+  }
+  if (!raw) {
+    raw = reqOrSocket?.socket?.remoteAddress || reqOrSocket?.handshake?.address || reqOrSocket?.ip || 'unknown';
+  }
+  const clean = String(raw).trim();
+  if (clean === '::1') return '127.0.0.1';
+  if (clean.startsWith('::ffff:')) return clean.slice(7);
+  return clean || 'unknown';
+}
+
 // One PIN-guess budget per nickname shared by /api/user/auth, /api/user/profile, create-room, and join-room
 export function checkPinGuessBudget(nickname) {
   const safeNick = typeof nickname === 'string' ? nickname.trim().toLowerCase() : '';

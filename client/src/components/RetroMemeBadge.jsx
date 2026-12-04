@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * RetroMemeBadge
- * High-contrast, scalable, retro arcade pixel SVG badge for Coach McGuirk meme quotes.
+ * High-contrast, scalable, retro arcade pixel SVG badge for Bit-Bot meme quotes.
  * 100% self-contained, offline-ready, responsive, with accessible ARIA semantics.
  */
 export default function RetroMemeBadge({ badgeId, isCorrect, size = 64 }) {
@@ -573,7 +573,7 @@ export default function RetroMemeBadge({ badgeId, isCorrect, size = 64 }) {
           </g>
         );
 
-      // Default: Coach McGuirk Baseball Cap & Whistle
+      // Default: Bit-Bot Baseball Cap & Whistle
       default:
         return (
           <g>

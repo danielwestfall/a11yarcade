@@ -9,6 +9,7 @@ import { bindIo, rooms, roomSweeperInterval, clearRoomTimers } from './rooms.js'
 import { registerLobbyHandlers } from './socket/lobby.js';
 import { registerSocialHandlers } from './socket/social.js';
 import { registerHostControlHandlers } from './socket/hostControls.js';
+import { registerGameVoteHandlers } from './socket/gameVote.js';
 import { MODE_HANDLER_REGISTRARS } from './modes/index.js';
 
 process.on('uncaughtException', (err) => {
@@ -30,6 +31,7 @@ const HANDLER_REGISTRARS = [
   registerLobbyHandlers,
   registerHostControlHandlers,
   registerSocialHandlers,
+  registerGameVoteHandlers,
   ...MODE_HANDLER_REGISTRARS
 ];
 

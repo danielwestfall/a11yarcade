@@ -35,7 +35,7 @@ export default function PlayerRoundResult({ playerRoundFeedback, socket }) {
         </div>
       )}
 
-      {/* Coach McGuirk's Sideline Pep Talk for the Player */}
+      {/* Bit-Bot A11y Meme Reaction for the Player */}
       <CoachFeedbackCard isCorrect={playerRoundFeedback.roundCorrect} />
 
       {/* Round winner / correct answer privilege: Drop a humorous taunt! */}

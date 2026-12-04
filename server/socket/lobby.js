@@ -1,12 +1,14 @@
 // Room sessions: create, reclaim, join, stop hosting and disconnect handling
 import crypto from 'crypto';
 import { HOST_RECONNECT_GRACE_MS, MAX_ROOMS } from '../config.js';
-import { checkAuthRateLimit, checkPinGuessBudget, safeAck } from '../lib/security.js';
+import { checkAuthRateLimit, checkPinGuessBudget, getClientIp, safeAck } from '../lib/security.js';
 import { clearRoomTimers, generatePin, humanPlayers, io, remapSocketKeyedState, rooms, syncAiCadets } from '../rooms.js';
 import { createModeStates, createPlayerState, parseRoomSettings, selectModeContent, selectRoomQuestions } from '../roomFactory.js';
 import { gameStorage } from '../storage.js';
 import { sanitizeAvatar, sanitizePlayerList, sanitizePlayerPublic } from '../lib/sanitize.js';
+import { sanitizeHeldCerts } from '../lib/bounty.js';
 import { engineFor } from '../modes/index.js';
+import { onVoterLeft } from './gameVote.js';
 
 /** Cleanly detach a socket from any previous room before it creates or joins another. */
 function detachSocketFromPreviousRoom(sock) {
@@ -27,6 +29,7 @@ function detachSocketFromPreviousRoom(sock) {
       prevRoom.players.delete(sock.id);
       prevRoom.answersThisRound.delete(sock.id);
       io.to(prevPin).emit('player-list-update', sanitizePlayerList(prevRoom));
+      onVoterLeft(prevRoom, sock.id);
     }
   }
   sock.leave(prevPin);
@@ -43,7 +46,7 @@ function verifyRegisteredHost(socket, hostNick, settings) {
   if (!hostPin) {
     return `Nickname '${hostNick}' is registered. Provide your 4-digit PIN or choose another host nickname.`;
   }
-  const hostIpKey = `host-auth:${socket.handshake.address}`;
+  const hostIpKey = `pin-ip:${getClientIp(socket)}`;
   if (!checkAuthRateLimit(hostIpKey, 60, 5 * 60 * 1000) || !checkPinGuessBudget(hostNick)) {
     return 'Too many passcode attempts. Please wait a few minutes.';
   }
@@ -83,12 +86,16 @@ export function registerLobbyHandlers(socket) {
 
     const hostToken = crypto.randomBytes(16).toString('hex');
     const addAiBots = Boolean(settings.addAiBots);
+    const autoAdvance = settings.autoAdvance !== undefined ? Boolean(settings.autoAdvance) : hostParticipates;
+    const hostHeldCerts = sanitizeHeldCerts(settings.hostHeldCerts || settings.heldCerts);
     const targetDistance = Math.min(500, Math.max(50, parseInt(settings.targetDistance, 10) || 100));
     const room = {
       pin,
       hostSocketId: socket.id,
       hostToken,
       hostGraceTimer: null,
+      autoAdvanceTimer: null,
+      gameVote: null,
       botTimers: [],
       matchLog: [],
       lastActivityAt: Date.now(),
@@ -106,7 +113,8 @@ export function registerLobbyHandlers(socket) {
         poolWarning,
         blunderPenalty: settings.blunderPenalty !== false, // for Hot Potato
         targetDistance,
-        hostParticipates
+        hostParticipates,
+        autoAdvance
       },
       status: 'LOBBY',
       players: new Map(),
@@ -127,7 +135,8 @@ export function registerLobbyHandlers(socket) {
       room.players.set(socket.id, createPlayerState({
         id: socket.id,
         nickname: hostNick,
-        avatar: sanitizeAvatar(settings.hostAvatar, '👑')
+        avatar: sanitizeAvatar(settings.hostAvatar, '👑'),
+        heldCerts: hostHeldCerts
       }));
       socket.data.isPlayer = true;
     }
@@ -192,7 +201,7 @@ socket.on('reclaim-host', (rawPayload, callback) => {
       io.to(cleanPin).emit('player-list-update', sanitizePlayerList(room));
     }
     console.log(`Host reclaimed room ${cleanPin} within grace window (${socket.id})`);
-    return safeAck(callback, {
+    safeAck(callback, {
       success: true,
       pin: cleanPin,
       gameMode: room.gameMode,
@@ -200,6 +209,10 @@ socket.on('reclaim-host', (rawPayload, callback) => {
       settings: room.settings,
       players: sanitizePlayerList(room)
     });
+
+    if (room.status !== 'LOBBY') {
+      engineFor(room).onPlayerRejoined?.(room, socket, room.players.get(socket.id) || null);
+    }
   });
 
 socket.on('join-room', (rawPayload, callback) => {
@@ -238,9 +251,9 @@ socket.on('join-room', (rawPayload, callback) => {
       return safeAck(callback, { success: false, error: 'That nickname belongs to a player who is reconnecting. Pick another nickname.' });
     }
 
-    // Check Passcode verification if userPin provided (rate-limited)
+    // Check Passcode verification if userPin provided (unified IP + nickname rate-limit budget)
     if (userPin && !tokenOk) {
-      const rateKey = `join:${socket.handshake.address}`;
+      const rateKey = `pin-ip:${getClientIp(socket)}`;
       if (!checkAuthRateLimit(rateKey, 60, 5 * 60 * 1000) || !checkPinGuessBudget(cleanNick)) {
         return safeAck(callback, { success: false, error: 'Too many passcode attempts. Please wait a few minutes.' });
       }
@@ -290,7 +303,7 @@ socket.on('join-room', (rawPayload, callback) => {
         reconnected: true,
         gameMode: room.gameMode,
         status: room.status,
-        player: sanitizePlayerPublic(restoredPlayer),
+        player: sanitizePlayerPublic(restoredPlayer, room.settings?.certTrack, room.hostSocketId),
         rejoinToken: restoredPlayer.rejoinToken,
         players: publicPlayers
       });
@@ -311,6 +324,7 @@ socket.on('join-room', (rawPayload, callback) => {
       id: socket.id,
       nickname: finalNick,
       avatar: safeAvatar,
+      heldCerts: sanitizeHeldCerts(rawPayload?.heldCerts),
       rejoinToken: crypto.randomBytes(16).toString('hex')
     });
 
@@ -323,7 +337,7 @@ socket.on('join-room', (rawPayload, callback) => {
 
     safeAck(callback, {
       success: true,
-      player: sanitizePlayerPublic(player),
+      player: sanitizePlayerPublic(player, room.settings?.certTrack),
       rejoinToken: player.rejoinToken,
       gameMode: room.gameMode,
       roomSettings: room.settings
@@ -401,6 +415,7 @@ socket.on('disconnect', () => {
       room.answersThisRound.delete(socket.id);
       io.to(pin).emit('player-list-update', sanitizePlayerList(room));
 
+      onVoterLeft(room, socket.id);
       engineFor(room).onPlayerLeft?.(room, socket.id);
     }
   });

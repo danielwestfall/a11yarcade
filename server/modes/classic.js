@@ -1,8 +1,9 @@
 // Classic Kahoot Clash
-import { buildMatchInsights, io, pickBotChoice, recordHumanGame, recordMatchRoundInsight, rooms, scheduleBotTimer } from '../rooms.js';
+import { buildMatchInsights, io, pickBotChoice, recordHumanGame, recordMatchRoundInsight, rooms, scheduleAutoAdvance, scheduleBotTimer } from '../rooms.js';
 import { gameStorage } from '../storage.js';
 import { isValidChoiceId, safeAck } from '../lib/security.js';
 import { sanitizeQuestionForPlayers } from '../lib/sanitize.js';
+import { evaluatePodiumBounties, evaluateRoundUpsetBounties } from '../lib/bounty.js';
 
 
 // ========================================================
@@ -20,6 +21,9 @@ function startQuestionRound(room) {
 
   room.status = 'QUESTION';
   room.answersThisRound.clear();
+  room.lastRevealPayload = null;
+  room.lastLeaderboardPayload = null;
+  room.lastPodiumPayload = null;
   room.timeLeft = room.settings.timeLimit;
 
   io.to(room.pin).emit('question-started', {
@@ -99,6 +103,15 @@ function revealRoundResults(room) {
     totalCount: room.answersThisRound.size
   });
 
+  const correctnessMap = new Map();
+  for (const p of room.players.values()) {
+    correctnessMap.set(p.id, Boolean(room.answersThisRound.get(p.id)?.isCorrect));
+  }
+  const roundBounties = evaluateRoundUpsetBounties(room, correctnessMap, {
+    bonusPoints: 75,
+    reason: 'Outscored a Certified Champion this round!'
+  });
+
   const rankedPlayers = Array.from(room.players.values())
     .sort((a, b) => b.score - a.score)
     .map((p, idx) => ({
@@ -107,22 +120,36 @@ function revealRoundResults(room) {
       avatar: p.avatar,
       score: p.score,
       streak: p.streak,
+      bountiesClaimed: p.bountiesClaimed || 0,
       rank: idx + 1,
       roundPoints: room.answersThisRound.get(p.id)?.points || 0,
       roundCorrect: room.answersThisRound.get(p.id)?.isCorrect || false,
       chosen: room.answersThisRound.get(p.id)?.choiceId || null
     }));
 
-  io.to(room.pin).emit('round-revealed', {
+  const revealPayload = {
     question: q,
     correctChoiceId: correctChoice ? correctChoice.id : null,
     distribution,
-    leaderboard: rankedPlayers
-  });
+    leaderboard: rankedPlayers,
+    roundBounties
+  };
+  room.lastRevealPayload = revealPayload;
+  io.to(room.pin).emit('round-revealed', revealPayload);
+
+  if (room.settings?.autoAdvance) {
+    scheduleAutoAdvance(room, 6, () => {
+      if (room.status === 'REVEAL') emitClassicLeaderboard(room);
+    });
+  }
 }
 
 export function finishGame(room) {
   if (room.timer) clearInterval(room.timer);
+  if (room.autoAdvanceTimer) {
+    clearTimeout(room.autoAdvanceTimer);
+    room.autoAdvanceTimer = null;
+  }
   room.status = 'PODIUM';
 
   const ranked = Array.from(room.players.values())
@@ -134,16 +161,21 @@ export function finishGame(room) {
       score: p.score,
       streak: p.streak,
       isBot: Boolean(p.isBot),
+      bountiesClaimed: p.bountiesClaimed || 0,
       rank: idx + 1
     }));
 
+  const bountyOutcomes = evaluatePodiumBounties(room, ranked, { bonusPoints: 150 });
   recordHumanGame(room, ranked, room.questions?.length || (room.settings.questionCount || 10));
 
-  io.to(room.pin).emit('game-finished', {
+  const podiumPayload = {
     podium: ranked.slice(0, 3),
     allPlayers: ranked,
-    matchInsights: buildMatchInsights(room)
-  });
+    matchInsights: buildMatchInsights(room),
+    ...bountyOutcomes
+  };
+  room.lastPodiumPayload = podiumPayload;
+  io.to(room.pin).emit('game-finished', podiumPayload);
 }
 
 export function registerClassicHandlers(socket) {
@@ -235,10 +267,18 @@ function emitClassicLeaderboard(room) {
       streak: p.streak,
       rank: idx + 1
     }));
-  io.to(room.pin).emit('show-leaderboard', {
+  const leaderboardPayload = {
     leaderboard: ranked,
     isLastQuestion: room.currentQuestionIndex >= room.questions.length - 1
-  });
+  };
+  room.lastLeaderboardPayload = leaderboardPayload;
+  io.to(room.pin).emit('show-leaderboard', leaderboardPayload);
+
+  if (room.settings?.autoAdvance) {
+    scheduleAutoAdvance(room, 4, () => {
+      if (room.status === 'LEADERBOARD') classicEngine.nextStage(room);
+    });
+  }
 }
 
 export const classicEngine = {
@@ -247,6 +287,10 @@ export const classicEngine = {
     startQuestionRound(room);
   },
   nextStage(room) {
+    if (room.autoAdvanceTimer) {
+      clearTimeout(room.autoAdvanceTimer);
+      room.autoAdvanceTimer = null;
+    }
     if (room.status === 'REVEAL') {
       emitClassicLeaderboard(room);
     } else if (room.status === 'LEADERBOARD') {
@@ -262,16 +306,23 @@ export const classicEngine = {
     }
   },
   onPlayerRejoined(room, socket) {
-    if (room.status !== 'QUESTION') return;
-    const q = room.questions[room.currentQuestionIndex];
-    if (!q) return;
-    socket.emit('question-started', {
-      questionIndex: room.currentQuestionIndex,
-      totalQuestions: room.questions.length,
-      question: sanitizeQuestionForPlayers(q),
-      timeLimit: room.timeLeft,
-      answeredCount: room.answersThisRound.size,
-      totalPlayers: room.players.size
-    });
+    if (room.status === 'QUESTION') {
+      const q = room.questions[room.currentQuestionIndex];
+      if (!q) return;
+      socket.emit('question-started', {
+        questionIndex: room.currentQuestionIndex,
+        totalQuestions: room.questions.length,
+        question: sanitizeQuestionForPlayers(q),
+        timeLimit: room.timeLeft,
+        answeredCount: room.answersThisRound.size,
+        totalPlayers: room.players.size
+      });
+    } else if (room.status === 'REVEAL' && room.lastRevealPayload) {
+      socket.emit('round-revealed', room.lastRevealPayload);
+    } else if (room.status === 'LEADERBOARD' && room.lastLeaderboardPayload) {
+      socket.emit('show-leaderboard', room.lastLeaderboardPayload);
+    } else if (room.status === 'PODIUM' && room.lastPodiumPayload) {
+      socket.emit('game-finished', room.lastPodiumPayload);
+    }
   }
 };

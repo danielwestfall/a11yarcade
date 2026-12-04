@@ -2,6 +2,7 @@
 import { boundaryCardsBank } from '../banks.js';
 import { io, recordHumanGame, rooms, scheduleBotTimer } from '../rooms.js';
 import { safeAck } from '../lib/security.js';
+import { awardDirectBounty, evaluatePodiumBounties } from '../lib/bounty.js';
 
 
 // ========================================================
@@ -82,9 +83,14 @@ function settleBoundaryChallenge(room) {
 
   if (roomOverthrew) {
     const challengerPlayer = room.players.get(challenge.challenger.id);
+    const defenderPlayerObj = room.players.get(challenge.defender.id);
     if (challengerPlayer) {
       challengerPlayer.score += arbiterVerdict ? 200 : 150;
       challengerPlayer.challengesWon = (challengerPlayer.challengesWon || 0) + 1;
+      awardDirectBounty(room, challengerPlayer, defenderPlayerObj, {
+        bonusPoints: 150,
+        reason: 'Overthrew a Certified Champion in Boundary Brawl!'
+      });
     }
     for (const vid of challenge.thumbsDown) {
       const v = room.players.get(vid);
@@ -158,15 +164,18 @@ function finishBoundaryBrawlGame(room) {
       score: p.score,
       cardsPlaced: p.cardsPlaced || 0,
       challengesWon: p.challengesWon || 0,
+      bountiesClaimed: p.bountiesClaimed || 0,
       rank: idx + 1
     }));
 
+  const bountyOutcomes = evaluatePodiumBounties(room, ranked, { bonusPoints: 150 });
   recordHumanGame(room, ranked, room.boundaryBrawl.cards.length);
 
   io.to(room.pin).emit('bb-game-finished', {
     podium: ranked.slice(0, 3),
     allPlayers: ranked,
-    finalPlacements: Array.from(room.boundaryBrawl.placements.values())
+    finalPlacements: Array.from(room.boundaryBrawl.placements.values()),
+    ...bountyOutcomes
   });
 }
 

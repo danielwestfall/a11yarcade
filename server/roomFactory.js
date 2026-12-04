@@ -151,6 +151,23 @@ export function createModeStates({ timeLimit, targetDistance, effectivePool, fla
       combatTimeLeft: 45,
       turnNumber: 0,
       logs: []
+    },
+    raidRush: {
+      stage: 'LOBBY',
+      scenario: boss,
+      bossHp: boss ? boss.maxHp : 500,
+      maxBossHp: boss ? boss.maxHp : 500,
+      teamHp: 250,
+      maxTeamHp: 250,
+      shields: buildBossShields(boss),
+      overdrive: 0,
+      overdriveActiveUntil: 0,
+      enrageTimeLeft: 180,
+      maxEnrageTime: 180,
+      combatFeed: [],
+      questionPool: effectivePool,
+      timer: null,
+      pulseCounter: 0
     }
   };
 }
@@ -198,9 +215,15 @@ export function freshPlayerStats() {
     cardsPlaced: 0,
     challengesInitiated: 0,
     challengesWon: 0,
-    // Boss Raid
+    // Boss Raid & Raid Rush
     damageDealt: 0,
-    nodesCompleted: 0
+    nodesCompleted: 0,
+    healingDone: 0,
+    raidClass: 'STRIKER',
+    rrAnsweredIds: [],
+    currentRrQuestion: null,
+    // Certification Bounty
+    bountiesClaimed: 0
   };
 }
 

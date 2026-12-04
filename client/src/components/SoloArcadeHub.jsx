@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { HelpCircle } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import ThemeMascotBanner from './ThemeMascotBanner';
+import HowToPlayModal from './HowToPlayModal';
 import {
   getLearnerProfile,
   getUnlockedRewards,
@@ -135,11 +137,28 @@ const SOLO_CABINETS = [
     description: 'Raid the GigaCorp Compliance Monolith! Navigate the accessible tech tree, unlock squad buffs with AI bots Ada, Alex & Tina, and crack 3 elemental shields.',
     difficulty: '★★★★★',
     mode: 'BOSS_RAID'
+  },
+  {
+    code: 'CABINET 08',
+    tag: '[PURE CO-OP MMO // REAL-TIME]',
+    tagColor: '#6ee7b7',
+    accent: '#10b981',
+    iconBg: 'rgba(16, 185, 129, 0.12)',
+    btnBg: '#047857',
+    btnBorder: '#10b981',
+    btnColor: '#ffffff',
+    emoji: '⚔️',
+    title: 'Solo MMO Raid Rush',
+    subtitle: 'BREAKER · MEDIC · STRIKER CLASSES',
+    description: 'Jump into a fast-paced 3-minute MMO Boss Fight alongside 3 AI Raid Class squadmates! Switch classes on the fly to shatter shields, heal Squad HP, and trigger 2× Overdrive.',
+    difficulty: '★★★★☆',
+    mode: 'RAID_RUSH'
   }
 ];
 
 export default function SoloArcadeHub({ onSelectMode }) {
   const [profile, setProfile] = useState(() => getLearnerProfile());
+  const [guideMode, setGuideMode] = useState(null);
   useEffect(() => subscribeLearnerProfile(setProfile), []);
 
   const missedCount = Object.keys(profile.missedQuestions || {}).length;
@@ -371,32 +390,58 @@ export default function SoloArcadeHub({ onSelectMode }) {
                   {cab.description}
                 </p>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
                 <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", color: '#94a3b8' }}>
                   Difficulty: {cab.difficulty}
                 </span>
-                <button
-                  type="button"
-                  className="btn-primary arcade-btn-primary"
-                  aria-label={`LAUNCH SOLO DRILL: ${cab.title}`}
-                  onClick={() => handleLaunch(cab.mode)}
-                  style={{
-                    padding: '0.45rem 1rem',
-                    fontSize: '0.8rem',
-                    fontFamily: "'Space Mono', monospace",
-                    fontWeight: 800,
-                    background: cab.btnBg,
-                    borderColor: cab.btnBorder,
-                    color: '#ffffff'
-                  }}
-                >
-                  <span>LAUNCH SOLO DRILL</span>
-                </button>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    aria-label={`How to Play ${cab.title}`}
+                    title={`How to Play ${cab.title}`}
+                    onClick={() => { soundManager.playClick(); setGuideMode(cab.mode); }}
+                    style={{
+                      minHeight: '44px',
+                      minWidth: '44px',
+                      padding: '0.35rem 0.65rem',
+                      fontSize: '0.76rem',
+                      fontFamily: "'Space Mono', monospace",
+                      fontWeight: 800,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.3rem'
+                    }}
+                  >
+                    <HelpCircle size={15} aria-hidden="true" />
+                    <span>Guide</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-primary arcade-btn-primary"
+                    aria-label={`LAUNCH SOLO DRILL: ${cab.title}`}
+                    onClick={() => handleLaunch(cab.mode)}
+                    style={{
+                      minHeight: '44px',
+                      padding: '0.45rem 1rem',
+                      fontSize: '0.8rem',
+                      fontFamily: "'Space Mono', monospace",
+                      fontWeight: 800,
+                      background: cab.btnBg,
+                      borderColor: cab.btnBorder,
+                      color: '#ffffff'
+                    }}
+                  >
+                    <span>LAUNCH SOLO DRILL</span>
+                  </button>
+                </div>
               </div>
             </article>
           ))}
         </div>
       </section>
+
+      <HowToPlayModal modeKey={guideMode} onClose={() => setGuideMode(null)} />
 
       {/* Bottom Arcade Dock */}
       <aside aria-label="Solo training control deck" className="arcade-dock">

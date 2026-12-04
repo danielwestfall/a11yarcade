@@ -43,6 +43,7 @@ socket.on('change-game-mode', (rawPayload, callback) => {
     const bossId = newSettings.bossId !== undefined ? newSettings.bossId : room.settings.bossId;
     const content = selectModeContent({ ...parsed, bossId });
     const nextAddAiBots = newSettings.addAiBots !== undefined ? Boolean(newSettings.addAiBots) : Boolean(room.settings.addAiBots);
+    const nextAutoAdvance = newSettings.autoAdvance !== undefined ? Boolean(newSettings.autoAdvance) : Boolean(room.settings.autoAdvance);
 
     room.gameMode = parsed.gameMode;
     room.questions = chosenQuestions;
@@ -53,6 +54,7 @@ socket.on('change-game-mode', (rawPayload, callback) => {
       certTrack: parsed.certTrack,
       bossId: content.boss?.id || room.settings.bossId || 'boss-monolith-01',
       addAiBots: nextAddAiBots,
+      autoAdvance: nextAutoAdvance,
       timeLimit: parsed.timeLimit,
       questionCount: chosenQuestions.length,
       domain: parsed.domain,
@@ -72,6 +74,8 @@ socket.on('change-game-mode', (rawPayload, callback) => {
     }));
     if (newSettings.addAiBots !== undefined) {
       syncAiCadets(room, nextAddAiBots);
+    }
+    if (newSettings.addAiBots !== undefined || newSettings.certTrack !== undefined || newSettings.track !== undefined) {
       io.to(pin).emit('player-list-update', sanitizePlayerList(room));
     }
 
@@ -131,6 +135,7 @@ socket.on('return-to-lobby', (callback) => {
     room.answersThisRound.clear();
     room.disconnectedPlayers.clear();
     room.matchLog = [];
+    room.gameVote = null;
     room.timeLeft = room.settings.timeLimit;
     // Fresh per-mode state, keeping the room's chosen questions, scenarios, cards and boss
     resetModeStates(room);
@@ -151,6 +156,12 @@ socket.on('return-to-lobby', (callback) => {
     const pin = socket.data.roomPin;
     const room = rooms.get(pin);
     if (!room || room.hostSocketId !== socket.id || room.status !== 'LOBBY') return;
+    if (room.gameVote) {
+      if (room.gameVote.timer) clearInterval(room.gameVote.timer);
+      room.gameVote.active = false;
+      room.gameVote = null;
+      io.to(pin).emit('game-vote-cancelled', { reason: 'Match started by Host.' });
+    }
     room.lastActivityAt = Date.now();
     engineFor(room).start(room);
   });

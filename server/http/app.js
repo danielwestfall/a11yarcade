@@ -30,8 +30,8 @@ function jsonErrorHandler(err, req, res, next) {
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
-  // Render/Heroku-style single reverse proxy: makes req.ip the real client IP (rate limits)
-  app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS || 1));
+  // Only trust reverse-proxy X-Forwarded-For headers when explicitly configured via TRUST_PROXY_HOPS > 0
+  app.set('trust proxy', Math.max(0, parseInt(process.env.TRUST_PROXY_HOPS || '0', 10) || 0));
 
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');

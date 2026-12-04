@@ -21,11 +21,13 @@
   --arcade-cyan: #38bdf8;
   --on-arcade-cyan: #090d16;
   --arcade-green: #10b981;
+  --on-arcade-green: #090d16;
   --arcade-crimson: #f87171; /* 4.67:1 AA on #1e293b, 7.1:1 AAA on #090d16 */
   --arcade-amber: #f59e0b;
   --arcade-purple: #c084fc;
   --arcade-gold: #facc15;
   --arcade-yellow: #facc15;
+  --on-arcade-yellow: #090d16;
   --bg-secondary: rgba(255, 255, 255, 0.05);
 
   /* Dual-Coded Shapes & Question Choice Accents */
@@ -56,11 +58,14 @@ body.high-contrast {
 
   --arcade-cyan: #00ffff;
   --arcade-green: #00ff66;
+  --on-arcade-green: #000000;
   --arcade-crimson: #ff0055;
   --arcade-amber: #ffbb00;
   --arcade-purple: #e066ff;
   --arcade-gold: #ffff00;
   --arcade-yellow: #ffff00;
+  --on-arcade-yellow: #000000;
+  --on-arcade-cyan: #000000;
   --bg-secondary: #000000;
 
   --color-triangle: #ff0055;
@@ -118,5 +123,19 @@ body.light-mode {
   select {
     border: 2px solid ButtonBorder !important;
     box-shadow: none !important;
+  }
+}
+
+
+/* Responsive 2-column combat layout for Live & Solo MMO Raid Rush (WCAG 1.4.10 Reflow) */
+.raid-rush-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .raid-rush-split {
+    grid-template-columns: 1fr;
   }
 }

@@ -4,11 +4,12 @@ import HostInGameHeader from './HostInGameHeader';
 import { SHAPE_ICONS } from './liveConstants';
 import { ArrowRight } from 'lucide-react';
 
-export default function HostQuestionScreen({ answeredCount, currentQuestionData, gameMode, handleHostNextStage, handleReturnToLobby, hostGameState, hostSettings, players, role, roomPin, setShowSettingsModal, setShowStopHostingConfirm, timerLeft }) {
+export default function HostQuestionScreen({ answeredCount, currentQuestionData, gameMode, handleHostNextStage, handleReturnToLobby, hostAnsweredChoice, hostGameState, hostSettings, players, role, roomPin, setShowSettingsModal, setShowStopHostingConfirm, submitHostChoice, timerLeft }) {
   const q = currentQuestionData.question;
   const progressPercent = hostSettings.timeLimit > 0
     ? Math.max(0, (timerLeft / hostSettings.timeLimit) * 100)
     : 100;
+  const canHostAnswer = Boolean(hostSettings.hostParticipates && submitHostChoice);
 
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
@@ -60,14 +61,42 @@ export default function HostQuestionScreen({ answeredCount, currentQuestionData,
           {q.question}
         </h2>
 
-        {/* 4 Answers Grid */}
+        {/* 4 Answers Grid — Playable directly when Host Participates! */}
+        {canHostAnswer && (
+          <div style={{ marginBottom: '0.75rem', padding: '0.5rem 0.85rem', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.14)', border: '1px solid #10b981', fontSize: '0.85rem', fontWeight: 800, color: '#6ee7b7' }}>
+            {hostAnsweredChoice
+              ? `✓ Your Host Answer (${hostAnsweredChoice}) is locked in! Waiting for remaining cadets...`
+              : '🎮 Play-Along Active: Click an answer below (or press keys 1–4) to play alongside your squad!'}
+          </div>
+        )}
         <div className="answers-grid">
           {q.choices.map((c, idx) => (
-            <div key={c.id} className={`answer-btn ${c.shape}`} style={{ cursor: 'default' }}>
-              <span className="shape-badge">{SHAPE_ICONS[c.shape]}</span>
-              <span style={{ flex: 1 }}>{c.text}</span>
-              <span className="shape-badge-key">Key: {idx + 1}</span>
-            </div>
+            canHostAnswer ? (
+              <button
+                key={c.id}
+                type="button"
+                disabled={Boolean(hostAnsweredChoice)}
+                onClick={() => submitHostChoice(c.id)}
+                className={`answer-btn ${c.shape}`}
+                style={{
+                  cursor: hostAnsweredChoice ? 'default' : 'pointer',
+                  opacity: hostAnsweredChoice && hostAnsweredChoice !== c.id ? 0.55 : 1,
+                  outline: hostAnsweredChoice === c.id ? '3px solid var(--arcade-yellow)' : undefined
+                }}
+              >
+                <span className="shape-badge">{SHAPE_ICONS[c.shape]}</span>
+                <span style={{ flex: 1, textAlign: 'left' }}>{c.text}</span>
+                <span className="shape-badge-key">
+                  {hostAnsweredChoice === c.id ? '✓ Locked' : `Key: ${idx + 1}`}
+                </span>
+              </button>
+            ) : (
+              <div key={c.id} className={`answer-btn ${c.shape}`} style={{ cursor: 'default' }}>
+                <span className="shape-badge">{SHAPE_ICONS[c.shape]}</span>
+                <span style={{ flex: 1 }}>{c.text}</span>
+                <span className="shape-badge-key">Key: {idx + 1}</span>
+              </div>
+            )
           ))}
         </div>
 

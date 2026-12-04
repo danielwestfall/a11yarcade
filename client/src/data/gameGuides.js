@@ -1,0 +1,166 @@
+// Short, Scannable "How to Play" Quick Guides for all 9 A11y Arcade Game Modes
+// Used by SoloArcadeHub, Live Setup/Lobby, and the Anonymous Group Vote modal.
+
+export const GAME_GUIDES = {
+  RAID_RUSH: {
+    key: 'RAID_RUSH',
+    title: 'MMO Raid Rush',
+    icon: '⚔️',
+    category: 'Co-Op Team',
+    players: '1–20+ Players (Pure Co-Op)',
+    duration: '3 Min Real-Time',
+    summary: 'Zero leaders, zero PvP! Every player fights the shared Accessibility Boss simultaneously using an MMO Raid Class.',
+    steps: [
+      'Pick your Raid Class anytime: 🛡️ Breaker (2× Shield DMG), 💚 Medic (+25 Squad HP heals), or ⚡ Striker (2× Overdrive & Crit DMG).',
+      'Answer individualized questions at your own pace — every correct answer hits the Boss, charges Overdrive, or heals the squad.',
+      'Fill the team Overdrive bar to 100% for a 15-second 2× Damage Burst and shatter all 3 Elemental Shields before the Boss enrages!'
+    ],
+    proTip: 'Coordinate a Medic when Squad HP drops below 50%, and switch to Breaker whenever an Elemental Shield is still standing!',
+    controls: 'Keys 1–4 or A–D to strike • Switch Raid Class anytime'
+  },
+  BOSS_RAID: {
+    key: 'BOSS_RAID',
+    title: 'Accessibility Boss Raid',
+    icon: '🐉',
+    category: 'Co-Op Team',
+    players: '1–12 Players (Turn-Based Co-Op)',
+    duration: '5–8 Min',
+    summary: 'Work together across a branching Tech Tree to shatter Boss Shields and unlock the final Capstone Battle.',
+    steps: [
+      'Pick a mission node on the Tech Tree (CPACC Monolith, WAS Hydration Hydra, or ADS PDF Megolith).',
+      'Everyone answers the shared combat challenge simultaneously to deal combined squad damage and break domain shields.',
+      'Clear nodes to unlock buffs, then defeat the Final Capstone challenge together before Squad Integrity hits zero!'
+    ],
+    proTip: 'Shields reduce Boss damage taken until broken — prioritize the domain matching an active shield first.',
+    controls: 'Click or keyboard Tab + Enter to pick nodes and lock in answers'
+  },
+  CLASSIC: {
+    key: 'CLASSIC',
+    title: 'Classic Kahoot Clash',
+    icon: '⚡',
+    category: 'Head-to-Head',
+    players: '2–50 Players',
+    duration: '3–6 Min',
+    summary: 'Fast-paced timed trivia where accuracy, speed, and streaks build your podium lead — with Giant-Slayer Bounties!',
+    steps: [
+      'Read the accessibility question and lock in your answer before the countdown expires.',
+      'Earn Base + Speed + Streak bonus points every round, then review the WCAG/IAAP rationale together.',
+      'Spot 🎯 Certified Bounty players? Outscore them in a round (+75 pts) or on the final podium (+150 pts)!'
+    ],
+    proTip: 'Enable "Play-Along Auto-Pilot" in Host setup so even the room creator can play with zero manual clicking.',
+    controls: 'Keys 1–4 or A–D for instant answer lock-in'
+  },
+  HOT_POTATO: {
+    key: 'HOT_POTATO',
+    title: 'Hot Potato Syndicate',
+    icon: '🥔',
+    category: 'Head-to-Head',
+    players: '2–20 Players',
+    duration: '4–7 Min',
+    summary: 'Step into the Hot Seat! Take the question solo for a Hero Streak or Pass it to 2 drafted Delegates.',
+    steps: [
+      'The Hot Seat player sees the topic teaser and has 20s to choose TAKE IT (solo) or PASS IT (draft 2 Delegates).',
+      'Take It & nail 2+ in a row for a +50 Hot Seat Hero Streak bonus! Pass It and split points if Delegates succeed.',
+      'If Passed Delegates BOTH miss, every Spectator splits the Social Dividend jackpot — and non-certified Delegates claim a +75 Bounty if they solve a Champion’s passed ticket!'
+    ],
+    proTip: 'Pass tricky topics you are unsure about — even if 1 of 2 Delegates gets it right, you still earn +50 safety points.',
+    controls: 'Take / Pass buttons + Keys 1–4 for answers'
+  },
+  GRAND_PRIX: {
+    key: 'GRAND_PRIX',
+    title: 'Grand Prix Sprint',
+    icon: '🏎️',
+    category: 'Head-to-Head',
+    players: '1–20 Players',
+    duration: '3–5 Min',
+    summary: 'Shift through Gears 1–3 on your own track! Higher gears cover more distance, plus Hairpin Sprints & Slipstream boosts.',
+    steps: [
+      'Select Gear 1 (Safe +10m), Gear 2 (Cruising +20m), or Gear 3 (Turbo +35m) before each question.',
+      'Correct answers launch you down the track; wrong answers send you to a Pit Stop penalty scaled by your gear.',
+      'Nail Hairpin Sprint double-boosts and ride the Slipstream when trailing to cross the Finish Line first!'
+    ],
+    proTip: 'Use Keys 1, 2, 3 to shift gears instantaneously without touching the mouse.',
+    controls: 'Keys 1–3 for Gears • A–D for Answers'
+  },
+  HIGH_ROLLER: {
+    key: 'HIGH_ROLLER',
+    title: 'High-Roller Gauntlet',
+    icon: '🎰',
+    category: 'Head-to-Head',
+    players: '1–20 Players',
+    duration: '4–6 Min',
+    summary: 'Wager your arcade chips based on the topic teaser before seeing the question, with Trap Card Underdogs & Final 2× Stakes.',
+    steps: [
+      'Inspect the topic & difficulty teaser and wager your chips (10 up to All-In) before the clock runs out.',
+      'Answer correctly to win your wager — or hit a 1.5× Underdog Multiplier if 50%+ of the room fell for a distractor!',
+      'The Final Round triggers 2× Double Stakes (up to 2.5× with Underdog!), and broke players automatically receive a 250-chip bailout.'
+    ],
+    proTip: 'Bet conservatively on unfamiliar standards and go heavy on your strongest domain — especially on the Final 2× Double Stakes round!',
+    controls: 'Wager slider / quick chips + Keys 1–4'
+  },
+  FLAW_FINDER: {
+    key: 'FLAW_FINDER',
+    title: 'Flaw Finder Sniping',
+    icon: '🎯',
+    category: 'Head-to-Head',
+    players: '1–20 Players',
+    duration: '4–6 Min',
+    summary: 'Audit realistic company memos, policies, and code snippets to snipe the exact sentence violating accessibility standards.',
+    steps: [
+      'Read the 5-sentence memo or product spec carefully — only ONE sentence hides an accessibility violation.',
+      'Click or select the flawed sentence to lock in your snipe before time expires.',
+      'Inspect the room Heatmap reveal! If 40% or fewer spot the flaw, Deadshot snipers score a 300-pt bonus.'
+    ],
+    proTip: 'Watch for subtle traps like "we will add alt text in Phase 2" or "color alone indicates status" hidden inside friendly corporate wording.',
+    controls: 'Click or keyboard Tab + Enter on any sentence'
+  },
+  SABOTEUR: {
+    key: 'SABOTEUR',
+    title: 'Compliance Saboteur',
+    icon: '🕵️',
+    category: 'Social Deduction',
+    players: '2–12 Players (3+ Recommended)',
+    duration: '3–5 Min',
+    summary: 'Engineers answer questions to patch 4 Accessibility Subsystems to 100% — while 1 secret Saboteur tries to stall the launch!',
+    steps: [
+      'Answer individualized questions to earn Action Points (AP), then spend AP to patch Authentication, Nav, Forms, or Contrast.',
+      'Watch the terminal logs! The secret Saboteur can spend AP to inject regressions or freeze a teammate.',
+      'Call an Emergency Standup to debate and vote out the suspected Saboteur before the launch timer hits zero.'
+    ],
+    proTip: 'Compare who is earning AP vs. whose subsystem progress suddenly drops to spot the Saboteur cleanly!',
+    controls: 'Continuous Q&A + Subsystem Patch buttons + Standup Vote'
+  },
+  BOUNDARY_BRAWL: {
+    key: 'BOUNDARY_BRAWL',
+    title: 'Boundary Line Brawl',
+    icon: '⚖️',
+    category: 'Head-to-Head',
+    players: '2–20 Players',
+    duration: '5–7 Min',
+    summary: 'Scramble to place accessibility dilemmas onto a 2×2 priority/standard matrix, then Challenge placements in live courtroom debates!',
+    steps: [
+      'Phase 1 (Scramble): Grab unassigned scenario cards and place them into the matching quadrant for +50 pts.',
+      'Phase 2 (The Brawl): Slap a Challenge on any opponent’s unverified card to trigger a 20s debate.',
+      'Neutral players vote 👍 Defend or 👎 Overthrow (or in 2-player duels, the IAAP Arbiter judges directly!). Overthrowing a Certified Champion awards a +150 Giant-Slayer Bounty!'
+    ],
+    proTip: 'Even if you disagree with a teammate’s placement during Scramble, wait until Challenge phase to overthrow it for triple points!',
+    controls: 'Select card + quadrant buttons + 👍/👎 debate vote'
+  }
+};
+
+export const GAME_GUIDE_ORDER = [
+  'RAID_RUSH',
+  'BOSS_RAID',
+  'CLASSIC',
+  'HOT_POTATO',
+  'GRAND_PRIX',
+  'HIGH_ROLLER',
+  'FLAW_FINDER',
+  'SABOTEUR',
+  'BOUNDARY_BRAWL'
+];
+
+export function getGameGuide(modeKey) {
+  const key = String(modeKey || 'CLASSIC').toUpperCase();
+  return GAME_GUIDES[key] || GAME_GUIDES.CLASSIC;
+}

@@ -436,10 +436,10 @@ async function runTests() {
     const bossData = await bossStartPromise;
     console.log(`✓ Boss Raid Commenced! Boss: "${bossData.tree.name}", Boss HP: ${bossData.tree.bossHp}, Branches: ${bossData.tree.branches.length}`);
 
-    // Raider 1 activates Node A1 (Section 508 statutory mandates)
+    // Host activates Node A1 (Section 508 statutory mandates)
     const nodeActivePromise = new Promise(res => raider1.once('boss-node-activated', res));
     const selectNodeRes = await new Promise(res => {
-      raider1.emit('boss-select-node', { nodeId: 'node-a1' }, res);
+      host8.emit('boss-select-node', { nodeId: 'node-a1' }, res);
     });
     if (!selectNodeRes.success) throw new Error(`Failed to select node: ${selectNodeRes.error}`);
     const activeNodeData = await nodeActivePromise;

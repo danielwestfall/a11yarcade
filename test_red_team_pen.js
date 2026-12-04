@@ -315,7 +315,7 @@ async function runPenetrationTests() {
 
     // Solve Tier 1 (Procurement Shield: 100 HP -> 50 HP)
     let nodeActive = waitForEvent(ovPlayer, 'boss-node-activated');
-    ovPlayer.emit('boss-select-node', { nodeId: 'node-a1' });
+    ovHost.emit('boss-select-node', { nodeId: 'node-a1' });
     let activeData = await nodeActive;
     let resolvedPromise = waitForEvent(ovPlayer, 'boss-combat-resolved');
     ovPlayer.emit('boss-submit-answer', { choiceId: 'B' });
@@ -330,7 +330,7 @@ async function runPenetrationTests() {
 
     // Solve Tier 2 (Node damage: 50 * 1.25 = 63 DMG. Shield has 50 HP left! Overflow should be 13 DMG to Boss HP!)
     nodeActive = waitForEvent(ovPlayer, 'boss-node-activated');
-    ovPlayer.emit('boss-select-node', { nodeId: 'node-a2' });
+    ovHost.emit('boss-select-node', { nodeId: 'node-a2' });
     activeData = await nodeActive;
     resolvedPromise = waitForEvent(ovPlayer, 'boss-combat-resolved');
     ovPlayer.emit('boss-submit-answer', { choiceId: 'A' });

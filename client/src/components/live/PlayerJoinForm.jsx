@@ -4,7 +4,9 @@ import { soundManager } from '../../utils/sound';
 import { AVATARS } from './liveConstants';
 import { ArrowRight, Lock, Sparkles } from 'lucide-react';
 
-export default function PlayerJoinForm({ errorMessage, handlePlayerJoin, isAutoFilledPin, playerAvatar, playerNickname, playerPinInput, setPlayerAvatar, setPlayerNickname, setPlayerPinInput, setUserPasscode, userPasscode }) {
+const CERT_OPTIONS = ['CPACC', 'WAS', 'ADS'];
+
+export default function PlayerJoinForm({ errorMessage, handlePlayerJoin, isAutoFilledPin, playerAvatar, playerHeldCerts = [], playerNickname, playerPinInput, setPlayerAvatar, setPlayerNickname, setPlayerPinInput, setUserPasscode, togglePlayerHeldCert, userPasscode }) {
   return (
     <div className="card" style={{ maxWidth: '480px', margin: '0 auto', width: '100%' }}>
       <h2 style={{ fontSize: '1.6rem', fontWeight: 800, marginBottom: '0.5rem', textAlign: 'center' }}>
@@ -130,6 +132,43 @@ export default function PlayerJoinForm({ errorMessage, handlePlayerJoin, isAutoF
                 {av}
               </button>
             ))}
+          </div>
+        </div>
+
+        <div style={{ marginBottom: '1.25rem' }}>
+          <div style={{ display: 'block', fontWeight: 700, marginBottom: '0.4rem', fontSize: '0.9rem' }}>
+            🎯 Already IAAP Certified? (Optional Giant-Slayer Bounty):
+          </div>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+            {CERT_OPTIONS.map((cert) => {
+              const checked = playerHeldCerts.includes(cert);
+              return (
+                <label
+                  key={cert}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    minHeight: '44px',
+                    padding: '0.35rem 0.75rem',
+                    borderRadius: '8px',
+                    background: checked ? 'rgba(250, 204, 21, 0.2)' : 'var(--bg-surface-elevated)',
+                    border: `1.5px solid ${checked ? '#facc15' : 'var(--border-color)'}`,
+                    fontWeight: 800,
+                    fontSize: '0.84rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => togglePlayerHeldCert?.(cert)}
+                    style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                  />
+                  <span>{cert}</span>
+                </label>
+              );
+            })}
           </div>
         </div>
 

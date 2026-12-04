@@ -31,3 +31,6 @@ desktop.ini
 # Python cache
 __pycache__/
 *.pyc
+
+# Runtime user history database (contains hashed PINs; auto-created on startup)
+data/game_history.json

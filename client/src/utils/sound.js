@@ -129,7 +129,7 @@ export const soundManager = {
     });
   },
 
-  // Comedic Coach McGuirk Referee Whistle (Correct / Alert)
+  // Referee Whistle Earcon (Correct / Alert)
   playCoachWhistle() {
     if (isMuted) return;
     const ctx = getAudioContext();

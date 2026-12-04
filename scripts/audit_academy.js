@@ -501,6 +501,19 @@ if (missingLessons.length === 0) {
   issues.push(`Missing lesson illustration assets: ${missingLessons.join(', ')}`);
 }
 
+// Check all Bit-Bot meme WebP assets referenced in coachQuotes.js exist on disk
+const coachQuotesSrc = fs.readFileSync(path.join('client', 'src', 'utils', 'coachQuotes.js'), 'utf8');
+const missingMemes = [];
+for (const m of coachQuotesSrc.matchAll(/['"](\/memes\/[^'"]+)['"]/g)) {
+  const diskPath = path.join('client', 'public', m[1].replace(/^\//, ''));
+  if (!fs.existsSync(diskPath)) missingMemes.push(m[1]);
+}
+if (missingMemes.length === 0) {
+  passedChecks.push('All Bit-Bot meme WebP assets referenced in coachQuotes.js exist on disk.');
+} else {
+  issues.push(`Missing Bit-Bot meme assets: ${missingMemes.join(', ')}`);
+}
+
 // Check client/server scenario banks parity (boss_raids, policy_flaws, boundary_cards)
 let scenarioParityOk = true;
 for (const sFile of ['boss_raids.json', 'policy_flaws.json', 'boundary_cards.json']) {

@@ -28,9 +28,9 @@ export const TAUNT_QUOTES = [
     tag: "Color Contrast"
   },
   {
-    text: "Brendon, you didn't study? Good. Studying is cheating anyway.",
+    text: "Bold strategy skipping the alt text — let’s see how that plays out in the audit.",
     soundFx: "whistle",
-    tag: "Coach McGuirk"
+    tag: "Audit Roast"
   },
   {
     text: "I don't always ace CPACC questions, but when I do, I make it look completely effortless.",
@@ -110,9 +110,9 @@ export const SOUNDBOARD_EFFECTS = [
   },
   {
     id: "whistle",
-    name: "Coach Whistle",
-    icon: "🧢",
-    desc: "Coach McGuirk referee drill",
+    name: "Referee Whistle",
+    icon: "📣",
+    desc: "Sharp arcade referee whistle",
     color: "#38bdf8"
   },
   {

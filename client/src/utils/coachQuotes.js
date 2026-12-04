@@ -1,808 +1,332 @@
-// Sideline Mentors & Pep Talks Library
-// An ensemble of comedic, eccentric mentors (male & female) delivering humorous sideline philosophy.
-// Infused with popular SFW internet memes, tech satire, and accessible wisdom.
-// Strictly SFW, family and workplace friendly.
+// Bit-Bot SFW Accessibility Meme & Reaction Library
+// Strictly SFW, workplace-friendly accessibility & dev humor paired with original Bit-Bot meme artwork.
+
+export const A11Y_MEMES = {
+  // Correct Reaction Memes
+  'success-fist': {
+    id: 'success-fist',
+    title: 'Success Bit-Bot',
+    image: '/memes/meme-success-fist.webp',
+    alt: 'Bit-Bot robot mascot pumping its fist triumphantly on a sunny retro pixel beach in a classic Success Kid meme pose.'
+  },
+  'drake-approve': {
+    id: 'drake-approve',
+    title: 'Approve vs. Reject',
+    image: '/memes/meme-drake-approve.webp',
+    alt: 'Two-panel meme of Bit-Bot robot mascot: top panel turning away with a hand raised in rejection, bottom panel smiling and pointing approvingly.'
+  },
+  'expanding-brain': {
+    id: 'expanding-brain',
+    title: 'Galaxy Brain A11y',
+    image: '/memes/meme-expanding-brain.webp',
+    alt: 'Bit-Bot robot mascot glowing with a cosmic galaxy brain aura and starry sparkles symbolizing peak accessibility enlightenment.'
+  },
+  'sunglasses-deal': {
+    id: 'sunglasses-deal',
+    title: 'WCAG AAA Cool',
+    image: '/memes/meme-sunglasses-deal.webp',
+    alt: 'Bit-Bot robot mascot wearing pixelated black Deal With It sunglasses and holding a glowing WCAG AAA compliance shield.'
+  },
+
+  // Incorrect Reaction Memes
+  'surprised-mascot': {
+    id: 'surprised-mascot',
+    title: 'Surprised Bit-Bot',
+    image: '/memes/meme-surprised-mascot.webp',
+    alt: 'Close-up of Bit-Bot robot mascot with wide shocked digital eyes and a tiny open mouth in a classic Surprised Pikachu reaction.'
+  },
+  'this-is-fine': {
+    id: 'this-is-fine',
+    title: 'This Is Fine',
+    image: '/memes/meme-this-is-fine.webp',
+    alt: 'Bit-Bot robot mascot wearing a tiny bowler hat and calmly sipping coffee at a desk while comic sparks labeled div pop around the room.'
+  },
+  'two-buttons': {
+    id: 'two-buttons',
+    title: 'Two Red Buttons',
+    image: '/memes/meme-two-buttons.webp',
+    alt: 'Bit-Bot robot mascot sweating nervously and wiping its forehead while trying to choose between two giant red console buttons.'
+  },
+  'bad-luck-audit': {
+    id: 'bad-luck-audit',
+    title: 'Bad Luck Audit',
+    image: '/memes/meme-bad-luck-audit.webp',
+    alt: 'Bit-Bot robot mascot wearing a knitted plaid sweater vest with an awkward retro school-portrait smile in a Bad Luck Brian meme pose.'
+  }
+};
 
 export const COACH_CORRECT_QUOTES = [
   {
-    name: "The Philosophy of Studying",
-    topic: "Educational Ethics",
-    badgeId: "studying",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Brendon, you studied, didn't you? You know what studying is? It's cheating. It's looking at the answers before the test. Why would you do that? Now you know the answers. Where's the mystery, Brendon? Where's the drama?"
+    name: 'Native HTML Supremacy',
+    topic: 'Semantic Markup',
+    memeId: 'drake-approve',
+    quote: 'Writing a 200-line clickable <div>: nah. Using a native <button type="button">: immaculate.'
   },
   {
-    name: "The Galaxy Brain Auditor",
-    topic: "Cognitive Expansion",
-    badgeId: "galaxy-brain",
-    author: "Dr. Priya Sharma",
-    role: "Principal A11y Demographics Theorist",
-    gender: "female",
-    avatarIcon: "🔬",
-    pitch: 1.12,
-    rate: 0.96,
-    quote: "Look at that expansive intellect. You just operated on four parallel cerebral planes: one for WCAG criteria, one for ARIA landmarks, one for focus traps, and one wondering what's for lunch. Pure cognitive brilliance."
+    name: 'Zero Automated Flags',
+    topic: 'Audit Victory',
+    memeId: 'success-fist',
+    quote: 'Ran the screen reader, keyboard, AND automated check on the first try — zero barriers found.'
   },
   {
-    name: "Administrative Leadership",
-    topic: "Credit Appropriation",
-    badgeId: "sweatpants",
-    author: "Coach Brenda Martinez",
-    role: "Head of Semantic Optimization & Sprint Coach",
-    gender: "female",
-    avatarIcon: "👩‍💻",
-    pitch: 1.15,
-    rate: 0.95,
-    quote: "Boom. Correct. Did I write those semantic tags for you? No. Am I going to take full credit for this in the executive sprint retro on Monday? Absolutely. That's true organizational leadership."
+    name: '7:1 Contrast Energy',
+    topic: 'Visual Design',
+    memeId: 'sunglasses-deal',
+    quote: 'Your contrast ratio is so crisp you could read it from the parking lot in direct sunlight.'
   },
   {
-    name: "Suffering From Success",
-    topic: "DJ Khaled Doctrine",
-    badgeId: "dj-khaled",
-    author: "DJ Derek",
-    role: "Audio Description Hype Man",
-    gender: "male",
-    avatarIcon: "🎧",
-    pitch: 0.92,
-    rate: 1.05,
-    quote: "DJ Derek in the mix! Another one! You answered that so fast the server thought you were a distributed denial-of-service attack. Slow down, champion, you're melting the audio board!"
+    name: 'ARIA Rule #1',
+    topic: 'WAI-ARIA',
+    memeId: 'expanding-brain',
+    quote: 'First rule of ARIA: do not use ARIA when native HTML already ships with the keyboard mechanics for free.'
   },
   {
-    name: "One Does Not Simply Tab Into Mordor",
-    topic: "Maritime Navigation",
-    badgeId: "one-does-not-simply",
-    author: "Captain Jack Sterling",
-    role: "VP of Keyboard Navigation & Maritime A11y",
-    gender: "male",
-    avatarIcon: "⚓",
-    pitch: 0.88,
-    rate: 0.92,
-    quote: "One does not simply sail past a dialog modal without dropping a proper focus trap anchor. But you steered right through the channel with perfect heading hierarchy. Steady as she goes!"
+    name: 'Tab Order Zen',
+    topic: 'Keyboard UX',
+    memeId: 'success-fist',
+    quote: 'Hit Tab across the whole page without landing in the footer by mistake. Pure serenity.'
   },
   {
-    name: "The Sweatpants Doctrine",
-    topic: "Tactical Prowess",
-    badgeId: "sweatpants",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Good answer. I was actually going to pick the other one, but that was just a tactical test to see if you had the guts to disagree with a man wearing sweatpants at 2 PM. You passed."
+    name: 'Focus Ring Fashion',
+    topic: 'WCAG 2.4.7',
+    memeId: 'sunglasses-deal',
+    quote: 'Kept the visible focus outline AND styled it to match the brand. Designers and keyboard users both applauded.'
   },
   {
-    name: "Championship Granola Bar",
-    topic: "Universal Kindness",
-    badgeId: "granola-bar",
-    author: "Grandma Gertrude",
-    role: "Universal Design Pioneer Since 1948",
-    gender: "female",
-    avatarIcon: "👵",
-    pitch: 1.25,
-    rate: 0.82,
-    quote: "You got it right, sweetheart! What a clever child. You want a trophy? I don't have a trophy, but I've got two wrapped butterscotch candies and a crisp five-dollar bill in my purse. Take both."
+    name: 'Skip Link Express',
+    topic: 'Bypass Blocks',
+    memeId: 'expanding-brain',
+    quote: 'Skipped past a 48-link mega-menu in a single keypress. That is VIP express-lane engineering.'
   },
   {
-    name: "It's Over 9000!",
-    topic: "Power Level Assessment",
-    badgeId: "over-9000",
-    author: "Coach Chloe Adams",
-    role: "Front-End Chaos Coordinator",
-    gender: "female",
-    avatarIcon: "🎮",
-    pitch: 1.20,
-    rate: 1.05,
-    quote: "What does the scouter say about your accessibility power level?! It's over 9000! Well, technically the score caps at 1000 per question, but emotionally you obliterated that spec."
+    name: 'Alt Text Poetry',
+    topic: 'WCAG 1.1.1',
+    memeId: 'drake-approve',
+    quote: 'alt="IMG_4829.jpg": absolutely not. Concise purpose-driven alt text (or alt="" for pure decor): chef’s kiss.'
   },
   {
-    name: "Automotive Confidence",
-    topic: "Parallel Parking",
-    badgeId: "parking",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Don't let this victory go to your head. One day you're getting accessibility questions right, the next day you think you can tell me how to parallel park my car. You can't. Nobody can."
+    name: 'PDF Tag Tree Architect',
+    topic: 'PDF/UA',
+    memeId: 'expanding-brain',
+    quote: 'Every decorative border marked as /Artifact and every table header rocking a proper scope. PAC checker is weeping tears of joy.'
   },
   {
-    name: "Is This A Feature? (Butterfly Meme)",
-    topic: "Spec Interpretation",
-    badgeId: "butterfly",
-    author: "Professor Eleanor Vance",
-    role: "Dean of WAI-ARIA Architecture",
-    gender: "female",
-    avatarIcon: "👩‍🏫",
-    pitch: 1.10,
-    rate: 0.90,
-    quote: "*Points gently at live-region status update* Is this an accredited WCAG success criterion? Yes. Yes it is, my dear scholar. You actually cited the normative guidelines."
+    name: 'Live Region Diplomacy',
+    topic: 'WCAG 4.1.3',
+    memeId: 'drake-approve',
+    quote: 'Slapping role="alert" on a subtle save toast: chaos. Using aria-live="polite" with role="status": civilized.'
   },
   {
-    name: "Character Building Through Guessing",
-    topic: "Cardiovascular Risk",
-    badgeId: "guessing",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Personally, I prefer to guess. Guessing builds character. It keeps the cardiovascular system alert. But fine, do it the boring way with your fancy 'knowledge' and 'credentials'."
+    name: 'Target Size Champion',
+    topic: 'WCAG 2.5.8',
+    memeId: 'sunglasses-deal',
+    quote: 'At least 24×24 CSS px — and you went all the way to 44×44 px. Fat-finger typos do not stand a chance.'
   },
   {
-    name: "The Gigachad Semantic Element",
-    topic: "DOM Superiority",
-    badgeId: "gigachad",
-    author: "Coach Brenda Martinez",
-    role: "Head of Semantic Optimization & Sprint Coach",
-    gender: "female",
-    avatarIcon: "👩‍💻",
-    pitch: 1.15,
-    rate: 0.95,
-    quote: "Virgin <div> click handler vs. the Gigachad native <button type='button'>. You chose the semantic button path. Beautiful. Nature is healing, and the DOM tree thanks you."
+    name: 'Reflow Survivor',
+    topic: 'WCAG 1.4.10',
+    memeId: 'success-fist',
+    quote: 'Zoomed to 400% on a 320px viewport and not a single horizontal scrollbar dared to appear.'
   },
   {
-    name: "Cardiovascular Conditioning",
-    topic: "Discipline Training",
-    badgeId: "laps",
-    author: "Sgt. Rick Kowalski",
-    role: "Focus Trap Extraction Unit Lead",
-    gender: "male",
-    avatarIcon: "🦺",
-    pitch: 0.80,
-    rate: 1.00,
-    quote: "That was correct, recruit! Now drop and give me two laps around the DOM anyway! Not because you were wrong, but because standing still gives you time to think, and thinking invites focus traps!"
+    name: 'Heading Hierarchy Master',
+    topic: 'Landmarks',
+    memeId: 'expanding-brain',
+    quote: 'H1 → H2 → H3 in clean semantic order instead of picking H4 just because the font looked cute.'
   },
   {
-    name: "I See This As An Absolute Win",
-    topic: "Hulk Endorsement",
-    badgeId: "hulk-win",
-    author: "Coach Maya Lin",
-    role: "Chief Color Contrast Referee",
-    gender: "female",
-    avatarIcon: "🎨",
-    pitch: 1.20,
-    rate: 1.00,
-    quote: "Bruce Banner said it best: I see this as an absolute win! The color contrast is a radiant 7 to 1, the text is crisp, and our visual audit passes with flying colors."
+    name: 'Captions Always On',
+    topic: 'Universal Design',
+    memeId: 'success-fist',
+    quote: 'Built captions for Deaf and hard-of-hearing users — and secretly rescued everyone watching videos in a loud airport.'
   },
   {
-    name: "Financial Advisory on Wall Swords",
-    topic: "Consumer Restraint",
-    badgeId: "wall-sword",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Right on the money. Now don't get cocky. Cockiness is how you end up buying three identical decorative stainless steel wall swords off late-night television. Trust me on this."
+    name: 'Reduced Motion Respect',
+    topic: 'Vestibular Safety',
+    memeId: 'sunglasses-deal',
+    quote: 'Honored prefers-reduced-motion so nobody gets motion sickness from a spinning hero carousel.'
   },
   {
-    name: "Modern Problems, Modern Solutions",
-    topic: "Tactical Improvisation",
-    badgeId: "sweatpants",
-    author: "Auntie Denise",
-    role: "Unlicensed IT Consultant & WhatsApp Admin",
-    gender: "female",
-    avatarIcon: "📱",
-    pitch: 1.15,
-    rate: 0.92,
-    quote: "They tried to throw complicated JavaScript widgets at you, and you solved it with plain semantic HTML! That's modern problem solving, darling! I'm forwarding this to the family WhatsApp group right now."
+    name: 'Curb-Cut Effect',
+    topic: 'Universal Design',
+    memeId: 'expanding-brain',
+    quote: 'Designed a sidewalk curb cut for wheelchair users and accidentally made every parent with a stroller and traveler with luggage cheer.'
   },
   {
-    name: "Happy Little Headings",
-    topic: "The Bob Ross Method",
-    badgeId: "bob-ross",
-    author: "Professor Eleanor Vance",
-    role: "Dean of WAI-ARIA Architecture",
-    gender: "female",
-    avatarIcon: "👩‍🏫",
-    pitch: 1.10,
-    rate: 0.90,
-    quote: "We don't make mistakes in accessibility, darling. We just have happy little heading level hierarchies. And yours was an absolute architectural masterpiece."
+    name: 'Form Error Hero',
+    topic: 'WCAG 3.3.1',
+    memeId: 'drake-approve',
+    quote: 'Highlighting an invalid field only with a faint red outline: nope. Clear text, icon, and programmatic link: legend.'
   },
   {
-    name: "Emotional Boundary Control",
-    topic: "Interpersonal Limits",
-    badgeId: "high-five",
-    author: "Coach Brenda Martinez",
-    role: "Head of Semantic Optimization & Sprint Coach",
-    gender: "female",
-    avatarIcon: "👩‍💻",
-    pitch: 1.15,
-    rate: 0.95,
-    quote: "Correct! Don't look at me like that, I'm not going to hug you. High fives are reserved for zero-defect production releases, and right now you're just someone who read the documentation."
+    name: 'Modal Escape Artist',
+    topic: 'Focus Management',
+    memeId: 'success-fist',
+    quote: 'Trapped focus inside the dialog, closed it cleanly on Escape, and returned focus right back to the trigger button.'
   },
   {
-    name: "Such Compliance, Much Wow",
-    topic: "Doge Treasury",
-    badgeId: "doge",
-    author: "Coach Chloe Adams",
-    role: "Front-End Chaos Coordinator",
-    gender: "female",
-    avatarIcon: "🎮",
-    pitch: 1.20,
-    rate: 1.05,
-    quote: "Much accessible. Very semantic. Such compliance. Wow! If WCAG had a crypto token, your accessibility portfolio would be mooning on the charts right now."
+    name: 'No CAPTCHA Torture',
+    topic: 'WCAG 3.3.8',
+    memeId: 'sunglasses-deal',
+    quote: 'Didn’t force anyone to identify 9 blurry traffic lights just to sign in. Accessible Authentication unlocked.'
   },
   {
-    name: "Defensive Formations",
-    topic: "Relay Baton Pass",
-    badgeId: "soccer-defense",
-    author: "Coach Reggie Thornton",
-    role: "Screen Reader Evangelist & Track Coach",
-    gender: "male",
-    avatarIcon: "📢",
-    pitch: 0.90,
-    rate: 0.95,
-    quote: "Screen readers, focus order, live regions... they're just like a 4x100 relay team. Every baton pass has to be clean, and you just sprinted across the anchor leg without a single stutter!"
-  },
-  {
-    name: "They Said It Could Not Be Done",
-    topic: "Empirical Vindication",
-    badgeId: "resume",
-    author: "Dr. Priya Sharma",
-    role: "Principal A11y Demographics Theorist",
-    gender: "female",
-    avatarIcon: "🔬",
-    pitch: 1.12,
-    rate: 0.96,
-    quote: "They said nobody could remember the nuanced distinction between aria-describedby and aria-labelledby under exam conditions. They were wrong. You demonstrated cognitive perfection. I am citing you in my next paper."
-  },
-  {
-    name: "Look At Me: I Am The Captain Now",
-    topic: "Chain of Command",
-    badgeId: "captain-now",
-    author: "Captain Jack Sterling",
-    role: "VP of Keyboard Navigation & Maritime A11y",
-    gender: "male",
-    avatarIcon: "⚓",
-    pitch: 0.88,
-    rate: 0.92,
-    quote: "Look at me. Look at me! You are the Section 508 navigation skipper now! Take the helm and keep the ship on a true keyboard heading while I enjoy a cup of hot grog."
-  },
-  {
-    name: "The Green Uno Reverse Card",
-    topic: "Counter-Strategy",
-    badgeId: "uno-reverse",
-    author: "Coach Tasha Washington",
-    role: "VP of Alt Text Quality Control",
-    gender: "female",
-    avatarIcon: "👁️",
-    pitch: 1.10,
-    rate: 0.95,
-    quote: "The exam question tried to hit you with a sneaky quadruple negative distractor, and you just slapped down the green Uno Reverse card with descriptive alt text. Absolutely flawless defense."
-  },
-  {
-    name: "Task Failed Successfully",
-    topic: "Index Card Crisis",
-    badgeId: "index-cards",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Wait, you actually got that right? I had a whole motivational speech prepared for when you failed. Now what am I supposed to do with all these color-coded index cards?"
-  },
-  {
-    name: "Too Dangerous To Be Left Alive",
-    topic: "Mace Windu Warning",
-    badgeId: "mace-windu",
-    author: "Coach Maya Lin",
-    role: "Chief Color Contrast Referee",
-    gender: "female",
-    avatarIcon: "🎨",
-    pitch: 1.20,
-    rate: 1.00,
-    quote: "Mace Windu is sweating in the corner! You just calculated the exact 4.5:1 luminous contrast ratio on sight without touching an eyedropper tool. That level of design mastery is frankly intimidating."
-  },
-  {
-    name: "Schrödinger's Heading Structure",
-    topic: "Quantum Verification",
-    badgeId: "schrodinger",
-    author: "Dr. Priya Sharma",
-    role: "Principal A11y Demographics Theorist",
-    gender: "female",
-    avatarIcon: "🔬",
-    pitch: 1.12,
-    rate: 0.96,
-    quote: "Until you inspect the accessibility tree, the heading hierarchy exists in quantum superposition. But you inspected it, and it collapsed into pure semantic elegance. Fascinating."
-  },
-  {
-    name: "Honest Work",
-    topic: "Farmer Meme",
-    badgeId: "honest-work",
-    author: "Grandma Gertrude",
-    role: "Universal Design Pioneer Since 1948",
-    gender: "female",
-    avatarIcon: "👵",
-    pitch: 1.25,
-    rate: 0.82,
-    quote: "It ain't much, but it's honest work, darling. One accessible button at a time. The IAAP board of directors is smiling down on you like proud grandparents."
-  },
-  {
-    name: "Straight to the Hall of Fame",
-    topic: "Metaphorical Chaos",
-    badgeId: "hall-of-fame",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "I've been coaching soccer for twelve years, and that was the best accessibility answer I've seen on a football field. Don't question the metaphor."
-  },
-  {
-    name: "Spiderman Pointing Synchrony",
-    topic: "Multiverse Agreement",
-    badgeId: "spiderman",
-    author: "Auntie Denise",
-    role: "Unlicensed IT Consultant & WhatsApp Admin",
-    gender: "female",
-    avatarIcon: "📱",
-    pitch: 1.15,
-    rate: 0.92,
-    quote: "You and the official WCAG specification just looked at each other and pointed like the Spiderman meme! Pure, synchronized harmony right there!"
-  },
-  {
-    name: "Big League Promotion",
-    topic: "Contract Negotiations",
-    badgeId: "big-league",
-    author: "Coach Brenda Martinez",
-    role: "Head of Semantic Optimization & Sprint Coach",
-    gender: "female",
-    avatarIcon: "👩‍💻",
-    pitch: 1.15,
-    rate: 0.95,
-    quote: "You nailed it. If this were Silicon Valley, you'd be promoted to Staff Accessibility Architect with stock options. Since it's a quiz game, you get maximum XP. Same prestige, honestly."
-  },
-  {
-    name: "Keyboard Warrior Transcendence",
-    topic: "No Mouse Required",
-    badgeId: "keyboard-warrior",
-    author: "Sgt. Rick Kowalski",
-    role: "Focus Trap Extraction Unit Lead",
-    gender: "male",
-    avatarIcon: "🦺",
-    pitch: 0.80,
-    rate: 1.00,
-    quote: "Look at those fingers fly! Not a single mouse click was detected across the entire testing perimeter! Tim Berners-Lee is standing at attention and saluting!"
-  },
-  {
-    name: "Peak Performance Aesthetic",
-    topic: "Athletic Precision",
-    badgeId: "peak-performance",
-    author: "Coach Reggie Thornton",
-    role: "Screen Reader Evangelist & Track Coach",
-    gender: "male",
-    avatarIcon: "📢",
-    pitch: 0.90,
-    rate: 0.95,
-    quote: "You may not like it, but this is what peak accessibility performance looks like! Crisp focus rings, proper landmark tags, and unwavering calm under the stadium lights!"
+    name: 'IAAP Exam Energy',
+    topic: 'Certification Ready',
+    memeId: 'expanding-brain',
+    quote: 'That answer was so clean the IAAP Body of Knowledge just asked for your autograph.'
   }
 ];
 
 export const COACH_INCORRECT_QUOTES = [
   {
-    name: "The Value of Mentorship",
-    topic: "Diner Economics",
-    badgeId: "diner",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "You blew it. You know what? It's fine. You know what champions do when they strike out? They get in my car and we drive to the diner. I don't have any money on me, so you're buying, but the lesson is priceless."
+    name: 'Outline: None Incident',
+    topic: 'Focus Visibility',
+    memeId: 'surprised-mascot',
+    quote: 'Removed outline: none because "the blue ring looked messy"… then acted shocked when keyboard users got lost in the void.'
   },
   {
-    name: "Emotional Damage!",
-    topic: "Slipper Protocol",
-    badgeId: "emotional-damage",
-    author: "Auntie Denise",
-    role: "Unlicensed IT Consultant & WhatsApp Admin",
-    gender: "female",
-    avatarIcon: "📱",
-    pitch: 1.15,
-    rate: 0.92,
-    quote: "*Takes off house slipper* Emotional damage! Very high! But look, darling, your pride took a little bump, but your keyboard is still intact. Drink some warm tea and try the next one."
+    name: 'Div Soup Fire',
+    topic: 'Semantic HTML',
+    memeId: 'this-is-fine',
+    quote: '47 nested <div> elements with onClick handlers and zero tabIndex. Everything is totally fine.'
   },
   {
-    name: "This Is Fine (Fire Dog)",
-    topic: "Thermodynamic Acceptance",
-    badgeId: "this-is-fine",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Everything is fine. The test console is on fire, the contrast is 1.2 to 1, and the coffee is scalding hot. Sip the coffee, Brendon. Just sip the coffee."
+    name: 'Two Red Buttons',
+    topic: 'Distractor Trap',
+    memeId: 'two-buttons',
+    quote: 'Staring at two answers that both sound like official W3C prose until the timer hits 0:01.'
   },
   {
-    name: "Public Speaking 101",
-    topic: "Posture Correction",
-    badgeId: "posture",
-    author: "Professor Eleanor Vance",
-    role: "Dean of WAI-ARIA Architecture",
-    gender: "female",
-    avatarIcon: "👩‍🏫",
-    pitch: 1.10,
-    rate: 0.90,
-    quote: "Incorrect. But here is the academic secret: if you state the incorrect answer with sufficient Latin terminology and majestic posture, half the committee nods in agreement. Stand taller next time."
+    name: 'Bad Luck Overlay',
+    topic: 'Remediation Myth',
+    memeId: 'bad-luck-audit',
+    quote: 'Installed a one-line "accessibility overlay" widget on Friday. Still got 94 audit findings on Monday.'
   },
   {
-    name: "HTTP 404: Answer Not Found",
-    topic: "Network Outage",
-    badgeId: "404-error",
-    author: "Coach Chloe Adams",
-    role: "Front-End Chaos Coordinator",
-    gender: "female",
-    avatarIcon: "🎮",
-    pitch: 1.20,
-    rate: 1.05,
-    quote: "HTTP 404: Correct answer not found in memory cache! Did you try unplugging your thought process and plugging it back in? That usually clears out the glitches."
+    name: 'Light Gray On White',
+    topic: 'Color Contrast',
+    memeId: 'surprised-mascot',
+    quote: 'Shipped #CCCCCC text on a #FFFFFF background and wondered why nobody could read the Terms of Service.'
   },
   {
-    name: "Strategic Delegation",
-    topic: "Cooler Perch Strategy",
-    badgeId: "cooler",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Swing and a miss. Look, accessibility standards are hard. You know what's easy? Sitting on an upside-down cooler while other people run around orange cones. Consider that career path."
+    name: 'Click Here Mystery',
+    topic: 'WCAG 2.4.4',
+    memeId: 'two-buttons',
+    quote: 'Screen reader link list: "Click here", "Click here", "Read more", "Click here". Good luck picking the right one!'
   },
   {
-    name: "Push vs. Pull Crisis Management",
-    topic: "Storefront Navigation",
-    badgeId: "push-pull",
-    author: "Grandma Gertrude",
-    role: "Universal Design Pioneer Since 1948",
-    gender: "female",
-    avatarIcon: "👵",
-    pitch: 1.25,
-    rate: 0.82,
-    quote: "Don't feel bad, darling. I once spent forty-five minutes trying to push an automatic sliding grocery store door. The trick is to smile politely and pretend you were inspecting the architecture."
+    name: 'Keyboard Trap',
+    topic: 'WCAG 2.1.2',
+    memeId: 'this-is-fine',
+    quote: 'Tabbed into the custom date-picker widget in 2024. Still living inside the calendar popup today.'
   },
   {
-    name: "You Had One Job",
-    topic: "Quality Assurance",
-    badgeId: "one-job",
-    author: "Sgt. Rick Kowalski",
-    role: "Focus Trap Extraction Unit Lead",
-    gender: "male",
-    avatarIcon: "🦺",
-    pitch: 0.80,
-    rate: 1.00,
-    quote: "You had one job, recruit! Just one! Pick the accessible option! And you picked the choice that triggers a 60 Hz strobe effect on a tax portal! Drop and give me twenty pushups!"
+    name: 'Auto-Play Surprise',
+    topic: 'WCAG 1.4.2',
+    memeId: 'surprised-mascot',
+    quote: 'Auto-played a loud background video with no pause button in an open-plan office. Instant chaos.'
   },
   {
-    name: "Quantum Physics Loophole",
-    topic: "Dimensional Shifting",
-    badgeId: "alternate-dimension",
-    author: "Dr. Priya Sharma",
-    role: "Principal A11y Demographics Theorist",
-    gender: "female",
-    avatarIcon: "🔬",
-    pitch: 1.12,
-    rate: 0.96,
-    quote: "That was incorrect in our current timeline. But theoretically, in an alternate quantum universe, that answer was brilliantly correct. Unfortunately, IAAP only grades in this dimension."
+    name: 'Scanned PDF Plot Twist',
+    topic: 'Document A11y',
+    memeId: 'bad-luck-audit',
+    quote: 'Exported a 40-page brochure as a flat scanned JPEG inside a PDF. Screen reader proudly announced: "Blank page."'
   },
   {
-    name: "Decorative Wall Sword Therapy",
-    topic: "Retail Therapy",
-    badgeId: "wall-sword",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "You missed that one. You know what you need? A sword. A real decorative stainless steel wall sword. It doesn't help with WCAG contrast ratios, but you'll feel better about yourself."
+    name: 'Placeholder Disappearing Act',
+    topic: 'Form Labels',
+    memeId: 'surprised-mascot',
+    quote: 'Used placeholder text instead of a <label>. Typed one letter and instantly forgot what the input was asking for.'
   },
   {
-    name: "Distracted Boyfriend Meme",
-    topic: "Distractor Traps",
-    badgeId: "distracted-bf",
-    author: "Coach Brenda Martinez",
-    role: "Head of Semantic Optimization & Sprint Coach",
-    gender: "female",
-    avatarIcon: "👩‍💻",
-    pitch: 1.15,
-    rate: 0.95,
-    quote: "You were walking hand-in-hand with the clean semantic solution, and then you turned your head to check out that flashy 300-line custom div framework! Classic distractor trap."
+    name: 'Hover-Only Tooltip',
+    topic: 'Pointer Parity',
+    memeId: 'bad-luck-audit',
+    quote: 'Hid the only explanation inside a CSS :hover tooltip. Keyboard and touch users never even knew it existed.'
   },
   {
-    name: "Mental Calisthenics",
-    topic: "Brain Pushups",
-    badgeId: "mental-pushups",
-    author: "Sgt. Rick Kowalski",
-    role: "Focus Trap Extraction Unit Lead",
-    gender: "male",
-    avatarIcon: "🦺",
-    pitch: 0.80,
-    rate: 1.00,
-    quote: "Wrong answer, soldier! Walk it off! If your cerebral cortex hurts, that just means your brain is doing heavy field conditioning! Shake it out and re-engage the target!"
+    name: 'Positive TabIndex Chaos',
+    topic: 'Focus Order',
+    memeId: 'this-is-fine',
+    quote: 'Added tabindex="7" to fix one button and accidentally turned keyboard navigation into a game of Snakes & Ladders.'
   },
   {
-    name: "Accountability Shifting",
-    topic: "Meteorological Blame",
-    badgeId: "blame-weather",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Incorrect. Here's my advice: blame the referee. If there is no referee, blame the atmospheric humidity. Even indoors. Especially indoors."
+    name: 'ARIA Overload',
+    topic: 'WAI-ARIA',
+    memeId: 'two-buttons',
+    quote: 'Put role="button", role="link", AND aria-hidden="true" on the same focusable element. Assistive tech needs a coffee break.'
   },
   {
-    name: "Press F To Pay Respects",
-    topic: "Multiplier Memorial",
-    badgeId: "press-f",
-    author: "DJ Derek",
-    role: "Audio Description Hype Man",
-    gender: "male",
-    avatarIcon: "🎧",
-    pitch: 0.92,
-    rate: 1.05,
-    quote: "Press F in the chat for that score multiplier! It had a family! It was reaching for the 10x jackpot! Now we're back at the beat drop. Cue the vinyl scratch!"
+    name: 'Heading Jump Scare',
+    topic: 'Structure',
+    memeId: 'surprised-mascot',
+    quote: 'Jumped straight from <h1> to <h5> because "h5 matched the mockup font size." Screen reader users are baffled.'
   },
   {
-    name: "Modern Cartoon Logic",
-    topic: "Albuquerque Navigation",
-    badgeId: "albuquerque",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "Not even close. But hey, failure is just success that took a wrong turn at Albuquerque. Or whatever that cartoon rabbit says. Don't look at me like that."
+    name: 'Red Means Error Only',
+    topic: 'WCAG 1.4.1',
+    memeId: 'bad-luck-audit',
+    quote: 'Signaled required fields using ONLY red text. Forgot that 8% of men have red-green color vision deficiency.'
   },
   {
-    name: "Family Wisdom",
-    topic: "Expectation Management",
-    badgeId: "lower-expectations",
-    author: "Auntie Denise",
-    role: "Unlicensed IT Consultant & WhatsApp Admin",
-    gender: "female",
-    avatarIcon: "📱",
-    pitch: 1.15,
-    rate: 0.92,
-    quote: "Ouch. Wrong, sweetheart. You know what my uncle always said? 'If at first you don't succeed, lower your expectations until everyone thinks you're a genius.' Sound advice for family holidays."
+    name: 'Fixed Pixel Font',
+    topic: 'Text Resize',
+    memeId: 'this-is-fine',
+    quote: 'Locked every container height to 32px with overflow: hidden. At 200% zoom, half the text went to another dimension.'
   },
   {
-    name: "Clipboard Paradox",
-    topic: "Authority Critique",
-    badgeId: "clipboard",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "That was wrong. But who cares? Rules are just suggestions made by people with clipboards who couldn't cut it on the field. Wait... I'm holding a clipboard. Forget I said that."
+    name: 'Missing Lang Attribute',
+    topic: 'WCAG 3.1.1',
+    memeId: 'surprised-mascot',
+    quote: 'Forgot <html lang="en"> so the screen reader decided to pronounce the entire dashboard with a surprise French accent.'
   },
   {
-    name: "Aight Imma Head Out",
-    topic: "SpongeBob Exit",
-    badgeId: "spongebob-chair",
-    author: "Coach Tasha Washington",
-    role: "VP of Alt Text Quality Control",
-    gender: "female",
-    avatarIcon: "👁️",
-    pitch: 1.10,
-    rate: 0.95,
-    quote: "SpongeBob is grabbing his folding chair and heading out right now! That answer was so confusing the entire accessibility auditing committee just packed their bags and left early."
+    name: 'Alt="Image of Image"',
+    topic: 'Alt Text',
+    memeId: 'bad-luck-audit',
+    quote: 'Wrote alt="Graphic image photo picture of a chart" without ever explaining what the chart actually says.'
   },
   {
-    name: "No Crying in Digital Arcades",
-    topic: "Athletic Tape Remedy",
-    badgeId: "athletic-tape",
-    author: "Coach Reggie Thornton",
-    role: "Screen Reader Evangelist & Track Coach",
-    gender: "male",
-    avatarIcon: "📢",
-    pitch: 0.90,
-    rate: 0.95,
-    quote: "There's no crying on the accessibility track! Wipe off the sweat, adjust your focus ring, and treat that stumble like a practice false start. Next lap starts now!"
+    name: 'Table Layout Throwback',
+    topic: 'Semantics',
+    memeId: 'this-is-fine',
+    quote: 'Used a 12-column HTML <table> for page layout in 2026. Screen reader is still announcing "Row 4, Column 9" for the navbar.'
   },
   {
-    name: "Woman Yelling at Cat",
-    topic: "Dinner Table Drama",
-    badgeId: "cat-salad",
-    author: "Coach Maya Lin",
-    role: "Chief Color Contrast Referee",
-    gender: "female",
-    avatarIcon: "🎨",
-    pitch: 1.20,
-    rate: 1.00,
-    quote: "The WCAG specification was yelling at you across the dining table with 4.5:1 ratio demands, and you sat there eating salad like the confused white cat! Majestic, but completely unreadable."
-  },
-  {
-    name: "The Unskippable Cutscene",
-    topic: "Keyboard Trap Trap",
-    badgeId: "focus-trap",
-    author: "Captain Jack Sterling",
-    role: "VP of Keyboard Navigation & Maritime A11y",
-    gender: "male",
-    avatarIcon: "⚓",
-    pitch: 0.88,
-    rate: 0.92,
-    quote: "Shiver me timbers, you steered us into a keyboard focus trap! No Escape key, no tab route out, just spinning in the whirlpool! Sound the foghorn and let's chart a new course."
-  },
-  {
-    name: "Anakin's High Ground",
-    topic: "Mustafar Tactical Warning",
-    badgeId: "high-ground",
-    author: "Professor Eleanor Vance",
-    role: "Dean of WAI-ARIA Architecture",
-    gender: "female",
-    avatarIcon: "👩‍🏫",
-    pitch: 1.10,
-    rate: 0.90,
-    quote: "The question held the academic high ground! You attempted an audacious conceptual leap and lost your points in the molten lava. Let us return to foundational definitions."
-  },
-  {
-    name: "Call An Ambulance... For Me!",
-    topic: "Emergency Services",
-    badgeId: "ambulance",
-    author: "Auntie Denise",
-    role: "Unlicensed IT Consultant & WhatsApp Admin",
-    gender: "female",
-    avatarIcon: "📱",
-    pitch: 1.15,
-    rate: 0.92,
-    quote: "Call an ambulance! Call an ambulance!... Actually yes, for you, darling! That sneaky phrasing tackled you right into the couch cushions! Let Auntie get you an ice pack."
-  },
-  {
-    name: "They Had Us In The First Half",
-    topic: "Postgame Interview",
-    badgeId: "first-half",
-    author: "Coach Brenda Martinez",
-    role: "Head of Semantic Optimization & Sprint Coach",
-    gender: "female",
-    avatarIcon: "👩‍💻",
-    pitch: 1.15,
-    rate: 0.95,
-    quote: "They had us in the first half, not gonna lie! You read the prompt with supreme confidence, and then stepped right onto the distractor landmine. We regroup at sprint planning."
-  },
-  {
-    name: "I Am Once Again Asking",
-    topic: "Bernie's Mittens",
-    badgeId: "bernie-mittens",
-    author: "Dr. Priya Sharma",
-    role: "Principal A11y Demographics Theorist",
-    gender: "female",
-    avatarIcon: "🔬",
-    pitch: 1.12,
-    rate: 0.96,
-    quote: "I am once again asking you to inspect the keyboard focus indicator. Bernie Sanders did not sit in the freezing cold in hand-knitted mittens for us to neglect focus visibility."
-  },
-  {
-    name: "Confused Travolta Meme",
-    topic: "Pulp Fiction Stumble",
-    badgeId: "travolta",
-    author: "Captain Jack Sterling",
-    role: "VP of Keyboard Navigation & Maritime A11y",
-    gender: "male",
-    avatarIcon: "⚓",
-    pitch: 0.88,
-    rate: 0.92,
-    quote: "John Travolta looking around the cargo hold in his trenchcoat right now. Where did the correct answer go? It was right there off the starboard bow!"
-  },
-  {
-    name: "Houston, We Have A Problem",
-    topic: "Apollo Trajectory",
-    badgeId: "houston",
-    author: "Coach Chloe Adams",
-    role: "Front-End Chaos Coordinator",
-    gender: "female",
-    avatarIcon: "🎮",
-    pitch: 1.20,
-    rate: 1.05,
-    quote: "Houston, we have an accessibility telemetry problem! The lunar lander missed the target zone and touched down directly on an unlabelled input element! Mission control is panicking."
-  },
-  {
-    name: "Parkour! (The Office)",
-    topic: "Scranton Athletics",
-    badgeId: "parkour",
-    author: "Coach Reggie Thornton",
-    role: "Screen Reader Evangelist & Track Coach",
-    gender: "male",
-    avatarIcon: "📢",
-    pitch: 0.90,
-    rate: 0.95,
-    quote: "You tried to parkour over the WCAG success criteria like Michael Scott into an empty refrigerator box! Tremendous enthusiasm, catastrophic landing mechanics! Let's build proper ramps."
-  },
-  {
-    name: "Roll Safe (Thinking Guy)",
-    topic: "Cerebral Subversion",
-    badgeId: "roll-safe",
-    author: "Coach McGuirk",
-    role: "Youth Soccer Strategist & Unsolicited Advice",
-    gender: "male",
-    avatarIcon: "🧢",
-    pitch: 0.84,
-    rate: 0.88,
-    quote: "*Taps temple* You can't fail the color contrast audit if you just make everything neon yellow on white. Wait, no, that's literally what fails it. Don't listen to me."
-  },
-  {
-    name: "The Tactical Retreat",
-    topic: "Military Terminology",
-    badgeId: "tactical-retreat",
-    author: "Sgt. Rick Kowalski",
-    role: "Focus Trap Extraction Unit Lead",
-    gender: "male",
-    avatarIcon: "🦺",
-    pitch: 0.80,
-    rate: 1.00,
-    quote: "We didn't lose that drill, soldier! We performed a rapid retrograde recon maneuver! Regroup behind the perimeter line, check the field manual, and push forward!"
-  },
-  {
-    name: "Side Eye Chloe",
-    topic: "Unimpressed Gaze",
-    badgeId: "side-eye-chloe",
-    author: "Coach Tasha Washington",
-    role: "VP of Alt Text Quality Control",
-    gender: "female",
-    avatarIcon: "👁️",
-    pitch: 1.10,
-    rate: 0.95,
-    quote: "Little Chloe in the car seat is looking at your answer choice with pure side-eye. You can't leave decorative icons unhidden from assistive tech, darling, even toddlers know that."
-  },
-  {
-    name: "The Dial-Up Internet Sound",
-    topic: "Retro Buffering",
-    badgeId: "dial-up",
-    author: "Grandma Gertrude",
-    role: "Universal Design Pioneer Since 1948",
-    gender: "female",
-    avatarIcon: "👵",
-    pitch: 1.25,
-    rate: 0.82,
-    quote: "Oh dear, I could hear the 56k dial-up screeching in your brain from across the room! Take a deep breath, have a butterscotch candy, and let the page finish loading."
+    name: 'Sneaky Distractor',
+    topic: 'Exam Strategy',
+    memeId: 'two-buttons',
+    quote: 'Read the first half of the question, picked fast, and missed the word "EXCEPT" at the very end. Shake it off — next one is yours!'
   }
 ];
 
+function hydrateMemeQuote(item) {
+  const meme = A11Y_MEMES[item.memeId] || A11Y_MEMES['success-fist'];
+  return {
+    ...item,
+    badgeId: item.memeId,
+    memeTitle: meme.title,
+    memeImage: meme.image,
+    memeAlt: meme.alt,
+    author: 'Bit-Bot Meme Desk',
+    role: meme.title,
+    avatarIcon: '🤖',
+    coach: 'Bit-Bot'
+  };
+}
+
 /**
- * Returns a random Sideline Mentor quote based on whether the answer was correct or incorrect.
- * Optionally avoids repeating the currently displayed quote.
- * @param {boolean} isCorrect 
- * @param {string} [currentName]
- * @returns {{
- *   quote: string,
- *   topic: string,
- *   name: string,
- *   badgeId: string,
- *   author: string,
- *   role: string,
- *   gender: 'male' | 'female',
- *   avatarIcon: string,
- *   pitch: number,
- *   rate: number,
- *   coach: string
- * }}
+ * Returns a random SFW Bit-Bot A11y meme & punchline based on whether the answer was correct or incorrect.
+ * Optionally avoids repeating the currently displayed meme.
+ * @param {boolean} isCorrect
+ * @param {string|null} [currentName]
  */
 export function getRandomCoachQuote(isCorrect, currentName = null) {
   const list = isCorrect ? COACH_CORRECT_QUOTES : COACH_INCORRECT_QUOTES;
-  let pool = currentName ? list.filter(q => q.name !== currentName) : list;
-  if (pool.length === 0) pool = list;
-  const item = pool[Math.floor(Math.random() * pool.length)];
-  return {
-    ...item,
-    coach: item.author || "Coach McGuirk"
-  };
+  const filtered = currentName && list.length > 1
+    ? list.filter((q) => q.name !== currentName)
+    : list;
+  const pick = filtered[Math.floor(Math.random() * filtered.length)] || list[0];
+  return hydrateMemeQuote(pick);
 }

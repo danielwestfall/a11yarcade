@@ -1,6 +1,6 @@
 // REST API routes
 import { bossRaidsBank, boundaryCardsBank, policyFlawsBank, questionBank, taxonomyData } from '../banks.js';
-import { checkAuthRateLimit, checkPinGuessBudget, stripAnswerKeys } from '../lib/security.js';
+import { checkAuthRateLimit, checkPinGuessBudget, getClientIp, stripAnswerKeys } from '../lib/security.js';
 import { gameStorage } from '../storage.js';
 import { rooms } from '../rooms.js';
 import { shuffleFisherYates } from '../lib/sanitize.js';
@@ -32,7 +32,16 @@ export function registerRoutes(app) {
   });
 
   app.get('/api/boss-raids', (req, res) => {
-    res.json(stripAnswerKeys(bossRaidsBank));
+    res.json(
+      bossRaidsBank.map((b) => ({
+        id: b.id,
+        certification: b.certification || 'CPACC',
+        name: b.name,
+        title: b.title,
+        avatar: b.avatar,
+        description: b.description
+      }))
+    );
   });
 
   // Taxonomy Endpoint (with real-time section question counts & health indicators)
@@ -218,13 +227,13 @@ export function registerRoutes(app) {
     res.json({ missed });
   });
 
-  // 4-digit PIN Authentication & Profiles (rate-limited)
+  // 4-digit PIN Authentication & Profiles (unified IP + nickname rate-limit budget)
   app.post('/api/user/auth', (req, res) => {
     const { nickname, pin, avatar } = req.body && typeof req.body === 'object' ? req.body : {};
     if (typeof nickname !== 'string' || (pin !== undefined && typeof pin !== 'string' && typeof pin !== 'number')) {
       return res.status(400).json({ success: false, error: 'Please choose a valid nickname.' });
     }
-    const rateKey = `auth:${req.ip}`;
+    const rateKey = `pin-ip:${getClientIp(req)}`;
     if (!checkAuthRateLimit(rateKey, 60, 5 * 60 * 1000) || !checkPinGuessBudget(nickname)) {
       return res.status(429).json({ success: false, error: 'Too many passcode attempts. Please wait a few minutes.' });
     }
@@ -240,7 +249,7 @@ export function registerRoutes(app) {
     if (typeof nickname !== 'string' || (pin !== undefined && typeof pin !== 'string' && typeof pin !== 'number')) {
       return res.status(400).json({ success: false, error: 'Please provide a valid nickname and 4-digit PIN.' });
     }
-    const rateKey = `profile:${req.ip}`;
+    const rateKey = `pin-ip:${getClientIp(req)}`;
     if (!checkAuthRateLimit(rateKey, 60, 5 * 60 * 1000) || !checkPinGuessBudget(nickname)) {
       return res.status(429).json({ success: false, error: 'Too many profile lookup attempts. Please wait.' });
     }

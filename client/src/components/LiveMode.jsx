@@ -9,6 +9,9 @@ import { getSocketUrl } from '../utils/api';
 
 import TauntNotificationToast from './TauntNotificationToast';
 import CelebrationBroadcastOverlay from './CelebrationBroadcastOverlay';
+import HowToPlayModal from './HowToPlayModal';
+import LobbyVoteModal from './live/LobbyVoteModal';
+import { recordAchievement } from '../utils/learnerProfile';
 import { getAllSections, getAllSubjects, getFilteredQuestions } from '../utils/questionBanks';
 import { MODE_COMPONENTS, MODE_LOADERS } from './live/liveModes';
 import CabinetMountedSignal from './live/CabinetMountedSignal';
@@ -75,10 +78,37 @@ export default function LiveMode() {
   const [playerNickname, setPlayerNickname] = useState('');
   const [userPasscode, setUserPasscode] = useState('');
   const [playerAvatar, setPlayerAvatar] = useState('🐱');
+  const [playerHeldCerts, setPlayerHeldCerts] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('a11yarcade_held_certs') || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
   const [playerState, setPlayerState] = useState('JOIN_FORM'); // JOIN_FORM, LOBBY, QUESTION, SUBMITTED, REVEAL, PODIUM
   const [playerRoundFeedback, setPlayerRoundFeedback] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
   const [isAutoFilledPin, setIsAutoFilledPin] = useState(false);
+
+  // Leaderless Play-Along, How-to-Play Guides, Anonymous Group Vote & Certification Bounty Toasts
+  const [hostAnsweredChoice, setHostAnsweredChoice] = useState(null);
+  const [autoAdvanceSeconds, setAutoAdvanceSeconds] = useState(0);
+  const [guideMode, setGuideMode] = useState(null);
+  const [voteState, setVoteState] = useState(null);
+  const [voteWinner, setVoteWinner] = useState(null);
+  const [showVoteModal, setShowVoteModal] = useState(false);
+  const [myVote, setMyVote] = useState(null);
+  const [bountyToast, setBountyToast] = useState(null);
+
+  const togglePlayerHeldCert = (cert) => {
+    soundManager.playClick();
+    setPlayerHeldCerts((prev) => {
+      const next = prev.includes(cert) ? prev.filter((c) => c !== cert) : [...prev, cert];
+      try { localStorage.setItem('a11yarcade_held_certs', JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
 
   // Screen reader announcer
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
@@ -186,6 +216,8 @@ export default function LiveMode() {
       setAnsweredCount(0);
       setRoundResults(null);
       setPlayerRoundFeedback(null);
+      setHostAnsweredChoice(null);
+      setAutoAdvanceSeconds(0);
 
       soundManager.playTick(1);
       setLiveAnnouncement(`New question: ${data.question.question}`);
@@ -235,12 +267,20 @@ export default function LiveMode() {
       setHostGameState('LEADERBOARD');
     });
 
-    newSocket.on('game-finished', ({ podium, allPlayers, matchInsights: insights }) => {
+    newSocket.on('game-finished', ({ podium, allPlayers, matchInsights: insights, giantSlayerIds = [], crownDefendedIds = [] }) => {
       setPodiumData(podium);
       setLeaderboard(allPlayers);
       setMatchInsights(insights || null);
+      setAutoAdvanceSeconds(0);
       setHostGameState('PODIUM');
       setPlayerState('PODIUM');
+
+      if (newSocket.id && giantSlayerIds.includes(newSocket.id)) {
+        recordAchievement('GIANT_SLAYER');
+      }
+      if (newSocket.id && crownDefendedIds.includes(newSocket.id)) {
+        recordAchievement('CROWN_DEFENDED');
+      }
 
       if (gameModeRef.current === 'CLASSIC') {
         soundManager.playFanfare();
@@ -322,7 +362,11 @@ export default function LiveMode() {
                 if (res.settings) setRoomSettings(res.settings);
                 if (res.players) setPlayers(res.players);
                 setRole('HOST');
-                setHostGameState(res.status === 'LOBBY' ? 'LOBBY' : 'IN_GAME');
+                setHostGameState(
+                  res.status === 'LOBBY'
+                    ? 'LOBBY'
+                    : (res.gameMode === 'CLASSIC' ? (res.status || 'QUESTION') : 'IN_GAME')
+                );
                 setErrorMessage('');
                 setLiveAnnouncement(`Reconnected as Host for room ${res.pin}.`);
               } else {
@@ -364,12 +408,89 @@ export default function LiveMode() {
       setActiveCelebration(data);
     });
 
+    // Leaderless Play-Along auto-advance countdown
+    newSocket.on('auto-advance-countdown', ({ seconds }) => {
+      setAutoAdvanceSeconds(Number(seconds) || 0);
+    });
+
+    // Certification Bounty live toast & unlockables across all head-to-head modes
+    newSocket.on('bounty-claimed', (data) => {
+      setBountyToast(data);
+      soundManager.playCorrect();
+      setLiveAnnouncement(`Certification Bounty Claimed! ${data.claimerNickname} earned +${data.bonusAmount} ${data.unit} against ${data.championNickname}!`);
+    });
+
+    const recordPodiumBountyUnlock = ({ giantSlayerIds = [], crownDefendedIds = [] } = {}) => {
+      if (newSocket.id && giantSlayerIds.includes(newSocket.id)) recordAchievement('GIANT_SLAYER');
+      if (newSocket.id && crownDefendedIds.includes(newSocket.id)) recordAchievement('CROWN_DEFENDED');
+    };
+    newSocket.on('hr-game-finished', recordPodiumBountyUnlock);
+    newSocket.on('ff-game-finished', recordPodiumBountyUnlock);
+    newSocket.on('bb-game-finished', recordPodiumBountyUnlock);
+
+    // Anonymous Multi-Round Runoff Group Voting listeners
+    newSocket.on('game-vote-state', (state) => {
+      if (state?.round === 1 && state?.totalVoted === 0) {
+        setMyVote(null);
+      }
+      setVoteState(state);
+      setVoteWinner(null);
+      if (state?.active) setShowVoteModal(true);
+    });
+    newSocket.on('game-vote-tick', ({ timeLeft }) => {
+      setVoteState((prev) => (prev ? { ...prev, timeLeft } : prev));
+    });
+    newSocket.on('game-vote-runoff', ({ round, candidates }) => {
+      setMyVote(null);
+      soundManager.playClick();
+      setLiveAnnouncement(`Vote narrowed to Round ${round} with ${candidates?.length || 2} finalists! Cast your anonymous ballot.`);
+    });
+    newSocket.on('game-vote-cancelled', ({ reason } = {}) => {
+      setShowVoteModal(false);
+      setVoteState(null);
+      setVoteWinner(null);
+      setMyVote(null);
+      setLiveAnnouncement(reason || 'Anonymous group vote closed.');
+    });
+    newSocket.on('game-vote-winner', (result) => {
+      setVoteWinner(result);
+      setVoteState((prev) => (prev ? { ...prev, active: false } : prev));
+      setShowVoteModal(true);
+      soundManager.playFanfare();
+      if (result?.winner) {
+        setGameMode(result.winner);
+        setHostSettings((prev) => ({ ...prev, gameMode: result.winner }));
+        setLiveAnnouncement(`Anonymous group vote selected ${result.winner}!`);
+      }
+    });
+
+    const markNonClassicInGame = () => {
+      setPlayerState((prev) => (prev === 'LOBBY' ? 'IN_GAME' : prev));
+    };
+    for (const ev of ['hp-teaser', 'gp-race-started', 'hr-teaser', 'ff-round-started', 'sab-game-started', 'bb-game-started', 'boss-game-started', 'rr-game-started']) {
+      newSocket.on(ev, markNonClassicInGame);
+    }
+
     setSocket(newSocket);
 
     return () => {
       newSocket.disconnect();
     };
   }, []);
+
+  // Auto-dismiss Certification Bounty toast after 5 seconds
+  useEffect(() => {
+    if (!bountyToast) return undefined;
+    const t = setTimeout(() => setBountyToast(null), 5000);
+    return () => clearTimeout(t);
+  }, [bountyToast]);
+
+  // Local 1s visual countdown for Hands-Free Play-Along auto-advance
+  useEffect(() => {
+    if (autoAdvanceSeconds <= 0) return undefined;
+    const t = setTimeout(() => setAutoAdvanceSeconds((s) => Math.max(0, s - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [autoAdvanceSeconds]);
 
   // Accessible focus trapping & Escape handling for Host modals
   useFocusTrap(showSettingsModal, settingsModalRef, () => setShowSettingsModal(false));
@@ -391,9 +512,11 @@ export default function LiveMode() {
     return () => window.removeEventListener('keydown', handleSpacebar);
   }, [role, hostGameState, players.length, socket, gameMode]);
 
-  // Keyboard navigation for player answers (1, 2, 3, 4 or T, F) — guards modifier combos & open modals
+  // Keyboard navigation for player & play-along host answers (1, 2, 3, 4 or A, B, C, D)
   useEffect(() => {
-    if (role !== 'PLAYER' || playerState !== 'QUESTION' || !currentQuestionData) return;
+    const isPlayerAnswering = role === 'PLAYER' && playerState === 'QUESTION';
+    const isHostAnswering = role === 'HOST' && hostGameState === 'QUESTION' && Boolean(hostSettings.hostParticipates) && !hostAnsweredChoice;
+    if ((!isPlayerAnswering && !isHostAnswering) || !currentQuestionData) return;
 
     const handleKeyDown = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -408,13 +531,14 @@ export default function LiveMode() {
 
       if (choiceId) {
         e.preventDefault();
-        submitPlayerChoice(choiceId);
+        if (isHostAnswering) submitHostChoice(choiceId);
+        else submitPlayerChoice(choiceId);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [role, playerState, currentQuestionData]);
+  }, [role, playerState, hostGameState, hostSettings.hostParticipates, hostAnsweredChoice, currentQuestionData]);
 
   // Host Action: Select Arcade Cabinet Game Mode
   const handleSelectGameMode = (newMode) => {
@@ -649,7 +773,8 @@ export default function LiveMode() {
       pin: playerPinInput.trim().toUpperCase(),
       nickname: playerNickname.trim(),
       avatar: playerAvatar,
-      userPin: cleanPasscode
+      userPin: cleanPasscode,
+      heldCerts: playerHeldCerts
     };
 
     socket.emit('join-room', joinPayload, (res) => {
@@ -705,6 +830,51 @@ export default function LiveMode() {
     });
   };
 
+  // Play-Along Host Action: Submit Answer directly from Host screen
+  const submitHostChoice = (choiceId) => {
+    if (!socket || hostGameState !== 'QUESTION' || hostAnsweredChoice) return;
+    soundManager.playClick();
+    setHostAnsweredChoice(choiceId);
+    setLiveAnnouncement(`Host answer submitted: Choice ${choiceId}.`);
+    socket.emit('submit-answer', { choiceId }, (res) => {
+      if (!res?.success) {
+        setHostAnsweredChoice(null);
+      }
+    });
+  };
+
+  // Anonymous Multi-Round Runoff Group Voting Actions
+  const handleStartGameVote = () => {
+    if (!socket) return;
+    soundManager.playClick();
+    setMyVote(null);
+    setVoteWinner(null);
+    socket.emit('start-game-vote', { durationSec: 25 }, (res) => {
+      if (res && !res.success && res.error) {
+        setErrorMessage(res.error);
+        setLiveAnnouncement(res.error);
+        setTimeout(() => setErrorMessage(''), 4000);
+      }
+    });
+  };
+
+  const handleCastGameVote = (modeKey) => {
+    if (!socket) return;
+    soundManager.playClick();
+    socket.emit('cast-game-vote', { gameMode: modeKey }, (res) => {
+      if (res?.success) {
+        setMyVote(modeKey);
+        setLiveAnnouncement(`Anonymous vote cast for ${modeKey}.`);
+      }
+    });
+  };
+
+  const handleCloseGameVoteEarly = () => {
+    if (!socket) return;
+    soundManager.playClick();
+    socket.emit('close-game-vote');
+  };
+
   const resetToModeSelection = () => {
     try {
       sessionStorage.removeItem('a11yarcade_host_session');
@@ -733,7 +903,7 @@ export default function LiveMode() {
   // ==========================================
   const renderViewContent = () => {
     if (!role) {
-    return <LiveSetupView allAvailableSections={allAvailableSections} allAvailableSubjects={allAvailableSubjects} availableQuestions={availableQuestions} errorMessage={errorMessage} handleClearSections={handleClearSections} handleClearSubjects={handleClearSubjects} handleHostCreateRoom={handleHostCreateRoom} handlePlayerJoin={handlePlayerJoin} handleSelectAllSections={handleSelectAllSections} handleSelectAllSubjects={handleSelectAllSubjects} handleSelectGameMode={handleSelectGameMode} handleToggleSection={handleToggleSection} handleToggleSubject={handleToggleSubject} hostSettings={hostSettings} playerAvatar={playerAvatar} playerNickname={playerNickname} playerPinInput={playerPinInput} setHostSettings={setHostSettings} setPlayerAvatar={setPlayerAvatar} setPlayerNickname={setPlayerNickname} setPlayerPinInput={setPlayerPinInput} setUserPasscode={setUserPasscode} userPasscode={userPasscode} />;
+    return <LiveSetupView allAvailableSections={allAvailableSections} allAvailableSubjects={allAvailableSubjects} availableQuestions={availableQuestions} errorMessage={errorMessage} handleClearSections={handleClearSections} handleClearSubjects={handleClearSubjects} handleHostCreateRoom={handleHostCreateRoom} handlePlayerJoin={handlePlayerJoin} handleSelectAllSections={handleSelectAllSections} handleSelectAllSubjects={handleSelectAllSubjects} handleSelectGameMode={handleSelectGameMode} handleToggleSection={handleToggleSection} handleToggleSubject={handleToggleSubject} hostSettings={hostSettings} onOpenGuide={setGuideMode} playerAvatar={playerAvatar} playerHeldCerts={playerHeldCerts} playerNickname={playerNickname} playerPinInput={playerPinInput} setHostSettings={setHostSettings} setPlayerAvatar={setPlayerAvatar} setPlayerNickname={setPlayerNickname} setPlayerPinInput={setPlayerPinInput} setUserPasscode={setUserPasscode} togglePlayerHeldCert={togglePlayerHeldCert} userPasscode={userPasscode} />;
   }
 
   // ==========================================
@@ -742,7 +912,7 @@ export default function LiveMode() {
   if (role === 'HOST') {
     // 2A: Host Lobby Screen (Stitch Neo-Arcade Architecture)
     if (hostGameState === 'LOBBY') {
-      return <HostLobbyView availableQuestions={availableQuestions} copiedLink={copiedLink} gameMode={gameMode} handleCopyInviteLink={handleCopyInviteLink} handleHostStartGame={handleHostStartGame} handleSelectGameMode={handleSelectGameMode} handleUpdateSettings={handleUpdateSettings} hostSettings={hostSettings} players={players} qrDataUrl={qrDataUrl} roomPin={roomPin} roomSettings={roomSettings} setHostSettings={setHostSettings} setLiveAnnouncement={setLiveAnnouncement} setPlayers={setPlayers} setShowQrModal={setShowQrModal} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} showQrModal={showQrModal} socket={socket} />;
+      return <HostLobbyView availableQuestions={availableQuestions} copiedLink={copiedLink} gameMode={gameMode} handleCopyInviteLink={handleCopyInviteLink} handleHostStartGame={handleHostStartGame} handleSelectGameMode={handleSelectGameMode} handleStartGameVote={handleStartGameVote} handleUpdateSettings={handleUpdateSettings} hostSettings={hostSettings} onOpenGuide={setGuideMode} players={players} qrDataUrl={qrDataUrl} roomPin={roomPin} roomSettings={roomSettings} setHostSettings={setHostSettings} setLiveAnnouncement={setLiveAnnouncement} setPlayers={setPlayers} setShowQrModal={setShowQrModal} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} showQrModal={showQrModal} socket={socket} />;
     }
 
     // Route to specialized Game Mode views with local ErrorBoundary + Suspense so Host Command Deck stays mounted
@@ -766,14 +936,14 @@ export default function LiveMode() {
       );
     }
 
-    // 2B: Host Question Screen (Classic Mode)
+    // 2B: Host Question Screen (Classic Mode — playable directly when hostParticipates!)
     if (hostGameState === 'QUESTION' && currentQuestionData) {
-      return <HostQuestionScreen answeredCount={answeredCount} currentQuestionData={currentQuestionData} gameMode={gameMode} handleHostNextStage={handleHostNextStage} handleReturnToLobby={handleReturnToLobby} hostGameState={hostGameState} hostSettings={hostSettings} players={players} role={role} roomPin={roomPin} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} timerLeft={timerLeft} />;
+      return <HostQuestionScreen answeredCount={answeredCount} currentQuestionData={currentQuestionData} gameMode={gameMode} handleHostNextStage={handleHostNextStage} handleReturnToLobby={handleReturnToLobby} hostAnsweredChoice={hostAnsweredChoice} hostGameState={hostGameState} hostSettings={hostSettings} players={players} role={role} roomPin={roomPin} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} submitHostChoice={submitHostChoice} timerLeft={timerLeft} />;
     }
 
     // 2C: Host Reveal Screen
     if (hostGameState === 'REVEAL' && roundResults) {
-      return <HostRevealScreen discussionSpotlight={discussionSpotlight} gameMode={gameMode} handleHostNextStage={handleHostNextStage} handleReturnToLobby={handleReturnToLobby} hostGameState={hostGameState} players={players} role={role} roomPin={roomPin} roundResults={roundResults} setDiscussionSpotlight={setDiscussionSpotlight} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} />;
+      return <HostRevealScreen autoAdvanceSeconds={autoAdvanceSeconds} discussionSpotlight={discussionSpotlight} gameMode={gameMode} handleHostNextStage={handleHostNextStage} handleReturnToLobby={handleReturnToLobby} hostGameState={hostGameState} players={players} role={role} roomPin={roomPin} roundResults={roundResults} setDiscussionSpotlight={setDiscussionSpotlight} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} />;
     }
 
     // 2D: Host Leaderboard Screen
@@ -793,7 +963,7 @@ export default function LiveMode() {
   if (role === 'PLAYER') {
     // 3A: Player Join Form
     if (playerState === 'JOIN_FORM') {
-      return <PlayerJoinForm errorMessage={errorMessage} handlePlayerJoin={handlePlayerJoin} isAutoFilledPin={isAutoFilledPin} playerAvatar={playerAvatar} playerNickname={playerNickname} playerPinInput={playerPinInput} setPlayerAvatar={setPlayerAvatar} setPlayerNickname={setPlayerNickname} setPlayerPinInput={setPlayerPinInput} setUserPasscode={setUserPasscode} userPasscode={userPasscode} />;
+      return <PlayerJoinForm errorMessage={errorMessage} handlePlayerJoin={handlePlayerJoin} isAutoFilledPin={isAutoFilledPin} playerAvatar={playerAvatar} playerHeldCerts={playerHeldCerts} playerNickname={playerNickname} playerPinInput={playerPinInput} setPlayerAvatar={setPlayerAvatar} setPlayerNickname={setPlayerNickname} setPlayerPinInput={setPlayerPinInput} setUserPasscode={setUserPasscode} togglePlayerHeldCert={togglePlayerHeldCert} userPasscode={userPasscode} />;
     }
 
     // Route to specialized Game Mode views for Player
@@ -801,6 +971,28 @@ export default function LiveMode() {
     if (ActivePlayerMode) {
       return (
         <ErrorBoundary onReset={resetToModeSelection}>
+          {playerState === 'LOBBY' && (
+            <div style={{ maxWidth: '640px', margin: '0 auto 0.85rem auto', display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0.55rem' }}>
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setGuideMode(gameMode)}
+                style={{ minHeight: '44px', fontSize: '0.84rem', fontWeight: 700 }}
+              >
+                ❓ How to Play
+              </button>
+              {roomSettings?.hostParticipates && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={handleStartGameVote}
+                  style={{ minHeight: '44px', fontSize: '0.84rem', fontWeight: 700, borderColor: 'var(--arcade-cyan)' }}
+                >
+                  🗳️ Anonymous Group Vote
+                </button>
+              )}
+            </div>
+          )}
           <Suspense fallback={<div role="status" className="card" style={{ padding: '2rem', textAlign: 'center' }}>Loading arcade cabinet...</div>}>
             <ActivePlayerMode
               socket={socket}
@@ -815,7 +1007,7 @@ export default function LiveMode() {
 
     // 3B: Player in Lobby (Classic Mode)
     if (playerState === 'LOBBY') {
-      return <PlayerLobbyScreen playerAvatar={playerAvatar} playerNickname={playerNickname} playerPinInput={playerPinInput} roomSettings={roomSettings} />;
+      return <PlayerLobbyScreen gameMode={gameMode} onOpenGuide={setGuideMode} onStartGameVote={handleStartGameVote} playerAvatar={playerAvatar} playerHeldCerts={playerHeldCerts} playerNickname={playerNickname} playerPinInput={playerPinInput} roomSettings={roomSettings} />;
     }
 
     // 3C: Player Answering Buttons (Kahoot Touch Pad)
@@ -847,8 +1039,62 @@ export default function LiveMode() {
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
+      {bountyToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            position: 'fixed',
+            top: '1rem',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            zIndex: 1300,
+            maxWidth: '92vw',
+            padding: '0.75rem 1.25rem',
+            borderRadius: '12px',
+            background: 'var(--bg-surface-elevated, #0f172a)',
+            border: '2px solid var(--arcade-yellow, #facc15)',
+            color: 'var(--text-primary, #f8fafc)',
+            boxShadow: '0 12px 30px rgba(0, 0, 0, 0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.65rem',
+            fontWeight: 800,
+            fontSize: '0.92rem'
+          }}
+        >
+          <span aria-hidden="true" style={{ fontSize: '1.35rem' }}>🎯</span>
+          <span>
+            GIANT-SLAYER BOUNTY! {bountyToast.claimerNickname} claimed +{bountyToast.bonusAmount} {bountyToast.unit} vs. Certified Champion {bountyToast.championNickname}!
+          </span>
+        </div>
+      )}
       <TauntNotificationToast taunt={activeTaunt} onDismiss={() => setActiveTaunt(null)} />
       <CelebrationBroadcastOverlay eventData={activeCelebration} onDismiss={() => setActiveCelebration(null)} />
+      {voteState?.active && !showVoteModal && (
+        <div style={{ position: 'fixed', bottom: '1rem', right: '1rem', zIndex: 1120 }}>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => setShowVoteModal(true)}
+            style={{ minHeight: '44px', fontWeight: 800, boxShadow: '0 8px 24px rgba(0,0,0,0.45)' }}
+          >
+            🗳️ Reopen Active Group Vote ({voteState.timeLeft}s)
+          </button>
+        </div>
+      )}
+      <LobbyVoteModal
+        isOpen={showVoteModal}
+        voteState={voteState}
+        voteWinner={voteWinner}
+        myVote={myVote}
+        role={role}
+        onCastVote={handleCastGameVote}
+        onCloseEarly={handleCloseGameVoteEarly}
+        onPreviewGuide={(m) => setGuideMode(m)}
+        onDismiss={() => setShowVoteModal(false)}
+      />
+      <HowToPlayModal modeKey={guideMode} onClose={() => setGuideMode(null)} />
       {<HostSettingsModal allAvailableSections={allAvailableSections} allAvailableSubjects={allAvailableSubjects} availableQuestions={availableQuestions} handleClearSections={handleClearSections} handleClearSubjects={handleClearSubjects} handleReturnToLobby={handleReturnToLobby} handleSelectAllSections={handleSelectAllSections} handleSelectGameMode={handleSelectGameMode} handleToggleSection={handleToggleSection} handleToggleSubject={handleToggleSubject} handleUpdateSettings={handleUpdateSettings} hostGameState={hostGameState} hostSettings={hostSettings} roomPin={roomPin} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} settingsModalRef={settingsModalRef} showSettingsModal={showSettingsModal} />}
       {<StopHostingConfirmModal handleStopHosting={handleStopHosting} roomPin={roomPin} setShowStopHostingConfirm={setShowStopHostingConfirm} showStopHostingConfirm={showStopHostingConfirm} stopModalRef={stopModalRef} />}
       {renderViewContent()}

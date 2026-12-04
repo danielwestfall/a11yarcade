@@ -464,7 +464,7 @@ export const saboteurEngine = {
   },
   onPlayerRejoined(room, socket, player) {
     // Secret role is only ever sent privately; resend it so a reconnecting player keeps their role UI
-    if (room.status === 'SAB_PODIUM' || room.status === 'LOBBY') return;
+    if (!player || room.status === 'SAB_PODIUM' || room.status === 'LOBBY') return;
     socket.emit('sab-role-assigned', {
       isSaboteur: Boolean(player.isSaboteur),
       saboteurName: player.isSaboteur ? player.nickname : null

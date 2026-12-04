@@ -1,7 +1,8 @@
 // Flaw Finder: Heatmap Sniping
 import { gameStorage } from '../storage.js';
-import { io, pickBotChoice, recordHumanGame, rooms, scheduleBotTimer } from '../rooms.js';
+import { io, pickBotChoice, recordHumanGame, rooms, scheduleAutoAdvance, scheduleBotTimer } from '../rooms.js';
 import { safeAck } from '../lib/security.js';
+import { evaluatePodiumBounties, evaluateRoundUpsetBounties } from '../lib/bounty.js';
 
 
 // ========================================================
@@ -165,6 +166,25 @@ function revealFlawFinderHeatmap(room) {
     });
   });
 
+  const correctnessMap = new Map();
+  room.players.forEach(p => {
+    correctnessMap.set(p.id, Boolean(room.flawFinder.submissions.get(p.id)?.isFlaw));
+  });
+  const roundBounties = evaluateRoundUpsetBounties(room, correctnessMap, {
+    bonusPoints: 75,
+    reason: 'Spotted a policy flaw a Certified Champion missed!'
+  });
+  // Sync post-bounty point totals into `results` so heatmap reveal matches `leaderboard`
+  for (const award of roundBounties) {
+    const entry = results.find((r) => r.id === award.claimerId);
+    const full = room.players.get(award.claimerId);
+    if (entry && full) {
+      entry.bountyPoints = (entry.bountyPoints || 0) + award.amount;
+      entry.roundPoints += award.amount;
+      entry.totalScore = full.score;
+    }
+  }
+
   const rankedPlayers = Array.from(room.players.values())
     .sort((a, b) => b.score - a.score)
     .map((p, idx) => ({
@@ -173,6 +193,7 @@ function revealFlawFinderHeatmap(room) {
       avatar: p.avatar,
       score: p.score,
       streak: p.streak,
+      bountiesClaimed: p.bountiesClaimed || 0,
       rank: idx + 1
     }));
 
@@ -182,13 +203,24 @@ function revealFlawFinderHeatmap(room) {
     heatmap,
     deadshotTriggered,
     results,
+    roundBounties,
     leaderboard: rankedPlayers,
     isLastScenario: room.flawFinder.currentScenarioIndex >= room.flawFinder.scenarios.length - 1
   });
+
+  if (room.settings?.autoAdvance) {
+    scheduleAutoAdvance(room, 6, () => {
+      if (room.status === 'FF_HEATMAP') flawFinderEngine.nextStage(room);
+    });
+  }
 }
 
 function finishFlawFinderGame(room) {
   if (room.timer) clearInterval(room.timer);
+  if (room.autoAdvanceTimer) {
+    clearTimeout(room.autoAdvanceTimer);
+    room.autoAdvanceTimer = null;
+  }
   room.status = 'FF_PODIUM';
 
   const ranked = Array.from(room.players.values())
@@ -198,14 +230,17 @@ function finishFlawFinderGame(room) {
       nickname: p.nickname,
       avatar: p.avatar,
       score: p.score,
+      bountiesClaimed: p.bountiesClaimed || 0,
       rank: idx + 1
     }));
 
+  const bountyOutcomes = evaluatePodiumBounties(room, ranked, { bonusPoints: 150 });
   recordHumanGame(room, ranked, room.flawFinder.scenarios.length);
 
   io.to(room.pin).emit('ff-game-finished', {
     podium: ranked.slice(0, 3),
-    allPlayers: ranked
+    allPlayers: ranked,
+    ...bountyOutcomes
   });
 }
 
@@ -265,6 +300,10 @@ export const flawFinderEngine = {
     startFlawFinderRound(room);
   },
   nextStage(room) {
+    if (room.autoAdvanceTimer) {
+      clearTimeout(room.autoAdvanceTimer);
+      room.autoAdvanceTimer = null;
+    }
     if (room.status === 'FF_SNIPING') {
       revealFlawFinderHeatmap(room);
     } else if (room.status === 'FF_HEATMAP') {

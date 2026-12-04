@@ -3,9 +3,9 @@ import bossRaidsData from '../../data/boss_raids.json';
 import { CADET_SPECIALTIES } from '../../utils/constants';
 import { soundManager } from '../../utils/sound';
 import { ARCADE_CABINETS } from './liveConstants';
-import { Check, Clock, Copy, Play, QrCode, Settings, XCircle } from 'lucide-react';
+import { Check, Clock, Copy, HelpCircle, Play, QrCode, Settings, Vote, XCircle } from 'lucide-react';
 
-export default function HostLobbyView({ availableQuestions, copiedLink, gameMode, handleCopyInviteLink, handleHostStartGame, handleSelectGameMode, handleUpdateSettings, hostSettings, players, qrDataUrl, roomPin, roomSettings, setHostSettings, setLiveAnnouncement, setPlayers, setShowQrModal, setShowSettingsModal, setShowStopHostingConfirm, showQrModal, socket }) {
+export default function HostLobbyView({ availableQuestions, copiedLink, gameMode, handleCopyInviteLink, handleHostStartGame, handleSelectGameMode, handleStartGameVote, handleUpdateSettings, hostSettings, onOpenGuide, players, qrDataUrl, roomPin, roomSettings, setHostSettings, setLiveAnnouncement, setPlayers, setShowQrModal, setShowSettingsModal, setShowStopHostingConfirm, showQrModal, socket }) {
   const activeCabinet = ARCADE_CABINETS.find(c => c.id === gameMode) || ARCADE_CABINETS[0];
   const pinLetters = roomPin ? roomPin.split('') : ['_', '_', '_', '_'];
 
@@ -191,8 +191,34 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
                 🤖 {hostSettings.addAiBots ? 'AI Cadets: ON (+2)' : '+2 AI Cadets'}
               </button>
 
-              {/* Boss Target Selector when Boss Raid mode is active */}
-              {gameMode === 'BOSS_RAID' && Array.isArray(bossRaidsData) && bossRaidsData.length > 0 && (
+              {/* Live Lobby Anonymous Group Vote Button */}
+              {handleStartGameVote && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ minHeight: '44px', padding: '0.35rem 0.85rem', fontSize: '0.8rem', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '0.35rem', borderColor: '#facc15', color: '#fde68a' }}
+                  onClick={handleStartGameVote}
+                >
+                  <Vote size={15} aria-hidden="true" />
+                  <span>🗳️ Anonymous Group Vote</span>
+                </button>
+              )}
+
+              {/* Active Game Quick Guide */}
+              {onOpenGuide && (
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  style={{ minHeight: '44px', padding: '0.35rem 0.75rem', fontSize: '0.8rem', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                  onClick={() => onOpenGuide(gameMode)}
+                >
+                  <HelpCircle size={15} aria-hidden="true" />
+                  <span>How to Play</span>
+                </button>
+              )}
+
+              {/* Boss Target Selector when Boss Raid or MMO Raid Rush is active */}
+              {(gameMode === 'BOSS_RAID' || gameMode === 'RAID_RUSH') && Array.isArray(bossRaidsData) && bossRaidsData.length > 0 && (
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.82rem', fontFamily: "'Space Mono', monospace", color: '#cbd5e1' }}>
                   <span>Boss:</span>
                   <select
@@ -231,7 +257,7 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.72rem', color: '#10b981', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 CABINET DISPATCH TOKEN
               </span>
-              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.7rem', color: '#64748b' }}>
+              <span style={{ fontFamily: "'Space Mono', monospace", fontSize: '0.7rem', color: 'var(--text-muted, #b8c4ce)' }}>
                 PORT: 8080-A11Y
               </span>
             </div>
@@ -327,7 +353,9 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
 
         {/* Cadets Bento Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1rem' }}>
-          {players.map((p, idx) => (
+          {players.map((p, idx) => {
+            const isHostPlayer = Boolean(p.isHost || (socket?.id && p.id === socket.id && hostSettings.hostParticipates));
+            return (
             <article key={p.id || idx} className="cadet-card">
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -337,7 +365,7 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
                       width: '46px',
                       height: '46px',
                       background: '#060e20',
-                      border: `2px solid ${idx === 0 && hostSettings.hostParticipates ? '#10b981' : '#38bdf8'}`,
+                      border: `2px solid ${isHostPlayer ? '#10b981' : '#38bdf8'}`,
                       borderRadius: 'var(--radius-sm)',
                       display: 'flex',
                       alignItems: 'center',
@@ -356,9 +384,19 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
                     </span>
                   </div>
                 </div>
-                <span style={{ padding: '0.15rem 0.5rem', background: idx === 0 && hostSettings.hostParticipates ? '#10b981' : '#1e293b', color: idx === 0 && hostSettings.hostParticipates ? '#090d16' : '#94a3b8', fontFamily: "'Space Mono', monospace", fontSize: '0.68rem', fontWeight: 800, borderRadius: '4px' }}>
-                  {idx === 0 && hostSettings.hostParticipates ? 'HOST' : 'CADET'}
-                </span>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.25rem' }}>
+                  <span style={{ padding: '0.15rem 0.5rem', background: isHostPlayer ? '#10b981' : '#1e293b', color: isHostPlayer ? '#090d16' : '#cbd5e1', fontFamily: "'Space Mono', monospace", fontSize: '0.68rem', fontWeight: 800, borderRadius: '4px' }}>
+                    {isHostPlayer ? 'HOST' : p.isBot ? 'AI BOT' : 'CADET'}
+                  </span>
+                  {p.hasBounty && (
+                    <span
+                      title={`Active Certification Bounty (${(p.heldCerts || []).join(', ')}) — Outscore them for Giant-Slayer bonus!`}
+                      style={{ padding: '0.15rem 0.45rem', background: '#facc15', color: '#000000', fontFamily: "'Space Mono', monospace", fontSize: '0.65rem', fontWeight: 900, borderRadius: '4px' }}
+                    >
+                      🎯 BOUNTY ({(p.heldCerts || []).join('/')})
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div style={{ marginTop: '0.85rem', paddingTop: '0.65rem', borderTop: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -371,13 +409,14 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
 
           {/* Slot Open Card */}
           <div style={{ background: 'rgba(15, 23, 42, 0.4)', border: '2px dashed var(--border-color)', borderRadius: 'var(--radius-md)', padding: '1.25rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', minHeight: '115px' }}>
-            <span style={{ fontSize: '1.4rem', color: '#64748b', marginBottom: '0.25rem' }}>➕</span>
-            <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#94a3b8', fontFamily: "'Space Grotesk', sans-serif" }}>Slot Open</span>
-            <span style={{ fontSize: '0.72rem', color: '#64748b', fontFamily: "'Space Mono', monospace", marginTop: '0.2rem' }}>Waiting for challenger...</span>
+            <span style={{ fontSize: '1.4rem', color: 'var(--text-muted, #b8c4ce)', marginBottom: '0.25rem' }}>➕</span>
+            <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-secondary, #cbd5e1)', fontFamily: "'Space Grotesk', sans-serif" }}>Slot Open</span>
+            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted, #b8c4ce)', fontFamily: "'Space Mono', monospace", marginTop: '0.2rem' }}>Waiting for challenger...</span>
           </div>
         </div>
       </section>
@@ -456,29 +495,59 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid var(--border-color)' }}>
                   <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", color: '#94a3b8' }}>
                     Domain: {cab.domain}
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleSelectGameMode(cab.id);
-                    }}
-                    className={isSelected ? "btn-primary live-cab-select-btn" : "btn-secondary"}
-                    style={{
-                      padding: '0.3rem 0.75rem',
-                      fontSize: '0.75rem',
-                      fontFamily: "'Space Mono', monospace",
-                      fontWeight: 800,
-                      background: isSelected ? cab.color : undefined,
-                      borderColor: isSelected ? cab.color : undefined,
-                      color: isSelected ? '#090d16' : '#ffffff'
-                    }}
-                  >
-                    {isSelected ? '✓ SELECTED' : 'INSERT TOKEN'}
-                  </button>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    {onOpenGuide && (
+                      <button
+                        type="button"
+                        aria-label={`How to Play ${cab.title}`}
+                        title={`How to Play ${cab.title}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          soundManager.playClick();
+                          onOpenGuide(cab.id);
+                        }}
+                        className="btn-secondary"
+                        style={{
+                          minHeight: '44px',
+                          minWidth: '44px',
+                          padding: '0.3rem 0.55rem',
+                          fontSize: '0.74rem',
+                          fontFamily: "'Space Mono', monospace",
+                          fontWeight: 800,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.25rem'
+                        }}
+                      >
+                        <HelpCircle size={14} aria-hidden="true" />
+                        <span>Guide</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleSelectGameMode(cab.id);
+                      }}
+                      className={isSelected ? "btn-primary live-cab-select-btn" : "btn-secondary"}
+                      style={{
+                        minHeight: '44px',
+                        padding: '0.3rem 0.75rem',
+                        fontSize: '0.75rem',
+                        fontFamily: "'Space Mono', monospace",
+                        fontWeight: 800,
+                        background: isSelected ? cab.color : undefined,
+                        borderColor: isSelected ? cab.color : undefined,
+                        color: isSelected ? '#090d16' : '#ffffff'
+                      }}
+                    >
+                      {isSelected ? '✓ SELECTED' : 'INSERT TOKEN'}
+                    </button>
+                  </div>
                 </div>
               </article>
             );

@@ -27,7 +27,10 @@ const UNLOCKABLE_REWARDS = [
   { id: 'MOCK_EXAM_PASS', label: 'IAAP Mock Passer', title: 'IAAP Exam Ready', avatar: '🎓', desc: 'Score 600+ on a Timed IAAP Mock Exam' },
   { id: 'MASTER_REDEMPTION', label: 'Redemption Master', title: 'Comeback Auditor', avatar: '🔥', desc: 'Redeem 3+ previously missed questions' },
   { id: 'STREAK_3D', label: '3-Day Study Streak', title: 'Daily Champion', avatar: '⚡', desc: 'Maintain a 3-day study streak' },
-  { id: 'DOMAIN_80_PCT', label: 'Domain Specialist', title: 'Domain Ace', avatar: '🏆', desc: 'Hit 80%+ accuracy on 5+ questions in any domain' }
+  { id: 'DOMAIN_80_PCT', label: 'Domain Specialist', title: 'Domain Ace', avatar: '🏆', desc: 'Hit 80%+ accuracy on 5+ questions in any domain' },
+  { id: 'RAID_RUSH_HERO', label: 'MMO Raid Hero', title: 'Raid Vanguard', avatar: '⚔️', desc: 'Defeat an Accessibility Boss together in MMO Raid Rush' },
+  { id: 'GIANT_SLAYER', label: 'Giant-Slayer', title: 'Giant-Slayer', avatar: '🎯', desc: 'Outscore an IAAP-Certified Champion in a head-to-head match' },
+  { id: 'CROWN_DEFENDED', label: 'Crown Defended', title: 'Certified Champion', avatar: '👑', desc: 'Finish #1 overall while wearing an active Certification Bounty' }
 ];
 
 function createDefaultProfile() {

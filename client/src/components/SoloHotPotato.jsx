@@ -554,7 +554,7 @@ export default function SoloHotPotato({ onBack }) {
             </p>
           </div>
 
-          {/* Coach McGuirk's Sideline Pep Talk */}
+          {/* Bit-Bot A11y Meme Reaction */}
           <CoachFeedbackCard isCorrect={settlementInfo.outcomeType !== 'SOLO_WRONG' && settlementInfo.outcomeType !== 'NEITHER_CORRECT'} />
 
           <div style={{ textAlign: 'center' }}>

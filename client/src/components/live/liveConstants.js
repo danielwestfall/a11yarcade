@@ -104,5 +104,16 @@ export const ARCADE_CABINETS = [
     icon: '🐉',
     tag: '[CO-OP RAID]',
     color: '#ec4899'
+  },
+  {
+    id: 'RAID_RUSH',
+    num: '09',
+    title: 'MMO Raid Rush',
+    subtitle: 'REAL-TIME LEADERLESS CO-OP BOSS FIGHT',
+    domain: 'All IAAP Domains (CPACC · WAS · ADS)',
+    desc: 'Zero leaders, zero PvP! Every player fights the Accessibility Boss simultaneously with Breaker, Medic, or Striker MMO classes, Overdrive 2× bursts, and shared Squad HP.',
+    icon: '⚔️',
+    tag: '[PURE CO-OP MMO]',
+    color: '#10b981'
   }
 ];

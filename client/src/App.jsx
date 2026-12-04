@@ -15,6 +15,7 @@ const SoloFlawFinder = lazy(() => import('./components/SoloFlawFinder'));
 const SoloSaboteur = lazy(() => import('./components/SoloSaboteur'));
 const SoloBoundaryBrawl = lazy(() => import('./components/SoloBoundaryBrawl'));
 const SoloBossRaid = lazy(() => import('./components/SoloBossRaid'));
+const SoloRaidRush = lazy(() => import('./components/SoloRaidRush'));
 const MockExamMode = lazy(() => import('./components/MockExamMode'));
 const WeeklyLeaderboard = lazy(() => import('./components/WeeklyLeaderboard'));
 const MissedQuestionsReview = lazy(() => import('./components/MissedQuestionsReview'));
@@ -230,6 +231,7 @@ export default function App() {
                   {soloSubMode === 'SABOTEUR' && <SoloSaboteur onBack={() => setSoloSubMode('MENU')} />}
                   {soloSubMode === 'BOUNDARY_BRAWL' && <SoloBoundaryBrawl onBack={() => setSoloSubMode('MENU')} />}
                   {soloSubMode === 'BOSS_RAID' && <SoloBossRaid onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'RAID_RUSH' && <SoloRaidRush onBack={() => setSoloSubMode('MENU')} />}
                 </>
               )}
             </div>

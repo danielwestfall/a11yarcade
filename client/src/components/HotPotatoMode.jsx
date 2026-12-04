@@ -656,7 +656,7 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
             )}
           </div>
 
-          {/* Coach McGuirk's Sideline Pep Talk */}
+          {/* Bit-Bot A11y Meme Reaction */}
           <CoachFeedbackCard isCorrect={settlementData.outcomeType !== 'NEITHER_CORRECT' && settlementData.outcomeType !== 'SOLO_WRONG'} />
 
           {/* Round winner / solvent syndicate taunt trigger */}

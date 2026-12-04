@@ -1,8 +1,9 @@
 // Hot Potato Syndicate
 import { finishGame } from './classic.js';
-import { io, pickBotChoice, recordMatchRoundInsight, rooms, scheduleBotTimer } from '../rooms.js';
+import { io, pickBotChoice, recordMatchRoundInsight, rooms, scheduleAutoAdvance, scheduleBotTimer } from '../rooms.js';
 import { isValidChoiceId, safeAck } from '../lib/security.js';
 import { sanitizeQuestionForPlayers, shuffleFisherYates } from '../lib/sanitize.js';
+import { awardDirectBounty } from '../lib/bounty.js';
 
 
 // ========================================================
@@ -302,6 +303,16 @@ function settleHotPotatoRound(room) {
         room.hotPotato.jackpotPot += 100;
       }
     }
+    // Certification Bounty: non-certified delegates who solve a ticket passed by a Certified Champion earn +75 pts!
+    correctDelegates.forEach(d => {
+      const bountyPts = awardDirectBounty(room, d, activePlayer, {
+        bonusPoints: 75,
+        reason: 'Solved a Hot Potato ticket passed by a Certified Champion!'
+      });
+      if (bountyPts > 0) {
+        pointDeltas[d.id] = (pointDeltas[d.id] || 0) + bountyPts;
+      }
+    });
   }
 
   const rankedPlayers = Array.from(room.players.values())
@@ -346,6 +357,12 @@ function settleHotPotatoRound(room) {
     jackpotPot: room.hotPotato.jackpotPot,
     leaderboard: rankedPlayers
   });
+
+  if (room.settings?.autoAdvance) {
+    scheduleAutoAdvance(room, 6, () => {
+      if (room.status === 'HP_SETTLEMENT') hotPotatoEngine.nextStage(room);
+    });
+  }
 }
 
 export function registerHotPotatoHandlers(socket) {
@@ -379,6 +396,10 @@ export const hotPotatoEngine = {
     startHotPotatoRound(room);
   },
   nextStage(room) {
+    if (room.autoAdvanceTimer) {
+      clearTimeout(room.autoAdvanceTimer);
+      room.autoAdvanceTimer = null;
+    }
     if (room.status !== 'HP_SETTLEMENT') return;
     room.currentQuestionIndex += 1;
     room.hotPotato.hotSeatIndex += 1;

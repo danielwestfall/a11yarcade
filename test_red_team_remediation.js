@@ -95,7 +95,7 @@ async function runRedTeamVerification() {
     const initialBossHp = initBoss.tree.bossHp; // 500
 
     // Strike 1: Node A1 deals 50 DMG to Procurement Shield (100 -> 50)
-    await new Promise(res => raider.emit('boss-select-node', { nodeId: 'node-a1' }, res));
+    await new Promise(res => hostBoss.emit('boss-select-node', { nodeId: 'node-a1' }, res));
     await new Promise(res => raider.emit('boss-submit-answer', { choiceId: 'B' }, res)); // Correct choice
 
     // Strike 2: Node A2 deals 50 DMG * 1.25 (Legal Piercer buff) = 63 DMG
@@ -103,7 +103,7 @@ async function runRedTeamVerification() {
     const techTreePromise = new Promise(res => raider.once('boss-stage-tech-tree', res));
     hostBoss.emit('next-stage');
     await techTreePromise;
-    await new Promise(res => raider.emit('boss-select-node', { nodeId: 'node-a2' }, res));
+    await new Promise(res => hostBoss.emit('boss-select-node', { nodeId: 'node-a2' }, res));
 
     const strike2Promise = new Promise(res => raider.once('boss-combat-resolved', res));
     // In node-a2: Choice A is correct

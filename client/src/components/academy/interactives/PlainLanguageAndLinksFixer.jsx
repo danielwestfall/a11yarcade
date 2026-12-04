@@ -144,8 +144,29 @@ export default function PlainLanguageAndLinksFixer() {
       {/* TAB 1: ACCESSIBLE LINKS */}
       {activeTab === 'links' && (
         <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
             <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: 'var(--arcade-amber)' }}>
+                  EXERCISE {currentLinkIdx + 1} OF {LINK_EXERCISES.length}
+                </span>
+                {LINK_EXERCISES.map((ex, idx) => (
+                  <button
+                    key={ex.id}
+                    type="button"
+                    aria-pressed={idx === currentLinkIdx}
+                    onClick={() => {
+                      soundManager.playClick();
+                      setCurrentLinkIdx(idx);
+                      setIsFixed(false);
+                    }}
+                    className={idx === currentLinkIdx ? 'primary-btn' : 'secondary-btn'}
+                    style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', minHeight: '44px' }}
+                  >
+                    Case {idx + 1}
+                  </button>
+                ))}
+              </div>
               <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
                 Exercise: Standalone Link Purpose Remediation
               </h4>
@@ -160,7 +181,7 @@ export default function PlainLanguageAndLinksFixer() {
                   type="button"
                   onClick={handleRemediateLink}
                   className="primary-btn"
-                  style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+                  style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem', minHeight: '44px', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
                 >
                   <Sparkles size={14} />
                   <span>Remediate Link Text</span>
@@ -170,10 +191,10 @@ export default function PlainLanguageAndLinksFixer() {
                   type="button"
                   onClick={handleResetLink}
                   className="secondary-btn"
-                  style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+                  style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem', minHeight: '44px', display: 'flex', alignItems: 'center', gap: '0.35rem' }}
                 >
                   <RefreshCw size={14} />
-                  <span>View Original "Click Here"</span>
+                  <span>View Original Broken Link</span>
                 </button>
               )}
             </div>

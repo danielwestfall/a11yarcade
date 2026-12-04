@@ -15,11 +15,13 @@ body.light-mode {
   --arcade-cyan: #0c4a6e; /* 9.2:1 AAA contrast on #f1f5f9, 10.1:1 on #ffffff */
   --on-arcade-cyan: #ffffff; /* 10.1:1 AAA text on #0c4a6e */
   --arcade-green: #065f46; /* 7.01:1 AAA on #f1f5f9 */
+  --on-arcade-green: #ffffff; /* 7.7:1 AAA text on #065f46 */
   --arcade-crimson: #991b1b; /* 7.59:1 AAA on #f1f5f9 */
   --arcade-amber: #78350f; /* 8.28:1 AAA on #f1f5f9 */
   --arcade-purple: #581c87;
   --arcade-gold: #78350f;
-  --arcade-yellow: #713f12; /* was inheriting #facc15 (1.4:1 on light surfaces); 8.6:1 on #fef3c7 */
+  --arcade-yellow: #713f12;
+  --on-arcade-yellow: #ffffff; /* 8.6:1 AAA text on #713f12 */ /* was inheriting #facc15 (1.4:1 on light surfaces); 8.6:1 on #fef3c7 */
 
   --color-triangle: #991b1b;
   --color-diamond: #0c4a6e;
@@ -222,8 +224,8 @@ body.light-mode .arcade-dock {
 
 body.light-mode .pin-tile {
   background: #f1f5f9;
-  border-color: #0284c7;
-  color: #0284c7;
+  border-color: #0c4a6e;
+  color: #0c4a6e;
   box-shadow: 0 4px 0 0 #94a3b8;
 }
 
