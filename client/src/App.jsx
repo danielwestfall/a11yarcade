@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import A11yHeader from './components/A11yHeader';
 import SoloArcadeHub from './components/SoloArcadeHub';
 import ErrorBoundary from './components/ErrorBoundary';
+import FeedbackModal from './components/FeedbackModal';
 import { Users, GraduationCap, Trophy, BookOpen, Library, Bot, Loader2 } from 'lucide-react';
 import { soundManager } from './utils/sound';
 
@@ -50,6 +51,8 @@ function ModeLoadingFallback({ label = 'Loading module...' }) {
     >
       <Loader2 size={32} className="animate-spin" color="var(--arcade-cyan)" aria-hidden="true" />
       <span>{label}</span>
+      {/* Global Always-Available Bug Report / Feedback Button & Modal */}
+      <FeedbackModal activeTab={activeTab} soloSubMode={soloSubMode} />
     </div>
   );
 }
@@ -263,6 +266,8 @@ export default function App() {
           Designed with <span aria-hidden="true">❤️</span><span className="sr-only">love</span> for screen readers, keyboard-only warriors, and high-contrast champions.
         </p>
       </footer>
+      {/* Global Always-Available Bug Report / Feedback Button & Modal */}
+      <FeedbackModal activeTab={activeTab} soloSubMode={soloSubMode} />
     </div>
   );
 }

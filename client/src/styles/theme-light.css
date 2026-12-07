@@ -405,20 +405,20 @@ body.light-mode [style*="color: rgb(88, 166, 255)"]:not(.badge-dark-bg):not(.bad
   color: #0369a1 !important;
 }
 
-body.light-mode [style*="color: #10b981"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(16, 185, 129)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #4ade80"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(74, 222, 128)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #34d399"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(52, 211, 153)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #22c55e"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(34, 197, 94)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #6ee7b7"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(110, 231, 183)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #86efac"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(134, 239, 172)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #a7f3d0"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(167, 243, 208)"]:not(.badge-dark-bg):not(.badge-dark-bg *) {
+body.light-mode [style*="color: #10b981"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(16, 185, 129)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #4ade80"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(74, 222, 128)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #34d399"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(52, 211, 153)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #22c55e"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(34, 197, 94)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #6ee7b7"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(110, 231, 183)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #86efac"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(134, 239, 172)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #a7f3d0"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(167, 243, 208)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *) {
   color: #065f46 !important;
 }
 
@@ -439,29 +439,29 @@ body.light-mode [style*="color: rgb(254, 240, 138)"]:not(.badge-dark-bg):not(.ba
   color: #78350f !important;
 }
 
-body.light-mode [style*="color: #ef4444"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(239, 68, 68)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #f87171"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(248, 113, 113)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #fca5a5"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(252, 165, 165)"]:not(.badge-dark-bg):not(.badge-dark-bg *) {
+body.light-mode [style*="color: #ef4444"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(239, 68, 68)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #f87171"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(248, 113, 113)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #fca5a5"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(252, 165, 165)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *) {
   color: #7f1d1d !important;
 }
 
-body.light-mode [style*="color: #a855f7"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(168, 85, 247)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #c084fc"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(192, 132, 252)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #e9d5ff"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(233, 213, 255)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #ec4899"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(236, 72, 153)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #f472b6"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(244, 114, 182)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #fbcfe8"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(251, 207, 232)"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: #f9a8d4"]:not(.badge-dark-bg):not(.badge-dark-bg *),
-body.light-mode [style*="color: rgb(249, 168, 212)"]:not(.badge-dark-bg):not(.badge-dark-bg *) {
+body.light-mode [style*="color: #a855f7"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(168, 85, 247)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #c084fc"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(192, 132, 252)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #e9d5ff"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(233, 213, 255)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #ec4899"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(236, 72, 153)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #f472b6"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(244, 114, 182)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #fbcfe8"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(251, 207, 232)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: #f9a8d4"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *),
+body.light-mode [style*="color: rgb(249, 168, 212)"]:not(.badge-dark-bg):not(.badge-dark-bg *):not(.btn-primary):not(.btn-primary *) {
   color: #581c87 !important;
 }
 

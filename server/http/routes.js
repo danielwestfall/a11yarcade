@@ -1,10 +1,34 @@
 // REST API routes
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { bossRaidsBank, boundaryCardsBank, policyFlawsBank, questionBank, taxonomyData } from '../banks.js';
 import { checkAuthRateLimit, checkPinGuessBudget, getClientIp, stripAnswerKeys } from '../lib/security.js';
 import { gameStorage } from '../storage.js';
 import { rooms } from '../rooms.js';
 import { shuffleFisherYates } from '../lib/sanitize.js';
 import { filterQuestionPool } from '../roomFactory.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const FEEDBACK_LOG_PATH = path.join(__dirname, '..', '..', 'data', 'feedback_log.json');
+const MAX_FEEDBACK_ENTRIES = 500;
+const ALLOWED_FEEDBACK_TYPES = new Set(['BUG', 'A11Y', 'IDEA', 'CONTENT']);
+
+function readFeedbackLog() {
+  try {
+    if (!fs.existsSync(FEEDBACK_LOG_PATH)) return [];
+    const parsed = JSON.parse(fs.readFileSync(FEEDBACK_LOG_PATH, 'utf-8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeFeedbackLog(entries) {
+  const dir = path.dirname(FEEDBACK_LOG_PATH);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(FEEDBACK_LOG_PATH, JSON.stringify(entries.slice(0, MAX_FEEDBACK_ENTRIES), null, 2), 'utf-8');
+}
 
 
 export function registerRoutes(app) {
@@ -264,5 +288,73 @@ export function registerRoutes(app) {
       return res.status(404).json({ success: false, error: 'User profile not found or PIN incorrect.' });
     }
     res.json({ success: true, profile });
+  });
+
+  // Bug Report & User Feedback Log Endpoints
+  app.get('/api/feedback', (req, res) => {
+    const reports = readFeedbackLog();
+    res.json({ count: reports.length, reports });
+  });
+
+  app.post('/api/feedback', async (req, res) => {
+    const rateKey = `feedback-ip:${getClientIp(req)}`;
+    if (!checkAuthRateLimit(rateKey, 15, 15 * 60 * 1000)) {
+      return res.status(429).json({ success: false, error: 'Too many feedback submissions. Please wait a few minutes.' });
+    }
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const category = ALLOWED_FEEDBACK_TYPES.has(String(body.category || '').toUpperCase())
+      ? String(body.category).toUpperCase()
+      : 'BUG';
+    const message = String(body.message || '').trim().slice(0, 2000);
+    if (message.length < 4) {
+      return res.status(400).json({ success: false, error: 'Please describe the issue or feedback (at least 4 characters).' });
+    }
+    const reporter = String(body.reporter || '').trim().slice(0, 80) || 'Anonymous';
+    const context = body.context && typeof body.context === 'object'
+      ? {
+          tab: String(body.context.tab || '').slice(0, 60),
+          subMode: String(body.context.subMode || '').slice(0, 60),
+          theme: String(body.context.theme || '').slice(0, 30),
+          skin: String(body.context.skin || '').slice(0, 30),
+          fontScale: Number(body.context.fontScale) || 100,
+          viewport: String(body.context.viewport || '').slice(0, 40),
+          url: String(body.context.url || '').slice(0, 240)
+        }
+      : {};
+
+    const entry = {
+      id: `fb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      timestamp: new Date().toISOString(),
+      category,
+      reporter,
+      message,
+      context
+    };
+
+    try {
+      const existing = readFeedbackLog();
+      existing.unshift(entry);
+      writeFeedbackLog(existing);
+    } catch (err) {
+      console.error('Failed to persist feedback report:', err);
+    }
+
+    // Optional webhook forwarding (Discord / Slack / Teams) if FEEDBACK_WEBHOOK_URL is set
+    const webhookUrl = process.env.FEEDBACK_WEBHOOK_URL;
+    if (webhookUrl && /^https:\/\//i.test(webhookUrl)) {
+      try {
+        const text = `[${entry.category}] from ${entry.reporter}: ${entry.message}\nContext: ${entry.context.tab || 'N/A'} | ${entry.context.theme || ''}/${entry.context.skin || ''} | ${entry.context.fontScale || 100}% | ${entry.context.viewport || ''}`;
+        await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: text, text })
+        });
+      } catch (err) {
+        console.warn('Feedback webhook forward failed:', err.message);
+      }
+    }
+
+    console.log(`📝 [FEEDBACK:${entry.category}] (${entry.reporter}): ${entry.message}`);
+    res.status(201).json({ success: true, report: entry });
   });
 }
