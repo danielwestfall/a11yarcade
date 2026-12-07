@@ -438,11 +438,9 @@ export default function MmoBossStage({
       {activeChaosEvent && (
         <div
           role="alert"
+          className="mmo-chaos-alert"
           style={{
             padding: '0.65rem 1rem',
-            background: 'rgba(153, 27, 27, 0.96)',
-            borderTop: '2px solid #facc15',
-            color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -453,7 +451,7 @@ export default function MmoBossStage({
           <span style={{ fontSize: '0.84rem', fontWeight: 800 }}>
             {activeChaosEvent.icon} <strong>{activeChaosEvent.title}:</strong> {activeChaosEvent.text}
           </span>
-          <span style={{ padding: '0.2rem 0.55rem', borderRadius: '999px', background: '#facc15', color: '#090d16', fontFamily: "'Space Mono', monospace", fontWeight: 900, fontSize: '0.76rem', whiteSpace: 'nowrap' }}>
+          <span className="mmo-chaos-pill" style={{ padding: '0.2rem 0.55rem', borderRadius: '999px', fontFamily: "'Space Mono', monospace", fontWeight: 900, fontSize: '0.76rem', whiteSpace: 'nowrap' }}>
             +{activeChaosEvent.healAmt} BOSS HP
           </span>
         </div>

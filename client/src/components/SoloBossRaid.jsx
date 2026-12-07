@@ -508,7 +508,7 @@ export default function SoloBossRaid({ onBack }) {
             </div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', background: '#ef4444', color: '#ffffff', fontFamily: "'Space Mono', monospace", fontWeight: 900, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+            <span className="mmo-chaos-hp-badge" style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', fontFamily: "'Space Mono', monospace", fontWeight: 900, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
               +{activeChaosEvent.healAmt} BOSS HP
             </span>
             <button type="button" className="btn-secondary" onClick={() => setActiveChaosEvent(null)} style={{ minHeight: '36px', padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}>

@@ -625,6 +625,28 @@ body.light-mode .art-banner-overlay-text .art-banner-overlay-subtitle {
   color: #e2e8f0 !important;
 }
 
+/* Corporate Chaos Boss Heal Alert & Badges — always crisp white on deep crimson (8:1–9.8:1 AAA) */
+.mmo-chaos-alert,
+body.light-mode .mmo-chaos-alert {
+  background: #7f1d1d !important;
+  color: #ffffff !important;
+  border-top: 2px solid #facc15 !important;
+}
+.mmo-chaos-alert *,
+body.light-mode .mmo-chaos-alert * {
+  color: #ffffff !important;
+}
+.mmo-chaos-alert .mmo-chaos-pill,
+body.light-mode .mmo-chaos-alert .mmo-chaos-pill {
+  background: #facc15 !important;
+  color: #090d16 !important;
+}
+.mmo-chaos-hp-badge,
+body.light-mode .mmo-chaos-hp-badge {
+  background: #991b1b !important;
+  color: #ffffff !important;
+}
+
 /* Answer Button Typography in Light Mode */
 body.light-mode .answer-btn {
   color: #ffffff !important;

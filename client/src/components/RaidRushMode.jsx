@@ -435,11 +435,10 @@ export default function RaidRushMode({ socket, role, roomPin, onLeave }) {
             </div>
           </div>
           <span
+            className="mmo-chaos-hp-badge"
             style={{
               padding: '0.3rem 0.7rem',
               borderRadius: '999px',
-              background: '#ef4444',
-              color: '#ffffff',
               fontFamily: "'Space Mono', monospace",
               fontWeight: 900,
               fontSize: '0.8rem',
