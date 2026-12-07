@@ -4,7 +4,7 @@ import cors from 'cors';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { corsOptions } from '../config.js';
+import { corsOptionsDelegate } from '../config.js';
 import { registerRoutes } from './routes.js';
 
 
@@ -39,7 +39,7 @@ export function createApp() {
     res.setHeader('Referrer-Policy', 'no-referrer');
     next();
   });
-  app.use(cors(corsOptions));
+  app.use(cors(corsOptionsDelegate));
   app.use(express.json({ limit: '100kb' }));
 
   registerRoutes(app);
