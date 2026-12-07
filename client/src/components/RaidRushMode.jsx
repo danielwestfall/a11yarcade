@@ -155,8 +155,11 @@ export default function RaidRushMode({ socket, role, roomPin, onLeave }) {
                   minHeight: '44px',
                   padding: '0.85rem 0.75rem',
                   borderRadius: '10px',
-                  background: active ? 'var(--bg-surface-elevated)' : 'var(--bg-surface)',
-                  border: `2px solid ${active ? cls.accent : 'var(--border-color)'}`,
+                  background: active
+                    ? `color-mix(in srgb, ${cls.accent} 18%, var(--bg-surface-elevated))`
+                    : 'var(--bg-surface)',
+                  border: `${active ? '3px' : '2px'} solid ${active ? cls.accent : 'var(--border-color)'}`,
+                  boxShadow: active ? `0 0 0 2px ${cls.accent}, 0 6px 16px rgba(0, 0, 0, 0.2)` : 'none',
                   color: 'var(--text-primary)',
                   cursor: 'pointer',
                   textAlign: 'center'
@@ -165,6 +168,24 @@ export default function RaidRushMode({ socket, role, roomPin, onLeave }) {
                 <div style={{ fontSize: '1.5rem', marginBottom: '0.2rem' }} aria-hidden="true">{cls.icon}</div>
                 <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>{cls.name}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>{cls.badge}</div>
+                {active && (
+                  <div
+                    style={{
+                      display: 'inline-block',
+                      marginTop: '0.45rem',
+                      padding: '0.16rem 0.55rem',
+                      borderRadius: '999px',
+                      background: cls.accent,
+                      color: cls.onAccent,
+                      fontFamily: "'Space Mono', monospace",
+                      fontSize: '0.68rem',
+                      fontWeight: 900,
+                      letterSpacing: '0.03em'
+                    }}
+                  >
+                    ✓ SELECTED
+                  </div>
+                )}
               </button>
             );
           })}

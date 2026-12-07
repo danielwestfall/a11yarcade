@@ -349,19 +349,49 @@ export default function SoloRaidRush({ onBack }) {
                 key={b.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => { soundManager.playClick(); setSelectedBossId(b.id); }}
+                onClick={() => {
+                  setSelectedBossId(b.id);
+                  try { soundManager.playClick(); } catch {}
+                }}
                 style={{
+                  position: 'relative',
                   minHeight: '44px',
                   textAlign: 'left',
-                  padding: '0.85rem',
+                  padding: '0.9rem',
                   borderRadius: '10px',
-                  background: 'var(--bg-surface-elevated)',
-                  border: `2px solid ${active ? 'var(--arcade-cyan)' : 'var(--border-color)'}`,
+                  background: active
+                    ? 'color-mix(in srgb, var(--arcade-cyan) 16%, var(--bg-surface-elevated))'
+                    : 'var(--bg-surface-elevated)',
+                  border: `${active ? '3px' : '2px'} solid ${active ? 'var(--arcade-cyan)' : 'var(--border-color)'}`,
+                  boxShadow: active ? '0 0 0 2px var(--arcade-cyan), 0 8px 20px rgba(0, 0, 0, 0.22)' : 'none',
+                  transform: active ? 'translateY(-2px)' : 'none',
+                  transition: 'transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease',
                   color: 'var(--text-primary)',
                   cursor: 'pointer'
                 }}
               >
-                <div style={{ fontSize: '1.5rem', marginBottom: '0.2rem' }} aria-hidden="true">{b.avatar}</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                  <span style={{ fontSize: '1.5rem', lineHeight: 1 }} aria-hidden="true">{b.avatar}</span>
+                  {active && (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.25rem',
+                        padding: '0.16rem 0.5rem',
+                        borderRadius: '999px',
+                        background: 'var(--arcade-cyan)',
+                        color: 'var(--on-arcade-cyan, #090d16)',
+                        fontFamily: "'Space Mono', monospace",
+                        fontSize: '0.68rem',
+                        fontWeight: 900,
+                        letterSpacing: '0.03em'
+                      }}
+                    >
+                      ✓ SELECTED
+                    </span>
+                  )}
+                </div>
                 <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{b.name}</div>
                 <div style={{ fontSize: '0.74rem', fontFamily: "'Space Mono', monospace", color: 'var(--arcade-cyan)', marginTop: '0.15rem' }}>
                   [{b.certification || 'CPACC'}]
@@ -372,7 +402,7 @@ export default function SoloRaidRush({ onBack }) {
         </div>
 
         <h2 style={{ fontSize: '1rem', fontWeight: 800, marginBottom: '0.6rem' }}>2. Pick Starting Raid Class (Switchable Mid-Fight)</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '0.75rem', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '0.75rem', marginBottom: '1.35rem' }}>
           {RAID_CLASSES.map((cls) => {
             const active = raidClass === cls.id;
             return (
@@ -380,13 +410,22 @@ export default function SoloRaidRush({ onBack }) {
                 key={cls.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => { soundManager.playClick(); setRaidClass(cls.id); }}
+                onClick={() => {
+                  setRaidClass(cls.id);
+                  try { soundManager.playClick(); } catch {}
+                }}
                 style={{
+                  position: 'relative',
                   minHeight: '44px',
-                  padding: '0.8rem',
+                  padding: '0.85rem',
                   borderRadius: '10px',
-                  background: 'var(--bg-surface-elevated)',
-                  border: `2px solid ${active ? cls.accent : 'var(--border-color)'}`,
+                  background: active
+                    ? `color-mix(in srgb, ${cls.accent} 18%, var(--bg-surface-elevated))`
+                    : 'var(--bg-surface-elevated)',
+                  border: `${active ? '3px' : '2px'} solid ${active ? cls.accent : 'var(--border-color)'}`,
+                  boxShadow: active ? `0 0 0 2px ${cls.accent}, 0 8px 20px rgba(0, 0, 0, 0.22)` : 'none',
+                  transform: active ? 'translateY(-2px)' : 'none',
+                  transition: 'transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease',
                   color: 'var(--text-primary)',
                   cursor: 'pointer',
                   textAlign: 'center'
@@ -395,9 +434,53 @@ export default function SoloRaidRush({ onBack }) {
                 <div style={{ fontSize: '1.45rem' }} aria-hidden="true">{cls.icon}</div>
                 <div style={{ fontWeight: 800 }}>{cls.name}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{cls.badge}</div>
+                {active && (
+                  <div
+                    style={{
+                      display: 'inline-block',
+                      marginTop: '0.45rem',
+                      padding: '0.16rem 0.55rem',
+                      borderRadius: '999px',
+                      background: cls.accent,
+                      color: cls.onAccent,
+                      fontFamily: "'Space Mono', monospace",
+                      fontSize: '0.68rem',
+                      fontWeight: 900,
+                      letterSpacing: '0.03em'
+                    }}
+                  >
+                    ✓ SELECTED
+                  </div>
+                )}
               </button>
             );
           })}
+        </div>
+
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            marginBottom: '0.85rem',
+            padding: '0.55rem 0.85rem',
+            borderRadius: '8px',
+            background: 'var(--bg-surface-elevated)',
+            border: '1px solid var(--border-color)',
+            fontSize: '0.82rem',
+            color: 'var(--text-secondary)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            gap: '0.5rem'
+          }}
+        >
+          <span>
+            <strong style={{ color: 'var(--text-primary)' }}>Target Boss:</strong> {activeBoss?.avatar} {activeBoss?.name} [{activeBoss?.certification || 'CPACC'}]
+          </span>
+          <span>
+            <strong style={{ color: 'var(--text-primary)' }}>Class:</strong>{' '}
+            {RAID_CLASSES.find((c) => c.id === raidClass)?.icon} {RAID_CLASSES.find((c) => c.id === raidClass)?.name}
+          </span>
         </div>
 
         <button type="button" className="btn-primary" onClick={startRaid} style={{ width: '100%', minHeight: '50px', fontSize: '1.05rem', fontWeight: 900, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
