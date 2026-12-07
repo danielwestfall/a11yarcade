@@ -75,7 +75,8 @@ export function parseRoomSettings(raw, previous = {}) {
     domain: has('domain') ? raw.domain : (previous.domain || 'all'),
     certTrack: String(raw.certTrack || raw.track || previous.certTrack || 'all').toLowerCase(),
     sections: toList(has('sections') ? raw.sections : (has('section') ? raw.section : previous.sections)),
-    subjects: toList(has('subjects') ? raw.subjects : (has('subject') ? raw.subject : previous.subjects), true)
+    subjects: toList(has('subjects') ? raw.subjects : (has('subject') ? raw.subject : previous.subjects), true),
+    bossHealEvents: has('bossHealEvents') ? Boolean(raw.bossHealEvents) : Boolean(previous.bossHealEvents)
   };
 }
 

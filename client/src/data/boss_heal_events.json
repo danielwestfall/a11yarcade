@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cto-swap",
+    "icon": "👔",
+    "title": "New CTO Swapped In!",
+    "text": "The new CTO doesn't know what WCAG stands for and just asked why we can't 'just slap an overlay widget on it'!",
+    "cert": "ALL",
+    "healPct": 0.10
+  },
+  {
+    "id": "overlay-widget",
+    "icon": "🪄",
+    "title": "Magic Overlay Widget Installed!",
+    "text": "Marketing bought a one-line JS accessibility overlay and bulk-closed 400 Jira tickets as 'Won't Fix'!",
+    "cert": "ALL",
+    "healPct": 0.09
+  },
+  {
+    "id": "outline-none",
+    "icon": "🖱️",
+    "title": "Rogue CSS Hotfix Deployed!",
+    "text": "Someone pushed `*:focus { outline: none !important; }` to production because the focus ring 'clashed with the vibe'!",
+    "cert": "WAS",
+    "healPct": 0.09
+  },
+  {
+    "id": "light-gray-rebrand",
+    "icon": "🎨",
+    "title": "Minimalist Brand Refresh!",
+    "text": "The design agency insisted on #CCCCCC text on #FFFFFF because it feels 'clean, airy, and elevated'!",
+    "cert": "ALL",
+    "healPct": 0.08
+  },
+  {
+    "id": "crooked-pdf",
+    "icon": "📄",
+    "title": "Print-and-Scan Policy Dump!",
+    "text": "Legal printed the 90-page accessibility policy, scanned it crooked, and uploaded it as an untagged image PDF!",
+    "cert": "ADS",
+    "healPct": 0.10
+  },
+  {
+    "id": "no-vpat-saas",
+    "icon": "📦",
+    "title": "Shadow IT Procurement!",
+    "text": "Sales signed a 3-year enterprise SaaS contract without asking for a VPAT or ACR. Every button is a clickable <div>!",
+    "cert": "CPACC",
+    "healPct": 0.10
+  },
+  {
+    "id": "icebox-backlog",
+    "icon": "🧊",
+    "title": "Sprint Reprioritization!",
+    "text": "Product moved all 18 WCAG blocker tickets into the 'Icebox' to ship a blinking confetti banner instead!",
+    "cert": "ALL",
+    "healPct": 0.08
+  },
+  {
+    "id": "div-soup-select",
+    "icon": "🧩",
+    "title": "Custom Dropdown Reinvented!",
+    "text": "A dev replaced native <select> with 14 nested <span> elements, zero ARIA roles, and no keyboard support!",
+    "cert": "WAS",
+    "healPct": 0.09
+  },
+  {
+    "id": "auto-alt-filename",
+    "icon": "🤖",
+    "title": "Helpful CMS Auto-Alt!",
+    "text": "The CMS helpfully auto-filled every executive headshot with alt=\"IMG_final_FINAL_v3_copy.jpg\"!",
+    "cert": "ALL",
+    "healPct": 0.07
+  },
+  {
+    "id": "autoplay-hero",
+    "icon": "🎬",
+    "title": "Executive Hero Video Mandate!",
+    "text": "Leadership added an unmuted 4K auto-playing background video with no pause button and zero captions!",
+    "cert": "CPACC",
+    "healPct": 0.09
+  },
+  {
+    "id": "merged-table-newsletter",
+    "icon": "📊",
+    "title": "Layout Table Comeback!",
+    "text": "Comms sent the quarterly report as a 6-column merged-cell table with zero <th> headers and reading order set to chaos!",
+    "cert": "ADS",
+    "healPct": 0.09
+  },
+  {
+    "id": "budget-reorg",
+    "icon": "💸",
+    "title": "Q4 Accessibility Budget Cut!",
+    "text": "Finance reallocated the assistive tech testing budget to license an animated 3D parallax carousel!",
+    "cert": "ALL",
+    "healPct": 0.10
+  }
+]

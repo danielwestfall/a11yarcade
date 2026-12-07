@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import bossRaidsData from '../data/boss_raids.json';
+import bossHealEvents from '../data/boss_heal_events.json';
 import { recordAchievement } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
@@ -41,6 +42,10 @@ function buildInitialShields(targetScenario) {
 
 export default function SoloBossRaid({ onBack }) {
   const [selectedBossId, setSelectedBossId] = useState(bossRaidsData[0]?.id || 'boss-monolith-01');
+  const [allowBossHeal, setAllowBossHeal] = useState(false);
+  const [activeChaosEvent, setActiveChaosEvent] = useState(null);
+  const usedChaosIdsRef = useRef(new Set());
+  const turnsSinceChaosRef = useRef(0);
   const scenario = bossRaidsData.find(b => b.id === selectedBossId) || bossRaidsData[0];
   const [bossHp, setBossHp] = useState(scenario ? scenario.maxHp : 500);
   const [teamHp, setTeamHp] = useState(scenario ? scenario.maxTeamHp : 200);
@@ -224,7 +229,30 @@ export default function SoloBossRaid({ onBack }) {
     setCombatOutcome(null);
     setPlayerChoice(null);
     setIsCapstone(false);
-  }, []);
+
+    if (allowBossHeal && scenario && bossHp > 0 && bossHp < scenario.maxHp) {
+      turnsSinceChaosRef.current += 1;
+      if (turnsSinceChaosRef.current >= 2 && Math.random() < 0.65) {
+        turnsSinceChaosRef.current = 0;
+        const targetCert = String(scenario.certification || 'CPACC').toUpperCase();
+        const eligible = bossHealEvents.filter((ev) => ev.cert === 'ALL' || ev.cert === targetCert);
+        let fresh = eligible.filter((ev) => !usedChaosIdsRef.current.has(ev.id));
+        if (fresh.length === 0) {
+          usedChaosIdsRef.current.clear();
+          fresh = eligible;
+        }
+        const ev = fresh[Math.floor(Math.random() * fresh.length)];
+        usedChaosIdsRef.current.add(ev.id);
+        const healAmt = Math.min(scenario.maxHp - bossHp, Math.max(30, Math.round(scenario.maxHp * (ev.healPct || 0.09))));
+        if (healAmt > 0) {
+          setBossHp((hp) => Math.min(scenario.maxHp, hp + healAmt));
+          setActiveChaosEvent({ ...ev, healAmt });
+          setLiveAnnouncement(`Corporate Chaos! ${ev.title} ${ev.text} Boss restored ${healAmt} HP.`);
+          try { soundManager.playEmergencyAlarm(); } catch {}
+        }
+      }
+    }
+  }, [allowBossHeal, scenario, bossHp]);
 
   // Wire up advertised keyboard shortcuts (1-4 / A-D for choices, Enter to return to tech tree)
   useEffect(() => {
@@ -279,6 +307,9 @@ export default function SoloBossRaid({ onBack }) {
     setWon(false);
     setScore(0);
     setDamageDealtTotal(0);
+    setActiveChaosEvent(null);
+    usedChaosIdsRef.current = new Set();
+    turnsSinceChaosRef.current = 0;
     setLiveAnnouncement(`Switched boss raid target to ${targetScenario.name} (${targetScenario.certification || 'CPACC'}).`);
     soundManager.playBossRoar();
   };
@@ -420,7 +451,70 @@ export default function SoloBossRaid({ onBack }) {
             );
           })}
         </div>
+        <button
+          type="button"
+          aria-pressed={allowBossHeal}
+          onClick={() => {
+            setAllowBossHeal((v) => !v);
+            try { soundManager.playClick(); } catch {}
+          }}
+          style={{
+            minHeight: '44px',
+            padding: '0.45rem 0.85rem',
+            borderRadius: '8px',
+            fontSize: '0.8rem',
+            fontWeight: 800,
+            cursor: 'pointer',
+            background: allowBossHeal ? 'var(--arcade-yellow, #facc15)' : 'var(--bg-surface-elevated)',
+            color: allowBossHeal ? 'var(--on-arcade-yellow, #090d16)' : 'var(--text-primary)',
+            border: `2px solid ${allowBossHeal ? 'var(--arcade-yellow, #facc15)' : 'var(--border-color)'}`,
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem'
+          }}
+          title="Allow random humorous organizational setbacks (like a new CTO who doesn't know WCAG) to restore Boss HP between turns"
+        >
+          <span aria-hidden="true">🏢</span>
+          <span>Corporate Chaos (Boss Heals): {allowBossHeal ? 'ON' : 'OFF'}</span>
+        </button>
       </div>
+
+      {activeChaosEvent && (
+        <div
+          role="alert"
+          style={{
+            padding: '0.9rem 1.15rem',
+            borderRadius: '10px',
+            background: 'color-mix(in srgb, var(--arcade-crimson, #ef4444) 16%, var(--bg-surface-elevated))',
+            border: '2px solid var(--arcade-crimson, #ef4444)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.75rem'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 260px' }}>
+            <span style={{ fontSize: '1.85rem', lineHeight: 1 }} aria-hidden="true">{activeChaosEvent.icon}</span>
+            <div>
+              <div style={{ fontSize: '0.74rem', fontFamily: "'Space Mono', monospace", fontWeight: 900, color: 'var(--arcade-yellow, #facc15)' }}>
+                ⚠️ CORPORATE CHAOS • {activeChaosEvent.title.toUpperCase()}
+              </div>
+              <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem' }}>
+                {activeChaosEvent.text}
+              </div>
+            </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <span style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', background: '#ef4444', color: '#ffffff', fontFamily: "'Space Mono', monospace", fontWeight: 900, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+              +{activeChaosEvent.healAmt} BOSS HP
+            </span>
+            <button type="button" className="btn-secondary" onClick={() => setActiveChaosEvent(null)} style={{ minHeight: '36px', padding: '0.25rem 0.6rem', fontSize: '0.75rem' }}>
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Top Boss HUD */}
       <section aria-labelledby="solo-boss-hud" className="card" style={{ padding: '1.5rem', border: '2px solid var(--border-bright)' }}>

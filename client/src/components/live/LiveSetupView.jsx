@@ -311,6 +311,42 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                 </div>
               </div>
 
+              {hostSettings.gameMode === 'RAID_RUSH' && (
+                <button
+                  type="button"
+                  aria-pressed={Boolean(hostSettings.bossHealEvents)}
+                  onClick={() => {
+                    setHostSettings((prev) => ({ ...prev, bossHealEvents: !prev.bossHealEvents }));
+                    try { soundManager.playClick(); } catch {}
+                  }}
+                  style={{
+                    width: '100%',
+                    minHeight: '48px',
+                    padding: '0.75rem 0.9rem',
+                    borderRadius: 'var(--radius-sm)',
+                    textAlign: 'left',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                    background: hostSettings.bossHealEvents ? 'rgba(250, 204, 21, 0.14)' : '#0b1326',
+                    border: `2px solid ${hostSettings.bossHealEvents ? '#facc15' : 'var(--border-color)'}`,
+                    color: '#ffffff',
+                    cursor: 'pointer'
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: '0.84rem' }}>🏢 Corporate Chaos (Boss Self-Heal Events)</div>
+                    <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '0.15rem', lineHeight: 1.35 }}>
+                      Random mid-fight organizational setbacks (e.g. a swapped-out CTO who doesn't know WCAG) restore Boss HP!
+                    </div>
+                  </div>
+                  <span style={{ padding: '0.2rem 0.55rem', borderRadius: '999px', background: hostSettings.bossHealEvents ? '#facc15' : 'var(--bg-surface-elevated)', color: hostSettings.bossHealEvents ? '#090d16' : '#cbd5e1', fontFamily: "'Space Mono', monospace", fontSize: '0.72rem', fontWeight: 900, whiteSpace: 'nowrap' }}>
+                    {hostSettings.bossHealEvents ? '✓ ON' : 'OFF'}
+                  </span>
+                </button>
+              )}
+
               {/* Question Selection Mode Switcher */}
               <div>
                 <span style={{ display: 'block', fontWeight: 800, fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '0.45rem' }}>

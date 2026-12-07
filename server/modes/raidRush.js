@@ -1,5 +1,8 @@
 // Mode 9: MMO Raid Rush — Real-Time Leaderless Co-Op Boss Fight
 // Every participant fights simultaneously on their own screen with an MMO Raid Class (Breaker / Medic / Striker).
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { buildBossShields } from '../banks.js';
 import {
   buildMatchInsights,
@@ -22,6 +25,39 @@ export const RAID_CLASSES = {
 
 const MAX_FEED = 30;
 const OVERDRIVE_DURATION_MS = 15000;
+const CHAOS_BANNER_DURATION_MS = 8000;
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+let BOSS_HEAL_EVENTS = [];
+try {
+  const raw = fs.readFileSync(path.join(__dirname, '..', '..', 'client', 'src', 'data', 'boss_heal_events.json'), 'utf-8');
+  BOSS_HEAL_EVENTS = JSON.parse(raw);
+} catch {
+  BOSS_HEAL_EVENTS = [
+    {
+      id: 'cto-swap',
+      icon: '👔',
+      title: 'New CTO Swapped In!',
+      text: "The new CTO doesn't know what WCAG stands for and asked why we can't just slap an overlay widget on it!",
+      cert: 'ALL',
+      healPct: 0.10
+    }
+  ];
+}
+
+function pickChaosEvent(cert, usedIds) {
+  const targetCert = String(cert || 'CPACC').toUpperCase();
+  const eligible = BOSS_HEAL_EVENTS.filter((ev) => ev.cert === 'ALL' || ev.cert === targetCert);
+  const pool = eligible.length > 0 ? eligible : BOSS_HEAL_EVENTS;
+  let fresh = pool.filter((ev) => !usedIds.has(ev.id));
+  if (fresh.length === 0) {
+    usedIds.clear();
+    fresh = pool;
+  }
+  const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+  usedIds.add(chosen.id);
+  return chosen;
+}
 
 function pushFeed(rr, entry) {
   rr.combatFeed.unshift({ ...entry, id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, timestamp: Date.now() });
@@ -67,6 +103,8 @@ function getPublicRaidState(room) {
     overdriveSecondsLeft: overdriveActive ? Math.ceil((rr.overdriveActiveUntil - now) / 1000) : 0,
     enrageTimeLeft: rr.enrageTimeLeft,
     maxEnrageTime: rr.maxEnrageTime,
+    bossHealEvents: Boolean(room.settings?.bossHealEvents),
+    activeChaosEvent: rr.activeChaosEvent && rr.activeChaosEvent.expiresAt > now ? rr.activeChaosEvent : null,
     combatFeed: rr.combatFeed.slice(0, 12),
     squad: Array.from(room.players.values()).map((p) => ({
       id: p.id,
@@ -170,11 +208,14 @@ function startRaidRushGame(room) {
   rr.combatFeed = [];
   rr.stage = 'ACTIVE';
   rr.pulseCounter = 0;
+  rr.usedChaosIds = new Set();
+  rr.nextChaosPulse = 20 + Math.floor(Math.random() * 10);
+  rr.activeChaosEvent = null;
   room.status = 'RR_ACTIVE';
 
   pushFeed(rr, {
     type: 'system',
-    text: `⚔️ MMO Raid Rush started! Defeat ${rr.scenario?.name || 'the Boss'} together before Enrage!`
+    text: `⚔️ MMO Raid Rush started! Defeat ${rr.scenario?.name || 'the Boss'} together before Enrage!${room.settings?.bossHealEvents ? ' (🏢 Corporate Chaos ON — Boss can self-heal!)' : ''}`
   });
 
   // Assign default diverse classes to bots & serve initial individualized question to every player
@@ -211,6 +252,27 @@ function startRaidRushGame(room) {
 
     rr.enrageTimeLeft = Math.max(0, rr.enrageTimeLeft - 1);
     rr.pulseCounter += 1;
+
+    // Corporate Chaos: random humorous organizational setbacks restore Boss HP when enabled
+    if (
+      room.settings?.bossHealEvents &&
+      rr.bossHp > 0 &&
+      rr.bossHp < rr.maxBossHp &&
+      rr.pulseCounter >= (rr.nextChaosPulse || 24)
+    ) {
+      const ev = pickChaosEvent(rr.scenario?.certification, rr.usedChaosIds || (rr.usedChaosIds = new Set()));
+      const healAmt = Math.min(rr.maxBossHp - rr.bossHp, Math.max(45, Math.round(rr.maxBossHp * (ev.healPct || 0.09))));
+      if (healAmt > 0) {
+        const now = Date.now();
+        rr.bossHp = Math.min(rr.maxBossHp, rr.bossHp + healAmt);
+        rr.activeChaosEvent = { ...ev, healAmt, triggeredAt: now, expiresAt: now + CHAOS_BANNER_DURATION_MS };
+        pushFeed(rr, {
+          type: 'chaos',
+          text: `${ev.icon} CORPORATE CHAOS: ${ev.title} ${ev.text} (+${healAmt} Boss HP!)`
+        });
+      }
+      rr.nextChaosPulse = rr.pulseCounter + 24 + Math.floor(Math.random() * 11);
+    }
 
     // Boss AoE Pulse every 20 seconds -> gives Medics real value!
     if (rr.pulseCounter % 20 === 0 && rr.enrageTimeLeft > 0) {

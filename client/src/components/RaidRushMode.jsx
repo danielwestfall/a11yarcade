@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Shield, Heart, Zap, Flame, Trophy, Clock, ArrowLeft, HelpCircle } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import { fireConfetti } from '../utils/confetti';
@@ -22,6 +22,16 @@ export default function RaidRushMode({ socket, role, roomPin, onLeave }) {
   const [finishedData, setFinishedData] = useState(null);
   const [showGuide, setShowGuide] = useState(false);
   const [liveStatus, setLiveStatus] = useState('');
+  const lastChaosIdRef = useRef(null);
+
+  useEffect(() => {
+    const ev = raidState?.activeChaosEvent;
+    if (ev && ev.triggeredAt && ev.triggeredAt !== lastChaosIdRef.current) {
+      lastChaosIdRef.current = ev.triggeredAt;
+      try { soundManager.playEmergencyAlarm(); } catch {}
+      setLiveStatus(`Corporate Chaos! ${ev.title} ${ev.text} Boss restored ${ev.healAmt} HP!`);
+    }
+  }, [raidState?.activeChaosEvent]);
 
   useEffect(() => {
     if (!socket) return;
@@ -369,6 +379,50 @@ export default function RaidRushMode({ socket, role, roomPin, onLeave }) {
           })}
         </div>
       </section>
+
+      {/* Breaking Corporate Chaos Alert Banner */}
+      {raidState.activeChaosEvent && (
+        <div
+          role="alert"
+          style={{
+            padding: '0.9rem 1.15rem',
+            borderRadius: '10px',
+            background: 'color-mix(in srgb, var(--arcade-crimson, #ef4444) 16%, var(--bg-surface-elevated))',
+            border: '2px solid var(--arcade-crimson, #ef4444)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.75rem'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 260px' }}>
+            <span style={{ fontSize: '1.85rem', lineHeight: 1 }} aria-hidden="true">{raidState.activeChaosEvent.icon}</span>
+            <div>
+              <div style={{ fontSize: '0.74rem', fontFamily: "'Space Mono', monospace", fontWeight: 900, color: 'var(--arcade-yellow, #facc15)', letterSpacing: '0.04em' }}>
+                ⚠️ BREAKING CORPORATE CHAOS • {raidState.activeChaosEvent.title.toUpperCase()}
+              </div>
+              <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem', lineHeight: 1.4 }}>
+                {raidState.activeChaosEvent.text}
+              </div>
+            </div>
+          </div>
+          <span
+            style={{
+              padding: '0.3rem 0.7rem',
+              borderRadius: '999px',
+              background: '#ef4444',
+              color: '#ffffff',
+              fontFamily: "'Space Mono', monospace",
+              fontWeight: 900,
+              fontSize: '0.8rem',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            +{raidState.activeChaosEvent.healAmt} BOSS HP
+          </span>
+        </div>
+      )}
 
       {/* Main Split: Combat Question Deck (for participating Host/Players) + Live Combat Feed & Squad */}
       <div className={isActiveRaider ? 'raid-rush-split' : undefined} style={!isActiveRaider ? { display: 'grid', gridTemplateColumns: '1fr', gap: '1.25rem', alignItems: 'start' } : undefined}>

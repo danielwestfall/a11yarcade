@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ArrowLeft, Clock, Flame, HelpCircle, Play, Shield, Trophy, Zap } from 'lucide-react';
 import bossRaidsData from '../data/boss_raids.json';
+import bossHealEvents from '../data/boss_heal_events.json';
 import { getFilteredQuestions } from '../utils/questionBanks';
 import { soundManager } from '../utils/sound';
 import { fireConfetti } from '../utils/confetti';
@@ -46,13 +47,29 @@ function createInitialCombat(boss) {
     streak: 0,
     playerStats: { damage: 0, healing: 0, correct: 0, total: 0 },
     aiSquad: AI_SQUAD_TEMPLATE.map((b) => ({ ...b, damage: 0, healing: 0 })),
-    feed: []
+    feed: [],
+    activeChaosEvent: null
   };
+}
+
+function pickChaosEvent(cert, usedIds) {
+  const targetCert = String(cert || 'CPACC').toUpperCase();
+  const eligible = bossHealEvents.filter((ev) => ev.cert === 'ALL' || ev.cert === targetCert);
+  const pool = eligible.length > 0 ? eligible : bossHealEvents;
+  let fresh = pool.filter((ev) => !usedIds.has(ev.id));
+  if (fresh.length === 0) {
+    usedIds.clear();
+    fresh = pool;
+  }
+  const chosen = fresh[Math.floor(Math.random() * fresh.length)];
+  usedIds.add(chosen.id);
+  return chosen;
 }
 
 export default function SoloRaidRush({ onBack }) {
   const [selectedBossId, setSelectedBossId] = useState(bossRaidsData[0]?.id || 'boss-monolith-01');
   const [raidClass, setRaidClass] = useState('STRIKER');
+  const [allowBossHeal, setAllowBossHeal] = useState(false);
   const [questionPool, setQuestionPool] = useState([]);
   const [currentQ, setCurrentQ] = useState(null);
   const [feedback, setFeedback] = useState(null);
@@ -62,10 +79,16 @@ export default function SoloRaidRush({ onBack }) {
   const [combat, setCombat] = useState(() => createInitialCombat(activeBoss));
   const combatRef = useRef(combat);
   const pulseRef = useRef(0);
+  const nextChaosPulseRef = useRef(24);
+  const usedChaosIdsRef = useRef(new Set());
+  const allowBossHealRef = useRef(allowBossHeal);
   const activeBossRef = useRef(activeBoss);
   useEffect(() => {
     activeBossRef.current = activeBoss;
   }, [activeBoss]);
+  useEffect(() => {
+    allowBossHealRef.current = allowBossHeal;
+  }, [allowBossHeal]);
 
   const commitCombat = useCallback((next) => {
     combatRef.current = next;
@@ -139,11 +162,17 @@ export default function SoloRaidRush({ onBack }) {
     setCurrentQ(pickNextQuestion(pool));
     setFeedback(null);
     pulseRef.current = 0;
+    usedChaosIdsRef.current = new Set();
+    nextChaosPulseRef.current = 20 + Math.floor(Math.random() * 10);
 
     const fresh = {
       ...createInitialCombat(activeBoss),
       phase: 'ACTIVE',
-      feed: [{ id: `start-${Date.now()}`, type: 'system', text: `⚔️ Solo MMO Raid Rush started against ${activeBoss?.name}!` }]
+      feed: [{
+        id: `start-${Date.now()}`,
+        type: 'system',
+        text: `⚔️ Solo MMO Raid Rush started against ${activeBoss?.name}!${allowBossHeal ? ' (🏢 Corporate Chaos ON — Boss can self-heal!)' : ''}`
+      }]
     };
     commitCombat(fresh);
   };
@@ -160,13 +189,33 @@ export default function SoloRaidRush({ onBack }) {
         ...prev,
         timeLeft: Math.max(0, prev.timeLeft - 1),
         overdriveLeft: Math.max(0, prev.overdriveLeft - 1),
-        feed: [...prev.feed]
+        feed: [...prev.feed],
+        activeChaosEvent: prev.activeChaosEvent && prev.activeChaosEvent.expiresAt > Date.now()
+          ? prev.activeChaosEvent
+          : null
       };
 
       const addLog = (type, text) => {
         next.feed.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, type, text });
         if (next.feed.length > 14) next.feed.length = 14;
       };
+
+      if (
+        allowBossHealRef.current &&
+        next.bossHp > 0 &&
+        next.bossHp < next.maxBossHp &&
+        pulseRef.current >= nextChaosPulseRef.current
+      ) {
+        const ev = pickChaosEvent(activeBossRef.current?.certification, usedChaosIdsRef.current);
+        const healAmt = Math.min(next.maxBossHp - next.bossHp, Math.max(45, Math.round(next.maxBossHp * (ev.healPct || 0.09))));
+        if (healAmt > 0) {
+          next.bossHp = Math.min(next.maxBossHp, next.bossHp + healAmt);
+          next.activeChaosEvent = { ...ev, healAmt, expiresAt: Date.now() + 8000 };
+          addLog('chaos', `${ev.icon} CORPORATE CHAOS: ${ev.title} ${ev.text} (+${healAmt} Boss HP!)`);
+          try { soundManager.playEmergencyAlarm(); } catch {}
+        }
+        nextChaosPulseRef.current = pulseRef.current + 24 + Math.floor(Math.random() * 11);
+      }
 
       if (pulseRef.current % 20 === 0 && next.timeLeft > 0) {
         next.teamHp = Math.max(0, next.teamHp - 10);
@@ -457,6 +506,60 @@ export default function SoloRaidRush({ onBack }) {
           })}
         </div>
 
+        <h2 style={{ fontSize: '1rem', fontWeight: 800, marginBottom: '0.6rem' }}>3. Optional Modifier: Corporate Chaos (Boss Healing Events)</h2>
+        <button
+          type="button"
+          aria-pressed={allowBossHeal}
+          onClick={() => {
+            setAllowBossHeal((v) => !v);
+            try { soundManager.playClick(); } catch {}
+          }}
+          style={{
+            width: '100%',
+            minHeight: '52px',
+            marginBottom: '1.25rem',
+            padding: '0.85rem 1rem',
+            borderRadius: '10px',
+            textAlign: 'left',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.75rem',
+            background: allowBossHeal
+              ? 'color-mix(in srgb, var(--arcade-yellow, #facc15) 16%, var(--bg-surface-elevated))'
+              : 'var(--bg-surface-elevated)',
+            border: `${allowBossHeal ? '3px' : '2px'} solid ${allowBossHeal ? 'var(--arcade-yellow, #facc15)' : 'var(--border-color)'}`,
+            boxShadow: allowBossHeal ? '0 0 0 2px var(--arcade-yellow, #facc15)' : 'none',
+            color: 'var(--text-primary)',
+            cursor: 'pointer'
+          }}
+        >
+          <div style={{ flex: '1 1 260px' }}>
+            <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>
+              🏢 Enable Random Boss Self-Heal Events
+            </div>
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.2rem', lineHeight: 1.4 }}>
+              Mid-fight organizational setbacks (e.g., a new CTO who doesn't know WCAG, a rogue <code>outline: none</code> hotfix, or an untagged PDF dump) randomly restore Boss HP!
+            </div>
+          </div>
+          <span
+            style={{
+              padding: '0.25rem 0.65rem',
+              borderRadius: '999px',
+              background: allowBossHeal ? 'var(--arcade-yellow, #facc15)' : 'var(--bg-surface)',
+              color: allowBossHeal ? 'var(--on-arcade-yellow, #090d16)' : 'var(--text-secondary)',
+              border: allowBossHeal ? 'none' : '1px solid var(--border-color)',
+              fontFamily: "'Space Mono', monospace",
+              fontSize: '0.74rem',
+              fontWeight: 900,
+              whiteSpace: 'nowrap'
+            }}
+          >
+            {allowBossHeal ? '✓ ENABLED' : 'OFF'}
+          </span>
+        </button>
+
         <div
           role="status"
           aria-live="polite"
@@ -480,6 +583,7 @@ export default function SoloRaidRush({ onBack }) {
           <span>
             <strong style={{ color: 'var(--text-primary)' }}>Class:</strong>{' '}
             {RAID_CLASSES.find((c) => c.id === raidClass)?.icon} {RAID_CLASSES.find((c) => c.id === raidClass)?.name}
+            {allowBossHeal ? ' • 🏢 Chaos ON' : ''}
           </span>
         </div>
 
@@ -604,6 +708,49 @@ export default function SoloRaidRush({ onBack }) {
           ))}
         </div>
       </section>
+
+      {combat.activeChaosEvent && (
+        <div
+          role="alert"
+          style={{
+            padding: '0.9rem 1.15rem',
+            borderRadius: '10px',
+            background: 'color-mix(in srgb, var(--arcade-crimson, #ef4444) 16%, var(--bg-surface-elevated))',
+            border: '2px solid var(--arcade-crimson, #ef4444)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.75rem'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1 1 260px' }}>
+            <span style={{ fontSize: '1.85rem', lineHeight: 1 }} aria-hidden="true">{combat.activeChaosEvent.icon}</span>
+            <div>
+              <div style={{ fontSize: '0.74rem', fontFamily: "'Space Mono', monospace", fontWeight: 900, color: 'var(--arcade-yellow, #facc15)', letterSpacing: '0.04em' }}>
+                ⚠️ BREAKING CORPORATE CHAOS • {combat.activeChaosEvent.title.toUpperCase()}
+              </div>
+              <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.15rem', lineHeight: 1.4 }}>
+                {combat.activeChaosEvent.text}
+              </div>
+            </div>
+          </div>
+          <span
+            style={{
+              padding: '0.3rem 0.7rem',
+              borderRadius: '999px',
+              background: '#ef4444',
+              color: '#ffffff',
+              fontFamily: "'Space Mono', monospace",
+              fontWeight: 900,
+              fontSize: '0.8rem',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            +{combat.activeChaosEvent.healAmt} BOSS HP
+          </span>
+        </div>
+      )}
 
       <div className="raid-rush-split">
         <section className="card" style={{ padding: '1.25rem' }}>
