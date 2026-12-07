@@ -896,7 +896,7 @@ export default function PracticeMode({ onBack, initialPracticeTarget = null, onC
         />
 
         {/* Question Stem */}
-        <h2 style={{ fontSize: '1.5rem', fontWeight: 800, lineHeight: 1.45, color: '#ffffff', margin: '0 0 1.5rem 0', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}>
+        <h2 className="question-stem" style={{ fontSize: '1.5rem', fontWeight: 800, lineHeight: 1.45, color: '#ffffff', margin: '0 0 1.5rem 0' }}>
           {q.question}
         </h2>
 

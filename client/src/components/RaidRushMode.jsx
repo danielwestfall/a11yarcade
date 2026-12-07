@@ -436,7 +436,7 @@ export default function RaidRushMode({ socket, role, roomPin, onLeave }) {
                 <div style={{ fontSize: '0.78rem', fontFamily: "'Space Mono', monospace", color: 'var(--arcade-cyan)', fontWeight: 800, marginBottom: '0.35rem' }}>
                   {question.domainName} {question.topic ? `• ${question.topic}` : ''}
                 </div>
-                <h3 style={{ margin: '0 0 1rem 0', fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.45 }}>
+                <h3 className="question-stem" style={{ margin: '0 0 1rem 0', fontSize: '1.22rem', fontWeight: 700, lineHeight: 1.5 }}>
                   {question.question}
                 </h3>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '0.65rem' }}>

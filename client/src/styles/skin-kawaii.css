@@ -10,18 +10,18 @@ body.skin-kawaii {
   --radius-lg: 24px;
 }
 
-body.skin-kawaii h1,
-body.skin-kawaii h2,
+body.skin-kawaii h1:not(.question-stem),
+body.skin-kawaii h2:not(.question-stem),
 body.skin-kawaii {
   font-family: 'Quicksand', 'Comfortaa', 'Atkinson Hyperlegible', sans-serif !important;
 }
 
-body.skin-kawaii h1,
-body.skin-kawaii h2,
-body.skin-kawaii h3,
-body.skin-kawaii h4,
-body.skin-kawaii h5,
-body.skin-kawaii h6,
+body.skin-kawaii h1:not(.question-stem),
+body.skin-kawaii h2:not(.question-stem),
+body.skin-kawaii h3:not(.question-stem),
+body.skin-kawaii h4:not(.question-stem),
+body.skin-kawaii h5:not(.question-stem),
+body.skin-kawaii h6:not(.question-stem),
 body.skin-kawaii .brand-title {
   font-family: 'Comfortaa', 'Quicksand', 'Space Grotesk', cursive, sans-serif !important;
   font-weight: 800;
@@ -40,9 +40,9 @@ body.skin-kawaii .coach-feedback-card {
 }
 
 /* Solid Pill Backing for Headings over Polka Dot Patterns */
-body.skin-kawaii h1,
-body.skin-kawaii h2,
-body.skin-kawaii h3,
+body.skin-kawaii h1:not(.question-stem),
+body.skin-kawaii h2:not(.question-stem),
+body.skin-kawaii h3:not(.question-stem),
 body.skin-kawaii .brand-title {
   display: inline-block !important;
   background-color: var(--bg-surface-elevated) !important;
@@ -170,9 +170,9 @@ body.skin-kawaii:not(.light-mode):not(.high-contrast) header.header-nav {
   box-shadow: 0 8px 24px rgba(236, 72, 153, 0.12), 0 4px 0 0 #3b1449 !important;
 }
 
-body.skin-kawaii:not(.light-mode):not(.high-contrast) h1,
-body.skin-kawaii:not(.light-mode):not(.high-contrast) h2,
-body.skin-kawaii:not(.light-mode):not(.high-contrast) h3 {
+body.skin-kawaii:not(.light-mode):not(.high-contrast) h1:not(.question-stem),
+body.skin-kawaii:not(.light-mode):not(.high-contrast) h2:not(.question-stem),
+body.skin-kawaii:not(.light-mode):not(.high-contrast) h3:not(.question-stem) {
   text-shadow: -1px -1px 0 #15091a, 1px -1px 0 #15091a, -1px 1px 0 #15091a, 1px 1px 0 #15091a, 0 0 10px #15091a !important;
 }
 

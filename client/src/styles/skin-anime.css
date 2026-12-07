@@ -10,12 +10,12 @@ body.skin-anime {
   --radius-lg: 6px;
 }
 
-body.skin-anime h1,
-body.skin-anime h2,
-body.skin-anime h3,
-body.skin-anime h4,
-body.skin-anime h5,
-body.skin-anime h6,
+body.skin-anime h1:not(.question-stem),
+body.skin-anime h2:not(.question-stem),
+body.skin-anime h3:not(.question-stem),
+body.skin-anime h4:not(.question-stem),
+body.skin-anime h5:not(.question-stem),
+body.skin-anime h6:not(.question-stem),
 body.skin-anime .brand-title {
   font-family: 'Bebas Neue', 'Anton', 'Space Grotesk', Impact, sans-serif !important;
   letter-spacing: 0.05em !important;
@@ -37,9 +37,9 @@ body.skin-anime .modal-content {
 }
 
 /* Solid Comic Caption Boxes for Headings over Halftone Screentone Patterns */
-body.skin-anime h1,
-body.skin-anime h2,
-body.skin-anime h3,
+body.skin-anime h1:not(.question-stem),
+body.skin-anime h2:not(.question-stem),
+body.skin-anime h3:not(.question-stem),
 body.skin-anime .brand-title {
   display: inline-block !important;
   background-color: var(--bg-surface-elevated) !important;

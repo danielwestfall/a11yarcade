@@ -643,7 +643,7 @@ export default function SoloRaidRush({ onBack }) {
               <div style={{ fontSize: '0.76rem', fontFamily: "'Space Mono', monospace", color: 'var(--arcade-cyan)', fontWeight: 800, marginBottom: '0.3rem' }}>
                 {currentQ.domainName} {currentQ.topic ? `• ${currentQ.topic}` : ''}
               </div>
-              <h2 style={{ margin: '0 0 0.9rem 0', fontSize: '1.12rem', fontWeight: 800, lineHeight: 1.45 }}>
+              <h2 className="question-stem" style={{ margin: '0 0 1rem 0', fontSize: '1.22rem', fontWeight: 700, lineHeight: 1.5 }}>
                 {currentQ.question}
               </h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>

@@ -420,7 +420,7 @@ export default function SoloGrandPrix({ onBack }) {
 
               <QuestionMascotCompanion question={currentQ} compact={true} />
 
-              <h3 style={{ fontSize: '1.3rem', fontWeight: 700, lineHeight: 1.4, marginBottom: '1.25rem' }}>
+              <h3 className="question-stem" style={{ fontSize: '1.3rem', fontWeight: 700, lineHeight: 1.45, marginBottom: '1.25rem' }}>
                 {currentQ.question}
               </h3>
 

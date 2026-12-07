@@ -611,7 +611,7 @@ export default function SoloBossRaid({ onBack }) {
             compact={true}
           />
 
-          <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.45, margin: '0 0 1.5rem 0', fontFamily: "'Atkinson Hyperlegible', sans-serif" }}>
+          <h2 className="question-stem" style={{ fontSize: '1.45rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.5, margin: '0 0 1.5rem 0' }}>
             {activeQuestion.question}
           </h2>
 

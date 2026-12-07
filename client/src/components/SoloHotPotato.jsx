@@ -480,7 +480,7 @@ export default function SoloHotPotato({ onBack }) {
         <div>
           <QuestionMascotCompanion question={currentQ} compact={true} />
           <div className="card" style={{ marginBottom: '1.25rem', textAlign: 'center' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 700, lineHeight: 1.4 }}>
+            <h3 className="question-stem" style={{ fontSize: '1.35rem', fontWeight: 700, lineHeight: 1.45 }}>
               {currentQ.question}
             </h3>
           </div>

@@ -504,7 +504,7 @@ export default function GrandPrixMode({ socket, role, roomPin, onLeave }) {
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.35rem', fontWeight: 700, lineHeight: 1.4, marginBottom: '1.5rem' }}>
+                <h3 className="question-stem" style={{ fontSize: '1.35rem', fontWeight: 700, lineHeight: 1.45, marginBottom: '1.5rem' }}>
                   {currentQuestion.question}
                 </h3>
 

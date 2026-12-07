@@ -309,7 +309,7 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
               <span>All Wagers are Locked!</span>
             </div>
 
-            <h2 style={{ fontSize: '1.6rem', fontWeight: 800, lineHeight: 1.4, margin: '0.5rem 0 1.5rem 0', color: '#ffffff' }}>
+            <h2 className="question-stem" style={{ fontSize: '1.6rem', fontWeight: 700, lineHeight: 1.45, margin: '0.5rem 0 1.5rem 0', color: '#ffffff' }}>
               {questionData.question.question}
             </h2>
 
@@ -367,7 +367,7 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
               </div>
             )}
 
-            <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '1rem', color: '#ffffff' }}>
+            <h3 className="question-stem" style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '1rem', color: '#ffffff' }}>
               {settlementData.question.question}
             </h3>
 
@@ -648,7 +648,7 @@ export default function HighRollerMode({ socket, role, roomPin, onLeave }) {
             </span>
           </div>
 
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 800, lineHeight: 1.4, marginBottom: '1.25rem', color: '#ffffff' }}>
+          <h3 className="question-stem" style={{ fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.45, marginBottom: '1.25rem', color: '#ffffff' }}>
             {questionData.question.question}
           </h3>
 

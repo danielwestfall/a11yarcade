@@ -487,7 +487,7 @@ export default function HotPotatoMode({ socket, role, roomPin, onLeave }) {
 
           {/* Question Card */}
           <div className="card" style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 700, lineHeight: 1.4 }}>
+            <h3 className="question-stem" style={{ fontSize: '1.4rem', fontWeight: 700, lineHeight: 1.45 }}>
               {questionData.question}
             </h3>
           </div>

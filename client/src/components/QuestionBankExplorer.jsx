@@ -696,7 +696,7 @@ export default function QuestionBankExplorer({ onNavigate, onPracticeSection }) 
                       </div>
 
                       {/* Question Stem */}
-                      <h3 style={{ fontSize: '1.18rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.45, margin: 0, fontFamily: "'Atkinson Hyperlegible', sans-serif" }}>
+                      <h3 className="question-stem" style={{ fontSize: '1.18rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.45, margin: 0 }}>
                         {q.question}
                       </h3>
                     </div>

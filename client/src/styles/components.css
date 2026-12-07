@@ -703,6 +703,25 @@ select,
 
 
 
+/* Quiz Question Stems — always use crisp, legible sentence-case typography regardless of decorative skin */
+.question-stem {
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-shadow: none;
+}
+
+body.font-opendyslexic .question-stem {
+  font-family: 'OpenDyslexic', 'Atkinson Hyperlegible', system-ui, sans-serif !important;
+}
+body.font-mono .question-stem {
+  font-family: 'Space Mono', 'Courier New', monospace !important;
+}
+body.font-system .question-stem {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
 /* Mock Exam Responsive Workspace (WCAG 1.4.10 Reflow) */
 .mock-exam-workspace {
   display: grid;

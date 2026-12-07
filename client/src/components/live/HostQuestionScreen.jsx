@@ -57,7 +57,7 @@ export default function HostQuestionScreen({ answeredCount, currentQuestionData,
 
         <QuestionMascotCompanion question={q} compact={true} />
 
-        <h2 style={{ fontSize: '1.6rem', fontWeight: 800, lineHeight: 1.4, margin: '1rem 0 1.5rem 0', color: '#ffffff' }}>
+        <h2 className="question-stem" style={{ fontSize: '1.6rem', fontWeight: 700, lineHeight: 1.45, margin: '1rem 0 1.5rem 0', color: '#ffffff' }}>
           {q.question}
         </h2>
 

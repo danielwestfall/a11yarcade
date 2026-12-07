@@ -52,7 +52,7 @@ export default function HostRevealScreen({ autoAdvanceSeconds, discussionSpotlig
         </div>
 
         {!discussionSpotlight && <QuestionMascotCompanion question={q} isAnswered={true} isCorrect={true} compact={true} />}
-        <h2 style={{ fontSize: discussionSpotlight ? '1.85rem' : '1.4rem', fontWeight: 800, lineHeight: 1.4, marginBottom: '1.5rem' }}>
+        <h2 className="question-stem" style={{ fontSize: discussionSpotlight ? '1.85rem' : '1.4rem', fontWeight: 700, lineHeight: 1.45, marginBottom: '1.5rem' }}>
           {q.question}
         </h2>
 

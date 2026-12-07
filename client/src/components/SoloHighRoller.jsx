@@ -368,7 +368,7 @@ export default function SoloHighRoller({ onBack }) {
 
           <QuestionMascotCompanion question={currentQ} compact={true} />
 
-          <h3 style={{ fontSize: '1.4rem', fontWeight: 800, lineHeight: 1.4, margin: '0.5rem 0 1.5rem 0', color: '#ffffff' }}>
+          <h3 className="question-stem" style={{ fontSize: '1.4rem', fontWeight: 700, lineHeight: 1.45, margin: '0.5rem 0 1.5rem 0', color: '#ffffff' }}>
             {currentQ.question}
           </h3>
 
@@ -432,7 +432,7 @@ export default function SoloHighRoller({ onBack }) {
             compact={true}
           />
 
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1rem', color: '#ffffff' }}>
+          <h3 className="question-stem" style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '1rem', color: '#ffffff' }}>
             {currentQ.question}
           </h3>
 

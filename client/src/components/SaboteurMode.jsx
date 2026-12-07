@@ -703,7 +703,7 @@ export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
             </span>
           </div>
 
-          <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', marginBottom: '1.25rem', lineHeight: 1.5 }}>
+          <h3 className="question-stem" style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', marginBottom: '1.25rem', lineHeight: 1.5 }}>
             {currentQuestion.question}
           </h3>
 
