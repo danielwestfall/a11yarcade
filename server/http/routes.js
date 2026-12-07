@@ -199,11 +199,17 @@ export function registerRoutes(app) {
     } else {
       res.json([
         { id: 'all', name: 'All Domains (IAAP CPACC · WAS · ADS Suite)' },
-        { id: 1, name: 'Domain 1: Disabilities · Web Solutions · Document Creation' },
-        { id: 2, name: 'Domain 2: Universal Design · Auditing · Document Remediation' },
-        { id: 3, name: 'Domain 3: Standards & Laws · Remediation · Document Auditing' },
-        { id: 4, name: 'Domain 4: Document Planning & Training (ADS)' },
-        { id: 5, name: 'Domain 5: Policy Promotion, Advocacy & Advising (ADS)' }
+        { id: 'cpacc:1', name: 'CPACC Domain 1: Disabilities, Challenges & Assistive Tech' },
+        { id: 'cpacc:2', name: 'CPACC Domain 2: Accessibility & Universal Design (WCAG)' },
+        { id: 'cpacc:3', name: 'CPACC Domain 3: Standards, Laws & Management Strategies' },
+        { id: 'was:1', name: 'WAS Domain 1: Creating Accessible Web Solutions (WCAG/ARIA/HTML)' },
+        { id: 'was:2', name: 'WAS Domain 2: Identifying Accessibility Issues & Auditing' },
+        { id: 'was:3', name: 'WAS Domain 3: Offering Remediation & Accessibility Strategies' },
+        { id: 'ads:1', name: 'ADS Domain 1: Creating Electronic Documents (25%)' },
+        { id: 'ads:2', name: 'ADS Domain 2: Remediating Electronic Documents (25%)' },
+        { id: 'ads:3', name: 'ADS Domain 3: Auditing & Testing Document Accessibility (25%)' },
+        { id: 'ads:4', name: 'ADS Domain 4: Document Accessibility Planning & Training (15%)' },
+        { id: 'ads:5', name: 'ADS Domain 5: Policy Promotion, Advocacy & Advising (10%)' }
       ]);
     }
   });

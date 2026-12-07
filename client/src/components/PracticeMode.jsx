@@ -17,6 +17,7 @@ import QuestionMascotCompanion from './QuestionMascotCompanion';
 import {
   CERTIFICATION_TRACKS,
   CERTIFICATION_DOMAINS,
+  getGroupedDomainOptions,
   getAllSections,
   getAllSubjects,
   getFilteredQuestions,
@@ -438,9 +439,23 @@ export default function PracticeMode({ onBack, initialPracticeTarget = null, onC
                     onChange={(e) => setSelectedDomain(e.target.value)}
                     style={{ fontSize: '1rem', padding: '0.85rem 1rem' }}
                   >
-                    {(CERTIFICATION_DOMAINS[selectedTrack] || CERTIFICATION_DOMAINS.all).map(d => (
-                      <option key={d.id} value={d.id}>{d.label}</option>
-                    ))}
+                    {(() => {
+                      const { ungrouped, groups } = getGroupedDomainOptions(selectedTrack);
+                      return (
+                        <>
+                          {ungrouped.map(d => (
+                            <option key={d.id} value={d.id}>{d.label}</option>
+                          ))}
+                          {groups.map(g => (
+                            <optgroup key={g.label} label={g.label}>
+                              {g.items.map(d => (
+                                <option key={d.id} value={d.id}>{d.label}</option>
+                              ))}
+                            </optgroup>
+                          ))}
+                        </>
+                      );
+                    })()}
                   </select>
                 </div>
               )}

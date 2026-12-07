@@ -1,5 +1,5 @@
 // Host match-settings dialog (track, filters, timing, AI cadets)
-import { CERTIFICATION_DOMAINS } from '../../utils/questionBanks';
+import { getGroupedDomainOptions } from '../../utils/questionBanks';
 import { soundManager } from '../../utils/sound';
 import { ARCADE_CABINETS } from './liveConstants';
 import { RotateCcw, XCircle } from 'lucide-react';
@@ -265,9 +265,23 @@ export default function HostSettingsModal({ allAvailableSections, allAvailableSu
                 }}
                 style={{ minHeight: '44px' }}
               >
-                {(CERTIFICATION_DOMAINS[hostSettings.certTrack || 'all'] || CERTIFICATION_DOMAINS.all).map(d => (
-                  <option key={d.id} value={d.id}>{d.label}</option>
-                ))}
+                {(() => {
+                  const { ungrouped, groups } = getGroupedDomainOptions(hostSettings.certTrack || 'all');
+                  return (
+                    <>
+                      {ungrouped.map(d => (
+                        <option key={d.id} value={d.id}>{d.label}</option>
+                      ))}
+                      {groups.map(g => (
+                        <optgroup key={g.label} label={g.label}>
+                          {g.items.map(d => (
+                            <option key={d.id} value={d.id}>{d.label}</option>
+                          ))}
+                        </optgroup>
+                      ))}
+                    </>
+                  );
+                })()}
               </select>
             </div>
           )}

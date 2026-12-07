@@ -81,14 +81,42 @@ export const CERTIFICATION_DOMAINS = {
     { id: 5, label: 'Domain 5: Policy Promotion, Advocacy & Advising (10%)' }
   ],
   all: [
-    { id: 'all', label: '🌟 All Domains (Full Digital Accessibility Certification Suite)' },
-    { id: 1, label: 'Domain 1: Disabilities · Web Solutions · Document Creation' },
-    { id: 2, label: 'Domain 2: Universal Design · Auditing · Document Remediation' },
-    { id: 3, label: 'Domain 3: Standards & Laws · Remediation · Document Auditing' },
-    { id: 4, label: 'Domain 4: Document Planning & Training (ADS)' },
-    { id: 5, label: 'Domain 5: Policy Promotion, Advocacy & Advising (ADS)' }
+    { id: 'all', label: '🌟 All Domains (Full IAAP Suite — CPACC · WAS · ADS)' },
+    { id: 'cpacc:1', group: '📘 CPACC (Core Competencies)', label: 'CPACC Domain 1: Disabilities, Challenges & Assistive Tech (37.5%)' },
+    { id: 'cpacc:2', group: '📘 CPACC (Core Competencies)', label: 'CPACC Domain 2: Accessibility & Universal Design / WCAG (37.5%)' },
+    { id: 'cpacc:3', group: '📘 CPACC (Core Competencies)', label: 'CPACC Domain 3: Standards, Laws & Management Strategies (25.0%)' },
+    { id: 'was:1', group: '💻 WAS (Web Accessibility Specialist)', label: 'WAS Domain 1: Creating Accessible Web Solutions (WCAG, ARIA, HTML) (40%)' },
+    { id: 'was:2', group: '💻 WAS (Web Accessibility Specialist)', label: 'WAS Domain 2: Identifying Accessibility Issues & Auditing (40%)' },
+    { id: 'was:3', group: '💻 WAS (Web Accessibility Specialist)', label: 'WAS Domain 3: Offering Remediation & Accessibility Strategies (20%)' },
+    { id: 'ads:1', group: '📄 ADS (Accessible Document Specialist)', label: 'ADS Domain 1: Creating Electronic Documents (25%)' },
+    { id: 'ads:2', group: '📄 ADS (Accessible Document Specialist)', label: 'ADS Domain 2: Remediating Electronic Documents (25%)' },
+    { id: 'ads:3', group: '📄 ADS (Accessible Document Specialist)', label: 'ADS Domain 3: Auditing & Testing Document Accessibility (25%)' },
+    { id: 'ads:4', group: '📄 ADS (Accessible Document Specialist)', label: 'ADS Domain 4: Document Accessibility Planning & Training (15%)' },
+    { id: 'ads:5', group: '📄 ADS (Accessible Document Specialist)', label: 'ADS Domain 5: Policy Promotion, Advocacy & Advising (10%)' }
   ]
 };
+
+/**
+ * Returns domain options for a track split into top-level ungrouped options
+ * and optional `<optgroup>` buckets (used when certTrack === 'all').
+ */
+export function getGroupedDomainOptions(track = 'all') {
+  const list = CERTIFICATION_DOMAINS[track || 'all'] || CERTIFICATION_DOMAINS.all;
+  const ungrouped = [];
+  const groupMap = new Map();
+  for (const item of list) {
+    if (!item.group) {
+      ungrouped.push(item);
+    } else {
+      if (!groupMap.has(item.group)) groupMap.set(item.group, []);
+      groupMap.get(item.group).push(item);
+    }
+  }
+  return {
+    ungrouped,
+    groups: Array.from(groupMap.entries()).map(([label, items]) => ({ label, items }))
+  };
+}
 
 const SHAPES = ['triangle', 'diamond', 'circle', 'square'];
 
@@ -467,9 +495,21 @@ export function getFilteredQuestions({
   const activeTrack = certTrack || track;
   let pool = getQuestionsByTrack(activeTrack);
 
-  // Filter by Domain
-  if (domain !== 'all') {
-    pool = pool.filter(q => q.domain === parseInt(domain, 10));
+  // Filter by Domain (supports numeric domain e.g. 1 or composite cert:domain e.g. 'was:2')
+  if (domain && domain !== 'all') {
+    const rawDomain = String(domain).trim().toLowerCase();
+    if (rawDomain.includes(':')) {
+      const [domCert, domNumStr] = rawDomain.split(':');
+      const domNum = parseInt(domNumStr, 10);
+      if (!Number.isNaN(domNum)) {
+        pool = pool.filter(q => q.certification?.toLowerCase() === domCert && q.domain === domNum);
+      }
+    } else {
+      const domNum = parseInt(rawDomain, 10);
+      if (!Number.isNaN(domNum)) {
+        pool = pool.filter(q => q.domain === domNum);
+      }
+    }
   }
 
   // Filter by Section(s) - single or multiple

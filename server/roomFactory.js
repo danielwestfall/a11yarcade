@@ -24,7 +24,21 @@ export function filterQuestionPool({ certTrack = 'all', domain = 'all', sections
   let pool = [...questionBank];
   const track = String(certTrack || 'all').toLowerCase();
   if (track !== 'all') pool = pool.filter((q) => q.certification?.toLowerCase() === track);
-  if (domain && domain !== 'all') pool = pool.filter((q) => q.domain === parseInt(domain, 10));
+  if (domain && domain !== 'all') {
+    const rawDomain = String(domain).trim().toLowerCase();
+    if (rawDomain.includes(':')) {
+      const [domCert, domNumStr] = rawDomain.split(':');
+      const domNum = parseInt(domNumStr, 10);
+      if (!Number.isNaN(domNum)) {
+        pool = pool.filter((q) => q.certification?.toLowerCase() === domCert && q.domain === domNum);
+      }
+    } else {
+      const domNum = parseInt(rawDomain, 10);
+      if (!Number.isNaN(domNum)) {
+        pool = pool.filter((q) => q.domain === domNum);
+      }
+    }
+  }
   if (difficulty && difficulty !== 'all') pool = pool.filter((q) => q.difficulty === difficulty);
   const secList = toList(sections);
   if (secList.length > 0) {

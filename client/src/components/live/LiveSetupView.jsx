@@ -1,5 +1,5 @@
 // Role selection: cabinet picker, host setup and cadet join entry
-import { CERTIFICATION_DOMAINS } from '../../utils/questionBanks';
+import { getGroupedDomainOptions } from '../../utils/questionBanks';
 import { soundManager } from '../../utils/sound';
 import ThemeMascotBanner from '../ThemeMascotBanner';
 import { ARCADE_CABINETS, AVATARS } from './liveConstants';
@@ -402,9 +402,23 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                     value={hostSettings.domain}
                     onChange={(e) => setHostSettings({ ...hostSettings, domain: e.target.value })}
                   >
-                    {(CERTIFICATION_DOMAINS[hostSettings.certTrack || 'all'] || CERTIFICATION_DOMAINS.all).map(d => (
-                      <option key={d.id} value={d.id}>{d.label}</option>
-                    ))}
+                    {(() => {
+                      const { ungrouped, groups } = getGroupedDomainOptions(hostSettings.certTrack || 'all');
+                      return (
+                        <>
+                          {ungrouped.map(d => (
+                            <option key={d.id} value={d.id}>{d.label}</option>
+                          ))}
+                          {groups.map(g => (
+                            <optgroup key={g.label} label={g.label}>
+                              {g.items.map(d => (
+                                <option key={d.id} value={d.id}>{d.label}</option>
+                              ))}
+                            </optgroup>
+                          ))}
+                        </>
+                      );
+                    })()}
                   </select>
                 </div>
               )}

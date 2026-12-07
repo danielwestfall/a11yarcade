@@ -320,7 +320,20 @@ export function filterScenariosByCertAndDomain(bank, certTrack, selectedDomain) 
     if (byCert.length > 0) pool = byCert;
   }
   if (selectedDomain && selectedDomain !== 'all') {
-    const byDom = pool.filter(item => item.domain === parseInt(selectedDomain, 10));
+    const rawDomain = String(selectedDomain).trim().toLowerCase();
+    let byDom = pool;
+    if (rawDomain.includes(':')) {
+      const [domCert, domNumStr] = rawDomain.split(':');
+      const domNum = parseInt(domNumStr, 10);
+      if (!Number.isNaN(domNum)) {
+        byDom = pool.filter(item => (item.certification || 'CPACC').toLowerCase() === domCert && item.domain === domNum);
+      }
+    } else {
+      const domNum = parseInt(rawDomain, 10);
+      if (!Number.isNaN(domNum)) {
+        byDom = pool.filter(item => item.domain === domNum);
+      }
+    }
     if (byDom.length > 0) pool = byDom;
   }
   return pool;
