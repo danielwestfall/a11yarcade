@@ -18,6 +18,7 @@ import { recordAchievement } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 import { BossHpMeter, ShieldStatusGrid } from './bossRaid/BossStatusBars';
+import MmoBossStage from './MmoBossStage';
 
 const SHAPE_CONFIG = {
   triangle: { icon: '▲', color: '#ef4444', label: 'Red Triangle' },
@@ -516,6 +517,19 @@ export default function SoloBossRaid({ onBack }) {
           </div>
         </div>
       )}
+
+      {/* Interactive MMO Boss Stage */}
+      <MmoBossStage
+        boss={scenario}
+        bossHp={bossHp}
+        maxBossHp={scenario.maxHp}
+        teamHp={teamHp}
+        maxTeamHp={scenario.maxTeamHp}
+        allShieldsBroken={allShieldsBroken}
+        feed={liveAnnouncement ? [{ id: 'latest', type: activeChaosEvent ? 'chaos' : 'strike', text: liveAnnouncement }] : []}
+        activeChaosEvent={activeChaosEvent}
+        backdropMode="BOSS_RAID"
+      />
 
       {/* Top Boss HUD */}
       <section aria-labelledby="solo-boss-hud" className="card" style={{ padding: '1.5rem', border: '2px solid var(--border-bright)' }}>

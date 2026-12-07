@@ -5,6 +5,7 @@ import { fireConfetti } from '../utils/confetti';
 import { recordAchievement } from '../utils/learnerProfile';
 import { getBossArtwork, getGameArtwork } from '../utils/gameArtwork';
 import HowToPlayModal from './HowToPlayModal';
+import MmoBossStage from './MmoBossStage';
 
 const RAID_CLASS_LIST = [
   { id: 'BREAKER', name: 'Shield Breaker', icon: '🛡️', badge: '2× Shield DMG', accent: 'var(--arcade-cyan, #38bdf8)', onAccent: 'var(--on-arcade-cyan, #090d16)' },
@@ -289,8 +290,21 @@ export default function RaidRushMode({ socket, role, roomPin, onLeave }) {
   }
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
       <div className="sr-only" role="status" aria-live="polite">{liveStatus}</div>
+
+      <MmoBossStage
+        boss={raidState.boss}
+        bossHp={raidState.bossHp}
+        maxBossHp={raidState.maxBossHp}
+        teamHp={raidState.teamHp}
+        maxTeamHp={raidState.maxTeamHp}
+        overdriveActive={raidState.overdriveActive}
+        allShieldsBroken={raidState.allShieldsBroken}
+        feed={raidState.combatFeed}
+        activeChaosEvent={raidState.activeChaosEvent}
+        backdropMode="RAID_RUSH"
+      />
 
       {/* Shared MMO Boss Arena HUD */}
       <section className="card" aria-label="Shared MMO Boss Status" style={{ padding: '1.25rem 1.4rem', border: raidState.overdriveActive ? '3px solid var(--arcade-yellow)' : '2px solid var(--arcade-cyan)' }}>

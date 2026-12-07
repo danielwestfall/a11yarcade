@@ -8,6 +8,7 @@ import { soundManager } from '../utils/sound';
 import { fireConfetti } from '../utils/confetti';
 import { recordAchievement, recordQuestionAttempt } from '../utils/learnerProfile';
 import HowToPlayModal from './HowToPlayModal';
+import MmoBossStage from './MmoBossStage';
 
 const RAID_CLASSES = [
   { id: 'BREAKER', name: 'Shield Breaker', icon: '🛡️', badge: '2× Shield DMG', accent: 'var(--arcade-cyan, #38bdf8)', onAccent: 'var(--on-arcade-cyan, #090d16)' },
@@ -660,7 +661,20 @@ export default function SoloRaidRush({ onBack }) {
   const allBroken = shieldEntries.every(([, s]) => s.hp <= 0);
 
   return (
-    <div style={{ maxWidth: '1160px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <div style={{ maxWidth: '1160px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+      <MmoBossStage
+        boss={activeBoss}
+        bossHp={combat.bossHp}
+        maxBossHp={combat.maxBossHp}
+        teamHp={combat.teamHp}
+        maxTeamHp={250}
+        overdriveActive={combat.overdriveLeft > 0}
+        allShieldsBroken={allBroken}
+        feed={combat.feed}
+        activeChaosEvent={combat.activeChaosEvent}
+        backdropMode="RAID_RUSH"
+      />
+
       <section className="card" style={{ padding: '1.2rem 1.35rem', border: combat.overdriveLeft > 0 ? '3px solid var(--arcade-yellow)' : '2px solid var(--arcade-cyan)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
