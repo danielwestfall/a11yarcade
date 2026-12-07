@@ -3,6 +3,7 @@ import { HelpCircle } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 import ThemeMascotBanner from './ThemeMascotBanner';
 import HowToPlayModal from './HowToPlayModal';
+import { getGameArtwork } from '../utils/gameArtwork';
 import {
   getLearnerProfile,
   getUnlockedRewards,
@@ -348,16 +349,35 @@ export default function SoloArcadeHub({ onSelectMode }) {
             gap: '1.25rem'
           }}
         >
-          {SOLO_CABINETS.map((cab) => (
-            <article key={cab.code} className="arcade-cabinet-card" style={{ borderColor: cab.accent }}>
+          {SOLO_CABINETS.map((cab) => {
+            const art = getGameArtwork(cab.mode);
+            return (
+            <article key={cab.code} className="arcade-cabinet-card" style={{ borderColor: cab.accent, overflow: 'hidden' }}>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#0b1326', border: '1px solid var(--border-color)', borderRadius: '4px', padding: '0.25rem 0.65rem', marginBottom: '0.75rem' }}>
-                  <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: cab.accent }}>
-                    {cab.code}
-                  </span>
-                  <span style={{ fontSize: '0.68rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: cab.tagColor }}>
-                    {cab.tag}
-                  </span>
+                <div style={{ position: 'relative', margin: '-0.25rem -0.25rem 0.75rem -0.25rem', borderRadius: '8px', overflow: 'hidden', border: `2px solid ${cab.accent}`, background: '#090d16', aspectRatio: '16 / 9' }}>
+                  <img
+                    src={art.src}
+                    alt={art.alt}
+                    loading="lazy"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background: 'linear-gradient(180deg, rgba(9,13,22,0.08) 0%, rgba(9,13,22,0.72) 100%)',
+                      pointerEvents: 'none'
+                    }}
+                  />
+                  <div style={{ position: 'absolute', bottom: '0.45rem', left: '0.5rem', right: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.35rem', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '0.7rem', fontFamily: "'Space Mono', monospace", fontWeight: 900, color: '#ffffff', background: 'rgba(9, 13, 22, 0.86)', border: `1px solid ${cab.accent}`, borderRadius: '4px', padding: '0.15rem 0.45rem' }}>
+                      {cab.code}
+                    </span>
+                    <span style={{ fontSize: '0.66rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: cab.tagColor, background: 'rgba(9, 13, 22, 0.86)', border: '1px solid rgba(148, 163, 184, 0.4)', borderRadius: '4px', padding: '0.15rem 0.45rem' }}>
+                      {cab.tag}
+                    </span>
+                  </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
                   <div
@@ -437,7 +457,8 @@ export default function SoloArcadeHub({ onSelectMode }) {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 

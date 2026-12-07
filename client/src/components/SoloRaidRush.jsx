@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ArrowLeft, Clock, Flame, HelpCircle, Play, Shield, Trophy, Zap } from 'lucide-react';
 import bossRaidsData from '../data/boss_raids.json';
 import bossHealEvents from '../data/boss_heal_events.json';
+import { getBossArtwork, getGameArtwork } from '../utils/gameArtwork';
 import { getFilteredQuestions } from '../utils/questionBanks';
 import { soundManager } from '../utils/sound';
 import { fireConfetti } from '../utils/confetti';
@@ -382,9 +383,19 @@ export default function SoloRaidRush({ onBack }) {
           </button>
         </div>
 
-        <h1 style={{ margin: '0 0 0.45rem 0', fontSize: '1.9rem', fontWeight: 900 }}>
-          ⚔️ Solo MMO Raid Rush
-        </h1>
+        <div style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', marginBottom: '1.25rem', border: '2px solid var(--arcade-cyan)', aspectRatio: '21 / 9', maxHeight: '220px', width: '100%' }}>
+          <img
+            src={getGameArtwork('RAID_RUSH').src}
+            alt={getGameArtwork('RAID_RUSH').alt}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(9,13,22,0.12) 0%, rgba(9,13,22,0.82) 100%)' }} />
+          <div style={{ position: 'absolute', bottom: '0.85rem', left: '1rem', right: '1rem' }}>
+            <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 900, color: '#ffffff', textShadow: '0 2px 10px rgba(0,0,0,0.75)' }}>
+              ⚔️ Solo MMO Raid Rush
+            </h1>
+          </div>
+        </div>
         <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', lineHeight: 1.55 }}>
           Team up with 3 AI Raid Class squadmates (Breaker Ada, Medic Sal, Striker Tina) in a fast-paced 3-minute real-time co-op boss battle! Switch classes anytime to break shields, heal the squad, and unleash 2× Overdrive Bursts.
         </p>
@@ -419,8 +430,13 @@ export default function SoloRaidRush({ onBack }) {
                   cursor: 'pointer'
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                  <span style={{ fontSize: '1.5rem', lineHeight: 1 }} aria-hidden="true">{b.avatar}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                  <img
+                    src={getBossArtwork(b.id).src}
+                    alt={getBossArtwork(b.id).alt}
+                    loading="lazy"
+                    style={{ width: '64px', height: '64px', borderRadius: '10px', objectFit: 'cover', border: `2px solid ${active ? 'var(--arcade-cyan)' : 'var(--border-color)'}`, flexShrink: 0 }}
+                  />
                   {active && (
                     <span
                       style={{
@@ -647,8 +663,20 @@ export default function SoloRaidRush({ onBack }) {
     <div style={{ maxWidth: '1160px', margin: '0 auto', width: '100%', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <section className="card" style={{ padding: '1.2rem 1.35rem', border: combat.overdriveLeft > 0 ? '3px solid var(--arcade-yellow)' : '2px solid var(--arcade-cyan)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
-            <span style={{ fontSize: '2.2rem' }} aria-hidden="true">{activeBoss?.avatar}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+            <img
+              src={getBossArtwork(activeBoss?.id).src}
+              alt={getBossArtwork(activeBoss?.id).alt}
+              style={{
+                width: '68px',
+                height: '68px',
+                borderRadius: '12px',
+                objectFit: 'cover',
+                border: `2.5px solid ${bossPct <= 30 ? '#ef4444' : 'var(--arcade-cyan)'}`,
+                boxShadow: bossPct <= 30 ? '0 0 16px rgba(239, 68, 68, 0.55)' : '0 4px 12px rgba(0,0,0,0.35)',
+                flexShrink: 0
+              }}
+            />
             <div>
               <h1 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 900 }}>{activeBoss?.name}</h1>
               <span style={{ fontSize: '0.76rem', fontFamily: "'Space Mono', monospace", color: 'var(--arcade-cyan)' }}>

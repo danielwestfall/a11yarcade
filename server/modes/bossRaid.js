@@ -48,6 +48,7 @@ function getSanitizedBossTree(room) {
   });
 
   return {
+    id: scenario.id,
     name: scenario.name,
     title: scenario.title,
     avatar: scenario.avatar,

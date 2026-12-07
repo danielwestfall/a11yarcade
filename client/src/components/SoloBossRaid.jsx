@@ -13,6 +13,7 @@ import {
 import { soundManager } from '../utils/sound';
 import bossRaidsData from '../data/boss_raids.json';
 import bossHealEvents from '../data/boss_heal_events.json';
+import { getBossArtwork } from '../utils/gameArtwork';
 import { recordAchievement } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
@@ -520,9 +521,19 @@ export default function SoloBossRaid({ onBack }) {
       <section aria-labelledby="solo-boss-hud" className="card" style={{ padding: '1.5rem', border: '2px solid var(--border-bright)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ width: '56px', height: '56px', background: 'rgba(236, 72, 153, 0.15)', border: '2px solid #ec4899', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.2rem', flexShrink: 0 }}>
-              {scenario.avatar}
-            </div>
+            <img
+              src={getBossArtwork(scenario.id).src}
+              alt={getBossArtwork(scenario.id).alt}
+              style={{
+                width: '76px',
+                height: '76px',
+                borderRadius: '12px',
+                objectFit: 'cover',
+                border: '2.5px solid #ec4899',
+                boxShadow: '0 6px 16px rgba(236, 72, 153, 0.35)',
+                flexShrink: 0
+              }}
+            />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, background: '#0b1326', border: '1px solid #ec4899', color: '#f472b6', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>

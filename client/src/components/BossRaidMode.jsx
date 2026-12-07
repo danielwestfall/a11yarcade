@@ -10,6 +10,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import { getBossArtwork } from '../utils/gameArtwork';
 import { BossHpMeter, ShieldStatusGrid } from './bossRaid/BossStatusBars';
 
 const SHAPE_CONFIG = {
@@ -294,9 +295,19 @@ export default function BossRaidMode({ socket, role, roomPin, onLeave }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.25rem' }}>
           {/* Boss Header */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <div style={{ width: '56px', height: '56px', background: 'rgba(236, 72, 153, 0.15)', border: '2px solid #ec4899', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2.2rem', flexShrink: 0 }}>
-              {treeData.avatar}
-            </div>
+            <img
+              src={getBossArtwork(treeData.id).src}
+              alt={getBossArtwork(treeData.id).alt}
+              style={{
+                width: '72px',
+                height: '72px',
+                borderRadius: '12px',
+                objectFit: 'cover',
+                border: '2.5px solid #ec4899',
+                boxShadow: '0 6px 16px rgba(236, 72, 153, 0.35)',
+                flexShrink: 0
+              }}
+            />
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, background: '#0b1326', border: '1px solid #ec4899', color: '#f472b6', padding: '0.15rem 0.5rem', borderRadius: '4px' }}>

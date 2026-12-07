@@ -13,6 +13,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import GameArtBanner from './GameArtBanner';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
@@ -326,6 +327,7 @@ export default function SoloFlawFinder({ onBack }) {
 
   return (
     <div style={{ maxWidth: '820px', margin: '0 auto', width: '100%' }}>
+      <GameArtBanner mode="FLAW_FINDER" title="🎯 Solo Flaw Finder" subtitle="POLICY BLUEPRINT SNIPING • SPOT THE COMPLIANCE LOOPHOLE" accent="#38bdf8" compact={true} />
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
         <button

@@ -3,6 +3,7 @@ import { Shield, Heart, Zap, Flame, Trophy, Clock, ArrowLeft, HelpCircle } from 
 import { soundManager } from '../utils/sound';
 import { fireConfetti } from '../utils/confetti';
 import { recordAchievement } from '../utils/learnerProfile';
+import { getBossArtwork, getGameArtwork } from '../utils/gameArtwork';
 import HowToPlayModal from './HowToPlayModal';
 
 const RAID_CLASS_LIST = [
@@ -294,8 +295,20 @@ export default function RaidRushMode({ socket, role, roomPin, onLeave }) {
       {/* Shared MMO Boss Arena HUD */}
       <section className="card" aria-label="Shared MMO Boss Status" style={{ padding: '1.25rem 1.4rem', border: raidState.overdriveActive ? '3px solid var(--arcade-yellow)' : '2px solid var(--arcade-cyan)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.9rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <span style={{ fontSize: '2.35rem', lineHeight: 1 }} aria-hidden="true">{raidState.boss?.avatar || '👾'}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+            <img
+              src={getBossArtwork(raidState.boss?.id).src}
+              alt={getBossArtwork(raidState.boss?.id).alt}
+              style={{
+                width: '68px',
+                height: '68px',
+                borderRadius: '12px',
+                objectFit: 'cover',
+                border: `2.5px solid ${bossHpPct <= 30 ? '#ef4444' : 'var(--arcade-cyan)'}`,
+                boxShadow: bossHpPct <= 30 ? '0 0 16px rgba(239, 68, 68, 0.55)' : '0 4px 12px rgba(0,0,0,0.35)',
+                flexShrink: 0
+              }}
+            />
             <div>
               <div style={{ fontSize: '0.74rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: 'var(--arcade-cyan)' }}>
                 CO-OP MMO BOSS • {raidState.boss?.certification || 'IAAP'}

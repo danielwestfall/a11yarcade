@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import { Wrench, RotateCcw } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import GameArtBanner from './GameArtBanner';
 import { getQuestionsByTrack } from '../utils/questionBanks';
 import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
@@ -221,6 +222,7 @@ export default function SoloGrandPrix({ onBack }) {
 
   return (
     <div style={{ maxWidth: '900px', margin: '0 auto', width: '100%' }}>
+      <GameArtBanner mode="GRAND_PRIX" title="🏎️ Solo Grand Prix: Apex Gambler" subtitle="3-GEAR CYBER SPEEDWAY • DRIFT BOOSTS & PIT STOPS" accent="#ef4444" compact={true} />
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', background: 'var(--bg-surface)', padding: '0.75rem 1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>

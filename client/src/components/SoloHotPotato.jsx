@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import { RotateCcw, ArrowRight } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import GameArtBanner from './GameArtBanner';
 import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
 import { recordQuestionAttempt } from '../utils/learnerProfile';
 import CoachFeedbackCard from './CoachFeedbackCard';
@@ -349,6 +350,7 @@ export default function SoloHotPotato({ onBack }) {
 
   return (
     <div style={{ maxWidth: '850px', margin: '0 auto', width: '100%' }}>
+      <GameArtBanner mode="HOT_POTATO" title="🥔 Solo Hot Potato Syndicate" subtitle="DELEGATE ROULETTE • PASS THE TICKET OR BANK THE DIVIDEND" accent="#f59e0b" compact={true} />
       {/* Top Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem', background: 'var(--bg-surface)', padding: '0.75rem 1.25rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>

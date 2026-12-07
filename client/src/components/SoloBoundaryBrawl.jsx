@@ -9,6 +9,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import GameArtBanner from './GameArtBanner';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
 
@@ -369,6 +370,7 @@ export default function SoloBoundaryBrawl({ onBack }) {
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', padding: '0.5rem' }}>
+      <GameArtBanner mode="BOUNDARY_BRAWL" title="⚖️ Solo Boundary Line Brawl" subtitle="2×2 SPATIAL QUADRANT ARENA • CLAIM TERRITORY & CHALLENGE BOTS" accent="#f59e0b" compact={true} />
       {/* Top Header */}
       <div
         className="card"

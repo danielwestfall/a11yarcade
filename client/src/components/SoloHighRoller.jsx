@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { fireConfetti } from '../utils/confetti';
 import { Coins, ArrowRight, RotateCcw } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import GameArtBanner from './GameArtBanner';
 import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
 import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
@@ -218,6 +219,7 @@ export default function SoloHighRoller({ onBack }) {
 
   return (
     <div style={{ maxWidth: '780px', margin: '0 auto', width: '100%' }}>
+      <GameArtBanner mode="HIGH_ROLLER" title="🎰 Solo High-Roller Gauntlet" subtitle="CHIP WAGERING • CALL AI BLUFFS & MULTIPLY YOUR STACK" accent="#c084fc" compact={true} />
       {/* Top Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
         <button type="button" className="btn-secondary" onClick={onBack} style={{ padding: '0.4rem 0.8rem', fontSize: '0.85rem' }}>

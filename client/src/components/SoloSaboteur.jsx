@@ -9,6 +9,7 @@ import {
   Radio
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import GameArtBanner from './GameArtBanner';
 import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/questionBanks';
 import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
@@ -465,6 +466,7 @@ export default function SoloSaboteur({ onBack }) {
   // ==========================================
   return (
     <div style={{ maxWidth: '820px', margin: '0 auto', width: '100%' }}>
+      <GameArtBanner mode="SABOTEUR" title="🕵️ Solo Saboteur in the Server Room" subtitle="PATCH BROKEN ARIA • EXPOSE THE IMPOSTER BEFORE LOCKDOWN" accent="#ef4444" compact={true} />
       {/* Top Navigation */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
         <button

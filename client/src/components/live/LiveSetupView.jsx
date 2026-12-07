@@ -1,5 +1,6 @@
 // Role selection: cabinet picker, host setup and cadet join entry
 import { getGroupedDomainOptions } from '../../utils/questionBanks';
+import { getGameArtwork } from '../../utils/gameArtwork';
 import { soundManager } from '../../utils/sound';
 import ThemeMascotBanner from '../ThemeMascotBanner';
 import { ARCADE_CABINETS, AVATARS } from './liveConstants';
@@ -243,11 +244,16 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                   {activeCabinet.domain}
                 </span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <span style={{ fontSize: '1.6rem' }}>{activeCabinet.icon}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <img
+                  src={getGameArtwork(activeCabinet.id).src}
+                  alt={getGameArtwork(activeCabinet.id).alt}
+                  loading="lazy"
+                  style={{ width: '96px', height: '54px', borderRadius: '6px', objectFit: 'cover', border: `2px solid ${activeCabinet.color}`, flexShrink: 0 }}
+                />
                 <div>
                   <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#ffffff', fontFamily: "'Space Grotesk', sans-serif" }}>
-                    {activeCabinet.title}
+                    {activeCabinet.icon} {activeCabinet.title}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
                     {activeCabinet.subtitle}
@@ -772,6 +778,7 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
         >
           {ARCADE_CABINETS.map((cab) => {
             const isSelected = hostSettings.gameMode === cab.id;
+            const art = getGameArtwork(cab.id);
             return (
               <article
                 key={cab.id}
@@ -787,17 +794,35 @@ export default function LiveSetupView({ allAvailableSections, allAvailableSubjec
                 }}
                 className={`arcade-cabinet-card ${isSelected ? 'cabinet-selected' : ''}`}
                 style={{
-                  borderColor: isSelected ? cab.color : undefined
+                  borderColor: isSelected ? cab.color : undefined,
+                  overflow: 'hidden'
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#0b1326', border: '1px solid var(--border-color)', borderRadius: '4px', padding: '0.25rem 0.65rem', marginBottom: '0.75rem' }}>
-                    <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: cab.color, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <span>CABINET {cab.num}</span>
-                    </span>
-                    <span style={{ fontSize: '0.68rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: isSelected ? '#10b981' : '#94a3b8' }}>
-                      {isSelected ? '[ACTIVE LOADOUT]' : cab.tag}
-                    </span>
+                  <div style={{ position: 'relative', margin: '-0.25rem -0.25rem 0.75rem -0.25rem', borderRadius: '8px', overflow: 'hidden', border: `2px solid ${isSelected ? cab.color : 'var(--border-color)'}`, background: '#090d16', aspectRatio: '16 / 9' }}>
+                    <img
+                      src={art.src}
+                      alt={art.alt}
+                      loading="lazy"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'linear-gradient(180deg, rgba(9,13,22,0.08) 0%, rgba(9,13,22,0.74) 100%)',
+                        pointerEvents: 'none'
+                      }}
+                    />
+                    <div style={{ position: 'absolute', bottom: '0.45rem', left: '0.5rem', right: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.35rem', flexWrap: 'wrap' }}>
+                      <span style={{ fontSize: '0.7rem', fontFamily: "'Space Mono', monospace", fontWeight: 900, color: '#ffffff', background: 'rgba(9, 13, 22, 0.86)', border: `1px solid ${cab.color}`, borderRadius: '4px', padding: '0.15rem 0.45rem' }}>
+                        CABINET {cab.num}
+                      </span>
+                      <span style={{ fontSize: '0.66rem', fontFamily: "'Space Mono', monospace", fontWeight: 800, color: isSelected ? '#10b981' : '#cbd5e1', background: 'rgba(9, 13, 22, 0.86)', border: `1px solid ${isSelected ? '#10b981' : 'rgba(148, 163, 184, 0.4)'}`, borderRadius: '4px', padding: '0.15rem 0.45rem' }}>
+                        {isSelected ? '✓ ACTIVE LOADOUT' : cab.tag}
+                      </span>
+                    </div>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
