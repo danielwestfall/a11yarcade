@@ -157,21 +157,22 @@ export default function A11yFeaturesModal({
         aria-describedby="a11y-modal-desc"
         className="card"
         style={{
-          maxWidth: '820px',
+          maxWidth: 'min(94vw, 54rem)',
           width: '100%',
           maxHeight: '90vh',
           overflowY: 'auto',
+          overflowX: 'hidden',
           overscrollBehavior: 'contain',
           border: '2px solid var(--border-bright)',
           boxShadow: '8px 8px 0px 0px #040810',
           background: 'var(--bg-surface)',
-          padding: '1.75rem',
+          padding: 'clamp(1rem, 3vw, 1.75rem)',
           position: 'relative'
         }}
       >
         {/* Header Bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid var(--border-color)', paddingBottom: '1rem', marginBottom: '1.5rem', gap: '1rem' }}>
-          <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', borderBottom: '2px solid var(--border-color)', paddingBottom: '1rem', marginBottom: '1.5rem', gap: '1rem' }}>
+          <div style={{ minWidth: 0, flex: '1 1 16rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
               <span aria-hidden="true" style={{ fontSize: '1.5rem' }}>♿</span>
               <h2 id="a11y-modal-title" style={{ fontSize: '1.45rem', fontWeight: 900, fontFamily: "'Space Grotesk', sans-serif", color: '#ffffff', margin: 0 }}>
@@ -208,7 +209,7 @@ export default function A11yFeaturesModal({
               <span>1. ART STYLE & VISUAL SKIN (STITCH DESIGN SYSTEMS)</span>
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.75rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr))', gap: '0.75rem' }}>
               {/* Option 1: Neo-Arcade */}
               <button
                 type="button"
@@ -225,32 +226,36 @@ export default function A11yFeaturesModal({
                   position: 'relative',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '0.5rem'
+                  gap: '0.55rem',
+                  minWidth: 0,
+                  overflow: 'hidden'
                 }}
                 aria-pressed={!preferences.skin || preferences.skin === 'arcade'}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <img
-                      src="/mascots/arcade-hero.webp"
-                      alt="Bit-Bot Neo-Arcade Mascot"
-                      width={76}
-                      height={76}
-                      loading="lazy"
-                      style={{ width: 76, height: 76, borderRadius: '10px', objectFit: 'cover', border: '2.5px solid #38bdf8', background: '#ffffff', flexShrink: 0 }}
-                    />
-                    <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Neo-Arcade (Bit-Bot)</div>
-                      <span className="badge-dark-bg" style={{ fontSize: '0.68rem', padding: '0.1rem 0.4rem', borderRadius: '3px', background: '#082f49', color: '#7dd3fc', border: '1px solid #38bdf8' }}>
-                        CLASSIC CABINET
-                      </span>
-                    </div>
-                  </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <img
+                    src="/mascots/arcade-hero.webp"
+                    alt="Bit-Bot Neo-Arcade Mascot"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    style={{ width: 64, height: 64, borderRadius: '10px', objectFit: 'cover', border: '2.5px solid #38bdf8', background: '#ffffff', flexShrink: 0 }}
+                  />
                   {(!preferences.skin || preferences.skin === 'arcade') && (
-                    <span style={{ color: 'var(--arcade-cyan)', fontWeight: 900, fontSize: '0.8rem' }}>✓ ACTIVE</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', color: 'var(--arcade-cyan)', fontWeight: 900, fontSize: '0.78rem', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      ✓ ACTIVE
+                    </span>
                   )}
                 </div>
-                <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.4 }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.95rem', lineHeight: 1.25, marginBottom: '0.3rem', overflowWrap: 'anywhere' }}>
+                    Neo-Arcade (Bit-Bot)
+                  </div>
+                  <span className="badge-dark-bg" style={{ display: 'inline-block', fontSize: '0.68rem', padding: '0.15rem 0.45rem', borderRadius: '3px', background: '#082f49', color: '#7dd3fc', border: '1px solid #38bdf8', lineHeight: 1.25 }}>
+                    CLASSIC CABINET
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.45 }}>
                   Coin-op battle station with Bit-Bot, hard chamfered borders, scanlines & brutalist push-buttons.
                 </p>
                 <div style={{ display: 'flex', gap: '0.35rem', marginTop: 'auto', paddingTop: '0.25rem' }}>
@@ -277,32 +282,36 @@ export default function A11yFeaturesModal({
                   position: 'relative',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '0.5rem'
+                  gap: '0.55rem',
+                  minWidth: 0,
+                  overflow: 'hidden'
                 }}
                 aria-pressed={preferences.skin === 'kawaii'}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <img
-                      src="/mascots/kawaii-hero.webp"
-                      alt="Mochi-Bot Kawaii Pastel Mascot"
-                      width={76}
-                      height={76}
-                      loading="lazy"
-                      style={{ width: 76, height: 76, borderRadius: '18px', objectFit: 'cover', border: '2.5px solid #ec4899', background: '#ffffff', flexShrink: 0 }}
-                    />
-                    <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Kawaii Pastel (Mochi-Bot)</div>
-                      <span className="badge-dark-bg" style={{ fontSize: '0.68rem', padding: '0.1rem 0.4rem', borderRadius: '12px', background: '#500724', color: '#fbcfe8', border: '1px solid #f472b6' }}>
-                        PASTEL COMPANION
-                      </span>
-                    </div>
-                  </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <img
+                    src="/mascots/kawaii-hero.webp"
+                    alt="Mochi-Bot Kawaii Pastel Mascot"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    style={{ width: 64, height: 64, borderRadius: '18px', objectFit: 'cover', border: '2.5px solid #ec4899', background: '#ffffff', flexShrink: 0 }}
+                  />
                   {preferences.skin === 'kawaii' && (
-                    <span className="badge-dark-bg" style={{ background: '#831843', color: '#ffffff', padding: '0.15rem 0.5rem', borderRadius: '9999px', fontWeight: 900, fontSize: '0.75rem' }}>✓ ACTIVE</span>
+                    <span className="badge-dark-bg" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', background: '#831843', color: '#ffffff', padding: '0.15rem 0.5rem', borderRadius: '9999px', fontWeight: 900, fontSize: '0.75rem', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      ✓ ACTIVE
+                    </span>
                   )}
                 </div>
-                <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.4 }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.95rem', lineHeight: 1.25, marginBottom: '0.3rem', overflowWrap: 'anywhere' }}>
+                    Kawaii Pastel (Mochi-Bot)
+                  </div>
+                  <span className="badge-dark-bg" style={{ display: 'inline-block', fontSize: '0.68rem', padding: '0.15rem 0.45rem', borderRadius: '12px', background: '#500724', color: '#fbcfe8', border: '1px solid #f472b6', lineHeight: 1.25 }}>
+                    PASTEL COMPANION
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.45 }}>
                   18px pill curves with Mochi-Bot, strawberry & mint candy pastels, cute heart motifs, WCAG AAA certified.
                 </p>
                 <div style={{ display: 'flex', gap: '0.35rem', marginTop: 'auto', paddingTop: '0.25rem' }}>
@@ -329,33 +338,37 @@ export default function A11yFeaturesModal({
                   position: 'relative',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '0.5rem',
+                  gap: '0.55rem',
+                  minWidth: 0,
+                  overflow: 'hidden',
                   boxShadow: preferences.skin === 'anime' ? '3px 3px 0px #ef4444' : 'none'
                 }}
                 aria-pressed={preferences.skin === 'anime'}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <img
-                      src="/mascots/anime-hero.webp"
-                      alt="A11y-Zero Manga Action Mascot"
-                      width={76}
-                      height={76}
-                      loading="lazy"
-                      style={{ width: 76, height: 76, borderRadius: '6px', objectFit: 'cover', border: '2.5px solid #ef4444', background: '#ffffff', flexShrink: 0 }}
-                    />
-                    <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Manga & Comic (A11y-Zero)</div>
-                      <span className="badge-dark-bg" style={{ fontSize: '0.68rem', padding: '0.1rem 0.4rem', borderRadius: '2px', background: '#450a0a', color: '#fca5a5', border: '1px solid #ef4444' }}>
-                        SHONEN ACTION
-                      </span>
-                    </div>
-                  </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <img
+                    src="/mascots/anime-hero.webp"
+                    alt="A11y-Zero Manga Action Mascot"
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    style={{ width: 64, height: 64, borderRadius: '6px', objectFit: 'cover', border: '2.5px solid #ef4444', background: '#ffffff', flexShrink: 0 }}
+                  />
                   {preferences.skin === 'anime' && (
-                    <span className="badge-dark-bg" style={{ background: '#991b1b', color: '#ffffff', padding: '0.15rem 0.5rem', borderRadius: '3px', fontWeight: 900, fontSize: '0.75rem' }}>✓ ACTIVE</span>
+                    <span className="badge-dark-bg" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', background: '#991b1b', color: '#ffffff', padding: '0.15rem 0.5rem', borderRadius: '3px', fontWeight: 900, fontSize: '0.75rem', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      ✓ ACTIVE
+                    </span>
                   )}
                 </div>
-                <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.4 }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.95rem', lineHeight: 1.25, marginBottom: '0.3rem', overflowWrap: 'anywhere' }}>
+                    Manga & Comic (A11y-Zero)
+                  </div>
+                  <span className="badge-dark-bg" style={{ display: 'inline-block', fontSize: '0.68rem', padding: '0.15rem 0.45rem', borderRadius: '2px', background: '#450a0a', color: '#fca5a5', border: '1px solid #ef4444', lineHeight: 1.25 }}>
+                    SHONEN ACTION
+                  </span>
+                </div>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.45 }}>
                   Bold 3px ink borders with A11y-Zero, halftone screentone dots, cel-shaded shadows, WCAG AAA certified.
                 </p>
                 <div style={{ display: 'flex', gap: '0.35rem', marginTop: 'auto', paddingTop: '0.25rem' }}>
@@ -375,7 +388,7 @@ export default function A11yFeaturesModal({
               <span>2. COLOR SCHEME & CONTRAST MODES (WCAG 1.4.3 & 1.4.11 LEVEL AAA)</span>
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.65rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 13rem), 1fr))', gap: '0.65rem' }}>
               {/* Dark Theme */}
               <button
                 type="button"
@@ -463,7 +476,7 @@ export default function A11yFeaturesModal({
               <span>3. TEXT SIZE SCALING (WCAG 1.4.4 RESIZE TEXT)</span>
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr))', gap: '0.5rem' }}>
               {[
                 { scale: 100, label: '100%', sub: 'Standard' },
                 { scale: 115, label: '115%', sub: 'Comfortable' },
@@ -499,7 +512,7 @@ export default function A11yFeaturesModal({
               <span>4. TYPEFACE & COGNITIVE READABILITY (WCAG 3.0)</span>
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 12rem), 1fr))', gap: '0.5rem' }}>
               {[
                 { id: 'atkinson', name: 'Atkinson Hyperlegible', desc: 'Braille Institute low-vision design' },
                 { id: 'opendyslexic', name: 'Dyslexia-Friendly', desc: 'Weighted bottom letterforms' },
@@ -535,7 +548,7 @@ export default function A11yFeaturesModal({
               <span>5. VISUAL GUIDES & FOCUS HALOS (WCAG 1.4.12 & 2.4.13)</span>
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.65rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 15rem), 1fr))', gap: '0.65rem' }}>
               {/* Text Spacing */}
               <button
                 type="button"
@@ -626,7 +639,7 @@ export default function A11yFeaturesModal({
               <span>6. MOTION & SYNTHESIZED AUDIO (WCAG 1.4.2 & 2.3.3)</span>
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 15rem), 1fr))', gap: '0.75rem' }}>
               {/* Reduced Motion Toggle */}
               <button
                 type="button"
@@ -709,7 +722,7 @@ export default function A11yFeaturesModal({
               <span>KEYBOARD SHORTCUTS REFERENCE (WCAG 2.1.1 KEYBOARD ACCESSIBLE)</span>
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.5rem', fontSize: '0.8rem', fontFamily: "'Space Mono', monospace" }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 14rem), 1fr))', gap: '0.5rem', fontSize: '0.8rem', fontFamily: "'Space Mono', monospace" }}>
               <div><strong style={{ color: '#ef4444' }}>1 or A:</strong> Red Triangle (▲)</div>
               <div><strong style={{ color: '#38bdf8' }}>2 or B:</strong> Blue Diamond (◆)</div>
               <div><strong style={{ color: '#f59e0b' }}>3 or C:</strong> Amber Circle (●)</div>
