@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Eye, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { Eye, ShieldCheck, AlertTriangle, Maximize2, Minimize2 } from 'lucide-react';
 import { soundManager } from '../../../utils/sound';
 
 // Relative Luminance calculation per WCAG 2.1 / 2.2 specs (including 0.04045 erratum)
@@ -63,7 +63,7 @@ const COLOR_PRESETS = [
   { name: 'Crimson on Dark (Fails AA Normal)', fg: '#ef4444', bg: '#090d16' }
 ];
 
-export default function VisionContrastSimulator() {
+export default function VisionContrastSimulator({ isFullscreen = false, onToggleFullscreen } = {}) {
   const [visionMode, setVisionMode] = useState('normal');
   const [fgColor, setFgColor] = useState('#38bdf8');
   const [bgColor, setBgColor] = useState('#090d16');
@@ -162,7 +162,31 @@ export default function VisionContrastSimulator() {
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          {onToggleFullscreen && (
+            <button
+              type="button"
+              aria-pressed={isFullscreen}
+              onClick={onToggleFullscreen}
+              style={{
+                padding: '0.45rem 0.75rem',
+                minHeight: '40px',
+                borderRadius: '6px',
+                background: isFullscreen ? 'rgba(56, 189, 248, 0.2)' : 'var(--bg-surface-elevated)',
+                border: `1.5px solid ${isFullscreen ? 'var(--arcade-cyan)' : 'var(--border-color)'}`,
+                color: isFullscreen ? 'var(--arcade-cyan)' : 'var(--text-primary)',
+                fontSize: '0.8rem',
+                fontWeight: 800,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem'
+              }}
+            >
+              {isFullscreen ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
+              <span>{isFullscreen ? 'Exit Full Screen' : 'Expand Lab Full Screen'}</span>
+            </button>
+          )}
           <div style={{
             padding: '0.5rem 1rem',
             background: 'var(--bg-surface-elevated)',
@@ -218,6 +242,15 @@ export default function VisionContrastSimulator() {
         </p>
       </div>
 
+      {/* Main Workspace: side-by-side in fullscreen so controls + live preview fit on screen together */}
+      <div
+        style={
+          isFullscreen
+            ? { display: 'grid', gridTemplateColumns: 'minmax(340px, 1fr) minmax(400px, 1.15fr)', gap: '1.25rem', alignItems: 'start' }
+            : { display: 'flex', flexDirection: 'column', gap: '1.5rem' }
+        }
+      >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Color Controls & Preset Row */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
         {/* Custom Pickers */}
@@ -342,6 +375,7 @@ export default function VisionContrastSimulator() {
           </div>
         </div>
       </div>
+      </div>
 
       {/* Live Visual Simulation Canvas */}
       <div
@@ -456,6 +490,7 @@ export default function VisionContrastSimulator() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { X, BookOpen, FlaskConical, Award, CheckCircle2, ChevronRight, ShieldCheck } from 'lucide-react';
+import { X, BookOpen, FlaskConical, Award, CheckCircle2, ChevronRight, ShieldCheck, Maximize2, Minimize2, ExternalLink, AlertTriangle } from 'lucide-react';
 import { fireConfetti } from '../../utils/confetti';
 import { soundManager } from '../../utils/sound';
 import { getLessonVisualForModule } from '../../utils/lessonVisuals';
+import bokStudyEnrichment from '../../data/academy/bokStudyEnrichment.json';
 import QuestionMascotCompanion from '../QuestionMascotCompanion';
 
 const DisabilityModelClassifier = lazy(() => import('./interactives/DisabilityModelClassifier'));
@@ -63,6 +64,7 @@ const DocumentRegulationsProcurementLab = lazy(() => import('./interactives/Docu
 
 export default function ModuleDetailModal({ module, onClose, onComplete, isCompleted, onPracticeSection }) {
   const [activeTab, setActiveTab] = useState('STUDY'); // 'STUDY' | 'LAB' | 'QUIZ'
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState({});
   const [quizSubmitted, setQuizSubmitted] = useState(false);
   const [quizScore, setQuizScore] = useState(0);
@@ -132,6 +134,7 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
   }, []); // Run ONLY once on mount to prevent stealing focus on parent re-render
 
   if (!module) return null;
+  const bokEnrichment = bokStudyEnrichment[module.sectionId] || null;
 
   const handleTabChange = (tab) => {
     soundManager.playClick();
@@ -219,7 +222,15 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
       case 'model-classifier':
         return <DisabilityModelClassifier />;
       case 'vision-contrast-simulator':
-        return <VisionContrastSimulator />;
+        return (
+          <VisionContrastSimulator
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={() => {
+              soundManager.playClick();
+              setIsFullscreen((v) => !v);
+            }}
+          />
+        );
       case 'semantic-html-fixer':
         return <SemanticHtmlFixer />;
       case 'aria-live-lab':
@@ -348,7 +359,7 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1rem',
+        padding: isFullscreen ? 0 : '1rem',
         overscrollBehavior: 'contain',
         animation: 'fadeIn 0.15s ease'
       }}
@@ -363,14 +374,15 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
         aria-labelledby="module-modal-title"
         style={{
           background: 'var(--bg-primary)',
-          border: `2px solid ${certColor}`,
-          borderRadius: '12px',
-          maxWidth: '1080px',
-          width: '100%',
-          maxHeight: '92vh',
+          border: isFullscreen ? 'none' : `2px solid ${certColor}`,
+          borderRadius: isFullscreen ? 0 : '12px',
+          maxWidth: isFullscreen ? '100vw' : '1080px',
+          width: isFullscreen ? '100vw' : '100%',
+          height: isFullscreen ? '100vh' : 'auto',
+          maxHeight: isFullscreen ? '100vh' : '92vh',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 20px 40px rgba(0,0,0,0.7)',
+          boxShadow: isFullscreen ? 'none' : '0 20px 40px rgba(0,0,0,0.7)',
           overflow: 'hidden',
           overscrollBehavior: 'contain'
         }}
@@ -408,26 +420,59 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
             </h2>
           </div>
 
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close learning module"
-            style={{
-              background: 'var(--bg-surface-elevated)',
-              border: '1px solid var(--border-color)',
-              color: 'var(--text-muted)',
-              borderRadius: '6px',
-              padding: '0.4rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'all 0.15s ease'
-            }}
-          >
-            <X size={20} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+            <button
+              type="button"
+              aria-pressed={isFullscreen}
+              onClick={() => {
+                soundManager.playClick();
+                setIsFullscreen((v) => !v);
+              }}
+              aria-label={isFullscreen ? 'Exit full screen' : 'Expand module to full screen'}
+              title={isFullscreen ? 'Exit Full Screen' : 'Expand Full Screen'}
+              style={{
+                background: isFullscreen ? `${certColor}25` : 'var(--bg-surface-elevated)',
+                border: `1px solid ${isFullscreen ? certColor : 'var(--border-color)'}`,
+                color: isFullscreen ? certColor : 'var(--text-primary)',
+                borderRadius: '6px',
+                padding: '0.4rem 0.65rem',
+                minHeight: '36px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                transition: 'all 0.15s ease'
+              }}
+            >
+              {isFullscreen ? <Minimize2 size={16} aria-hidden="true" /> : <Maximize2 size={16} aria-hidden="true" />}
+              <span>{isFullscreen ? 'Exit Full Screen' : 'Full Screen'}</span>
+            </button>
+
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close learning module"
+              style={{
+                background: 'var(--bg-surface-elevated)',
+                border: '1px solid var(--border-color)',
+                color: 'var(--text-muted)',
+                borderRadius: '6px',
+                padding: '0.4rem',
+                minHeight: '36px',
+                minWidth: '36px',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.15s ease'
+              }}
+            >
+              <X size={20} />
+            </button>
+          </div>
         </div>
 
         {/* Modal Navigation Tabs */}
@@ -643,6 +688,144 @@ export default function ModuleDetailModal({ module, onClose, onComplete, isCompl
                 <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.5, color: 'var(--text-primary)' }}>
                   {module.examTips}
                 </p>
+              </div>
+            )}
+
+            {/* BoK Deep-Dive Study Guide (sourced directly from official IAAP BoK & W3C specs) */}
+            {bokEnrichment && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+                {bokEnrichment.keyTerms?.length > 0 && (
+                  <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1rem 1.25rem' }}>
+                    <div style={{ fontSize: '0.76rem', fontWeight: 800, color: certColor, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.55rem' }}>
+                      🏷️ Key BoK Terminology & Exam Topics
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                      {bokEnrichment.keyTerms.map((term) => (
+                        <span
+                          key={term}
+                          style={{
+                            padding: '0.22rem 0.6rem',
+                            borderRadius: '999px',
+                            background: 'var(--bg-surface-elevated)',
+                            border: '1px solid var(--border-color)',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            color: 'var(--text-primary)'
+                          }}
+                        >
+                          {term}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {bokEnrichment.deepDiveNotes?.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
+                      📚 Official BoK Deep-Dive Reference Notes
+                    </h3>
+                    <div style={{ display: 'grid', gridTemplateColumns: isFullscreen ? 'repeat(auto-fit, minmax(360px, 1fr))' : '1fr', gap: '0.75rem' }}>
+                      {bokEnrichment.deepDiveNotes.map((note, idx) => (
+                        <div
+                          key={idx}
+                          style={{
+                            background: 'var(--bg-surface)',
+                            border: '1px solid var(--border-color)',
+                            borderLeft: `4px solid ${certColor}`,
+                            borderRadius: '6px',
+                            padding: '1rem',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '0.4rem'
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <h4 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                              {note.title}
+                            </h4>
+                            {note.locator && (
+                              <span style={{ fontSize: '0.72rem', fontFamily: "'Space Mono', monospace", color: certColor }}>
+                                {note.locator}
+                              </span>
+                            )}
+                          </div>
+                          <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.6, color: 'var(--text-secondary)' }}>
+                            {note.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {bokEnrichment.examDistinctions?.length > 0 && (
+                  <div style={{ background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.5)', borderRadius: '8px', padding: '1.15rem 1.25rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                    <h3 style={{ margin: 0, fontSize: '0.96rem', fontWeight: 800, color: 'var(--arcade-crimson, #ef4444)', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                      <AlertTriangle size={17} aria-hidden="true" />
+                      <span>Common Exam Distinctions &amp; Misconceptions</span>
+                    </h3>
+                    <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.88rem', color: 'var(--text-primary)', lineHeight: 1.55 }}>
+                      {bokEnrichment.examDistinctions.map((pitfall, idx) => (
+                        <li key={idx}>{pitfall}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {bokEnrichment.officialSources?.length > 0 && (
+                  <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '1.15rem 1.25rem', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                    <h3 style={{ margin: 0, fontSize: '0.96rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                      🔗 Official BoK &amp; Primary Standards Sources
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                      {bokEnrichment.officialSources.map((src) => (
+                        <div
+                          key={src.sourceId}
+                          style={{
+                            padding: '0.75rem 0.9rem',
+                            borderRadius: '6px',
+                            background: 'var(--bg-surface-elevated)',
+                            border: '1px solid var(--border-color)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '0.3rem'
+                          }}
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                            <strong style={{ fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+                              {src.title} {src.version ? `(${src.version})` : ''}
+                            </strong>
+                            {src.url && (
+                              <a
+                                href={src.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '0.3rem',
+                                  fontSize: '0.78rem',
+                                  fontWeight: 800,
+                                  color: certColor,
+                                  textDecoration: 'underline'
+                                }}
+                              >
+                                <span>Open Official Spec</span>
+                                <ExternalLink size={13} aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                          {src.locators?.length > 0 && (
+                            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                              <strong>Referenced Sections:</strong> {src.locators.join(' • ')}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 

@@ -1,0 +1,3289 @@
+{
+  "CPACC-D1-A": {
+    "questionCount": 18,
+    "deepDiveNotes": [
+      {
+        "title": "Model Policy Drivers",
+        "detail": "Organizations adopting the social model see accessibility as fundamental design quality and human rights, building accessible systems upfront. Organizations bound to the medical model treat disability as an individual defect, leading to reactive, piecemeal accommodation fixes.",
+        "locator": "Domain One A, Theoretical Models"
+      },
+      {
+        "title": "Model Functional Solutions",
+        "detail": "The Functional Solutions Model takes an applied, pragmatic perspective, focusing on developing practical technological, design, and engineering innovations to overcome functional limitations without delving deeply into sociopolitical discourse.",
+        "locator": "Domain One A, Theoretical Models"
+      },
+      {
+        "title": "Model Biopsychosocial",
+        "detail": "The WHO International Classification of Functioning, Disability and Health (ICF) uses the Biopsychosocial model, integrating the biological (impairment), psychological (personal factors), and social (environmental barriers) aspects of health.",
+        "locator": "Domain One A, Theoretical Models"
+      },
+      {
+        "title": "Model Social Relational",
+        "detail": "The Social Relational Model recognizes that disability results not only from physical and structural barriers, but also from interpersonal interactions and 'psycho-emotional disablism' that undermine self-esteem and social confidence.",
+        "locator": "Domain One A, Theoretical Models"
+      },
+      {
+        "title": "Model Charity",
+        "detail": "The Charity model infantilizes individuals with disabilities by framing them as tragic victims requiring philanthropic benevolence, which undermines dignity, self-determination, and legal civil rights recognition.",
+        "locator": "Domain One A, Theoretical Models"
+      },
+      {
+        "title": "Model Affirmation",
+        "detail": "Pioneered by Swain and French, the Affirmation Model reframes impairment as a valid, valued dimension of human diversity, community, and personal identity, explicitly challenging tragedy and deficit assumptions.",
+        "locator": "Domain One A, Theoretical Models"
+      }
+    ],
+    "examDistinctions": [
+      "The social model directs attention to barriers in the environment and design. Making the task operable without a mouse addresses the barrier rather than locating the problem in the individual.",
+      "The social model locates disability in barriers created by environments and systems, prompting barrier removal rather than requiring individuals to prove need.",
+      "The charity model frames disabled people as objects of pity or benevolence rather than rights-holders and participants."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain One A, Social Model; Domain One B-C, barriers and solutions",
+          "Domain One A, Social Model",
+          "Domain 1, Section A: Models of Disability",
+          "Domain 1, Section A: Models of Disability and Person-Environment Interaction"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web",
+        "title": "How People with Disabilities Use the Web",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Diverse abilities and barriers"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Models",
+      "Disability Models",
+      "Barriers",
+      "Keyboard",
+      "Biopsychosocial",
+      "Who Icf",
+      "Economic Model",
+      "Vocational"
+    ]
+  },
+  "CPACC-D1-C": {
+    "questionCount": 31,
+    "deepDiveNotes": [
+      {
+        "title": "Assistive Tech Visual",
+        "detail": "The BoK describes low-vision needs and assistive technologies. A flexible magnification setup may help this learner; match solutions to the person's preferences rather than assuming one tool works for everyone.",
+        "locator": "Domain One B-C, Low Vision; solutions and assistive technologies"
+      },
+      {
+        "title": "Episodic Access Needs",
+        "detail": "The CPACC BoK includes episodic and temporary disabilities and asks learners to identify individual-level strategies. Saving progress and allowing pauses can reduce barriers when fatigue fluctuates.",
+        "locator": "Domain One C, individual strategies for permanent, temporary and episodic disabilities; Mobility and muscle fatigue"
+      },
+      {
+        "title": "Alternative Input",
+        "detail": "False. Switch access enables users with limited motor control to operate software using one or more simple switches (e.g., head, sip-and-puff, or foot switches) via scanning or step navigation.",
+        "locator": "Domain 1, Section C: Alternative Input and Switch Access"
+      },
+      {
+        "title": "Screen Magnification",
+        "detail": "False. Screen magnifiers enlarge a small viewport window at a time, so predictable layouts, proximity of related controls, and clear headings are critical for maintaining context.",
+        "locator": "Domain 1, Sections B and C: Low Vision; Screen Magnification"
+      },
+      {
+        "title": "Deafblind Communication",
+        "detail": "People with deaf-blindness have varied communication preferences. Ask the individual and follow their lead rather than making assumptions or addressing another person by default.",
+        "locator": "Domain One B-C, Deaf-Blindness; Barriers, Solutions and Assistive Technologies"
+      },
+      {
+        "title": "Auditory Processing Support",
+        "detail": "Written information and reducing competing noise can support access, but the most useful approach should be discussed with the person. Do not assume one solution works for all.",
+        "locator": "Domain One B-C, Central Auditory Processing Disorder; Barriers and Solutions"
+      }
+    ],
+    "examDistinctions": [
+      "Alternative controls that do not depend on a precise dragging gesture can reduce motor barriers while preserving the task.",
+      "Keyboard access alone does not ensure that a task can be completed without a dragging movement. Provide an alternative way to perform the action.",
+      "Each control needs an accessible name that communicates its purpose, not just a generic role."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain One B-C, Low Vision; solutions and assistive technologies",
+          "Domain One C, Visual Disabilities and Assistive Technologies",
+          "Domain One C, individual strategies for permanent, temporary and episodic disabilities; Mobility and muscle fatigue",
+          "Domain One C, permanent, temporary and episodic disabilities and individual strategies"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web",
+        "title": "How People with Disabilities Use the Web",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Tools and techniques"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criterion 2.5.7 Dragging Movements",
+          "Success Criterion 2.1.1 Keyboard",
+          "Success Criterion 1.4.1 Use of Color",
+          "1.2.4 Captions (Live)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Keyboard",
+      "Communication",
+      "Assistive Technology",
+      "Episodic Disability",
+      "Fatigue",
+      "Adaptive Strategies",
+      "Motor Disability",
+      "Dragging"
+    ]
+  },
+  "CPACC-D2-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "Universal Design Accommodation",
+        "detail": "Universal design aims for products or environments usable by a wide range of people. An individualized accommodation is designed for a specific person's access need. Both may be useful.",
+        "locator": "Domain Two A, Accommodations and Universal Design"
+      },
+      {
+        "title": "Accommodation Vs Universal Design",
+        "detail": "An accommodation addresses an individual's access need; universal design proactively considers broad variation in the learning environment.",
+        "locator": "Domain 2, Section A: Accommodations and Universal Design"
+      },
+      {
+        "title": "Universal Design",
+        "detail": "Early inclusion of accessibility considerations can identify design constraints before they are expensive to change.",
+        "locator": "Domain 2, Sections A and B: Universal Design and Benefits of Accessibility"
+      }
+    ],
+    "examDistinctions": [
+      "Universal design can reduce barriers for many people, but it does not anticipate every person's needs. Individual accommodations may still be required.",
+      "UD is proactive and broad, but it cannot eliminate every need for individualized accommodation."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Two A, Accommodations and Universal Design",
+          "Domain 2, Section A: Accommodations and Universal Design",
+          "Domain 2, Section A: Universal Design and Accommodations",
+          "Domain 2, Sections A and B: Universal Design and Benefits of Accessibility"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criterion 1.2.2 Captions (Prerecorded)"
+        ]
+      },
+      {
+        "sourceId": "wai-involving-users",
+        "title": "Involving Users in Evaluating Web Accessibility",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+        "locators": [
+          "Relevant linked guidance"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accommodation Vs Universal Design",
+      "CPACC D2 A",
+      "Universal Design",
+      "Accommodation",
+      "Captions",
+      "Captions By Default",
+      "Alternate Format For A Learner",
+      "Flexible Input Methods"
+    ]
+  },
+  "CPACC-D2-C": {
+    "questionCount": 58,
+    "deepDiveNotes": [
+      {
+        "title": "WCAG Accessible Authentication",
+        "detail": "False. WCAG 2.2 SC 3.3.8 Accessible Authentication (Minimum) prohibits requiring a cognitive function test (like memorizing passwords without paste/manager support or solving puzzles) unless an accessible alternative is provided.",
+        "locator": "Domain 2, Section C: WCAG 2.2 Accessibility Requirements"
+      },
+      {
+        "title": "WCAG Target Size",
+        "detail": "WCAG 2.2 includes a success criterion about target size minimum, with defined exceptions. The issue should be evaluated against the criterion rather than assuming every small target automatically fails.",
+        "locator": "Domain Two C, WCAG 2.2 principles and criteria"
+      },
+      {
+        "title": "WCAG Text Spacing",
+        "detail": "False. WCAG 1.4.12 requires that no loss of content or functionality occur when users override line height, paragraph spacing, letter spacing, and word spacing up to the defined thresholds.",
+        "locator": "Domain 2, Section C: WCAG Success Criteria"
+      },
+      {
+        "title": "WCAG Understandable Predictable",
+        "detail": "False. Consistent navigation (WCAG 3.2.3) and consistent identification (WCAG 3.2.4) make interfaces predictable and understandable, especially for cognitive and screen-reader users.",
+        "locator": "Domain Two C, WCAG Understandable"
+      },
+      {
+        "title": "WCAG Language",
+        "detail": "False. Without a programmatic page language (WCAG 3.1.1), screen readers may apply the wrong language pronunciation rules, making speech output difficult or impossible to understand.",
+        "locator": "Domain 2, Section C: WCAG Language Requirements"
+      },
+      {
+        "title": "WCAG Text Alternatives",
+        "detail": "Non-text content that conveys information needs an appropriate text alternative that serves an equivalent purpose. The alternative should reflect the image's function in context.",
+        "locator": "Domain Two C, Perceivable; Text Alternatives"
+      }
+    ],
+    "examDistinctions": [
+      "An alternative should communicate the image's relevant information or purpose in context. A file name usually does not provide an equivalent description.",
+      "Information must be presented in ways users can perceive; color-only distinctions can exclude people who cannot distinguish those colors.",
+      "Digital formats may still have inaccessible structure, reading order, text alternatives, or controls; format alone does not guarantee access."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Two C, WCAG Principles; Perceivable",
+          "Domain Two C, Apply Accessibility Principles; Operable",
+          "Domain Two C, Operable",
+          "Domain Two C, WCAG Principles; Understandable"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criterion 1.4.1 Use of Color",
+          "Principle 1, Perceivable",
+          "Success Criterion 2.4.7 Focus Visible",
+          "Guideline 3.2 Predictable"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "WCAG",
+      "Perceivable",
+      "Focus Visible",
+      "Understandable",
+      "Text Alternatives",
+      "Low Vision",
+      "Reflow",
+      "WCAG 22"
+    ]
+  },
+  "CPACC-D3-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "UN CRPD Accessibility",
+        "detail": "Article 9 covers access to the physical environment, transportation, information and communications, and other facilities and services open or provided to the public. This asks about the Convention framework, not one country's domestic law.",
+        "locator": "Domain Three A, CRPD; Article 9 Accessibility"
+      },
+      {
+        "title": "Rights Instrument Types",
+        "detail": "The CPACC BoK distinguishes international declarations and conventions as different kinds of instruments. The CRPD is a convention; the Universal Declaration of Human Rights is a declaration.",
+        "locator": "Domain Three A, International Declarations and Conventions on Disability Rights"
+      },
+      {
+        "title": "UN CRPD Accessibility",
+        "detail": "False. UN CRPD Article 9 explicitly covers equal access to the physical environment, transportation, AND information and communications technologies (ICT) and systems.",
+        "locator": "Domain 3, Section A: CRPD"
+      },
+      {
+        "title": "UN CRPD",
+        "detail": "The CRPD recognizes accessibility as essential to enable independent living and full participation on an equal basis.",
+        "locator": "Domain 3, Section A: CRPD and Accessibility"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Three A, CRPD; Article 9 Accessibility",
+          "Domain Three A-C, International, Regional and National Instruments",
+          "Domain Three A, International Declarations and Conventions on Disability Rights",
+          "Domain 3, Section A: International Declarations and Conventions"
+        ]
+      },
+      {
+        "sourceId": "crpd-text",
+        "title": "Convention on the Rights of Persons with Disabilities",
+        "version": "Official UN/OHCHR text",
+        "url": "https://www.ohchr.org/Documents/HRBodies/CRPD/CRPD_ENG.pdf",
+        "locators": [
+          "Article 9, Accessibility",
+          "Convention text; distinguish international instrument from domestic law",
+          "Convention title and text",
+          "Convention text"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "UN CRPD Accessibility",
+      "CPACC D3 A",
+      "UN CRPD",
+      "International Rights",
+      "Jurisdiction",
+      "Accessibility",
+      "Legal Scope",
+      "Instruments"
+    ]
+  },
+  "CPACC-D1-D": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "Demographics Context",
+        "detail": "Disability statistics depend on definitions, data collection methods, population and time period. Interpreting the context is necessary before comparing estimates or drawing implications.",
+        "locator": "Domain One D, Data Trends and Implications of Disability Demographics and Statistics"
+      },
+      {
+        "title": "Disability Demographics",
+        "detail": "Aging can relate to diverse changes in vision, hearing, dexterity, cognition, and other functions, with substantial variation among individuals.",
+        "locator": "Domain 1, Section D: Disability Demographics and Aging"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain One D, Data Trends and Implications of Disability Demographics and Statistics",
+          "Domain 1, Section D: Disability Demographics and Statistics",
+          "Domain 1, Section D: Disability Demographics and Aging"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web",
+        "title": "How People with Disabilities Use the Web",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Relevant linked guidance"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "CPACC Demographics Context",
+      "CPACC D1 D",
+      "Demographics",
+      "Data Literacy",
+      "Definitions",
+      "Survey Wording",
+      "Sampling Frame",
+      "Population Denominator"
+    ]
+  },
+  "CPACC-D2-D": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "Built Environment Inclusive Design",
+        "detail": "Equitable use means the design is useful and marketable to people with diverse abilities. An integrated step-free approach supports access without separating users into a different entrance path.",
+        "locator": "Domain Two D, Principles for the Built Environment; Domain Two E, Equitable Use"
+      },
+      {
+        "title": "Built Environment Wayfinding",
+        "detail": "Access depends on the connected journey through an environment; an accessible isolated feature is insufficient if routes and wayfinding fail.",
+        "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment"
+      },
+      {
+        "title": "Built Environment Accessibility",
+        "detail": "Blocked routes, broken lifts, or unavailable equipment can negate an accessible design; maintenance and operations matter.",
+        "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Two D, Principles for the Built Environment; Domain Two E, Equitable Use",
+          "Domain Two D-E, Built Environment and Equitable Use",
+          "Domain 2, Section D: Accessibility Principles for the Built Environment",
+          "Domain 2, Section D: Accessible Built Environments and Communication"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Built Environment Accessibility",
+      "CPACC D2 D",
+      "Built Environment",
+      "Equitable Use",
+      "Universal Design",
+      "Continuous Route",
+      "Clear Wayfinding",
+      "Door And Lift Maintenance"
+    ]
+  },
+  "CPACC-D2-B": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "Accessibility Usability Benefits",
+        "detail": "Accessibility and usability are related. Improvements that remove barriers for people with disabilities can also make tasks clearer or more efficient for other users, though the concepts are not identical.",
+        "locator": "Domain Two B, Benefits of Accessibility; Domain Two A, Accessibility, Usability and Universal Design"
+      },
+      {
+        "title": "Accessibility Benefits",
+        "detail": "Accessibility can improve reach, flexibility, and usability for disabled users and people facing temporary or situational constraints.",
+        "locator": "Domain 2, Section B: Benefits of Accessibility"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Two B, Benefits of Accessibility; Domain Two A, Accessibility, Usability and Universal Design",
+          "Domain Two A-B, Accessibility, Usability and Benefits of Accessibility",
+          "Domain 2, Section B: Benefits of Accessibility",
+          "Domain Two B, Benefits of Accessibility"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web",
+        "title": "How People with Disabilities Use the Web",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Relevant linked guidance"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessibility Benefits",
+      "CPACC D2 B",
+      "Usability",
+      "Benefits",
+      "Inclusive Design",
+      "Accessibility",
+      "Task Completion",
+      "Customer Reach"
+    ]
+  },
+  "CPACC-D3-D": {
+    "questionCount": 15,
+    "deepDiveNotes": [
+      {
+        "title": "Procure Cvaa",
+        "detail": "The CVAA brought 1930s communications law into the digital age, requiring Advanced Communications Services (interconnected VoIP, messaging, video conferencing) and IP-delivered video programming previously shown on TV to be accessible.",
+        "locator": "Domain Three D, Procurement Laws and Regulations"
+      },
+      {
+        "title": "Procure Acaa",
+        "detail": "Department of Transportation regulations under the ACAA require commercial airlines operating flights to/from the US to make primary website booking channels and airport self-service kiosks accessible to passengers with disabilities.",
+        "locator": "Domain Three D, Procurement Laws and Regulations"
+      },
+      {
+        "title": "Procure Section 508",
+        "detail": "Section 508 mandates that federal agencies incorporate accessibility into every phase of developing, procuring, maintaining, or using Information and Communication Technology (ICT), regardless of contract value or litigation status.",
+        "locator": "Domain Three D, Procurement Laws and Regulations"
+      },
+      {
+        "title": "Procure Contract Terms",
+        "detail": "A contract SLA requires the vendor to repair critical accessibility defects within established timeframes (e.g. 30 days for blocker bugs), protecting the procuring organization from acquiring persistent non-compliant technical debt.",
+        "locator": "Domain Three D, Procurement Laws and Regulations"
+      },
+      {
+        "title": "ACR Red Flags",
+        "detail": "Claiming 100% 'Supports' without remarks, evaluation testing details, or assistive technology configurations is a classic sign of vendor 'greenwashing.' Transparent, credible ACRs document known gaps and remediation roadmaps.",
+        "locator": "Domain Three D, Procurement Laws and Regulations"
+      },
+      {
+        "title": "Procure Undue Burden",
+        "detail": "An 'undue burden' exception requires demonstrating that compliance would impose significant difficulty or expense relative to the agency's total available resources, and requires official documentation from agency leadership.",
+        "locator": "Domain Three D, Procurement Laws and Regulations"
+      }
+    ],
+    "examDistinctions": [
+      "The CPACC BoK treats procurement as a lifecycle process. Accessibility criteria should inform sourcing, negotiation, selection and ongoing use rather than being deferred until after purchase."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Three D, Procurement Laws and Domain Three F, Purchasing Processes and Public Procurement",
+          "Domain Three D and F, Procurement and Purchasing Processes",
+          "Domain 3, Section D: Accessibility Policies and Management Strategies",
+          "Domain 3, Section D: Procurement and Accessibility Conformance Reports"
+        ]
+      },
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Three C, Procurement Process"
+        ]
+      },
+      {
+        "sourceId": "iti-acr-vpat",
+        "title": "ITI Accessibility Conformance Reports and VPAT resources",
+        "version": "Verify current template at release",
+        "url": "https://www.itic.org/policy/accessibility/vpat",
+        "locators": [
+          "VPAT and Accessibility Conformance Report resources"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Procurement",
+      "Lifecycle",
+      "Section 508",
+      "VPAT",
+      "ACR",
+      "Accessibility Requirements",
+      "Far 39 2",
+      "EN 301 549"
+    ]
+  },
+  "CPACC-D1-B": {
+    "questionCount": 61,
+    "deepDiveNotes": [
+      {
+        "title": "Psychological Access",
+        "detail": "Predictability, clear information and control can reduce barriers for users with psychological or cognitive disabilities. Ask users and evaluate the specific interaction rather than assuming a diagnosis or one universal solution.",
+        "locator": "Domain One B-C, Psychological Disabilities; Barriers and Solutions"
+      },
+      {
+        "title": "Seizure Motion Safety",
+        "detail": "Photosensitive seizures and motion sensitivity are covered in the CPACC BoK. Teams should evaluate potentially harmful flashing and give users control over nonessential motion where appropriate.",
+        "locator": "Domain One B-C, Seizure Disabilities; Barriers and Solutions"
+      },
+      {
+        "title": "Neurodiversity",
+        "detail": "False. Neurodivergent people are highly diverse; offering user-controllable flexibility (contrast, motion reduction, clear structure, distraction minimization) respects varying needs.",
+        "locator": "Domain 1, Section B: Cognitive Disabilities and Neurodiversity"
+      },
+      {
+        "title": "Visual Information Cues",
+        "detail": "False. Relying on color alone violates WCAG 1.4.1 Use of Color; adding direct data labels, shapes, or patterns makes chart categories distinguishable without color perception.",
+        "locator": "Domain One B, Color Vision Deficiency; Domain Two C, Use of Color"
+      },
+      {
+        "title": "Situational Disability",
+        "detail": "False. Accessible design solutions like one-handed layouts, captions in noisy rooms, and high contrast in bright sunlight routinely solve situational barriers as well.",
+        "locator": "Domain 1, Section B: Situational Disabilities"
+      },
+      {
+        "title": "Temporary Disability",
+        "detail": "False. Temporary impairments like a broken arm create real motor access needs that directly benefit from keyboard navigation, voice control, and large click targets.",
+        "locator": "Domain 1, Section B: Temporary and Situational Disabilities"
+      }
+    ],
+    "examDistinctions": [
+      "Louder audio does not provide access to people who cannot hear it. Captions or another suitable text alternative communicates the spoken information visually.",
+      "Decorative purpose does not remove potential risk from flashing content. Review the effect and applicable seizure safety criteria; do not rely on users to look away.",
+      "False. Assuming a disabled employee cannot handle challenging work is an attitudinal barrier that restricts opportunity even in physically accessible environments."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain One B-C, Auditory Disabilities; Barriers and Solutions",
+          "Domain One B, Cognitive Disabilities; Barriers and Solutions",
+          "Domain One B, Cognitive Disabilities; Domain Two B, Benefits of Accessibility",
+          "Domain One B-C, Seizure Disabilities; Barriers and Solutions"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criterion 1.2.2 Captions (Prerecorded)",
+          "Guidelines 3.1 Readable and 3.3 Input Assistance",
+          "Guideline 2.3 Seizures and Physical Reactions",
+          "Guideline 3.2 Predictable; Guideline 2.2 Enough Time"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Auditory Disability",
+      "Captions",
+      "Cognitive Disability",
+      "Plain Language",
+      "Seizure Disability",
+      "Flashing",
+      "Psychological Disability",
+      "Individual Needs"
+    ]
+  },
+  "CPACC-D2-E": {
+    "questionCount": 39,
+    "deepDiveNotes": [
+      {
+        "title": "Universal Design Perceptible Information",
+        "detail": "False. Perceptible Information calls for presenting essential information redundantly through multiple sensory modes (pictorial, verbal, tactile) so users with diverse sensory abilities perceive it.",
+        "locator": "Domain Two E, Seven Principles of Universal Design; Perceptible Information"
+      },
+      {
+        "title": "Universal Design Principles",
+        "detail": "False. Low Physical Effort minimizes sustained physical force and repetitive strain—lever handles or automatic doors exemplify it, whereas tight twisting knobs conflict with it.",
+        "locator": "Domain 2, Section E: Low Physical Effort"
+      },
+      {
+        "title": "Universal Design Tolerance Error",
+        "detail": "Tolerance for Error minimizes hazards and adverse consequences of accidental or unintended actions. Confirmation and correction can help prevent costly mistakes.",
+        "locator": "Domain Two E, Seven Principles of Universal Design; Tolerance for Error"
+      },
+      {
+        "title": "Universal Design Simple Intuitive",
+        "detail": "Simple and Intuitive Use emphasizes that design is easy to understand regardless of the user's experience, knowledge, language skills or concentration level.",
+        "locator": "Domain Two E, Seven Principles of Universal Design; Simple and Intuitive Use"
+      },
+      {
+        "title": "Universal Design Low Effort",
+        "detail": "Low Physical Effort allows users to operate a design efficiently and comfortably with a minimum of fatigue. The manual option also preserves flexibility.",
+        "locator": "Domain Two D-E, Built Environment and Seven Principles; Low Physical Effort"
+      },
+      {
+        "title": "Universal Design Size Space",
+        "detail": "The principle asks whether appropriate space is available for approach, reach, manipulation and use by people with diverse bodies and mobility.",
+        "locator": "Domain Two E, Seven Principles; Size and Space for Approach and Use"
+      }
+    ],
+    "examDistinctions": [
+      "The principle aims to minimize hazards and adverse consequences of accidental actions. It does not require removing useful choices."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Two E, Seven Principles of Universal Design; Tolerance for Error",
+          "Domain Two E, Seven Principles of Universal Design; Perceptible Information",
+          "Domain Two E, Seven Principles of Universal Design; Simple and Intuitive Use",
+          "Domain Two D-E, Built Environment and Seven Principles; Size and Space for Approach and Use"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Universal Design",
+      "Tolerance For Error",
+      "Perceptible Information",
+      "Simple Intuitive Use",
+      "Low Physical Effort",
+      "Built Environment",
+      "Space",
+      "Size And Space"
+    ]
+  },
+  "CPACC-D2-F": {
+    "questionCount": 16,
+    "deepDiveNotes": [
+      {
+        "title": "UDL Proactive Design",
+        "detail": "Traditional accommodations react after a student self-identifies with medical documentation, retrofitting individual fixes. UDL proactively anticipates learner variability from the curriculum design phase, building flexibility into course materials for everyone.",
+        "locator": "Domain Two F, Universal Design for Learning"
+      },
+      {
+        "title": "UDL Construct Barriers",
+        "detail": "A construct-irrelevant barrier tests abilities unrelated to the targeted learning construct. In a history exam, fine motor handwriting speed and physical endurance can artificially suppress scores without reflecting actual mastery of historical concepts.",
+        "locator": "Domain Two F, Universal Design for Learning"
+      },
+      {
+        "title": "UDL Multiple Representation",
+        "detail": "Offering information through varied sensory modalities (text, 3D interactive models, narrated video) demonstrates multiple means of representation (the 'What' of learning), allowing learners to perceive and comprehend concepts through diverse pathways.",
+        "locator": "Domain Two F, Universal Design for Learning"
+      },
+      {
+        "title": "UDL Brain Networks",
+        "detail": "CAST's UDL framework maps learning to three brain networks: Affective networks address the 'Why' (engagement and motivation), Recognition networks address the 'What' (representation), and Strategic networks address the 'How' (action and expression).",
+        "locator": "Domain Two F, Universal Design for Learning"
+      },
+      {
+        "title": "UDL Symbols Clarification",
+        "detail": "Under UDL Guideline 2 (Provide options for language and symbols), embedding interactive glossaries, syntax guides, and symbol decoders clarifies complex terms, supporting non-native speakers, students with dyslexia, and novice learners.",
+        "locator": "Domain Two F, Universal Design for Learning"
+      },
+      {
+        "title": "UDL Multiple Action",
+        "detail": "Allowing learners choice in media and tools to express their knowledge demonstrates multiple means of action and expression (the 'How' of learning), removing construct-irrelevant barriers while maintaining rigorous learning objectives.",
+        "locator": "Domain Two F, Universal Design for Learning"
+      }
+    ],
+    "examDistinctions": [
+      "False. Sustaining interest, effort, and persistence is the core of Multiple Means of Engagement (the \"why\" of learning), whereas Representation addresses how information is presented."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Two F, Principles of Universal Design for Learning; Multiple Means of Engagement",
+          "Domain Two F, Principles of Universal Design for Learning",
+          "Domain Two F, Principles of Universal Design for Learning; Multiple Means of Action and Expression",
+          "Domain 2, Section F: Universal Design for Learning"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "UDL",
+      "Engagement",
+      "Action And Expression",
+      "Representation",
+      "Action Expression",
+      "Assessment",
+      "Learning Design",
+      "Affective Network"
+    ]
+  },
+  "CPACC-D3-E": {
+    "questionCount": 18,
+    "deepDiveNotes": [
+      {
+        "title": "ICT Closed Functionality",
+        "detail": "Closed functionality refers to ICT where end users cannot install personal assistive technology (like personal screen readers) due to design or security limitations (e.g. airport check-in kiosks, smart ticket vending machines), necessitating built-in accessible features.",
+        "locator": "Domain Three E, Applying Standards to ICT"
+      },
+      {
+        "title": "ICT Functional Performance",
+        "detail": "Functional Performance Criteria (FPC) provide outcome-based performance metrics (e.g. usage without vision, usage with limited manipulation). They apply when technical standards don't address a technology or when assessing whether equivalent facilitation was achieved.",
+        "locator": "Domain Three E, Applying Standards to ICT"
+      },
+      {
+        "title": "ICT Atag Duality",
+        "detail": "ATAG 2.0 has two distinct pillars: Part A mandates that the authoring interface itself is accessible to authors with disabilities; Part B mandates that the tool supports, preserves, and promotes the generation of accessible web content.",
+        "locator": "Domain Three E, Applying Standards to ICT"
+      },
+      {
+        "title": "ICT Hardware Operable Parts",
+        "detail": "Hardware standards specify physical reach ranges (typically 15 to 48 inches above the floor for unobstructed forward and side reach) and operable force limits (under 5 lbs) to ensure operable parts are accessible to wheelchair users.",
+        "locator": "Domain Three E, Applying Standards to ICT"
+      },
+      {
+        "title": "ICT Wcag2ict Mapping",
+        "detail": "WCAG2ICT (Guidance on Applying WCAG to Non-Web Information and Communications Technologies) clarifies how WCAG criteria apply to native desktop apps, mobile operating systems, and standalone documents like PDFs.",
+        "locator": "Domain Three E, Applying Standards to ICT"
+      },
+      {
+        "title": "ICT Speech Output",
+        "detail": "To protect privacy and security when handling sensitive financial or personal data on closed ICT machines, speech output must be delivered privately through a standard headphone jack or private audio connection.",
+        "locator": "Domain Three E, Applying Standards to ICT"
+      }
+    ],
+    "examDistinctions": [
+      "Automated tools detect only certain categories of issues and cannot replace human evaluation of all requirements and user experiences.",
+      "A credible evaluation uses a representative sample that covers relevant page types and complete processes, rather than assuming one page represents the whole site."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Three E, Applying Accessibility Standards and Regulations to ICT",
+          "Domain Three C and E, National Instruments and Applying ICT Standards",
+          "Domain 3, Section E: Accessibility Evaluation and Conformance",
+          "Domain 3, Section E: Accessibility Evaluation and User Involvement"
+        ]
+      },
+      {
+        "sourceId": "wcag-em",
+        "title": "WCAG Evaluation Methodology (WCAG-EM)",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/",
+        "locators": [
+          "WCAG-EM: Evaluation methodology",
+          "WCAG-EM: Define the scope and explore the target website",
+          "WCAG-EM: Define the evaluation scope",
+          "WCAG-EM: Report the evaluation findings"
+        ]
+      },
+      {
+        "sourceId": "wai-involving-users",
+        "title": "Involving Users in Evaluating Web Accessibility",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/planning/involving-users/",
+        "locators": [
+          "Involving Users in Web Projects"
+        ]
+      },
+      {
+        "sourceId": "iti-acr-vpat",
+        "title": "ITI Accessibility Conformance Reports and VPAT resources",
+        "version": "Verify current template at release",
+        "url": "https://www.itic.org/policy/accessibility/vpat",
+        "locators": [
+          "VPAT/Accessibility Conformance Report resources"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "ICT",
+      "ICT Standards",
+      "Jurisdiction",
+      "Procurement",
+      "Law",
+      "Closed Functionality",
+      "Standards",
+      "Wcag2ict"
+    ]
+  },
+  "CPACC-D3-F": {
+    "questionCount": 26,
+    "deepDiveNotes": [
+      {
+        "title": "Accessibility Governance Measures",
+        "detail": "Organizational accessibility management includes planning, responsibilities, implementation and evaluation. Monitoring progress helps identify where the program needs further work.",
+        "locator": "Domain Three F, Integrating ICT Accessibility Across the Organization; Evaluating for Accessibility"
+      },
+      {
+        "title": "Org Accessibility Management",
+        "detail": "Integrating ICT accessibility requires organizational planning, implementation and sustaining practices. Policy statements need roles and processes to turn them into ongoing work.",
+        "locator": "Domain Three F, Integrating ICT Accessibility Across the Organization; Initiate, Plan, Implement, Sustain"
+      },
+      {
+        "title": "Accessibility Capacity",
+        "detail": "Accessibility depends on decisions across design, content, development, procurement, leadership, and support, so ongoing role-specific capacity building is valuable.",
+        "locator": "Domain 3, Section F: Organizational Accessibility Capacity and Training"
+      },
+      {
+        "title": "Accessibility Program",
+        "detail": "Sustainable accessibility needs distributed capability, documented processes, and organizational ownership rather than relying on a single champion.",
+        "locator": "Domain 3, Section D: Accessibility Organizational Strategy and Capacity"
+      },
+      {
+        "title": "Accessibility Planning",
+        "detail": "False. Effective governance assigns clear ownership, prioritizes issues by user impact, sets target dates, and verifies fixes through retesting.",
+        "locator": "Domain 3, Section D: Accessibility Remediation and Accountability"
+      },
+      {
+        "title": "Accessibility Policy",
+        "detail": "A statement should help users understand the organization's approach and how to seek assistance or report accessibility barriers.",
+        "locator": "Domain 3, Section D: Accessibility Statements and Feedback Processes"
+      }
+    ],
+    "examDistinctions": [
+      "Remediation should be verified to ensure the change resolves the barrier and does not introduce new issues.",
+      "Outcome measures help show whether program activity improves real accessibility rather than only documenting activity volume."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Three F, Integrating ICT Accessibility Across the Organization; Initiate, Plan, Implement, Sustain",
+          "Domain Three F, Integrating ICT Accessibility Across the Organization",
+          "Domain Three F, Integrating ICT Accessibility Across the Organization; Evaluating for Accessibility",
+          "Domain 3, Section F: Managing Accessibility and Ongoing Monitoring"
+        ]
+      },
+      {
+        "sourceId": "wai-involving-users",
+        "title": "Involving Users in Evaluating Web Accessibility",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/planning/involving-users/",
+        "locators": [
+          "Involving Users in Web Projects"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Governance",
+      "Management",
+      "Measurement",
+      "Accessibility Process"
+    ]
+  },
+  "CPACC-D3-B": {
+    "questionCount": 18,
+    "deepDiveNotes": [
+      {
+        "title": "Reg Uncrpd Art9",
+        "detail": "Article 9 of the UN CRPD is the foundational global treaty provision on Accessibility, requiring governments to identify and eliminate obstacles to information, communications, and other services, including electronic services and emergency services.",
+        "locator": "Domain Three B, Regional Instruments"
+      },
+      {
+        "title": "Reg European A11y ACT",
+        "detail": "Unlike the earlier EU Web Accessibility Directive which applied to public sector websites, the European Accessibility Act (EAA) targets key private sector commercial products and services (computers, ATMs, ticketing, e-commerce, banking, e-books).",
+        "locator": "Domain Three B, Regional Instruments"
+      },
+      {
+        "title": "Reg Uk Equality ACT",
+        "detail": "In UK equality law, the duty to make reasonable adjustments is 'anticipatory.' Organizations must foresee potential barriers and address them in advance for disabled people as a class, rather than waiting for an individual to encounter a barrier.",
+        "locator": "Domain Three B, Regional Instruments"
+      },
+      {
+        "title": "Reg Accessible Canada ACT",
+        "detail": "The Accessible Canada Act sets the ambitious target of realizing a barrier-free Canada by 2040, creating proactive accessibility requirements, published accessibility plans, and compliance reporting for federally regulated entities.",
+        "locator": "Domain Three B, Regional Instruments"
+      },
+      {
+        "title": "Reg Eu Web Directive",
+        "detail": "The EU Web Accessibility Directive mandates that public sector websites publish an Accessibility Statement detailing conformance status, non-accessible content explanations, and an accessible feedback contact mechanism.",
+        "locator": "Domain Three B, Regional Instruments"
+      },
+      {
+        "title": "Reg Australia Dda",
+        "detail": "In Maguire v Sydney Organising Committee for the Olympic Games (SOCOG), the Australian Human Rights and Equal Opportunity Commission ruled that failing to provide an accessible website violated Section 24 of the DDA.",
+        "locator": "Domain Three B, Regional Instruments"
+      }
+    ],
+    "examDistinctions": [
+      "The ADA's application to digital services depends on statutory context and legal interpretation; technical conformance is important but does not alone settle all legal questions."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain Three B, Regional Instruments on Human and Disability Rights",
+          "Domain Three B-C, Regional and National Instruments",
+          "Domain 3, Section B: United States Disability Laws and the ADA",
+          "Domain 3, Section B: International Accessibility Laws and Policies"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Regional Laws",
+      "Regional Instruments",
+      "Human Rights",
+      "Jurisdiction",
+      "National Law",
+      "Legal Scope",
+      "EAA",
+      "Europe"
+    ]
+  },
+  "CPACC-D1-E": {
+    "questionCount": 13,
+    "deepDiveNotes": [
+      {
+        "title": "Disability Identity",
+        "detail": "False. Respectful communication follows the individual's stated preference, whether they use identity-first language (\"disabled person\"), person-first language (\"person with a disability\"), or another term.",
+        "locator": "Domain 1, Section E: Disability Etiquette"
+      },
+      {
+        "title": "Disability Etiquette",
+        "detail": "People who are deaf and hard of hearing have diverse identities, languages, and communication preferences; do not assume a single approach.",
+        "locator": "Domain 1, Sections B and E: Deafness, Culture, and Etiquette"
+      }
+    ],
+    "examDistinctions": [
+      "Verbal descriptions make important visual content available to audience members who cannot see it."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "cpacc-bok-v3",
+        "title": "IAAP CPACC Body of Knowledge",
+        "version": "V3 (August 2024)",
+        "url": null,
+        "locators": [
+          "Domain 1, Section E: Disability Etiquette",
+          "Domain 1, Section E: Disability Etiquette and Assistive Devices",
+          "Domain 1, Sections B and E: Deafness, Culture, and Etiquette",
+          "Domain 1, Section E: Disability Etiquette and Communication"
+        ]
+      }
+    ],
+    "keyTerms": []
+  },
+  "WAS-D1-B": {
+    "questionCount": 21,
+    "deepDiveNotes": [
+      {
+        "title": "Semantic HTML Controls",
+        "detail": "Native HTML controls provide built-in semantics and interaction behavior. If a custom control is necessary, it needs equivalent semantics and keyboard interaction rather than visual styling alone.",
+        "locator": "Domain One B, Semantic HTML and Custom Controls; Domain One F, Standard Controls vs. Custom Controls"
+      },
+      {
+        "title": "Dynamic Status Messages",
+        "detail": "Dynamic updates outside the current focus need to be communicated to assistive technology when appropriate. The implementation should expose the status while preserving a usable focus experience.",
+        "locator": "Domain One B, Dynamic Content and Managing State"
+      },
+      {
+        "title": "Device Independent Events",
+        "detail": "Keyboard shortcuts tied to specific character keys may conflict with speech input or other commands; use appropriate activation patterns and provide user control where required.",
+        "locator": "Domain One B, Device Independent Event Handlers and Simplify Events"
+      },
+      {
+        "title": "Dynamic Content",
+        "detail": "Visual changes do not necessarily generate an announcement. The update may need appropriate semantics and testing to ensure it is available to assistive technology.",
+        "locator": "Domain One B, Dynamic Content and Managing State"
+      },
+      {
+        "title": "Focus Management",
+        "detail": "False. Opening a modal dialog should move focus inside the dialog and keep background controls inert so keyboard users do not tab blindly behind the modal.",
+        "locator": "Domain One B, Managing Focus; Domain One C, Interactive Widgets"
+      },
+      {
+        "title": "Semantic HTML",
+        "detail": "False. Native <a href> elements provide built-in link role, keyboard focus, and Enter activation; a <span> has none of these unless manually engineered.",
+        "locator": "Domain One B, Semantic HTML and Custom Controls"
+      }
+    ],
+    "examDistinctions": [
+      "A visual change does not guarantee that assistive technology will receive or announce it. Developers need to expose relevant status information programmatically and test the result.",
+      "Semantic table markup exposes row, column, and header relationships that visual styling alone does not provide.",
+      "Placeholders can disappear and may be low contrast; persistent visible labels and programmatic association provide more reliable identification."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain One B, Semantic HTML and Custom Controls; Domain One F, Standard Controls vs. Custom Controls",
+          "Domain One B, Dynamic Content and Managing State",
+          "Domain One B, Device Independent Event Handlers; Simplify Events",
+          "Domain One B, Semantic HTML and Custom Controls"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criterion 2.1.1 Keyboard and 4.1.2 Name, Role, Value",
+          "Success Criterion 4.1.3 Status Messages",
+          "2.1.1 Keyboard",
+          "1.3.1 Info and Relationships"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "locators": [
+          "Dialog (Modal) pattern: keyboard interaction",
+          "Dialog pattern: keyboard interaction"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Semantic HTML",
+      "Keyboard",
+      "Dynamic Content",
+      "Events",
+      "Focus Management",
+      "Forms",
+      "Labels",
+      "Status Messages"
+    ]
+  },
+  "WAS-D1-F": {
+    "questionCount": 18,
+    "deepDiveNotes": [
+      {
+        "title": "Button Vs Div",
+        "detail": "Native `<button>` elements respond to both Enter and Space keys automatically and trigger form submissions. A custom `<div role=\"button\" tabindex=\"0\">` only receives focus; authors must write custom keydown listeners for Enter and Space.",
+        "locator": "Domain One F, Standard Controls vs. Custom Controls"
+      },
+      {
+        "title": "Select Vs Combobox",
+        "detail": "Native `<select>` elements provide rich out-of-the-box keyboard behaviors: Arrow keys to move selection, Escape/Alt+Up to close, Home/End, and typing letters to jump to matching options. Custom comboboxes must implement all of these.",
+        "locator": "Domain One F, Standard Controls vs. Custom Controls"
+      },
+      {
+        "title": "Details Summary Pattern",
+        "detail": "Native `<details>` and `<summary>` elements provide disclosure semantics out of the box: the summary acts as an accessible button with state, toggleable via Enter and Space, exposing open/closed states without ARIA scripting.",
+        "locator": "Domain One F, Standard Controls vs. Custom Controls"
+      },
+      {
+        "title": "Native Dialog Benefits",
+        "detail": "Calling `dialog.showModal()` provides native top-layer placement, traps focus within the modal, dismisses on Escape, and marks outside content inert to assistive technologies without complex third-party scripting.",
+        "locator": "Domain One F, Standard Controls vs. Custom Controls"
+      },
+      {
+        "title": "Link Vs Button Semantics",
+        "detail": "Semantically and functionally, links navigate users to a new document, location, or URL. Buttons perform actions (opening dialogs, submitting forms, toggling controls) without changing the page URL.",
+        "locator": "Domain One F, Standard Controls vs. Custom Controls"
+      },
+      {
+        "title": "Custom Checkbox State",
+        "detail": "Under WAI-ARIA, a tri-state checkbox uses `aria-checked=\"mixed\"` to represent an indeterminate state (e.g. when some but not all sub-options are selected in a nested checklist).",
+        "locator": "Domain One F, Standard Controls vs. Custom Controls"
+      }
+    ],
+    "examDistinctions": [
+      "Visual appearance alone does not create the semantic role or keyboard behavior. Native controls provide these features; custom controls need them implemented.",
+      "Replacing a native control creates responsibility for its complete interaction and accessibility behavior, not just appearance.",
+      "A role alone does not supply the expected interaction. Custom sliders need keyboard behavior and current value semantics as well as an accessible name."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain One B, Semantic HTML and Custom Controls; Domain One F",
+          "Domain One F, Standard Controls vs. Custom Controls",
+          "Domain One F, Standard Controls vs. Custom Controls; Domain One C, Interactive Widgets",
+          "Domain One F, Custom Controls; Domain One D, Roles and States"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/",
+        "locators": [
+          "Listbox pattern: keyboard interaction",
+          "Listbox pattern",
+          "Radio Group pattern",
+          "Tabs pattern"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Custom Controls",
+      "Native Controls",
+      "Keyboard",
+      "Button",
+      "Semantic HTML",
+      "Listbox",
+      "State",
+      "Radio Group"
+    ]
+  },
+  "WAS-D1-D": {
+    "questionCount": 22,
+    "deepDiveNotes": [
+      {
+        "title": "ARIA Name Role Value",
+        "detail": "A role communicates semantics, but the widget also needs appropriate keyboard interaction, focus management and state behavior. The APG describes patterns but does not replace implementation and testing.",
+        "locator": "Domain One C-D, Interactive Controls and ARIA Authoring Practices Guide"
+      },
+      {
+        "title": "Apg Pattern Guidance",
+        "detail": "The APG helps authors understand widget patterns and interaction expectations. The implementation still needs to fit the use case and be tested with browsers and assistive technologies.",
+        "locator": "Domain One D, ARIA Authoring Practices Guide"
+      },
+      {
+        "title": "ARIA Presentation",
+        "detail": "False. role=\"presentation\" (or role=\"none\") strips the implicit semantics of the element AND its required owned children (such as <tr>/<td> or <li>) from the accessibility tree.",
+        "locator": "Domain One D, ARIA Roles and Accessibility Tree"
+      },
+      {
+        "title": "Accessibility Tree",
+        "detail": "The accessibility tree is a programmatic representation derived from document semantics and interface properties, consumed by assistive technologies through platform APIs.",
+        "locator": "Domain One D, Accessibility Tree and Its Impact on Assistive Technology Users"
+      },
+      {
+        "title": "ARIA Relationships",
+        "detail": "ARIA relationships affect the accessibility tree and should be used carefully; semantic DOM structure is often a more robust way to establish order and relationships.",
+        "locator": "Domain One D, Accessibility Tree and WAI-ARIA Properties"
+      },
+      {
+        "title": "ARIA Hidden",
+        "detail": "Focusable descendants should not remain available to keyboard users while hidden from the accessibility tree; visibility and interaction state must remain aligned.",
+        "locator": "Domain One D, ARIA and the Accessibility Tree"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain One D, Accessible Names and Descriptions; Roles, States and Properties",
+          "Domain One C-D, Interactive Controls and ARIA Authoring Practices Guide",
+          "Domain One D, ARIA Authoring Practices Guide",
+          "Domain One D, WAI-ARIA Roles, States, and Properties"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criterion 4.1.2 Name, Role, Value",
+          "2.5.3 Label in Name",
+          "2.5.3 Label in Name; 4.1.2 Name, Role, Value"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "locators": [
+          "Read Me First; keyboard interaction patterns",
+          "Read Me First; pattern guidance and limits",
+          "Read Me First; test implementations",
+          "Disclosure pattern"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "ARIA",
+      "Accessible Name",
+      "Accessibility Tree",
+      "Keyboard",
+      "Apg",
+      "Testing",
+      "Disclosure",
+      "State"
+    ]
+  },
+  "WAS-D2-D": {
+    "questionCount": 18,
+    "deepDiveNotes": [
+      {
+        "title": "ACT SPA Testing",
+        "detail": "Modern SPAs load views and modal states dynamically. Running tools like Playwright or Puppeteer to interact with the page, open menus, and submit forms allows rule engines to audit rendered DOM states rather than just the initial landing payload.",
+        "locator": "Domain Two D, Testing Tools for the Web and ACT Rules"
+      },
+      {
+        "title": "ACT Automation Limits",
+        "detail": "Evaluating whether alternative text conveys equivalent purpose (SC 1.1.1) or whether reading sequence is logical (SC 1.3.2) requires human understanding of context and authorial intent, which rules engines cannot deduce alone.",
+        "locator": "Domain Two D, Testing Tools for the Web and ACT Rules"
+      },
+      {
+        "title": "ACT Rule Structure",
+        "detail": "Every ACT Rule specifies: Input Aspects (what data the rule inspects, e.g. DOM tree, CSS styling), Applicability (which elements the rule applies to), and Expectations (the conditions applicable elements must satisfy).",
+        "locator": "Domain Two D, Testing Tools for the Web and ACT Rules"
+      },
+      {
+        "title": "ACT Rules Harmonization",
+        "detail": "W3C ACT Rules define unambiguous, standardized test procedures to ensure different accessibility evaluation tools (like axe-core, Lighthouse, QualWeb) interpret WCAG criteria consistently without conflicting verdicts.",
+        "locator": "Domain Two D, Testing Tools for the Web and ACT Rules"
+      },
+      {
+        "title": "ACT False Negatives",
+        "detail": "A false negative occurs when an accessibility failure exists on the page but the automated scanner fails to report it. Teams relying solely on green automated badges may deploy severe barriers to real users.",
+        "locator": "Domain Two D, Testing Tools for the Web and ACT Rules"
+      },
+      {
+        "title": "ACT Test Outcomes",
+        "detail": "When a page does not contain target elements defined in an ACT rule (e.g. testing video elements on a page with no video), the result is 'Inapplicable' rather than a false 'Passed' or 'Failed'.",
+        "locator": "Domain Two D, Testing Tools for the Web and ACT Rules"
+      }
+    ],
+    "examDistinctions": [
+      "An atomic rule gives evidence about the one aspect it tests. It does not establish complete conformance or usability across the form.",
+      "Automated checks do not cover all interaction, compatibility and usability issues. Combine tools with keyboard, assistive technology and user-centered evaluation.",
+      "ACT Rules define test procedures and outcomes for specific aspects. They improve consistency but do not cover all accessibility requirements or user impact."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Two D, ACT Rules",
+          "Domain Two D, ACT Rules and Automated Testing Tools",
+          "Domain Two D-F, Testing Tools, Assistive Technology Testing and QA",
+          "Domain Two C-F, Assistive Technology Testing, Tools and QA"
+        ]
+      },
+      {
+        "sourceId": "wcag-act",
+        "title": "Accessibility Conformance Testing (ACT) Rules",
+        "version": "W3C/WAI resource; verify current rule at release",
+        "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/",
+        "locators": [
+          "About ACT Rules; rule scope and interpretation",
+          "ACT Rule E086e5, Form Field has non-empty accessible name; rule scope",
+          "ACT Rule scope; an individual rule tests one aspect",
+          "About ACT Rules"
+        ]
+      },
+      {
+        "sourceId": "wcag-em",
+        "title": "WCAG Evaluation Methodology (WCAG-EM)",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/",
+        "locators": [
+          "Evaluation procedure: evaluate the sample"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#non-text-content",
+        "locators": [
+          "1.1.1 Non-text Content"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "ACT Rules",
+      "Automated Testing",
+      "Testing",
+      "Evaluation",
+      "WCAG",
+      "Accessible Name",
+      "Manual Testing",
+      "Assistive Technology"
+    ]
+  },
+  "WAS-D2-B": {
+    "questionCount": 17,
+    "deepDiveNotes": [
+      {
+        "title": "Evaluation Scope",
+        "detail": "Evaluation needs a representative scope and must account for complete processes. A single homepage may not cover the pages and states users need to complete registration.",
+        "locator": "Domain Two B, WCAG-EM and Conformance Requirements"
+      },
+      {
+        "title": "Wcagem Sampling",
+        "detail": "Scope should include the pages and states necessary to evaluate the intended service and its complete processes; access constraints should be documented and addressed.",
+        "locator": "Domain Two B, WCAG-EM Scope and Complete Processes"
+      },
+      {
+        "title": "Conformance Target",
+        "detail": "False. Formal WCAG conformance applies to full web pages and complete processes within the declared scope—not isolated individual widgets.",
+        "locator": "Domain Two B, Conformance Requirements"
+      }
+    ],
+    "examDistinctions": [
+      "Without a defined target and scope, findings cannot be interpreted as evidence for a specific conformance claim.",
+      "Sampling is intended to cover the site's relevant diversity and functionality, including complete processes, not just a numeric quota."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Two B, WCAG-EM and Conformance Requirements",
+          "Domain Two B, WCAG-EM; Conformance Requirements",
+          "Domain Two B, Accessibility Target Level and Conformance Requirements",
+          "Domain Two B, Conformance Requirements"
+        ]
+      },
+      {
+        "sourceId": "wcag-em",
+        "title": "WCAG Evaluation Methodology (WCAG-EM)",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/",
+        "locators": [
+          "Evaluation procedure; define scope and explore target website",
+          "Evaluation procedure",
+          "Define the evaluation scope",
+          "Select a representative sample; complete processes"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Conformance Requirements 5.2.2 Full pages and 5.2.3 Complete processes",
+          "5.2.2 Full pages; 5.2.3 Complete processes",
+          "5.2 Conformance Requirements"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "WCAG EM",
+      "Sampling",
+      "Scope",
+      "Reporting",
+      "Conformance",
+      "Evaluation Scope",
+      "Complete Process",
+      "Evaluation"
+    ]
+  },
+  "WAS-D2-G": {
+    "questionCount": 29,
+    "deepDiveNotes": [
+      {
+        "title": "User Involvement",
+        "detail": "Automated tools efficiently identify some detectable failures, while assistive technology and user testing reveal other interaction and impact issues. These methods complement one another.",
+        "locator": "Domain Two C, D, F and G, Testing Methods and End-user Impact"
+      },
+      {
+        "title": "End User Impact",
+        "detail": "False. Meaningful audio content—such as podcasts, videos, and audible alerts—requires text transcripts, captions, or visual equivalents for deaf and hard-of-hearing users.",
+        "locator": "Domain Two G, Testing for End-User Impact: Auditory Disabilities"
+      },
+      {
+        "title": "Touch Testing",
+        "detail": "Testing should consider the precision and movement demands of touch interaction and the availability of alternative ways to achieve the same outcome.",
+        "locator": "Domain Two G, End-User Impact: Mobile/Touch; Domain Three B, Remediation Strategies"
+      }
+    ],
+    "examDistinctions": [
+      "Automated tools cannot identify every user-impact issue. Assistive technology and user testing can reveal failures in dynamic updates and status communication.",
+      "Technical conformance checks do not fully predict comprehension or task experience; the BoK calls for considering end-user impact and varied strategies.",
+      "Non-text contrast requirements can apply to visual information needed to identify controls and states; user testing helps reveal practical visibility problems."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Two C and F, Assistive Technology and Usability Testing; Domain Two G, End-user Impact",
+          "Domain Two C, D, F and G, Testing Methods and End-user Impact",
+          "Domain Two G, Testing for End-User Impact: Mobile and Touch Users",
+          "Domain Two G, Testing for End-User Impact: Touch and Alternative Input"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criterion 4.1.3 Status Messages",
+          "2.5.1 Pointer Gestures and 2.1.1 Keyboard",
+          "2.5.8 Target Size (Minimum)",
+          "2.5.7 Dragging Movements"
+        ]
+      },
+      {
+        "sourceId": "wai-involving-users",
+        "title": "Involving Users in Evaluating Web Accessibility",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+        "locators": [
+          "Involving users in evaluating web accessibility"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web",
+        "title": "How People with Disabilities Use the Web",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/people-use-web/abilities-barriers/",
+        "locators": [
+          "Cognitive and learning disabilities: barriers and strategies",
+          "Low vision: magnification and web use",
+          "Cognitive disabilities: barriers and strategies",
+          "People with disabilities: varied strategies and technologies"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "End User Impact",
+      "Low Vision",
+      "Testing",
+      "Touch",
+      "Cognitive Disability",
+      "User Testing",
+      "Mobile",
+      "Captions"
+    ]
+  },
+  "WAS-D3-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "High Vs Medium Severity",
+        "detail": "High severity defects significantly impede user progress or require confusing, complex workarounds. Medium severity defects cause inconvenience or inefficiency (e.g. slight contrast issue, imprecise heading levels) but the task can still be completed with reasonable effort.",
+        "locator": "Domain Three A, Severity and Prioritization"
+      },
+      {
+        "title": "Level Vs User Impact",
+        "detail": "Both SC 2.1.2 (No Keyboard Trap) and SC 3.1.1 (Language of Page) are Level A. However, a keyboard trap stops a user cold, while a missing lang attribute may only slightly alter pronunciation. Triage must weigh functional user impact.",
+        "locator": "Domain Three A, Severity and Prioritization"
+      },
+      {
+        "title": "Effort Impact Matrix",
+        "detail": "High-impact, low-effort fixes (e.g. adding `lang=\"en\"`, fixing missing alt attributes, adding `type=\"button\"`) deliver immediate, massive usability improvements for assistive technology users with minimal engineering cost.",
+        "locator": "Domain Three A, Severity and Prioritization"
+      },
+      {
+        "title": "Critical User Journeys",
+        "detail": "Defects in core transactional funnels (Critical User Journeys) carry the greatest user impact and legal risk. Fixing sign-up, product search, and checkout first ensures customers can actually purchase goods and services.",
+        "locator": "Domain Three A, Severity and Prioritization"
+      },
+      {
+        "title": "Severity Blocker Def",
+        "detail": "A Blocker defect (like a keyboard trap in a checkout modal, or an unlabelled login form submit button) completely stops a user with disabilities from finishing a core workflow, leaving zero usable workaround.",
+        "locator": "Domain Three A, Severity and Prioritization"
+      },
+      {
+        "title": "Prioritization",
+        "detail": "Prioritization weighs both severity and reach. The evaluator should gather context about frequency, task criticality, and impact rather than relying on a single factor.",
+        "locator": "Domain Three A, Severity and Prioritization of Issues"
+      }
+    ],
+    "examDistinctions": [
+      "Severity and prioritization should consider the effect on users and task completion, not merely issue order or ease of repair.",
+      "Shared issues should be prioritized and tracked with their broader scope and impact, rather than dismissed as duplicate findings."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Three A, Severity and Prioritization of Issues",
+          "Domain Three A-B, Prioritization and Remediation Strategies",
+          "Domain Three A, Severity and Prioritization"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criterion 2.1.1 Keyboard"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Prioritization",
+      "Severity",
+      "Shared Components",
+      "User Impact",
+      "Keyboard",
+      "Impact",
+      "Breadth",
+      "Effort"
+    ]
+  },
+  "WAS-D3-C": {
+    "questionCount": 27,
+    "deepDiveNotes": [
+      {
+        "title": "Procurement Defect Mitigation",
+        "detail": "The WAS BoK covers organizational procurement, defect mitigation and vendor processes. The organization should define ownership and address the defect's impact while coordinating with the vendor.",
+        "locator": "Domain Three C, Mitigating Accessibility Defects"
+      },
+      {
+        "title": "ACR Evidence",
+        "detail": "An ACR communicates conformance information and known limitations. Procurement teams should review its scope and evidence and consider intended use, configuration and contract requirements.",
+        "locator": "Domain Three C, Accessibility Conformance Reports and Procurement Process"
+      },
+      {
+        "title": "Procurement Expert Role",
+        "detail": "Accessibility experts contribute technical and user-impact analysis to procurement while decision-making and legal responsibilities remain with the relevant organization roles.",
+        "locator": "Domain Three C, Role of Accessibility Experts"
+      },
+      {
+        "title": "Procurement ACR",
+        "detail": "An ACR must be interpreted in relation to the actual product version, configuration, and use case; an outdated report may not describe the product under consideration.",
+        "locator": "Domain Three C, Accessibility Conformance Reports and Procurement"
+      },
+      {
+        "title": "Procurement Maturity",
+        "detail": "False. Strong procurement terms specify accessibility evidence (e.g., ACRs), defect remediation expectations, and clear vendor communication responsibilities.",
+        "locator": "Domain Three C, Integrating Accessibility into Procurement"
+      }
+    ],
+    "examDistinctions": [
+      "Procurement and remediation include identifying and mitigating defects, defining responsibilities and following up with vendors. A purchase does not remove the need to address user impact.",
+      "Procurement should understand the basis and scope of conformance responses rather than treating unexplained entries as complete evidence.",
+      "A mitigation does not erase a defect; documenting the impact, alternative, and follow-up supports transparent procurement and risk management."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Three C, Accessibility Conformance Reports and Procurement Process",
+          "Domain Three C, Accessibility Conformance Reports and Mitigating Defects",
+          "Domain Three C, Mitigating Accessibility Defects and Procurement Process",
+          "Domain Three C, Mitigating Accessibility Defects"
+        ]
+      },
+      {
+        "sourceId": "iti-acr-vpat",
+        "title": "ITI Accessibility Conformance Reports and VPAT resources",
+        "version": "Verify current template at release",
+        "url": "https://www.itic.org/policy/accessibility/vpat",
+        "locators": [
+          "VPAT and Accessibility Conformance Report resources",
+          "ACR/VPAT templates and guidance",
+          "Accessibility Conformance Reports and procurement evidence",
+          "Accessibility Conformance Report resources"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Procurement",
+      "ACR",
+      "Mitigation",
+      "Maturity",
+      "Vendor Management",
+      "Evidence",
+      "Accessibility Specialist",
+      "VPAT"
+    ]
+  },
+  "WAS-D1-A": {
+    "questionCount": 19,
+    "deepDiveNotes": [
+      {
+        "title": "WCAG Guidance Types",
+        "detail": "WCAG success criteria are the testable normative requirements. Techniques and explanatory supporting materials can help teams understand or meet them, but should not be confused with the normative criterion itself.",
+        "locator": "Domain One A, Guidelines and Success Criteria; WCAG Supporting Documents"
+      },
+      {
+        "title": "Standards Scope",
+        "detail": "ATAG addresses accessibility of authoring tools and their ability to support production of accessible content. WCAG focuses on web content; ARIA and ACT Rules serve other purposes.",
+        "locator": "Domain One A, Guidelines and Specifications: Authoring Tool Accessibility Guidelines (ATAG) 2.0"
+      },
+      {
+        "title": "WCAG Timing",
+        "detail": "False. WCAG 2.2.1 Timing Adjustable requires allowing users to turn off, adjust, or extend time limits (with at least 20 seconds warning) unless a specific exception applies.",
+        "locator": "Domain One A, WCAG 2.2 Success Criteria: Timing Adjustable"
+      },
+      {
+        "title": "WCAG Reflow",
+        "detail": "Reflow is intended to support viewing content without loss and without two-dimensional scrolling for typical content at the specified viewport dimensions, with exceptions.",
+        "locator": "Domain One A, WCAG 2.2 Success Criteria: Reflow"
+      },
+      {
+        "title": "WCAG Principles",
+        "detail": "Robust content is compatible with current and future user agents, including assistive technologies; exposed semantics and interoperability are central concerns.",
+        "locator": "Domain One A, WCAG Principles; Domain Two A, Interoperability"
+      },
+      {
+        "title": "En301549",
+        "detail": "EN 301 549 covers accessibility requirements for ICT products and services and includes WCAG requirements for web content, along with other provisions.",
+        "locator": "Domain One A, European Standard EN 301 549"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain One A, Guidelines and Success Criteria; WCAG Supporting Documents",
+          "Domain One A, WCAG supporting documents",
+          "Domain One A, Guidelines and Specifications: Authoring Tool Accessibility Guidelines (ATAG) 2.0",
+          "Domain One A, W3C Guidelines and Specifications"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "WCAG 2 Layers of Guidance; Success Criteria",
+          "Sufficient and Advisory Techniques",
+          "Introduction and scope",
+          "Introduction: Understanding the Four Principles"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "WCAG",
+      "Techniques",
+      "Conformance",
+      "Atag",
+      "Normative",
+      "Standards",
+      "En301549",
+      "Success Criteria"
+    ]
+  },
+  "WAS-D1-G": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "SPA Navigation State",
+        "detail": "Single-page applications need deliberate management of navigation context and focus when content changes. The user should be able to understand where they are and continue the task.",
+        "locator": "Domain One G, Single Page Applications; Domain One B, Managing Focus"
+      }
+    ],
+    "examDistinctions": [
+      "Meaningful titles and announcements help users understand view changes and distinguish browser tabs and history entries."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain One G, Single Page Applications; Domain One B, Managing Focus",
+          "Domain One G, Single-Page Applications; Domain One B, Dynamic Content and Managing Focus",
+          "Domain One G, Single-Page Applications; Domain One B, Dynamic Content",
+          "Domain One G, Single-Page Applications"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "Success Criteria 2.4.2 Page Titled and 2.4.3 Focus Order",
+          "4.1.3 Status Messages",
+          "2.4.2 Page Titled",
+          "2.4.2 Page Titled; 3.2.3 Consistent Navigation"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "locators": [
+          "Relevant linked guidance"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "WAS SPA Navigation State",
+      "WAS D1 G",
+      "SPA",
+      "Navigation",
+      "Dynamic Content",
+      "Single Page Applications",
+      "Focus Management",
+      "Focus"
+    ]
+  },
+  "WAS-D2-C": {
+    "questionCount": 15,
+    "deepDiveNotes": [
+      {
+        "title": "AT Combination Testing",
+        "detail": "Compatibility can vary across user agents and assistive technologies. Testing representative supported combinations helps identify real interoperability issues and guide an appropriate fix.",
+        "locator": "Domain Two A and C, Interoperability and Testing with Assistive Technologies"
+      },
+      {
+        "title": "Content Testing",
+        "detail": "Instructions should not rely solely on sensory characteristics or fixed spatial position that may not be perceived or may change with responsive layout.",
+        "locator": "Domain Two C and F, Testing Content and Assistive Technology Use"
+      },
+      {
+        "title": "Screenreader Testing",
+        "detail": "Users need to know that results updated and to locate the new content through meaningful headings, status feedback, or appropriate focus handling.",
+        "locator": "Domain Two C and F, Screen Reader Testing; Domain One B, Dynamic Content"
+      },
+      {
+        "title": "Form Testing",
+        "detail": "Error identification should not rely on color alone; users need a text description tied to the relevant input and guidance where possible.",
+        "locator": "Domain Two C and F, Testing Forms and Content with Assistive Technologies"
+      },
+      {
+        "title": "End User Impact",
+        "detail": "Users may need additional time to read or listen to content; evaluate the timing limit against applicable requirements and exceptions.",
+        "locator": "Domain Two C, Testing for End-User Impact and Assistive Technology Use"
+      }
+    ],
+    "examDistinctions": [
+      "Semantic headings allow screen-reader users to navigate by structure; visual styling alone does not create heading semantics."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Two A and C, Interoperability and Testing with Assistive Technologies",
+          "Domain One E, Accessibility-supported technologies",
+          "Domain Two C, Testing with Assistive Technologies: Screen Reader Users",
+          "Domain Two C and F, Testing Forms and Content with Assistive Technologies"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#error-identification",
+        "locators": [
+          "3.3.1 Error Identification",
+          "1.3.1 Info and Relationships",
+          "2.4.1 Bypass Blocks",
+          "3.3.1 Error Identification; 3.3.3 Error Suggestion"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "locators": [
+          "Dialog (Modal) pattern"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Screen Reader",
+      "Testing",
+      "Assistive Technology",
+      "Forms",
+      "Compatibility",
+      "Errors",
+      "Timing",
+      "Headings"
+    ]
+  },
+  "WAS-D2-E": {
+    "questionCount": 17,
+    "deepDiveNotes": [
+      {
+        "title": "Accessibility Lifecycle",
+        "detail": "Accessibility quality assurance is an ongoing process. Planning, responsibilities and checks throughout the lifecycle help teams prevent and address defects earlier.",
+        "locator": "Domain Two E, Accessibility Quality Assurance"
+      },
+      {
+        "title": "Quality Assurance",
+        "detail": "Actionable reports identify context, reproduction steps, expected behavior, actual behavior, and user impact so teams can investigate and verify remediation.",
+        "locator": "Domain Two E, Accessibility Quality Assurance and Issue Reporting"
+      }
+    ],
+    "examDistinctions": [
+      "Quality assurance needs issue ownership, remediation tracking, and verification, not merely a record that checks were executed.",
+      "High-impact barriers need an explicit decision, ownership, and remediation or mitigation; simply recording a defect does not address user impact."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Two E, Accessibility Quality Assurance; Responsibilities and Web Development Process",
+          "Domain Two E, Accessibility Quality Assurance",
+          "Domain Two E, Accessibility Quality Assurance and Web Development Process",
+          "Domain Two E, Accessibility Quality Assurance and Responsibilities"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#focus-visible",
+        "locators": [
+          "2.4.7 Focus Visible"
+        ]
+      },
+      {
+        "sourceId": "wai-involving-users",
+        "title": "Involving Users in Evaluating Web Accessibility",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+        "locators": [
+          "Involving users in web accessibility projects"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "QA",
+      "Quality Assurance",
+      "Lifecycle",
+      "Regression",
+      "Remediation",
+      "Verification",
+      "Continuous Improvement",
+      "Process"
+    ]
+  },
+  "WAS-D3-B": {
+    "questionCount": 18,
+    "deepDiveNotes": [
+      {
+        "title": "Fix Or Redesign",
+        "detail": "The WAS BoK distinguishes fixing an issue from redesigning a flawed pattern. Repeated or systemic failures may justify redesign when that is the more effective strategy.",
+        "locator": "Domain Three B, Fixing vs. Redesign; Recommending Remediation Strategies"
+      },
+      {
+        "title": "Failure Vs Best Practice",
+        "detail": "Conformance failures should be based on applicable requirements and evidence; additional options may be beneficial without necessarily constituting a failure.",
+        "locator": "Domain Three B, Distinguishing Failures from Optional Best Practices"
+      },
+      {
+        "title": "Remediation Strategy",
+        "detail": "Recommendations may include interim alternatives when a durable correction cannot be delivered immediately, while preserving user access as much as possible.",
+        "locator": "Domain Three B, Recommending Remediation Strategies"
+      }
+    ],
+    "examDistinctions": [
+      "A remediation is successful when it addresses the user-facing barrier, not merely when code changes; verification should reproduce the task."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Three B, Fixing vs. Redesign; Recommending Remediation Strategies",
+          "Domain Three B, Distinguishing between Failures and Optional Best Practices",
+          "Domain Three B, Fixing vs. Redesign; Remediation Strategies",
+          "Domain Three B, Recommending Remediation Strategies"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/",
+        "locators": [
+          "Date Picker Dialog pattern"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#bypass-blocks",
+        "locators": [
+          "2.4.1 Bypass Blocks",
+          "2.4.5 Multiple Ways"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Remediation",
+      "Redesign",
+      "Best Practice",
+      "Verification",
+      "Keyboard",
+      "Failure Classification",
+      "WCAG",
+      "Date Picker"
+    ]
+  },
+  "WAS-D1-C": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "Tooltip Vs Toggletip",
+        "detail": "A tooltip provides supplementary description for an interactive control via hover/focus (`aria-describedby`). A toggletip is an interactive button that opens an informational popup containing text, links, or controls, often using an `aria-live` region or dialog.",
+        "locator": "Domain One C, Create Interactive Controls"
+      },
+      {
+        "title": "Tablist Roving Tabindex",
+        "detail": "In the APG Tabs pattern, the tablist represents a single composite widget in the page tab sequence: Tab enters the active tab (tabindex='0'), Left/Right arrows cycle among tabs (roving tabindex), and Tab moves directly into the tabpanel content.",
+        "locator": "Domain One C, Create Interactive Controls"
+      },
+      {
+        "title": "Slider ARIA Properties",
+        "detail": "A custom slider requires `role=\"slider\"`, `tabindex=\"0\"`, `aria-valuenow` (current value), `aria-valuemin` (minimum value), `aria-valuemax` (maximum value), and `aria-valuetext` when the value has a human-friendly label (e.g. 'Medium' or '$50').",
+        "locator": "Domain One C, Create Interactive Controls"
+      },
+      {
+        "title": "Treeview Navigation",
+        "detail": "In the APG Treeview pattern: when on a closed parent node, Right Arrow opens it; when on an open parent node, it moves focus into the first child. Left Arrow closes an open parent node or moves focus to the parent node if already closed.",
+        "locator": "Domain One C, Create Interactive Controls"
+      },
+      {
+        "title": "Widget Patterns",
+        "detail": "Ordinary site navigation is generally best implemented with links and disclosure behavior; ARIA menu roles imply application-style keyboard interaction that may not fit typical navigation.",
+        "locator": "Domain One C-D, Interactive Widgets and ARIA Authoring Practices"
+      },
+      {
+        "title": "Combobox 12 Pattern",
+        "detail": "In ARIA 1.2, the combobox pattern was simplified: the `<input>` element itself has `role=\"combobox\"`, `aria-expanded`, `aria-haspopup=\"listbox\"`, and `aria-controls=\"listbox-id\"`.",
+        "locator": "Domain One C, Create Interactive Controls"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain One C, Interactive Controls and Widgets; Domain One D, ARIA Authoring Practices Guide",
+          "Domain One C, Interactive Controls and Widgets; Domain One F, Standard Controls vs. Custom Controls",
+          "Domain One C-D, Interactive Widgets and ARIA Authoring Practices",
+          "Domain One C-D, Interactive Widgets and ARIA Keyboard/Focus Practices"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+        "locators": [
+          "Tabs pattern: keyboard interaction",
+          "Button pattern: keyboard interaction",
+          "Disclosure Navigation Menu example; Read Me First",
+          "Dialog (Modal) pattern"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Keyboard",
+      "ARIA",
+      "Tabs",
+      "Widgets",
+      "Combobox",
+      "Apg",
+      "Navigation",
+      "ARIA Patterns"
+    ]
+  },
+  "WAS-D1-E": {
+    "questionCount": 18,
+    "deepDiveNotes": [
+      {
+        "title": "Defining Baseline",
+        "detail": "A conformance baseline defines the environment (operating systems, web browsers, assistive technologies, and versions) that an organization commits to supporting, establishing objective parameters for testing whether technologies are accessibility-supported.",
+        "locator": "Domain One E, Accessibility-Supported Technologies"
+      },
+      {
+        "title": "Mobile AT Navigation",
+        "detail": "While desktop screen reader users utilize physical keyboard shortcuts (e.g. H for next heading), touch screen AT users use touch gestures (flicking left/right, double tapping) and rotational gesture menus (the iOS Rotor or Android Reading Controls).",
+        "locator": "Domain One E, Accessibility-Supported Technologies"
+      },
+      {
+        "title": "Platform Accessibility Apis",
+        "detail": "Browsers translate DOM nodes and ARIA attributes into platform Accessibility APIs (e.g. UIA and IAccessible2 on Windows, NSAccessibility on macOS, AT-SPI on Linux), which assistive technologies query to announce roles, names, and states.",
+        "locator": "Domain One E, Accessibility-Supported Technologies"
+      },
+      {
+        "title": "CSS Display Contents Bug",
+        "detail": "For several years, browser engines implemented `display: contents` by stripping elements from the rendering tree and inadvertently stripping their semantic roles (like list items or table rows) from the accessibility tree as well.",
+        "locator": "Domain One E, Accessibility-Supported Technologies"
+      },
+      {
+        "title": "Canvas Fallback DOM",
+        "detail": "HTML5 canvas is a pixel drawing surface lacking native accessibility. Browsers expose content placed inside `<canvas>...</canvas>` as fallback DOM to assistive technologies when canvas hits are not accessibility-supported.",
+        "locator": "Domain One E, Accessibility-Supported Technologies"
+      },
+      {
+        "title": "Shadow DOM ARIA",
+        "detail": "Standard ID references (`aria-labelledby`, `aria-describedby`, `aria-controls`) are scoped to their immediate Document or ShadowRoot. An ARIA attribute inside a shadow root cannot resolve an ID located in the light DOM.",
+        "locator": "Domain One E, Accessibility-Supported Technologies"
+      }
+    ],
+    "examDistinctions": [
+      "Canvas visuals alone do not expose semantic text or controls; accessible alternatives or programmatic DOM semantics are needed for assistive technology.",
+      "A polyfill for modal dialogs cannot just handle visual visibility; it must convey the dialog role, expose accessible names, trap keyboard focus within the dialog, and mark background content inert for screen readers."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain One E, Accessibility-Supported Technologies",
+          "Domain One E, Screen Readers; Domain Two C, Assistive Technology Testing",
+          "Domain One E and H, Screen Readers and Strategies of Users without Vision",
+          "Domain One E, Accessibility-Supported Technologies; Domain One D, Accessibility Tree"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#accessibility-supported",
+        "locators": [
+          "Conformance Requirement 5.2.4 Accessibility-Supported Technologies",
+          "1.3.1 Info and Relationships",
+          "2.5.3 Label in Name",
+          "Conformance Requirement 4: Only Accessibility-Supported Ways of Using Technologies"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Assistive Technology",
+      "Screen Reader",
+      "Compatibility",
+      "Semantics",
+      "Interoperability",
+      "Accessible Name",
+      "Accessibility Tree",
+      "Accessibility Supported"
+    ]
+  },
+  "WAS-D1-H": {
+    "questionCount": 14,
+    "deepDiveNotes": [
+      {
+        "title": "User Strategies",
+        "detail": "People may navigate efficiently using headings, landmarks, links, and other structures. Testing should consider actual user strategies rather than assuming linear reading.",
+        "locator": "Domain One H, Strategies of Persons with Disabilities: Users without Vision"
+      }
+    ],
+    "examDistinctions": [
+      "Testing should consider different strategies people use, including structural navigation and listening to text, rather than assuming visual linear reading.",
+      "Users may adapt text, colors, and contrast with browser or assistive tools; content should remain available under these presentations."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain One H, Strategies of Persons with Disabilities: Users without Vision",
+          "Domain One H, Users with Cognitive Disabilities and Strategies",
+          "Domain One H, Users with Low Vision and Magnification Strategies",
+          "Domain One H, Users with Motor Disabilities and Keyboard-Like Devices"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web",
+        "title": "How People with Disabilities Use the Web",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/people-use-web/abilities-barriers/",
+        "locators": [
+          "Use of headings and landmarks; screen reader strategies",
+          "Cognitive and learning disabilities: strategies and barriers",
+          "Low vision: approaches to using the web",
+          "Screen reader users: strategies and barriers"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "2.1.1 Keyboard; 2.1.2 No Keyboard Trap",
+          "2.2.2 Pause, Stop, Hide",
+          "1.3.1 Info and Relationships; 3.3.2 Labels or Instructions",
+          "1.4.3 Contrast (Minimum); 1.4.4 Resize Text"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "User Strategies",
+      "Screen Reader",
+      "Headings",
+      "Low Vision",
+      "Magnification",
+      "Motor Disability",
+      "Keyboard",
+      "Text To Speech"
+    ]
+  },
+  "WAS-D2-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "Interoperability",
+        "detail": "False. Accessibility depends on interoperability among markup, browsers, accessibility APIs, and assistive technologies, so cross-AT verification is essential.",
+        "locator": "Domain Two A, Interoperability and Compatibility Issues"
+      }
+    ],
+    "examDistinctions": [
+      "The evaluation strategy should reflect technologies used by the audience; a pass in one environment does not establish compatibility in another."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Two A, Interoperability and Compatibility Issues"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#name-role-value",
+        "locators": [
+          "4.1.2 Name, Role, Value"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/",
+        "locators": [
+          "Relevant linked guidance"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "WAS Interoperability",
+      "WAS D2 A",
+      "Interoperability",
+      "Testing",
+      "ARIA",
+      "Accessibility Api",
+      "State",
+      "Mobile"
+    ]
+  },
+  "WAS-D2-F": {
+    "questionCount": 15,
+    "deepDiveNotes": [
+      {
+        "title": "Keyboard Testing",
+        "detail": "Unexpected context changes can confuse users; provide clear indication and avoid opening new windows or tabs without a user-initiated need where possible.",
+        "locator": "Domain Two F, Keyboard and Assistive Technology Testing"
+      },
+      {
+        "title": "AT Content Testing",
+        "detail": "False. Compliant captions (WCAG 1.2.2) convey both spoken dialogue and meaningful non-speech audio cues such as speaker identification, alarms, and tone.",
+        "locator": "Domain Two F, Content Testing with Assistive Technologies"
+      },
+      {
+        "title": "AT Combination Testing",
+        "detail": "Visual appearance does not verify semantics or operation; test keyboard behavior and the information exposed through assistive technology.",
+        "locator": "Domain Two F, Screen Reader and Keyboard Testing"
+      },
+      {
+        "title": "Content Testing",
+        "detail": "Descriptive link purpose helps users understand destinations when navigating links in context or through assistive technology link lists.",
+        "locator": "Domain Two F, Content Testing with Assistive Technologies"
+      }
+    ],
+    "examDistinctions": [
+      "A complete interaction test covers entry, navigation, activation, and exit behavior rather than checking only whether focus can reach the first item."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Two F, Keyboard Testing; Domain Two C, Alternative Input Testing",
+          "Domain Two F, Content Testing with Assistive Technologies",
+          "Domain Two F, Keyboard Testing and Focus",
+          "Domain Two F, Keyboard Testing"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/",
+        "locators": [
+          "Menu and Menubar pattern: keyboard interaction",
+          "Dialog (Modal) pattern",
+          "Menu and Menubar pattern"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#link-purpose-in-context",
+        "locators": [
+          "2.4.4 Link Purpose (In Context)",
+          "1.2.2 Captions (Prerecorded)",
+          "2.4.7 Focus Visible; 2.4.11 Focus Not Obscured",
+          "2.1.2 No Keyboard Trap"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Keyboard Testing",
+      "Testing",
+      "Screen Reader",
+      "Links",
+      "Content Testing",
+      "Focus",
+      "Menus",
+      "Dialog"
+    ]
+  },
+  "WAS-D2-H": {
+    "questionCount": 18,
+    "deepDiveNotes": [
+      {
+        "title": "Debugging ARIA Live",
+        "detail": "For an `aria-live` region to announce dynamic text, the live container must already exist in the accessibility tree prior to the content change. Creating the container and populating its text simultaneously causes screen readers to miss the mutation.",
+        "locator": "Domain Two H, Testing Tools for the Web"
+      },
+      {
+        "title": "Devtools Vision Emulation",
+        "detail": "Modern browser developer tools provide an 'Emulate vision deficiencies' dropdown in the Rendering panel, enabling auditors to view pages through simulated color blindness (protanopia, deuteranopia, tritanopia, achromatopsia) and reduced contrast.",
+        "locator": "Domain Two H, Testing Tools for the Web"
+      },
+      {
+        "title": "Devtools A11y Tree",
+        "detail": "The DevTools Accessibility Tree displays the computed accessibility object created by the browser engine, revealing exactly how roles, accessible names, focusable states, and ARIA properties are communicated to platform APIs.",
+        "locator": "Domain Two H, Testing Tools for the Web"
+      },
+      {
+        "title": "Gradient Contrast Limit",
+        "detail": "Automated scanners examine CSS background-color values. When backgrounds feature gradients or images, background colors vary across pixels, requiring human evaluators with eyedropper tools to locate the lowest-contrast point.",
+        "locator": "Domain Two H, Testing Tools for the Web"
+      },
+      {
+        "title": "Name From Contents",
+        "detail": "Certain elements (like buttons, links, headings, and tab controls) support 'Name from Contents,' where the accessible name is computed from their child text nodes. Inputs, textareas, and iframes do not use name-from-contents.",
+        "locator": "Domain Two H, Testing Tools for the Web"
+      },
+      {
+        "title": "Devtools Force State",
+        "detail": "DevTools allows developers to force element pseudo-classes (`:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within`), locking the state so focus indicator contrast and styling can be inspected in peace.",
+        "locator": "Domain Two H, Testing Tools for the Web"
+      }
+    ],
+    "examDistinctions": [
+      "A tool result applies to the specific measurement and conditions tested. It does not establish overall accessibility or usability.",
+      "Recording scope, tool version, and configuration helps others understand and reproduce the checks; it does not turn the scan into a full evaluation.",
+      "Code presence does not establish visual usability; keyboard interaction testing should confirm the focus indicator is perceivable in context."
+    ],
+    "officialSources": [
+      {
+        "sourceId": "was-bok-2024-10",
+        "title": "IAAP Web Accessibility Specialist Body of Knowledge",
+        "version": "October 2024",
+        "url": null,
+        "locators": [
+          "Domain Two H, Testing Tools for the Web",
+          "Domain Two H, Testing Tools for the Web; Domain Two B, Assigning Success Criteria and Failures",
+          "Domain Two H, Testing Tools for the Web; Domain Two D, Automated Testing Tools",
+          "Domain Two H, Testing Tools for the Web; Domain Two F, Keyboard Testing"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "locators": [
+          "1.4.3 Contrast (Minimum); 1.4.11 Non-text Contrast",
+          "1.1.1 Non-text Content",
+          "2.4.7 Focus Visible; 2.4.11 Focus Not Obscured",
+          "4.1.2 Name, Role, Value"
+        ]
+      },
+      {
+        "sourceId": "wcag-act",
+        "title": "Accessibility Conformance Testing (ACT) Rules",
+        "version": "W3C/WAI resource; verify current rule at release",
+        "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/",
+        "locators": [
+          "ACT Rules: applicability and outcomes"
+        ]
+      },
+      {
+        "sourceId": "aria-apg",
+        "title": "WAI-ARIA Authoring Practices Guide",
+        "version": "W3C/WAI resource; verify at release",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "locators": [
+          "Dialog (Modal) pattern"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Testing Tools",
+      "Devtools",
+      "Manual Review",
+      "Contrast",
+      "Alt Text",
+      "Accessible Name",
+      "Automated Testing",
+      "Accname"
+    ]
+  },
+  "ADS-D1-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "1 1 Competency 1",
+        "detail": "The BoK calls out plain language, Easy Read, and recommended reading levels as authoring considerations; the audience and purpose guide the choice.",
+        "locator": "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
+      },
+      {
+        "title": "1 1 Competency 2",
+        "detail": "The BoK identifies Unicode font mapping, styles, and sizes as accessibility concerns; text should remain correctly represented as text.",
+        "locator": "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
+      },
+      {
+        "title": "1 1 Competency 3",
+        "detail": "Section 1.1 explicitly includes non-text contrast and accessible use of graphics among the authoring foundations.",
+        "locator": "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
+      },
+      {
+        "title": "1 1 Competency 4",
+        "detail": "The BoK emphasizes meaningful, concise, sequential headings and semantic elements in authoring tools.",
+        "locator": "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#use-of-color",
+        "locators": [
+          "Success Criterion 1.4.1 Use of Color"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 1 1"
+    ]
+  },
+  "ADS-D1-B": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "1 2 Competency 3",
+        "detail": "The BoK calls for checking contrast on meaningful graphics and adjacent colors, placing images in a proper sequence, and providing alternative text. The linked WCAG non-text-contrast criterion supports the contrast part of this review.",
+        "locator": "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
+      },
+      {
+        "title": "1 2 Competency 1",
+        "detail": "Section 1.2 expects familiarity with Universal Design and UDL/ULD in designing final-form documents; it does not frame accessibility as only a final repair.",
+        "locator": "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
+      },
+      {
+        "title": "1 2 Competency 4",
+        "detail": "The BoK specifically calls out word wrap and resizing for spreadsheet readability and preserving accessibility features when exporting.",
+        "locator": "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
+      },
+      {
+        "title": "1 2 Competency 2",
+        "detail": "The BoK names headings, lists, tables, and columns as underlying structures that an ADS should understand.",
+        "locator": "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#non-text-contrast",
+        "locators": [
+          "Success Criterion 1.4.11 Non-text Contrast"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 1 2"
+    ]
+  },
+  "ADS-D2-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "2 1 Competency 1",
+        "detail": "Section 2.1 requires understanding readable descriptions for graphic elements across document formats; the description should serve the content's purpose.",
+        "locator": "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
+      },
+      {
+        "title": "2 1 Competency 2",
+        "detail": "The BoK covers images, charts, diagrams, and equations and expects readable descriptions for assistive technologies.",
+        "locator": "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
+      },
+      {
+        "title": "2 1 Competency 4",
+        "detail": "Section 2.1 explicitly includes PDF/UA-1 compliance as it relates to tagging image-based content.",
+        "locator": "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
+      },
+      {
+        "title": "2 1 Competency 3",
+        "detail": "The BoK identifies proper use of artifacts for decorative PDF images as a remediation objective.",
+        "locator": "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 2 1"
+    ]
+  },
+  "ADS-D2-B": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "2 2 Competency 2",
+        "detail": "The BoK explicitly includes understanding how and when to provide expanded forms of abbreviations.",
+        "locator": "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
+      },
+      {
+        "title": "2 2 Competency 1",
+        "detail": "The BoK says tables and spreadsheets should convey data, not be used for formatting or design.",
+        "locator": "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
+      },
+      {
+        "title": "2 2 Competency 4",
+        "detail": "The BoK names appropriate semantic table structure in PDF and EPUB as a remediation objective.",
+        "locator": "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
+      },
+      {
+        "title": "2 2 Competency 3",
+        "detail": "Section 2.2 calls for appropriate semantic tags for list items in PDF and EPUB content.",
+        "locator": "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 2 2"
+    ]
+  },
+  "ADS-D2-C": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "2 3 Competency 1",
+        "detail": "Section 2.3 says an ADS must remediate the format presented; its example is a PDF with no source document.",
+        "locator": "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
+      },
+      {
+        "title": "2 3 Competency 2",
+        "detail": "The section's study objectives name content tagging, alt text, artifacts, and decorative images.",
+        "locator": "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
+      },
+      {
+        "title": "2 3 Competency 4",
+        "detail": "Embedded media and media players are explicitly listed as Section 2.3 study objectives.",
+        "locator": "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
+      },
+      {
+        "title": "2 3 Competency 3",
+        "detail": "Section 2.3 calls out tags and role mapping as final-format remediation topics.",
+        "locator": "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 2 3"
+    ]
+  },
+  "ADS-D2-D": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "2 4 Competency 4",
+        "detail": "The BoK identifies document properties as important to accessibility and expects the ADS to know how to add them.",
+        "locator": "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
+      },
+      {
+        "title": "2 4 Competency 3",
+        "detail": "Section 2.4 highlights structural table elements and built-in table functionality across authoring tools.",
+        "locator": "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
+      },
+      {
+        "title": "2 4 Competency 1",
+        "detail": "Section 2.4 expects essential structure and meaningful, sequential headings in authoring format.",
+        "locator": "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
+      },
+      {
+        "title": "2 4 Competency 2",
+        "detail": "The BoK includes understanding when and how to add captions to images, charts, and diagrams.",
+        "locator": "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 2 4"
+    ]
+  },
+  "ADS-D2-E": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "2 5 Competency 2",
+        "detail": "The BoK lists identifying scanned content, understanding OCR process order, and manually verifying documents after OCR as separate objectives; it does not prescribe a product-specific workflow.",
+        "locator": "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
+      },
+      {
+        "title": "2 5 Competency 3",
+        "detail": "The BoK requires manual verification after OCR and describes checking for spaces between words and characters in its manual-testing discussion.",
+        "locator": "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
+      },
+      {
+        "title": "2 5 Competency 4",
+        "detail": "The purpose described in Section 2.5 is machine-readable or recognized text that can be read by screen readers or text-to-speech tools.",
+        "locator": "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
+      },
+      {
+        "title": "2 5 Competency 1",
+        "detail": "Section 2.5 asks the ADS to identify scanned images of text or content, including non-selectable text.",
+        "locator": "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 2 5"
+    ]
+  },
+  "ADS-D3-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "3 1 Competency 3",
+        "detail": "Section 3.1 lists verifying alt text on images and links; Section 3.3 clarifies automation cannot judge meaning in context.",
+        "locator": "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
+      },
+      {
+        "title": "3 1 Competency 1",
+        "detail": "Section 3.1 says automated processes should be the first step and also notes their limitations.",
+        "locator": "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
+      },
+      {
+        "title": "3 1 Competency 4",
+        "detail": "These title, language, and heading checks are explicitly named in Section 3.1.",
+        "locator": "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
+      },
+      {
+        "title": "3 1 Competency 2",
+        "detail": "Logical reading order is one of the Section 3.1 verification objectives.",
+        "locator": "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 3 1"
+    ]
+  },
+  "ADS-D3-B": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "3 2 Competency 4",
+        "detail": "Section 3.2 includes manual tag-tree inspection, link annotations, and screen magnification for evaluating font pixelation.",
+        "locator": "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
+      },
+      {
+        "title": "3 2 Competency 3",
+        "detail": "The BoK distinguishes automated presence checks from human judgment about whether text identifies an element's purpose.",
+        "locator": "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
+      },
+      {
+        "title": "3 2 Competency 1",
+        "detail": "Section 3.2 says manual testing is required in addition to automated tools and names these structures for AT review.",
+        "locator": "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
+      },
+      {
+        "title": "3 2 Competency 2",
+        "detail": "The BoK describes AT and text-to-speech as ways to check whether OCR inserted or omitted spaces.",
+        "locator": "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 3 2"
+    ]
+  },
+  "ADS-D3-C": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "3 3 Competency 1",
+        "detail": "Section 3.3 gives this distinction directly: automation may detect presence but not whether the attribute is accurate or meaningful in context.",
+        "locator": "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
+      },
+      {
+        "title": "3 3 Competency 4",
+        "detail": "The BoK notes that Microsoft Accessibility Checker rules change, including additions and deprecations, and says ADS should compensate for this.",
+        "locator": "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
+      },
+      {
+        "title": "3 3 Competency 2",
+        "detail": "The BoK includes standard and non-standard PDF or EPUB tag semantics and what automated testing can identify.",
+        "locator": "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
+      },
+      {
+        "title": "3 3 Competency 3",
+        "detail": "Section 3.3 explicitly notes that tools such as Adobe Accessibility Check and PAC 3 check different things.",
+        "locator": "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 3 3"
+    ]
+  },
+  "ADS-D3-D": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "3 4 Competency 4",
+        "detail": "The BoK describes a combined automated and manual approach as a way to identify and remediate the greatest percentage of barriers.",
+        "locator": "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)"
+      },
+      {
+        "title": "3 4 Competency 2",
+        "detail": "The BoK names screen readers including JAWS, NVDA, VoiceOver and text-to-speech tools, and expects understanding of how AT works.",
+        "locator": "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)"
+      },
+      {
+        "title": "3 4 Competency 3",
+        "detail": "Section 3.4 includes alternative-text requirements; the adjacent manual-testing section explains the need for human judgment.",
+        "locator": "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)"
+      },
+      {
+        "title": "3 4 Competency 1",
+        "detail": "Section 3.4 says automated testing does not find all issues and calls for thorough manual AT testing.",
+        "locator": "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)",
+          "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 3 4"
+    ]
+  },
+  "ADS-D4-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "4 1 Competency 2",
+        "detail": "The study objectives include standards for documents posted to the web or used internally; the PDF does not establish jurisdiction-specific legal conclusions.",
+        "locator": "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
+      },
+      {
+        "title": "4 1 Competency 3",
+        "detail": "Section 4.1 explicitly expects understanding how to engage vendors when AT is not performing as expected in testing or use.",
+        "locator": "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
+      },
+      {
+        "title": "4 1 Competency 4",
+        "detail": "The overview covers outsourcing and procurement; study objectives name Perceivable, Operable, Understandable, and Robust.",
+        "locator": "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
+      },
+      {
+        "title": "4 1 Competency 1",
+        "detail": "Section 4.1 says planning may start with what is needed, what is currently done, and where training needs exist.",
+        "locator": "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 4 1"
+    ]
+  },
+  "ADS-D4-B": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "4 2 Competency 1",
+        "detail": "The Section 4.2 objectives include a color checkpoint; Section 1.1 references accessible phrasing and non-text contrast.",
+        "locator": "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
+      },
+      {
+        "title": "4 2 Competency 4",
+        "detail": "The objectives include modular training, captions and video description, and concise step-by-step instructions.",
+        "locator": "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
+      },
+      {
+        "title": "4 2 Competency 2",
+        "detail": "The BoK explicitly highlights the importance of long descriptions for complex visual content in training.",
+        "locator": "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
+      },
+      {
+        "title": "4 2 Competency 3",
+        "detail": "Section 4.2 names the relationship between visual document structure and desired semantic structure.",
+        "locator": "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
+        ]
+      },
+      {
+        "sourceId": "wcag-22",
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+        "version": "W3C Recommendation, 12 December 2024",
+        "url": "https://www.w3.org/TR/WCAG22/#use-of-color",
+        "locators": [
+          "Success Criterion 1.4.1 Use of Color"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 4 2"
+    ]
+  },
+  "ADS-D4-C": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "4 3 Competency 2",
+        "detail": "The BoK lists UDL, ULD, and the seven principles of Universal Design as study objectives; it does not assert the terms are interchangeable.",
+        "locator": "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
+      },
+      {
+        "title": "4 3 Competency 1",
+        "detail": "Section 4.3 calls for orderly module-based programs in short pieces with material staff can return to.",
+        "locator": "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
+      },
+      {
+        "title": "4 3 Competency 4",
+        "detail": "The objectives name these technology categories across Mac and Windows and call out their limitations.",
+        "locator": "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
+      },
+      {
+        "title": "4 3 Competency 3",
+        "detail": "Section 4.3 includes plain language and possibly Easy Read for training material.",
+        "locator": "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 4 3"
+    ]
+  },
+  "ADS-D4-D": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "4 4 Competency 2",
+        "detail": "The section title and overview emphasize streamlining requests, submissions, remediation, approvals, and clearly outlined workflows.",
+        "locator": "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
+      },
+      {
+        "title": "4 4 Competency 4",
+        "detail": "The study objectives include developing a document accessibility plan and introducing principles into organization-wide workflows.",
+        "locator": "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
+      },
+      {
+        "title": "4 4 Competency 3",
+        "detail": "Section 4.4 says accessibility should be built into the process from the beginning and across creation pathways.",
+        "locator": "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
+      },
+      {
+        "title": "4 4 Competency 1",
+        "detail": "Section 4.4 explicitly notes the value of accessible templates for automated document generation.",
+        "locator": "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 4 4"
+    ]
+  },
+  "ADS-D4-E": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "4 5 Competency 3",
+        "detail": "The BoK calls for prioritization and for plans to prioritize conformance to local, regional, or federal laws; it does not supply a universal legal ranking.",
+        "locator": "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
+      },
+      {
+        "title": "4 5 Competency 4",
+        "detail": "Section 4.5 expects clear written or presentation contributions to strategic plans, procurement, resources, and priorities.",
+        "locator": "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
+      },
+      {
+        "title": "4 5 Competency 2",
+        "detail": "The study objectives include establishing components of an accessible document workflow.",
+        "locator": "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
+      },
+      {
+        "title": "4 5 Competency 1",
+        "detail": "Section 4.5 explicitly names QA as part of the document accessibility process.",
+        "locator": "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 4 5"
+    ]
+  },
+  "ADS-D4-F": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "4 6 Competency 4",
+        "detail": "The objectives require system/template assessment and identification of specific barriers and solutions in common generated documents.",
+        "locator": "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
+      },
+      {
+        "title": "4 6 Competency 3",
+        "detail": "Section 4.6 focuses on data combined with templates and identifying specific barriers and solutions in generated documents.",
+        "locator": "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
+      },
+      {
+        "title": "4 6 Competency 1",
+        "detail": "Section 4.6 describes automated document generation and names assessing systems and templates as an objective.",
+        "locator": "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
+      },
+      {
+        "title": "4 6 Competency 2",
+        "detail": "The overview lists many common generated document types and notes use across sectors.",
+        "locator": "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 4 6"
+    ]
+  },
+  "ADS-D4-G": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "4 7 Competency 2",
+        "detail": "The BoK expects the ADS to vet non-organizational resources and training material for consistent support.",
+        "locator": "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
+      },
+      {
+        "title": "4 7 Competency 1",
+        "detail": "Section 4.7 says support should help others become more independent and skilled, reducing bottlenecks.",
+        "locator": "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
+      },
+      {
+        "title": "4 7 Competency 3",
+        "detail": "Section 4.7 names networking as a way to keep up with practices, tools, techniques, and support.",
+        "locator": "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
+      },
+      {
+        "title": "4 7 Competency 4",
+        "detail": "The study objective explicitly calls for orderly archiving so material is easy to find.",
+        "locator": "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 4 7"
+    ]
+  },
+  "ADS-D5-A": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "5 1 Competency 4",
+        "detail": "The objectives include aligning standards and best practices with strategy and policy and incorporating new tools and third-party materials.",
+        "locator": "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
+      },
+      {
+        "title": "5 1 Competency 2",
+        "detail": "The BoK names these materials as the library's forefront content for implementing organization-wide policies.",
+        "locator": "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
+      },
+      {
+        "title": "5 1 Competency 1",
+        "detail": "Section 5.1 describes a library of training materials and resources that do not contradict each other.",
+        "locator": "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
+      },
+      {
+        "title": "5 1 Competency 3",
+        "detail": "Section 5.1 says annual refreshers may showcase updates or confirm there has been no change.",
+        "locator": "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 5 1"
+    ]
+  },
+  "ADS-D5-B": {
+    "questionCount": 20,
+    "deepDiveNotes": [
+      {
+        "title": "5 2 Competency 4",
+        "detail": "Section 5.2 asks why and how often policies should be reviewed and highlights ongoing professional development and networking.",
+        "locator": "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
+      },
+      {
+        "title": "5 2 Competency 3",
+        "detail": "Section 5.2 lists ISO 32000-1:2008 for PDF 1.7 and separately names ISO 14289-1 and its best-practice guide.",
+        "locator": "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
+      },
+      {
+        "title": "5 2 Competency 1",
+        "detail": "Section 5.2 expects understanding where to find media-accessibility tips, strategies, and best practices.",
+        "locator": "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
+      },
+      {
+        "title": "5 2 Competency 2",
+        "detail": "Section 5.2 names PDF/UA (ISO 14289-1); the BoK does not reproduce the full standard's requirements.",
+        "locator": "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
+      }
+    ],
+    "examDistinctions": [],
+    "officialSources": [
+      {
+        "sourceId": "ads-bok-2021",
+        "title": "IAAP Accessible Document Specialist Body of Knowledge",
+        "version": "March 2021; provided PDF metadata indicates a June 2025 modification date",
+        "url": null,
+        "locators": [
+          "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
+        ]
+      }
+    ],
+    "keyTerms": [
+      "Accessible Documents",
+      "ADS Section 5 2"
+    ]
+  }
+}
