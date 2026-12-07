@@ -51,8 +51,6 @@ function ModeLoadingFallback({ label = 'Loading module...' }) {
     >
       <Loader2 size={32} className="animate-spin" color="var(--arcade-cyan)" aria-hidden="true" />
       <span>{label}</span>
-      {/* Global Always-Available Bug Report / Feedback Button & Modal */}
-      <FeedbackModal activeTab={activeTab} soloSubMode={soloSubMode} />
     </div>
   );
 }
