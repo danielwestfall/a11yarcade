@@ -151,15 +151,17 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
       </svg>
 
       {/* Header Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', borderBottom: '1px solid var(--border-color)', paddingBottom: isFullscreen ? '0.5rem' : '1rem' }}>
         <div>
-          <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Eye size={22} color="var(--arcade-cyan)" />
+          <h3 style={{ margin: 0, fontSize: isFullscreen ? '1.1rem' : '1.25rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Eye size={20} color="var(--arcade-cyan)" />
             <span>Vision & Contrast Lab</span>
           </h3>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-            Test WCAG 2.1/2.2 relative luminance ratios and simulate how color blindness and low-vision conditions impact readability.
-          </p>
+          {!isFullscreen && (
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+              Test WCAG 2.1/2.2 relative luminance ratios and simulate how color blindness and low-vision conditions impact readability.
+            </p>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -208,8 +210,13 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
 
       {/* Vision Mode Filter Tabs */}
       <div role="group" aria-labelledby="vision-condition-heading">
-        <div id="vision-condition-heading" style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem', display: 'block' }}>
-          Simulated Vision Condition:
+        <div id="vision-condition-heading" style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <span>Simulated Vision Condition:</span>
+          {isFullscreen && (
+            <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontStyle: 'italic', textTransform: 'none', fontWeight: 600 }}>
+              Active: {VISION_MODES.find(m => m.id === visionMode)?.desc}
+            </span>
+          )}
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
           {VISION_MODES.map(mode => {
@@ -237,9 +244,11 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
             );
           })}
         </div>
-        <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.4rem', fontStyle: 'italic' }}>
-          Active filter: {VISION_MODES.find(m => m.id === visionMode)?.desc}
-        </p>
+        {!isFullscreen && (
+          <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.4rem', fontStyle: 'italic' }}>
+            Active filter: {VISION_MODES.find(m => m.id === visionMode)?.desc}
+          </p>
+        )}
       </div>
 
       {/* Main Workspace: side-by-side in fullscreen so controls + scorecard + live preview all fit above the fold */}
@@ -387,10 +396,10 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
           background: 'var(--bg-surface)',
           border: '1px solid var(--border-color)',
           borderRadius: '8px',
-          padding: '1.5rem',
+          padding: isFullscreen ? '0.85rem 1rem' : '1.5rem',
           display: 'flex',
           flexDirection: 'column',
-          gap: '1rem',
+          gap: isFullscreen ? '0.6rem' : '1rem',
           position: 'relative',
           overflow: 'hidden'
         }}
@@ -409,7 +418,7 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
           style={{
             background: bgColor,
             color: fgColor,
-            padding: '2rem',
+            padding: isFullscreen ? '1.1rem 1.25rem' : '2rem',
             borderRadius: '6px',
             border: `2px solid ${passesAaNormal ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)'}`,
             position: 'relative',

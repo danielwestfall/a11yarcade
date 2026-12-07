@@ -609,13 +609,20 @@ body.light-mode [style*="background: rgb(192, 132, 252)"]:not(.btn-primary):not(
   color: #090d16 !important;
 }
 
-/* Preserve crisp white text overlaid on dark illustrated game banners in Light Mode */
+/* Preserve crisp white text overlaid on dark illustrated game banners in all modes */
+.art-banner-overlay-text,
+.art-banner-overlay-text .art-banner-overlay-title,
 body.light-mode .art-banner-overlay-text,
-body.light-mode .art-banner-overlay-text * {
+body.light-mode .art-banner-overlay-text .art-banner-overlay-title,
+body.light-mode .art-banner-overlay-text h1 {
   color: #ffffff !important;
   background-color: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
+}
+.art-banner-overlay-text .art-banner-overlay-subtitle,
+body.light-mode .art-banner-overlay-text .art-banner-overlay-subtitle {
+  color: #e2e8f0 !important;
 }
 
 /* Answer Button Typography in Light Mode */

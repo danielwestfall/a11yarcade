@@ -392,7 +392,7 @@ export default function SoloRaidRush({ onBack }) {
           />
           <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(9,13,22,0.12) 0%, rgba(9,13,22,0.82) 100%)' }} />
           <div className="art-banner-overlay-text" style={{ position: 'absolute', bottom: '0.85rem', left: '1rem', right: '1rem' }}>
-            <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 900, color: '#ffffff', textShadow: '0 2px 10px rgba(0,0,0,0.75)' }}>
+            <h1 className="art-banner-overlay-title" style={{ margin: 0, fontSize: '1.75rem', fontWeight: 900, textShadow: '0 2px 10px rgba(0,0,0,0.75)' }}>
               ⚔️ Solo MMO Raid Rush
             </h1>
           </div>
