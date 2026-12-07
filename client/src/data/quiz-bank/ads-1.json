@@ -1451,7 +1451,7 @@
     "type": "multiple_choice",
     "cognitive_level": "application",
     "difficulty": "medium",
-    "stem": "While reviewing a Word source being exported to PDF, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. Which response best addresses the issue in line with ADS BoK section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. Which response best addresses the issue in line with ADS BoK section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. response best addresses the issue in line with ADS BoK section 1.2?",
+    "stem": "While reviewing a Word source being exported to PDF, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. Which response best addresses the issue in line with ADS BoK section 1.2?",
     "options": [
       {
         "id": "A",
@@ -1504,7 +1504,7 @@
     "type": "multiple_choice",
     "cognitive_level": "application",
     "difficulty": "medium",
-    "stem": "While reviewing a slide deck being published, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. What should the document specialist recommend for this case under section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. Which While reviewing a slide deck being published, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. What should the document specialist recommend for this case under section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. While reviewing a slide deck being published, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. What should the document specialist recommend for this case under section 1.2?",
+    "stem": "While reviewing a slide deck being published, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. What should the document specialist recommend for this case under section 1.2?",
     "options": [
       {
         "id": "A",
@@ -1557,7 +1557,7 @@
     "type": "multiple_choice",
     "cognitive_level": "application",
     "difficulty": "medium",
-    "stem": "While reviewing a spreadsheet distributed to readers, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. Which next step is best supported by the competency in section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. Which next step is best supported by the competency in section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. next step is best supported by the competency in section 1.2?",
+    "stem": "While reviewing a spreadsheet distributed to readers, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. Which next step is best supported by the competency in section 1.2?",
     "options": [
       {
         "id": "A",
@@ -1610,7 +1610,7 @@
     "type": "multiple_choice",
     "cognitive_level": "application",
     "difficulty": "medium",
-    "stem": "While reviewing a desktop-published booklet, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. Which action most directly resolves the stated accessibility problem under section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. Which action most directly resolves the stated accessibility problem under section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. action most directly resolves the stated accessibility problem under section 1.2?",
+    "stem": "While reviewing a desktop-published booklet, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. Which action most directly resolves the stated accessibility problem under section 1.2?",
     "options": [
       {
         "id": "A",
@@ -1663,7 +1663,7 @@
     "type": "multiple_choice",
     "cognitive_level": "application",
     "difficulty": "medium",
-    "stem": "While reviewing a document being converted to EPUB or large print, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. Which decision best applies the guidance in ADS BoK section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. Which decision best applies the guidance in ADS BoK section 1.2?The reviewer finds this problem: An informative image is poorly distinguished from adjacent colors, appears out of logical sequence, and has no text description. decision best applies the guidance in ADS BoK section 1.2?",
+    "stem": "While reviewing a document being converted to EPUB or large print, the reviewer finds this problem: Images carry information, but their order in the reading sequence is unclear and their purpose is not described. Which decision best applies the guidance in ADS BoK section 1.2?",
     "options": [
       {
         "id": "A",

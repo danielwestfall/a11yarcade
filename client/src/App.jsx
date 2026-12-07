@@ -255,8 +255,8 @@ export default function App() {
         </ErrorBoundary>
       </main>
 
-      {/* Footer with A11y & Attribution */}
-      <footer style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-color)', textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+      {/* Footer with A11y & Attribution (extra bottom padding clears floating Report Bug button) */}
+      <footer style={{ marginTop: '3rem', paddingTop: '1.5rem', paddingBottom: '4.5rem', borderTop: '1px solid var(--border-color)', textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
         <p>
           Built for workplace accessibility education based on <strong>Digital Accessibility IAAP Certifications (CPACC · WAS · ADS) Body of Knowledge</strong>.
         </p>

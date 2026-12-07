@@ -178,7 +178,8 @@
     ],
     "examDistinctions": [
       "Universal design can reduce barriers for many people, but it does not anticipate every person's needs. Individual accommodations may still be required.",
-      "UD is proactive and broad, but it cannot eliminate every need for individualized accommodation."
+      "UD is proactive and broad, but it cannot eliminate every need for individualized accommodation.",
+      "Proactive inclusive design can reduce barriers broadly, but some individuals still need specific accommodations."
     ],
     "officialSources": [
       {
@@ -323,7 +324,11 @@
         "locator": "Domain 3, Section A: CRPD and Accessibility"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "The CRPD is an international convention. Specific duties in an individual case may also depend on applicable national or regional instruments and the facts. Identify the jurisdiction and relevant legal source.",
+      "The CRPD is an international convention. Domestic legal duties and implementation depend on the relevant country's legal framework and context.",
+      "The CRPD is a United Nations human-rights treaty focused on the rights of persons with disabilities."
+    ],
     "officialSources": [
       {
         "sourceId": "cpacc-bok-v3",
@@ -375,7 +380,11 @@
         "locator": "Domain 1, Section D: Disability Demographics and Aging"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Definitions, populations and methods shape the meaning of a statistic. The figures need context before they can be compared or used in planning.",
+      "People may experience changing abilities over time and situational constraints, broadening the relevance of accessible design.",
+      "Disability statistics depend on how and whom data are collected from; context matters."
+    ],
     "officialSources": [
       {
         "sourceId": "cpacc-bok-v3",
@@ -428,7 +437,11 @@
         "locator": "Domain 2, Section D: Accessibility Principles for the Built Environment"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "False. Universal Design Principle 1 (Equitable Use) favors the same means of use for all visitors whenever possible, avoiding segregating or stigmatizing separate entrances.",
+      "Assistive listening systems can improve access to speech for people with hearing loss by improving signal-to-noise ratio.",
+      "Accessible wayfinding considers visibility, legibility, location, and alternative sensory presentation as appropriate to the environment."
+    ],
     "officialSources": [
       {
         "sourceId": "cpacc-bok-v3",
@@ -440,6 +453,15 @@
           "Domain Two D-E, Built Environment and Equitable Use",
           "Domain 2, Section D: Accessibility Principles for the Built Environment",
           "Domain 2, Section D: Accessible Built Environments and Communication"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web-fallback",
+        "title": "W3C WAI — Accessibility Fundamentals & How People with Disabilities Use the Web",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Foundational accessibility principles, diverse abilities, and barriers"
         ]
       }
     ],
@@ -468,7 +490,11 @@
         "locator": "Domain 2, Section B: Benefits of Accessibility"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Accessibility and usability overlap but are not interchangeable. A product can feel easy to use for some people while still presenting barriers to others.",
+      "Accessibility often benefits people across changing conditions and contexts, as well as disabled customers.",
+      "Accessibility can improve inclusion and usability, but outcomes depend on implementation and should not be overstated."
+    ],
     "officialSources": [
       {
         "sourceId": "cpacc-bok-v3",
@@ -538,7 +564,9 @@
       }
     ],
     "examDistinctions": [
-      "The CPACC BoK treats procurement as a lifecycle process. Accessibility criteria should inform sourcing, negotiation, selection and ongoing use rather than being deferred until after purchase."
+      "The CPACC BoK treats procurement as a lifecycle process. Accessibility criteria should inform sourcing, negotiation, selection and ongoing use rather than being deferred until after purchase.",
+      "Introducing criteria during sourcing and selection lets the organization compare options and set expectations before committing to a product. Accessibility also needs attention during implementation and maintenance.",
+      "A policy becomes operational through accountability, resourcing, measurable goals, and monitoring."
     ],
     "officialSources": [
       {
@@ -579,8 +607,8 @@
       "VPAT",
       "ACR",
       "Accessibility Requirements",
-      "Far 39 2",
-      "EN 301 549"
+      "Far 39.2",
+      "EN 301.549"
     ]
   },
   "CPACC-D1-B": {
@@ -694,7 +722,9 @@
       }
     ],
     "examDistinctions": [
-      "The principle aims to minimize hazards and adverse consequences of accidental actions. It does not require removing useful choices."
+      "The principle aims to minimize hazards and adverse consequences of accidental actions. It does not require removing useful choices.",
+      "Perceptible Information communicates necessary information effectively to users regardless of ambient conditions or sensory abilities, using different modes where appropriate.",
+      "The principle aims for ease of understanding regardless of the user's experience, knowledge, language skills or concentration level."
     ],
     "officialSources": [
       {
@@ -707,6 +737,15 @@
           "Domain Two E, Seven Principles of Universal Design; Perceptible Information",
           "Domain Two E, Seven Principles of Universal Design; Simple and Intuitive Use",
           "Domain Two D-E, Built Environment and Seven Principles; Size and Space for Approach and Use"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web-fallback",
+        "title": "W3C WAI — Accessibility Fundamentals & How People with Disabilities Use the Web",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Foundational accessibility principles, diverse abilities, and barriers"
         ]
       }
     ],
@@ -756,7 +795,9 @@
       }
     ],
     "examDistinctions": [
-      "False. Sustaining interest, effort, and persistence is the core of Multiple Means of Engagement (the \"why\" of learning), whereas Representation addresses how information is presented."
+      "False. Sustaining interest, effort, and persistence is the core of Multiple Means of Engagement (the \"why\" of learning), whereas Representation addresses how information is presented.",
+      "Multiple means of engagement provides options that support interest, choice and sustained effort. The other UDL principles address how information is presented and how learners act or demonstrate learning.",
+      "Multiple means of action and expression offers varied ways for learners to act, communicate and demonstrate what they know."
     ],
     "officialSources": [
       {
@@ -769,6 +810,15 @@
           "Domain Two F, Principles of Universal Design for Learning",
           "Domain Two F, Principles of Universal Design for Learning; Multiple Means of Action and Expression",
           "Domain 2, Section F: Universal Design for Learning"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web-fallback",
+        "title": "W3C WAI — Accessibility Fundamentals & How People with Disabilities Use the Web",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Foundational accessibility principles, diverse abilities, and barriers"
         ]
       }
     ],
@@ -819,7 +869,8 @@
     ],
     "examDistinctions": [
       "Automated tools detect only certain categories of issues and cannot replace human evaluation of all requirements and user experiences.",
-      "A credible evaluation uses a representative sample that covers relevant page types and complete processes, rather than assuming one page represents the whole site."
+      "A credible evaluation uses a representative sample that covers relevant page types and complete processes, rather than assuming one page represents the whole site.",
+      "Applicable standards and laws depend on jurisdiction and context. Determine the relevant scope before advising on requirements."
     ],
     "officialSources": [
       {
@@ -912,7 +963,8 @@
     ],
     "examDistinctions": [
       "Remediation should be verified to ensure the change resolves the barrier and does not introduce new issues.",
-      "Outcome measures help show whether program activity improves real accessibility rather than only documenting activity volume."
+      "Outcome measures help show whether program activity improves real accessibility rather than only documenting activity volume.",
+      "A policy needs supporting responsibilities, processes, resources and evaluation to guide daily work and sustain implementation."
     ],
     "officialSources": [
       {
@@ -979,7 +1031,9 @@
       }
     ],
     "examDistinctions": [
-      "The ADA's application to digital services depends on statutory context and legal interpretation; technical conformance is important but does not alone settle all legal questions."
+      "The ADA's application to digital services depends on statutory context and legal interpretation; technical conformance is important but does not alone settle all legal questions.",
+      "The CPACC BoK separates international, regional and national or provincial instruments. The appropriate category depends on the jurisdiction and question being studied.",
+      "Regional and national instruments are distinct categories and can differ in scope and legal effect. Identify the specific instrument and jurisdiction before drawing conclusions."
     ],
     "officialSources": [
       {
@@ -992,6 +1046,15 @@
           "Domain Three B-C, Regional and National Instruments",
           "Domain 3, Section B: United States Disability Laws and the ADA",
           "Domain 3, Section B: International Accessibility Laws and Policies"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web-fallback",
+        "title": "W3C WAI — Accessibility Fundamentals & How People with Disabilities Use the Web",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Foundational accessibility principles, diverse abilities, and barriers"
         ]
       }
     ],
@@ -1021,7 +1084,9 @@
       }
     ],
     "examDistinctions": [
-      "Verbal descriptions make important visual content available to audience members who cannot see it."
+      "Verbal descriptions make important visual content available to audience members who cannot see it.",
+      "Mobility devices are personal space and equipment. Ask before assisting and follow the person's direction.",
+      "Offer assistance without presuming it is needed, and respect the person's choice."
     ],
     "officialSources": [
       {
@@ -1034,6 +1099,15 @@
           "Domain 1, Section E: Disability Etiquette and Assistive Devices",
           "Domain 1, Sections B and E: Deafness, Culture, and Etiquette",
           "Domain 1, Section E: Disability Etiquette and Communication"
+        ]
+      },
+      {
+        "sourceId": "wai-people-use-web-fallback",
+        "title": "W3C WAI — Accessibility Fundamentals & How People with Disabilities Use the Web",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/people-use-web/",
+        "locators": [
+          "Foundational accessibility principles, diverse abilities, and barriers"
         ]
       }
     ],
@@ -1235,7 +1309,11 @@
         "locator": "Domain One D, ARIA and the Accessibility Tree"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "The state is exposed, but the user still needs a name to identify the checkbox's purpose. Accessible name, role and value or state are distinct parts of a control's accessibility information.",
+      "The APG itself advises testing implementations. Support can vary across browser and assistive technology combinations, and examples are not production-ready guarantees.",
+      "State and relationships should be programmatically exposed and updated as the disclosure opens and closes."
+    ],
     "officialSources": [
       {
         "sourceId": "was-bok-2024-10",
@@ -1399,7 +1477,8 @@
     ],
     "examDistinctions": [
       "Without a defined target and scope, findings cannot be interpreted as evidence for a specific conformance claim.",
-      "Sampling is intended to cover the site's relevant diversity and functionality, including complete processes, not just a numeric quota."
+      "Sampling is intended to cover the site's relevant diversity and functionality, including complete processes, not just a numeric quota.",
+      "False. WCAG conformance evaluations (and WCAG-EM) must define scope and include representative pages and every state required to complete end-to-end processes."
     ],
     "officialSources": [
       {
@@ -1567,7 +1646,8 @@
     ],
     "examDistinctions": [
       "Severity and prioritization should consider the effect on users and task completion, not merely issue order or ease of repair.",
-      "Shared issues should be prioritized and tracked with their broader scope and impact, rather than dismissed as duplicate findings."
+      "Shared issues should be prioritized and tracked with their broader scope and impact, rather than dismissed as duplicate findings.",
+      "Prioritization should consider severity and user impact. A blocker in a core task has greater immediate impact than a redundant description on a decorative icon."
     ],
     "officialSources": [
       {
@@ -1707,7 +1787,11 @@
         "locator": "Domain One A, European Standard EN 301 549"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "WCAG techniques provide informative examples and methods. They are not the only possible way to satisfy a success criterion; evaluate whether the result meets the criterion.",
+      "False. WCAG covers web content, ATAG covers authoring tools (CMS/editors), and WAI-ARIA provides semantics/states for custom UI components and dynamic web apps.",
+      "WCAG organizes guidelines under the POUR principles: perceivable, operable, understandable, and robust."
+    ],
     "officialSources": [
       {
         "sourceId": "was-bok-2024-10",
@@ -1755,7 +1839,9 @@
       }
     ],
     "examDistinctions": [
-      "Meaningful titles and announcements help users understand view changes and distinguish browser tabs and history entries."
+      "Meaningful titles and announcements help users understand view changes and distinguish browser tabs and history entries.",
+      "Dynamic navigation can change the user's context even without a full reload. Focus and orientation still need to support people using keyboards and assistive technologies.",
+      "Dynamic updates need a usable interaction model: communicate the change and ensure keyboard and assistive technology users can locate the results without losing context."
     ],
     "officialSources": [
       {
@@ -1833,7 +1919,9 @@
       }
     ],
     "examDistinctions": [
-      "Semantic headings allow screen-reader users to navigate by structure; visual styling alone does not create heading semantics."
+      "Semantic headings allow screen-reader users to navigate by structure; visual styling alone does not create heading semantics.",
+      "Assistive technology and browser behavior can differ. A test strategy should cover representative combinations relevant to the supported audience and technologies.",
+      "Testing should verify that important field instructions and states are conveyed through programmatic semantics and in the interaction context."
     ],
     "officialSources": [
       {
@@ -1897,7 +1985,8 @@
     ],
     "examDistinctions": [
       "Quality assurance needs issue ownership, remediation tracking, and verification, not merely a record that checks were executed.",
-      "High-impact barriers need an explicit decision, ownership, and remediation or mitigation; simply recording a defect does not address user impact."
+      "High-impact barriers need an explicit decision, ownership, and remediation or mitigation; simply recording a defect does not address user impact.",
+      "Integrating accessibility throughout the development process makes it easier to find and address barriers earlier and clarifies team responsibilities."
     ],
     "officialSources": [
       {
@@ -1962,7 +2051,9 @@
       }
     ],
     "examDistinctions": [
-      "A remediation is successful when it addresses the user-facing barrier, not merely when code changes; verification should reproduce the task."
+      "A remediation is successful when it addresses the user-facing barrier, not merely when code changes; verification should reproduce the task.",
+      "False. Usability recommendations are very helpful when clearly distinguished from formal WCAG success criterion failures so teams can prioritize accurately.",
+      "When defects stem from the design itself or fixes accumulate unsafely, redesign may be more effective than additional local patches."
     ],
     "officialSources": [
       {
@@ -2042,7 +2133,11 @@
         "locator": "Domain One C, Create Interactive Controls"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Interactive widgets need coordinated semantics, keyboard behavior, focus, and state. The APG offers patterns that should be implemented and tested in context.",
+      "Native buttons provide expected keyboard activation. Custom buttons should reproduce the established keyboard pattern, including Enter and Space activation as appropriate.",
+      "A modal dialog needs coherent focus management so keyboard users can enter, operate, and exit the dialog predictably."
+    ],
     "officialSources": [
       {
         "sourceId": "was-bok-2024-10",
@@ -2116,7 +2211,8 @@
     ],
     "examDistinctions": [
       "Canvas visuals alone do not expose semantic text or controls; accessible alternatives or programmatic DOM semantics are needed for assistive technology.",
-      "A polyfill for modal dialogs cannot just handle visual visibility; it must convey the dialog role, expose accessible names, trap keyboard focus within the dialog, and mark background content inert for screen readers."
+      "A polyfill for modal dialogs cannot just handle visual visibility; it must convey the dialog role, expose accessible names, trap keyboard focus within the dialog, and mark background content inert for screen readers.",
+      "Accessibility support depends on compatibility with user agents and assistive technologies available to users, not only on a single development environment."
     ],
     "officialSources": [
       {
@@ -2166,7 +2262,8 @@
     ],
     "examDistinctions": [
       "Testing should consider different strategies people use, including structural navigation and listening to text, rather than assuming visual linear reading.",
-      "Users may adapt text, colors, and contrast with browser or assistive tools; content should remain available under these presentations."
+      "Users may adapt text, colors, and contrast with browser or assistive tools; content should remain available under these presentations.",
+      "False. People with cognitive disabilities use a wide spectrum of strategies and assistive tools—including text-to-speech, magnification, autofill, and simplified views."
     ],
     "officialSources": [
       {
@@ -2227,7 +2324,9 @@
       }
     ],
     "examDistinctions": [
-      "The evaluation strategy should reflect technologies used by the audience; a pass in one environment does not establish compatibility in another."
+      "The evaluation strategy should reflect technologies used by the audience; a pass in one environment does not establish compatibility in another.",
+      "Interoperability issues require reproducing the supported environment and examining the content-to-browser-to-assistive-technology chain.",
+      "Assistive technologies obtain information through platform accessibility APIs; dynamic state changes need to be reflected in the exposed semantics."
     ],
     "officialSources": [
       {
@@ -2294,7 +2393,9 @@
       }
     ],
     "examDistinctions": [
-      "A complete interaction test covers entry, navigation, activation, and exit behavior rather than checking only whether focus can reach the first item."
+      "A complete interaction test covers entry, navigation, activation, and exit behavior rather than checking only whether focus can reach the first item.",
+      "Testing should compare actual keyboard behavior and focus movement with the interaction pattern expected for the widget.",
+      "Dialog behavior should return focus to a sensible location so keyboard users can continue the task after closing it."
     ],
     "officialSources": [
       {
@@ -2442,27 +2543,30 @@
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "1 1 Competency 1",
+        "title": "1.1 Competency 1",
         "detail": "The BoK calls out plain language, Easy Read, and recommended reading levels as authoring considerations; the audience and purpose guide the choice.",
         "locator": "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
       },
       {
-        "title": "1 1 Competency 2",
+        "title": "1.1 Competency 2",
         "detail": "The BoK identifies Unicode font mapping, styles, and sizes as accessibility concerns; text should remain correctly represented as text.",
         "locator": "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
       },
       {
-        "title": "1 1 Competency 3",
+        "title": "1.1 Competency 3",
         "detail": "Section 1.1 explicitly includes non-text contrast and accessible use of graphics among the authoring foundations.",
         "locator": "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
       },
       {
-        "title": "1 1 Competency 4",
+        "title": "1.1 Competency 4",
         "detail": "The BoK emphasizes meaningful, concise, sequential headings and semantic elements in authoring tools.",
         "locator": "Section 1.1, Write accessible inclusive content; PDF p. 9 (printed p. 1)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Do not rely on visual formatting (bold, larger font, blank lines, or manual spacing) in place of semantic styles—assistive technologies require real Heading, List, and Table structures preserved on export.",
+      "Plain language and readable structure apply to the target audience and document purpose, not a single fixed grade level for every technical or legal document."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2485,34 +2589,37 @@
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 1 1"
+      "ADS Section 1.1"
     ]
   },
   "ADS-D1-B": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "1 2 Competency 3",
+        "title": "1.2 Competency 3",
         "detail": "The BoK calls for checking contrast on meaningful graphics and adjacent colors, placing images in a proper sequence, and providing alternative text. The linked WCAG non-text-contrast criterion supports the contrast part of this review.",
         "locator": "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
       },
       {
-        "title": "1 2 Competency 1",
+        "title": "1.2 Competency 1",
         "detail": "Section 1.2 expects familiarity with Universal Design and UDL/ULD in designing final-form documents; it does not frame accessibility as only a final repair.",
         "locator": "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
       },
       {
-        "title": "1 2 Competency 4",
+        "title": "1.2 Competency 4",
         "detail": "The BoK specifically calls out word wrap and resizing for spreadsheet readability and preserving accessibility features when exporting.",
         "locator": "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
       },
       {
-        "title": "1 2 Competency 2",
+        "title": "1.2 Competency 2",
         "detail": "The BoK names headings, lists, tables, and columns as underlying structures that an ADS should understand.",
         "locator": "Section 1.2, Design, create, and assemble final form documents; PDF p. 10 (printed p. 2)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Do not rely on visual formatting (bold, larger font, blank lines, or manual spacing) in place of semantic styles—assistive technologies require real Heading, List, and Table structures preserved on export.",
+      "Plain language and readable structure apply to the target audience and document purpose, not a single fixed grade level for every technical or legal document."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2535,34 +2642,37 @@
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 1 2"
+      "ADS Section 1.2"
     ]
   },
   "ADS-D2-A": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "2 1 Competency 1",
+        "title": "2.1 Competency 1",
         "detail": "Section 2.1 requires understanding readable descriptions for graphic elements across document formats; the description should serve the content's purpose.",
         "locator": "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
       },
       {
-        "title": "2 1 Competency 2",
+        "title": "2.1 Competency 2",
         "detail": "The BoK covers images, charts, diagrams, and equations and expects readable descriptions for assistive technologies.",
         "locator": "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
       },
       {
-        "title": "2 1 Competency 4",
+        "title": "2.1 Competency 4",
         "detail": "Section 2.1 explicitly includes PDF/UA-1 compliance as it relates to tagging image-based content.",
         "locator": "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
       },
       {
-        "title": "2 1 Competency 3",
+        "title": "2.1 Competency 3",
         "detail": "The BoK identifies proper use of artifacts for decorative PDF images as a remediation objective.",
         "locator": "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Fixing visual appearance or running Auto-Tag alone does not guarantee PDF/UA conformance—always verify the logical Tag Tree, reading order, Artifact marking for decorative elements, and proper table header associations (<TH> with Scope or Headers/ID).",
+      "Decorative images must be marked as Artifacts (not given filler alt text like \"decorative image\" or filenames), while complex charts require both concise alt text and an accessible text or table equivalent."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2572,38 +2682,59 @@
         "locators": [
           "Section 2.1, Implement alternative text or text equivalents; PDF p. 12 (printed p. 4)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 2 1"
+      "ADS Section 2.1"
     ]
   },
   "ADS-D2-B": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "2 2 Competency 2",
+        "title": "2.2 Competency 2",
         "detail": "The BoK explicitly includes understanding how and when to provide expanded forms of abbreviations.",
         "locator": "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
       },
       {
-        "title": "2 2 Competency 1",
+        "title": "2.2 Competency 1",
         "detail": "The BoK says tables and spreadsheets should convey data, not be used for formatting or design.",
         "locator": "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
       },
       {
-        "title": "2 2 Competency 4",
+        "title": "2.2 Competency 4",
         "detail": "The BoK names appropriate semantic table structure in PDF and EPUB as a remediation objective.",
         "locator": "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
       },
       {
-        "title": "2 2 Competency 3",
+        "title": "2.2 Competency 3",
         "detail": "Section 2.2 calls for appropriate semantic tags for list items in PDF and EPUB content.",
         "locator": "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Fixing visual appearance or running Auto-Tag alone does not guarantee PDF/UA conformance—always verify the logical Tag Tree, reading order, Artifact marking for decorative elements, and proper table header associations (<TH> with Scope or Headers/ID).",
+      "Decorative images must be marked as Artifacts (not given filler alt text like \"decorative image\" or filenames), while complex charts require both concise alt text and an accessible text or table equivalent."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2613,38 +2744,59 @@
         "locators": [
           "Section 2.2, Review and correct structure; PDF p. 13 (printed p. 5)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 2 2"
+      "ADS Section 2.2"
     ]
   },
   "ADS-D2-C": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "2 3 Competency 1",
+        "title": "2.3 Competency 1",
         "detail": "Section 2.3 says an ADS must remediate the format presented; its example is a PDF with no source document.",
         "locator": "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
       },
       {
-        "title": "2 3 Competency 2",
+        "title": "2.3 Competency 2",
         "detail": "The section's study objectives name content tagging, alt text, artifacts, and decorative images.",
         "locator": "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
       },
       {
-        "title": "2 3 Competency 4",
+        "title": "2.3 Competency 4",
         "detail": "Embedded media and media players are explicitly listed as Section 2.3 study objectives.",
         "locator": "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
       },
       {
-        "title": "2 3 Competency 3",
+        "title": "2.3 Competency 3",
         "detail": "Section 2.3 calls out tags and role mapping as final-format remediation topics.",
         "locator": "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Fixing visual appearance or running Auto-Tag alone does not guarantee PDF/UA conformance—always verify the logical Tag Tree, reading order, Artifact marking for decorative elements, and proper table header associations (<TH> with Scope or Headers/ID).",
+      "Decorative images must be marked as Artifacts (not given filler alt text like \"decorative image\" or filenames), while complex charts require both concise alt text and an accessible text or table equivalent."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2654,38 +2806,59 @@
         "locators": [
           "Section 2.3, Remediate in final format; PDF p. 13 (printed p. 5)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 2 3"
+      "ADS Section 2.3"
     ]
   },
   "ADS-D2-D": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "2 4 Competency 4",
+        "title": "2.4 Competency 4",
         "detail": "The BoK identifies document properties as important to accessibility and expects the ADS to know how to add them.",
         "locator": "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
       },
       {
-        "title": "2 4 Competency 3",
+        "title": "2.4 Competency 3",
         "detail": "Section 2.4 highlights structural table elements and built-in table functionality across authoring tools.",
         "locator": "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
       },
       {
-        "title": "2 4 Competency 1",
+        "title": "2.4 Competency 1",
         "detail": "Section 2.4 expects essential structure and meaningful, sequential headings in authoring format.",
         "locator": "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
       },
       {
-        "title": "2 4 Competency 2",
+        "title": "2.4 Competency 2",
         "detail": "The BoK includes understanding when and how to add captions to images, charts, and diagrams.",
         "locator": "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Fixing visual appearance or running Auto-Tag alone does not guarantee PDF/UA conformance—always verify the logical Tag Tree, reading order, Artifact marking for decorative elements, and proper table header associations (<TH> with Scope or Headers/ID).",
+      "Decorative images must be marked as Artifacts (not given filler alt text like \"decorative image\" or filenames), while complex charts require both concise alt text and an accessible text or table equivalent."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2695,38 +2868,59 @@
         "locators": [
           "Section 2.4, Remediate in authoring format; PDF p. 14 (printed p. 6)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 2 4"
+      "ADS Section 2.4"
     ]
   },
   "ADS-D2-E": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "2 5 Competency 2",
+        "title": "2.5 Competency 2",
         "detail": "The BoK lists identifying scanned content, understanding OCR process order, and manually verifying documents after OCR as separate objectives; it does not prescribe a product-specific workflow.",
         "locator": "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
       },
       {
-        "title": "2 5 Competency 3",
+        "title": "2.5 Competency 3",
         "detail": "The BoK requires manual verification after OCR and describes checking for spaces between words and characters in its manual-testing discussion.",
         "locator": "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
       },
       {
-        "title": "2 5 Competency 4",
+        "title": "2.5 Competency 4",
         "detail": "The purpose described in Section 2.5 is machine-readable or recognized text that can be read by screen readers or text-to-speech tools.",
         "locator": "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
       },
       {
-        "title": "2 5 Competency 1",
+        "title": "2.5 Competency 1",
         "detail": "Section 2.5 asks the ADS to identify scanned images of text or content, including non-selectable text.",
         "locator": "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Fixing visual appearance or running Auto-Tag alone does not guarantee PDF/UA conformance—always verify the logical Tag Tree, reading order, Artifact marking for decorative elements, and proper table header associations (<TH> with Scope or Headers/ID).",
+      "Decorative images must be marked as Artifacts (not given filler alt text like \"decorative image\" or filenames), while complex charts require both concise alt text and an accessible text or table equivalent."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2736,38 +2930,59 @@
         "locators": [
           "Section 2.5, Use OCR; PDF p. 15 (printed p. 7)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 2 5"
+      "ADS Section 2.5"
     ]
   },
   "ADS-D3-A": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "3 1 Competency 3",
+        "title": "3.1 Competency 3",
         "detail": "Section 3.1 lists verifying alt text on images and links; Section 3.3 clarifies automation cannot judge meaning in context.",
         "locator": "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
       },
       {
-        "title": "3 1 Competency 1",
+        "title": "3.1 Competency 1",
         "detail": "Section 3.1 says automated processes should be the first step and also notes their limitations.",
         "locator": "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
       },
       {
-        "title": "3 1 Competency 4",
+        "title": "3.1 Competency 4",
         "detail": "These title, language, and heading checks are explicitly named in Section 3.1.",
         "locator": "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
       },
       {
-        "title": "3 1 Competency 2",
+        "title": "3.1 Competency 2",
         "detail": "Logical reading order is one of the Section 3.1 verification objectives.",
         "locator": "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Automated checkers like PAC or Acrobat Accessibility Check catch syntax/tag errors but cannot verify alt-text accuracy, logical reading order, or color-only meaning—manual inspection and screen reader testing are mandatory.",
+      "Passing an automated PDF/UA check does not substitute for testing real keyboard navigation, table header announcements, and link purpose with assistive technology."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2777,38 +2992,59 @@
         "locators": [
           "Section 3.1, Identify and run automated testing processes; PDF p. 16 (printed p. 8)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 3 1"
+      "ADS Section 3.1"
     ]
   },
   "ADS-D3-B": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "3 2 Competency 4",
+        "title": "3.2 Competency 4",
         "detail": "Section 3.2 includes manual tag-tree inspection, link annotations, and screen magnification for evaluating font pixelation.",
         "locator": "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
       },
       {
-        "title": "3 2 Competency 3",
+        "title": "3.2 Competency 3",
         "detail": "The BoK distinguishes automated presence checks from human judgment about whether text identifies an element's purpose.",
         "locator": "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
       },
       {
-        "title": "3 2 Competency 1",
+        "title": "3.2 Competency 1",
         "detail": "Section 3.2 says manual testing is required in addition to automated tools and names these structures for AT review.",
         "locator": "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
       },
       {
-        "title": "3 2 Competency 2",
+        "title": "3.2 Competency 2",
         "detail": "The BoK describes AT and text-to-speech as ways to check whether OCR inserted or omitted spaces.",
         "locator": "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Automated checkers like PAC or Acrobat Accessibility Check catch syntax/tag errors but cannot verify alt-text accuracy, logical reading order, or color-only meaning—manual inspection and screen reader testing are mandatory.",
+      "Passing an automated PDF/UA check does not substitute for testing real keyboard navigation, table header announcements, and link purpose with assistive technology."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2818,38 +3054,59 @@
         "locators": [
           "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 3 2"
+      "ADS Section 3.2"
     ]
   },
   "ADS-D3-C": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "3 3 Competency 1",
+        "title": "3.3 Competency 1",
         "detail": "Section 3.3 gives this distinction directly: automation may detect presence but not whether the attribute is accurate or meaningful in context.",
         "locator": "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
       },
       {
-        "title": "3 3 Competency 4",
+        "title": "3.3 Competency 4",
         "detail": "The BoK notes that Microsoft Accessibility Checker rules change, including additions and deprecations, and says ADS should compensate for this.",
         "locator": "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
       },
       {
-        "title": "3 3 Competency 2",
+        "title": "3.3 Competency 2",
         "detail": "The BoK includes standard and non-standard PDF or EPUB tag semantics and what automated testing can identify.",
         "locator": "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
       },
       {
-        "title": "3 3 Competency 3",
+        "title": "3.3 Competency 3",
         "detail": "Section 3.3 explicitly notes that tools such as Adobe Accessibility Check and PAC 3 check different things.",
         "locator": "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Automated checkers like PAC or Acrobat Accessibility Check catch syntax/tag errors but cannot verify alt-text accuracy, logical reading order, or color-only meaning—manual inspection and screen reader testing are mandatory.",
+      "Passing an automated PDF/UA check does not substitute for testing real keyboard navigation, table header announcements, and link purpose with assistive technology."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2859,38 +3116,59 @@
         "locators": [
           "Section 3.3, Identify the limitations of automated testing; PDF p. 18 (printed p. 10)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 3 3"
+      "ADS Section 3.3"
     ]
   },
   "ADS-D3-D": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "3 4 Competency 4",
+        "title": "3.4 Competency 4",
         "detail": "The BoK describes a combined automated and manual approach as a way to identify and remediate the greatest percentage of barriers.",
         "locator": "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)"
       },
       {
-        "title": "3 4 Competency 2",
+        "title": "3.4 Competency 2",
         "detail": "The BoK names screen readers including JAWS, NVDA, VoiceOver and text-to-speech tools, and expects understanding of how AT works.",
         "locator": "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)"
       },
       {
-        "title": "3 4 Competency 3",
+        "title": "3.4 Competency 3",
         "detail": "Section 3.4 includes alternative-text requirements; the adjacent manual-testing section explains the need for human judgment.",
         "locator": "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)"
       },
       {
-        "title": "3 4 Competency 1",
+        "title": "3.4 Competency 1",
         "detail": "Section 3.4 says automated testing does not find all issues and calls for thorough manual AT testing.",
         "locator": "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Automated checkers like PAC or Acrobat Accessibility Check catch syntax/tag errors but cannot verify alt-text accuracy, logical reading order, or color-only meaning—manual inspection and screen reader testing are mandatory.",
+      "Passing an automated PDF/UA check does not substitute for testing real keyboard navigation, table header announcements, and link purpose with assistive technology."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2901,38 +3179,59 @@
           "Section 3.4, Perform tests with assistive technologies; PDF p. 19 (printed p. 11)",
           "Section 3.2, Identify and run manual testing processes; PDF p. 17 (printed p. 9)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 3 4"
+      "ADS Section 3.4"
     ]
   },
   "ADS-D4-A": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "4 1 Competency 2",
+        "title": "4.1 Competency 2",
         "detail": "The study objectives include standards for documents posted to the web or used internally; the PDF does not establish jurisdiction-specific legal conclusions.",
         "locator": "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
       },
       {
-        "title": "4 1 Competency 3",
+        "title": "4.1 Competency 3",
         "detail": "Section 4.1 explicitly expects understanding how to engage vendors when AT is not performing as expected in testing or use.",
         "locator": "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
       },
       {
-        "title": "4 1 Competency 4",
+        "title": "4.1 Competency 4",
         "detail": "The overview covers outsourcing and procurement; study objectives name Perceivable, Operable, Understandable, and Robust.",
         "locator": "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
       },
       {
-        "title": "4 1 Competency 1",
+        "title": "4.1 Competency 1",
         "detail": "Section 4.1 says planning may start with what is needed, what is currently done, and where training needs exist.",
         "locator": "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Remediating in the source authoring file (Word, InDesign, PowerPoint) before export is far more sustainable than repeatedly patching exported PDFs after every revision.",
+      "Effective enterprise document workflows combine accessible templates, author training, automated ingestion checks, and clear escalation criteria for complex formats (math, forms, multi-level tables)."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2942,38 +3241,59 @@
         "locators": [
           "Section 4.1, Create related reference guides and instructional materials; PDF p. 20 (printed p. 12)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 4 1"
+      "ADS Section 4.1"
     ]
   },
   "ADS-D4-B": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "4 2 Competency 1",
+        "title": "4.2 Competency 1",
         "detail": "The Section 4.2 objectives include a color checkpoint; Section 1.1 references accessible phrasing and non-text contrast.",
         "locator": "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
       },
       {
-        "title": "4 2 Competency 4",
+        "title": "4.2 Competency 4",
         "detail": "The objectives include modular training, captions and video description, and concise step-by-step instructions.",
         "locator": "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
       },
       {
-        "title": "4 2 Competency 2",
+        "title": "4.2 Competency 2",
         "detail": "The BoK explicitly highlights the importance of long descriptions for complex visual content in training.",
         "locator": "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
       },
       {
-        "title": "4 2 Competency 3",
+        "title": "4.2 Competency 3",
         "detail": "Section 4.2 names the relationship between visual document structure and desired semantic structure.",
         "locator": "Section 4.2, Assist in developing digital accessibility training; PDF p. 21 (printed p. 13)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Remediating in the source authoring file (Word, InDesign, PowerPoint) before export is far more sustainable than repeatedly patching exported PDFs after every revision.",
+      "Effective enterprise document workflows combine accessible templates, author training, automated ingestion checks, and clear escalation criteria for complex formats (math, forms, multi-level tables)."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -2996,34 +3316,37 @@
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 4 2"
+      "ADS Section 4.2"
     ]
   },
   "ADS-D4-C": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "4 3 Competency 2",
+        "title": "4.3 Competency 2",
         "detail": "The BoK lists UDL, ULD, and the seven principles of Universal Design as study objectives; it does not assert the terms are interchangeable.",
         "locator": "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
       },
       {
-        "title": "4 3 Competency 1",
+        "title": "4.3 Competency 1",
         "detail": "Section 4.3 calls for orderly module-based programs in short pieces with material staff can return to.",
         "locator": "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
       },
       {
-        "title": "4 3 Competency 4",
+        "title": "4.3 Competency 4",
         "detail": "The objectives name these technology categories across Mac and Windows and call out their limitations.",
         "locator": "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
       },
       {
-        "title": "4 3 Competency 3",
+        "title": "4.3 Competency 3",
         "detail": "Section 4.3 includes plain language and possibly Easy Read for training material.",
         "locator": "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Remediating in the source authoring file (Word, InDesign, PowerPoint) before export is far more sustainable than repeatedly patching exported PDFs after every revision.",
+      "Effective enterprise document workflows combine accessible templates, author training, automated ingestion checks, and clear escalation criteria for complex formats (math, forms, multi-level tables)."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -3033,38 +3356,59 @@
         "locators": [
           "Section 4.3, Identify and provide training opportunities and resources; PDF p. 22 (printed p. 14)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 4 3"
+      "ADS Section 4.3"
     ]
   },
   "ADS-D4-D": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "4 4 Competency 2",
+        "title": "4.4 Competency 2",
         "detail": "The section title and overview emphasize streamlining requests, submissions, remediation, approvals, and clearly outlined workflows.",
         "locator": "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
       },
       {
-        "title": "4 4 Competency 4",
+        "title": "4.4 Competency 4",
         "detail": "The study objectives include developing a document accessibility plan and introducing principles into organization-wide workflows.",
         "locator": "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
       },
       {
-        "title": "4 4 Competency 3",
+        "title": "4.4 Competency 3",
         "detail": "Section 4.4 says accessibility should be built into the process from the beginning and across creation pathways.",
         "locator": "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
       },
       {
-        "title": "4 4 Competency 1",
+        "title": "4.4 Competency 1",
         "detail": "Section 4.4 explicitly notes the value of accessible templates for automated document generation.",
         "locator": "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Remediating in the source authoring file (Word, InDesign, PowerPoint) before export is far more sustainable than repeatedly patching exported PDFs after every revision.",
+      "Effective enterprise document workflows combine accessible templates, author training, automated ingestion checks, and clear escalation criteria for complex formats (math, forms, multi-level tables)."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -3074,38 +3418,59 @@
         "locators": [
           "Section 4.4, Develop a workflow to streamline document processes; PDF p. 23 (printed p. 15)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 4 4"
+      "ADS Section 4.4"
     ]
   },
   "ADS-D4-E": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "4 5 Competency 3",
+        "title": "4.5 Competency 3",
         "detail": "The BoK calls for prioritization and for plans to prioritize conformance to local, regional, or federal laws; it does not supply a universal legal ranking.",
         "locator": "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
       },
       {
-        "title": "4 5 Competency 4",
+        "title": "4.5 Competency 4",
         "detail": "Section 4.5 expects clear written or presentation contributions to strategic plans, procurement, resources, and priorities.",
         "locator": "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
       },
       {
-        "title": "4 5 Competency 2",
+        "title": "4.5 Competency 2",
         "detail": "The study objectives include establishing components of an accessible document workflow.",
         "locator": "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
       },
       {
-        "title": "4 5 Competency 1",
+        "title": "4.5 Competency 1",
         "detail": "Section 4.5 explicitly names QA as part of the document accessibility process.",
         "locator": "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Remediating in the source authoring file (Word, InDesign, PowerPoint) before export is far more sustainable than repeatedly patching exported PDFs after every revision.",
+      "Effective enterprise document workflows combine accessible templates, author training, automated ingestion checks, and clear escalation criteria for complex formats (math, forms, multi-level tables)."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -3115,38 +3480,59 @@
         "locators": [
           "Section 4.5, Document production plan for moving forward; PDF p. 24 (printed p. 16)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 4 5"
+      "ADS Section 4.5"
     ]
   },
   "ADS-D4-F": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "4 6 Competency 4",
+        "title": "4.6 Competency 4",
         "detail": "The objectives require system/template assessment and identification of specific barriers and solutions in common generated documents.",
         "locator": "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
       },
       {
-        "title": "4 6 Competency 3",
+        "title": "4.6 Competency 3",
         "detail": "Section 4.6 focuses on data combined with templates and identifying specific barriers and solutions in generated documents.",
         "locator": "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
       },
       {
-        "title": "4 6 Competency 1",
+        "title": "4.6 Competency 1",
         "detail": "Section 4.6 describes automated document generation and names assessing systems and templates as an objective.",
         "locator": "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
       },
       {
-        "title": "4 6 Competency 2",
+        "title": "4.6 Competency 2",
         "detail": "The overview lists many common generated document types and notes use across sectors.",
         "locator": "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Remediating in the source authoring file (Word, InDesign, PowerPoint) before export is far more sustainable than repeatedly patching exported PDFs after every revision.",
+      "Effective enterprise document workflows combine accessible templates, author training, automated ingestion checks, and clear escalation criteria for complex formats (math, forms, multi-level tables)."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -3156,38 +3542,59 @@
         "locators": [
           "Section 4.6, Identify automated processes that result in inaccessible documents; PDF p. 25 (printed p. 17)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 4 6"
+      "ADS Section 4.6"
     ]
   },
   "ADS-D4-G": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "4 7 Competency 2",
+        "title": "4.7 Competency 2",
         "detail": "The BoK expects the ADS to vet non-organizational resources and training material for consistent support.",
         "locator": "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
       },
       {
-        "title": "4 7 Competency 1",
+        "title": "4.7 Competency 1",
         "detail": "Section 4.7 says support should help others become more independent and skilled, reducing bottlenecks.",
         "locator": "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
       },
       {
-        "title": "4 7 Competency 3",
+        "title": "4.7 Competency 3",
         "detail": "Section 4.7 names networking as a way to keep up with practices, tools, techniques, and support.",
         "locator": "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
       },
       {
-        "title": "4 7 Competency 4",
+        "title": "4.7 Competency 4",
         "detail": "The study objective explicitly calls for orderly archiving so material is easy to find.",
         "locator": "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Remediating in the source authoring file (Word, InDesign, PowerPoint) before export is far more sustainable than repeatedly patching exported PDFs after every revision.",
+      "Effective enterprise document workflows combine accessible templates, author training, automated ingestion checks, and clear escalation criteria for complex formats (math, forms, multi-level tables)."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -3197,38 +3604,59 @@
         "locators": [
           "Section 4.7, Provide support related to accessibility; PDF p. 25 (printed p. 17)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 4 7"
+      "ADS Section 4.7"
     ]
   },
   "ADS-D5-A": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "5 1 Competency 4",
+        "title": "5.1 Competency 4",
         "detail": "The objectives include aligning standards and best practices with strategy and policy and incorporating new tools and third-party materials.",
         "locator": "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
       },
       {
-        "title": "5 1 Competency 2",
+        "title": "5.1 Competency 2",
         "detail": "The BoK names these materials as the library's forefront content for implementing organization-wide policies.",
         "locator": "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
       },
       {
-        "title": "5 1 Competency 1",
+        "title": "5.1 Competency 1",
         "detail": "Section 5.1 describes a library of training materials and resources that do not contradict each other.",
         "locator": "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
       },
       {
-        "title": "5 1 Competency 3",
+        "title": "5.1 Competency 3",
         "detail": "Section 5.1 says annual refreshers may showcase updates or confirm there has been no change.",
         "locator": "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Document accessibility governance requires aligning organizational policy with applicable legal/procurement standards (e.g., Section 508, EN 301 549, WCAG 2.1/2.2 AA, PDF/UA) rather than treating accessibility as an ad-hoc final check.",
+      "Advising stakeholders means balancing legal risk, user impact, and practical workflow adoption—providing concrete remediation priorities instead of pass/fail checklists alone."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -3238,38 +3666,59 @@
         "locators": [
           "Section 5.1, Advise staff on organizational policy and best practices; PDF p. 26 (printed p. 18)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 5 1"
+      "ADS Section 5.1"
     ]
   },
   "ADS-D5-B": {
     "questionCount": 20,
     "deepDiveNotes": [
       {
-        "title": "5 2 Competency 4",
+        "title": "5.2 Competency 4",
         "detail": "Section 5.2 asks why and how often policies should be reviewed and highlights ongoing professional development and networking.",
         "locator": "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
       },
       {
-        "title": "5 2 Competency 3",
+        "title": "5.2 Competency 3",
         "detail": "Section 5.2 lists ISO 32000-1:2008 for PDF 1.7 and separately names ISO 14289-1 and its best-practice guide.",
         "locator": "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
       },
       {
-        "title": "5 2 Competency 1",
+        "title": "5.2 Competency 1",
         "detail": "Section 5.2 expects understanding where to find media-accessibility tips, strategies, and best practices.",
         "locator": "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
       },
       {
-        "title": "5 2 Competency 2",
+        "title": "5.2 Competency 2",
         "detail": "Section 5.2 names PDF/UA (ISO 14289-1); the BoK does not reproduce the full standard's requirements.",
         "locator": "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
       }
     ],
-    "examDistinctions": [],
+    "examDistinctions": [
+      "Document accessibility governance requires aligning organizational policy with applicable legal/procurement standards (e.g., Section 508, EN 301 549, WCAG 2.1/2.2 AA, PDF/UA) rather than treating accessibility as an ad-hoc final check.",
+      "Advising stakeholders means balancing legal risk, user impact, and practical workflow adoption—providing concrete remediation priorities instead of pass/fail checklists alone."
+    ],
     "officialSources": [
       {
         "sourceId": "ads-bok-2021",
@@ -3279,11 +3728,29 @@
         "locators": [
           "Section 5.2, Consult on current policies, regulations, standards, and practice; PDF p. 27 (printed p. 19)"
         ]
+      },
+      {
+        "sourceId": "pdf-ua-matterhorn",
+        "title": "PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol",
+        "version": "ISO 14289-1 / Matterhorn 1.1",
+        "url": "https://pdfa.org/resource/the-matterhorn-protocol/",
+        "locators": [
+          "PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text"
+        ]
+      },
+      {
+        "sourceId": "w3c-wcag-pdf-techniques",
+        "title": "W3C WCAG 2.2 Techniques for PDF & Non-Web Documents",
+        "version": "W3C WAI",
+        "url": "https://www.w3.org/WAI/WCAG22/Techniques/#pdf",
+        "locators": [
+          "PDF1–PDF23 authoring, remediation, and verification techniques"
+        ]
       }
     ],
     "keyTerms": [
       "Accessible Documents",
-      "ADS Section 5 2"
+      "ADS Section 5.2"
     ]
   }
 }

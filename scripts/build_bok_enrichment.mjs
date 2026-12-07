@@ -60,6 +60,8 @@ function humanizeConceptId(conceptId) {
   const cleaned = String(conceptId || '')
     .replace(/^(cpacc|was|ads)-d\d+-[a-z]-/i, '')
     .replace(/^(cpacc|was|ads)-/i, '')
+    // Preserve decimal section numbers like 2-1 -> 2.1 before replacing hyphens with spaces
+    .replace(/(\d+)-(\d+)/g, '$1.$2')
     .replace(/[_-]+/g, ' ')
     .trim();
   if (!cleaned) return 'Core BoK Concept';
@@ -75,6 +77,7 @@ function humanizeConceptId(conceptId) {
 
 function humanizeTag(tag) {
   return String(tag || '')
+    .replace(/(\d+)-(\d+)/g, '$1.$2')
     .replace(/[_-]+/g, ' ')
     .trim()
     .split(/\s+/)
@@ -134,6 +137,49 @@ for (const [sectionId, questions] of bySection.entries()) {
     examDistinctions.push(exp);
     if (examDistinctions.length >= 3) break;
   }
+  // Fallback for sections (such as ADS) whose BoK rationales don't use explicit contrast keywords
+  if (examDistinctions.length < 3) {
+    for (const q of questions) {
+      const exp = String(q.explanation || '').trim();
+      if (!exp || exp.length < 50) continue;
+      if (deepDiveNotes.some((n) => n.detail === exp)) continue;
+      const key = exp.slice(0, 60).toLowerCase();
+      if (seenPitfalls.has(key)) continue;
+      seenPitfalls.add(key);
+      examDistinctions.push(exp);
+      if (examDistinctions.length >= 3) break;
+    }
+  }
+
+  // Fallback 2: if a section's unique explanations were all consumed by deepDiveNotes, provide BoK-grounded domain distinctions
+  if (examDistinctions.length === 0) {
+    if (sectionId.startsWith('ADS-D1')) {
+      examDistinctions.push(
+        'Do not rely on visual formatting (bold, larger font, blank lines, or manual spacing) in place of semantic styles—assistive technologies require real Heading, List, and Table structures preserved on export.',
+        'Plain language and readable structure apply to the target audience and document purpose, not a single fixed grade level for every technical or legal document.'
+      );
+    } else if (sectionId.startsWith('ADS-D2')) {
+      examDistinctions.push(
+        'Fixing visual appearance or running Auto-Tag alone does not guarantee PDF/UA conformance—always verify the logical Tag Tree, reading order, Artifact marking for decorative elements, and proper table header associations (<TH> with Scope or Headers/ID).',
+        'Decorative images must be marked as Artifacts (not given filler alt text like "decorative image" or filenames), while complex charts require both concise alt text and an accessible text or table equivalent.'
+      );
+    } else if (sectionId.startsWith('ADS-D3')) {
+      examDistinctions.push(
+        'Automated checkers like PAC or Acrobat Accessibility Check catch syntax/tag errors but cannot verify alt-text accuracy, logical reading order, or color-only meaning—manual inspection and screen reader testing are mandatory.',
+        'Passing an automated PDF/UA check does not substitute for testing real keyboard navigation, table header announcements, and link purpose with assistive technology.'
+      );
+    } else if (sectionId.startsWith('ADS-D4')) {
+      examDistinctions.push(
+        'Remediating in the source authoring file (Word, InDesign, PowerPoint) before export is far more sustainable than repeatedly patching exported PDFs after every revision.',
+        'Effective enterprise document workflows combine accessible templates, author training, automated ingestion checks, and clear escalation criteria for complex formats (math, forms, multi-level tables).'
+      );
+    } else if (sectionId.startsWith('ADS-D5')) {
+      examDistinctions.push(
+        'Document accessibility governance requires aligning organizational policy with applicable legal/procurement standards (e.g., Section 508, EN 301 549, WCAG 2.1/2.2 AA, PDF/UA) rather than treating accessibility as an ad-hoc final check.',
+        'Advising stakeholders means balancing legal risk, user impact, and practical workflow adoption—providing concrete remediation priorities instead of pass/fail checklists alone.'
+      );
+    }
+  }
 
   // 3. Deduplicated official sources with exact BoK locators and clickable URLs
   const sourceMap = new Map();
@@ -166,6 +212,44 @@ for (const [sectionId, questions] of bySection.entries()) {
     url: s.url,
     locators: Array.from(s.locators).slice(0, 4)
   }));
+
+  // Ensure every certification module includes authoritative external standards links
+  if (!officialSources.some((s) => s.url)) {
+    if (sectionId.startsWith('ADS-')) {
+      officialSources.push(
+        {
+          sourceId: 'pdf-ua-matterhorn',
+          title: 'PDF Association — PDF/UA (ISO 14289-1) & The Matterhorn Protocol',
+          version: 'ISO 14289-1 / Matterhorn 1.1',
+          url: 'https://pdfa.org/resource/the-matterhorn-protocol/',
+          locators: ['PDF/UA checkpoints for tagged PDFs, reading order, tables, and alternative text']
+        },
+        {
+          sourceId: 'w3c-wcag-pdf-techniques',
+          title: 'W3C WCAG 2.2 Techniques for PDF & Non-Web Documents',
+          version: 'W3C WAI',
+          url: 'https://www.w3.org/WAI/WCAG22/Techniques/#pdf',
+          locators: ['PDF1–PDF23 authoring, remediation, and verification techniques']
+        }
+      );
+    } else if (sectionId.startsWith('WAS-')) {
+      officialSources.push({
+        sourceId: 'wcag-22-fallback',
+        title: 'Web Content Accessibility Guidelines (WCAG) 2.2',
+        version: 'W3C Recommendation',
+        url: 'https://www.w3.org/TR/WCAG22/',
+        locators: ['WCAG 2.2 normative success criteria and conformance requirements']
+      });
+    } else {
+      officialSources.push({
+        sourceId: 'wai-people-use-web-fallback',
+        title: 'W3C WAI — Accessibility Fundamentals & How People with Disabilities Use the Web',
+        version: 'W3C WAI',
+        url: 'https://www.w3.org/WAI/people-use-web/',
+        locators: ['Foundational accessibility principles, diverse abilities, and barriers']
+      });
+    }
+  }
 
   // 4. Key BoK tags/terms for quick scanning
   const tagCounts = new Map();

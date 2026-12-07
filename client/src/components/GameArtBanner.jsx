@@ -32,7 +32,7 @@ export default function GameArtBanner({ mode, title, subtitle, accent = 'var(--a
         }}
       />
       {(title || subtitle) && (
-        <div style={{ position: 'absolute', bottom: '0.7rem', left: '1rem', right: '1rem' }}>
+        <div className="art-banner-overlay-text" style={{ position: 'absolute', bottom: '0.7rem', left: '1rem', right: '1rem' }}>
           {title && (
             <div style={{ fontSize: compact ? '1.2rem' : '1.45rem', fontWeight: 900, color: '#ffffff', fontFamily: "'Space Grotesk', sans-serif", textShadow: '0 2px 8px rgba(0,0,0,0.8)', lineHeight: 1.2 }}>
               {title}

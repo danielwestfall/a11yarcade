@@ -90,7 +90,7 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
   };
 
   return (
-    <div className="interactive-container" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className="interactive-container" style={{ display: 'flex', flexDirection: 'column', gap: isFullscreen ? '0.85rem' : '1.5rem' }}>
       {/* SVG Color Filters Definition */}
       <svg aria-hidden="true" style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}>
         <defs>
@@ -242,35 +242,35 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
         </p>
       </div>
 
-      {/* Main Workspace: side-by-side in fullscreen so controls + live preview fit on screen together */}
+      {/* Main Workspace: side-by-side in fullscreen so controls + scorecard + live preview all fit above the fold */}
       <div
         style={
           isFullscreen
-            ? { display: 'grid', gridTemplateColumns: 'minmax(340px, 1fr) minmax(400px, 1.15fr)', gap: '1.25rem', alignItems: 'start' }
+            ? { display: 'grid', gridTemplateColumns: 'minmax(320px, 0.95fr) minmax(420px, 1.25fr)', gap: '1rem', alignItems: 'start' }
             : { display: 'flex', flexDirection: 'column', gap: '1.5rem' }
         }
       >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: isFullscreen ? '0.85rem' : '1.25rem', minWidth: 0 }}>
       {/* Color Controls & Preset Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: isFullscreen ? '1fr' : 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem', minWidth: 0 }}>
         {/* Custom Pickers */}
-        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '6px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-secondary)' }}>
+        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '6px', padding: isFullscreen ? '0.8rem' : '1rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', minWidth: 0, overflow: 'hidden' }}>
+          <h4 style={{ margin: 0, fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-secondary)' }}>
             🎨 Color Palette Pickers
           </h4>
 
-          <div style={{ display: 'flex', gap: '1rem' }}>
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', minWidth: 0 }}>
+            <div style={{ flex: '1 1 130px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
               <label htmlFor="fg-color-input" style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>
                 Foreground (Text / Icon)
               </label>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', minWidth: 0 }}>
                 <input
                   id="fg-color-input"
                   type="color"
                   value={fgColor}
                   onChange={(e) => setFgColor(e.target.value)}
-                  style={{ width: '40px', height: '36px', border: '1px solid var(--border-color)', borderRadius: '4px', cursor: 'pointer', background: 'transparent', padding: 0 }}
+                  style={{ width: '38px', height: '36px', flexShrink: 0, border: '1px solid var(--border-color)', borderRadius: '4px', cursor: 'pointer', background: 'transparent', padding: 0 }}
                 />
                 <input
                   id="fg-hex-text"
@@ -278,22 +278,22 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
                   aria-label="Foreground Hex Color"
                   value={fgColor}
                   onChange={(e) => setFgColor(e.target.value)}
-                  style={{ flex: 1, padding: '0.4rem', fontSize: '0.85rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-color)', color: 'var(--text-primary)', borderRadius: '4px', fontFamily: 'monospace' }}
+                  style={{ flex: 1, minWidth: 0, width: '100%', boxSizing: 'border-box', padding: '0.4rem', fontSize: '0.85rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-color)', color: 'var(--text-primary)', borderRadius: '4px', fontFamily: 'monospace' }}
                 />
               </div>
             </div>
 
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+            <div style={{ flex: '1 1 130px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
               <label htmlFor="bg-color-input" style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>
                 Background (Surface)
               </label>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', minWidth: 0 }}>
                 <input
                   id="bg-color-input"
                   type="color"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  style={{ width: '40px', height: '36px', border: '1px solid var(--border-color)', borderRadius: '4px', cursor: 'pointer', background: 'transparent', padding: 0 }}
+                  style={{ width: '38px', height: '36px', flexShrink: 0, border: '1px solid var(--border-color)', borderRadius: '4px', cursor: 'pointer', background: 'transparent', padding: 0 }}
                 />
                 <input
                   id="bg-hex-text"
@@ -301,7 +301,7 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
                   aria-label="Background Hex Color"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  style={{ flex: 1, padding: '0.4rem', fontSize: '0.85rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-color)', color: 'var(--text-primary)', borderRadius: '4px', fontFamily: 'monospace' }}
+                  style={{ flex: 1, minWidth: 0, width: '100%', boxSizing: 'border-box', padding: '0.4rem', fontSize: '0.85rem', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-color)', color: 'var(--text-primary)', borderRadius: '4px', fontFamily: 'monospace' }}
                 />
               </div>
             </div>
@@ -309,18 +309,18 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
         </div>
 
         {/* Presets */}
-        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '6px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <h4 style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-secondary)' }}>
+        <div style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: '6px', padding: isFullscreen ? '0.8rem' : '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: 0 }}>
+          <h4 style={{ margin: 0, fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-secondary)' }}>
             ⚡ Real-World Test Presets
           </h4>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.4rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.4rem' }}>
             {COLOR_PRESETS.map((p, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => handleApplyPreset(p)}
                 style={{
-                  padding: '0.4rem 0.6rem',
+                  padding: '0.4rem 0.55rem',
                   fontSize: '0.75rem',
                   textAlign: 'left',
                   borderRadius: '4px',
@@ -330,19 +330,23 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.4rem'
+                  gap: '0.4rem',
+                  minWidth: 0
                 }}
               >
-                <span style={{ width: '12px', height: '12px', borderRadius: '2px', background: p.fg, border: '1px solid #ffffff' }} />
+                <span style={{ width: '12px', height: '12px', flexShrink: 0, borderRadius: '2px', background: p.fg, border: '1px solid #ffffff' }} />
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.name}</span>
               </button>
             ))}
           </div>
         </div>
       </div>
+      </div>
 
+      {/* Right Column (in Fullscreen): Live Visual Simulation Canvas + WCAG Conformance Scorecard */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: isFullscreen ? '0.85rem' : '1.25rem', minWidth: 0 }}>
       {/* WCAG Conformance Scorecard */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: isFullscreen ? 'repeat(4, minmax(0, 1fr))' : 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.55rem' }}>
         <div style={{ padding: '0.75rem', borderRadius: '6px', background: 'var(--bg-surface-elevated)', border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
           <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>WCAG AA Normal Text (4.5:1)</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 800, color: passesAaNormal ? 'var(--arcade-green)' : 'var(--arcade-crimson)' }}>
@@ -374,7 +378,6 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
             <span>{passesUi ? 'PASS (UI)' : 'FAIL (< 3.0:1)'}</span>
           </div>
         </div>
-      </div>
       </div>
 
       {/* Live Visual Simulation Canvas */}
@@ -490,6 +493,7 @@ export default function VisionContrastSimulator({ isFullscreen = false, onToggle
             </div>
           </div>
         </div>
+      </div>
       </div>
       </div>
     </div>

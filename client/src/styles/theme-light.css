@@ -168,10 +168,10 @@ body.light-mode .bronze-accent-text {
 
 body.light-mode .btn-primary:not(.live-cab-select-btn),
 body.light-mode button.btn-primary:not(.live-cab-select-btn) {
-  background: #0369a1 !important;
-  border-color: #0369a1 !important;
+  background: #075985 !important;
+  border-color: #075985 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 0 0 #075985 !important;
+  box-shadow: 0 4px 0 0 #0c4a6e !important;
 }
 
 body.light-mode .btn-primary:not(.live-cab-select-btn) *,
@@ -199,9 +199,18 @@ body.skin-anime.light-mode button.btn-primary.live-cab-select-btn * {
   color: #090d16 !important;
 }
 
-body.light-mode .btn-primary:hover:not(:disabled),
-body.light-mode button.btn-primary:hover:not(:disabled) {
-  background: #075985 !important;
+body.light-mode .btn-primary:not(.live-cab-select-btn):hover:not(:disabled),
+body.light-mode button.btn-primary:not(.live-cab-select-btn):hover:not(:disabled) {
+  background: #0c4a6e !important;
+  color: #ffffff !important;
+}
+
+body.light-mode .btn-primary.live-cab-select-btn:hover:not(:disabled),
+body.light-mode button.btn-primary.live-cab-select-btn:hover:not(:disabled),
+body.skin-kawaii.light-mode .btn-primary.live-cab-select-btn:hover:not(:disabled),
+body.skin-anime.light-mode .btn-primary.live-cab-select-btn:hover:not(:disabled) {
+  background: #fde047 !important;
+  color: #090d16 !important;
 }
 
 /* Secondary Action Buttons (e.g. Green Insert Token / Start Game) */
@@ -598,6 +607,15 @@ body.light-mode [style*="background: rgb(245, 158, 11)"]:not(.btn-primary):not(.
 body.light-mode [style*="background: rgb(250, 204, 21)"]:not(.btn-primary):not(.arcade-btn-secondary) *,
 body.light-mode [style*="background: rgb(192, 132, 252)"]:not(.btn-primary):not(.arcade-btn-secondary) * {
   color: #090d16 !important;
+}
+
+/* Preserve crisp white text overlaid on dark illustrated game banners in Light Mode */
+body.light-mode .art-banner-overlay-text,
+body.light-mode .art-banner-overlay-text * {
+  color: #ffffff !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 /* Answer Button Typography in Light Mode */

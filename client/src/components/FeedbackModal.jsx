@@ -116,7 +116,15 @@ export default function FeedbackModal({ activeTab, soloSubMode, preferences }) {
 
   const buildGitHubIssueUrl = (reportObj) => {
     const r = reportObj || { category, reporter: reporter || 'Anonymous', message, context: buildContext() };
-    const title = `[${r.category}] ${(r.message || '').slice(0, 72)}`;
+    const cleanMsg = String(r.message || '').trim();
+    const prefix = `[${r.category}]`;
+    const withoutDup = cleanMsg.toUpperCase().startsWith(prefix.toUpperCase())
+      ? cleanMsg.slice(prefix.length).trim()
+      : cleanMsg;
+    const shortTitle = withoutDup.length > 68
+      ? `${withoutDup.slice(0, 68).replace(/\s+\S*$/, '')}...`
+      : withoutDup;
+    const title = `${prefix} ${shortTitle || 'Feedback'}`;
     const body = [
       `**Category:** ${r.category}`,
       `**Reporter:** ${r.reporter || 'Anonymous'}`,
@@ -150,11 +158,11 @@ export default function FeedbackModal({ activeTab, soloSubMode, preferences }) {
       <button
         type="button"
         onClick={handleOpen}
-        aria-label="Report a bug or send feedback"
+        aria-label="Report Bug or send feedback"
         style={{
           position: 'fixed',
-          right: '1rem',
-          bottom: '1rem',
+          left: '1rem',
+          bottom: '0.75rem',
           zIndex: 1800,
           minHeight: '44px',
           padding: '0.55rem 0.95rem',
