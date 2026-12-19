@@ -4,7 +4,7 @@ import { createArenaAudio } from './audio';
 import { createAnnouncer } from './announcer';
 
 const SETTINGS_KEY = 'a11yarcade_arena';
-const DEFAULTS = { srMode: false, layout: 'standard', voice: false, sonar: true };
+const DEFAULTS = { srMode: false, layout: 'standard', voice: false, sonar: true, answerMode: 'buttons' };
 
 function readReducedMotion() {
   try {

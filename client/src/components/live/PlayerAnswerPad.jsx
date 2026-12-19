@@ -1,10 +1,49 @@
-// Classic: cadet answer pad
+// Classic: cadet answer pad, with an optional Target Range arena (answers as targets to blast)
 import QuestionMascotCompanion from '../QuestionMascotCompanion';
 import { SHAPE_ICONS, SHAPE_NAMES } from './liveConstants';
+import { ArenaLiveRegions, TargetRangeBoard, useArena } from '../../arena';
 
 export default function PlayerAnswerPad({ currentQuestionData, submitPlayerChoice, timerLeft }) {
+  const arena = useArena();
+  const inArena = arena.settings.answerMode === 'arena';
+  const q = currentQuestionData?.question || currentQuestionData;
+  const arenaChoices = (q?.choices || []).map((c) => ({ id: c.id, text: c.text || `Option ${c.id}`, shape: c.shape }));
+
+  const modeToggle = (
+    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px', fontWeight: 700 }}>
+      <input
+        type="checkbox"
+        checked={inArena}
+        onChange={(e) => arena.setSettings({ answerMode: e.target.checked ? 'arena' : 'buttons' })}
+        style={{ width: '1.25rem', height: '1.25rem' }}
+      />
+      Answer in the arena: blast the right answer (Target Range)
+    </label>
+  );
+
+  if (inArena && arenaChoices.length) {
+    return (
+      <div style={{ maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
+        <ArenaLiveRegions politeRef={arena.politeRef} assertiveRef={arena.assertiveRef} />
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
+          {modeToggle}
+          {timerLeft > 0 && <span style={{ fontWeight: 800, color: '#38bdf8' }}>{timerLeft}s remaining</span>}
+        </div>
+        {q?.question && <p style={{ fontWeight: 800, fontSize: '1.15rem', margin: '0 0 0.6rem' }}>{q.question}</p>}
+        <TargetRangeBoard
+          questionId={q?.id || q?.question}
+          questionText={q?.question || 'Pick an answer.'}
+          choices={arenaChoices}
+          onAnswer={submitPlayerChoice}
+          arena={arena}
+        />
+      </div>
+    );
+  }
+
   return (
     <div style={{ maxWidth: '540px', margin: '0 auto', width: '100%' }}>
+      {modeToggle}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', color: 'var(--text-secondary)' }}>
         <span>Question in progress...</span>
         {timerLeft > 0 && <span style={{ fontWeight: 800, color: '#38bdf8' }}>{timerLeft}s remaining</span>}

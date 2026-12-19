@@ -170,6 +170,22 @@ const SOLO_CABINETS = [
     description: 'Six barriers stand all around you. Turn, follow the sonar and blast each one into a fix. A first look at the arena the party games are moving to.',
     difficulty: '★☆☆☆☆',
     mode: 'ARENA_RANGE'
+  },
+  {
+    code: 'CABINET 10',
+    tag: '[ARENA // CLASSIC REMIX]',
+    tagColor: '#fde68a',
+    accent: '#facc15',
+    iconBg: 'rgba(250, 204, 21, 0.12)',
+    btnBg: '#854d0e',
+    btnBorder: '#facc15',
+    btnColor: '#ffffff',
+    emoji: '🎯',
+    title: 'Target Range',
+    subtitle: 'BLAST THE RIGHT ANSWER',
+    description: 'Classic Kahoot Clash in the arena. Each answer stands around you as a target. Follow the sonar, blast the right one, and hit it fast for a speed bonus.',
+    difficulty: '★★☆☆☆',
+    mode: 'TARGET_RANGE'
   }
 ];
 
