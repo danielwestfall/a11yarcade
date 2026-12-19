@@ -1,5 +1,5 @@
 /* A11y-blaster offline support: keeps the game, its art and its fonts so it plays without a connection. */
-const CACHE = 'a11yblaster-arcade-v1';
+const CACHE = 'a11yblaster-arcade-v2';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'arcade-net.js',
   'assets/fountain.png', 'assets/mall_fountain.png', 'assets/mall_plant.png', 'assets/overlay.png',
