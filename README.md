@@ -27,7 +27,7 @@ Shared building blocks for A11y-blaster-style minigames, so every party game can
 * `arming`: A11y-blaster's anti-misclick guard for answer choices.
 * `useArena` + `ArenaSettings`: per-player settings saved once for every arena game: screen reader mode (aim snaps, every move announced), sonar, voice and key layout. Reduced motion turns in steps.
 * `TargetRangeBoard`: a question's answers stand around you as targets; blast the right one (number keys still answer).
-Try it in **Solo & AI Bots → Arena Training Range**. Remixes built on it: **Target Range** (Classic, solo cabinet, or tick *Answer in the arena* on a Live Classic answer pad) and **Inside Job** (Saboteur, Live or Solo: tick *Inside Job* to play the server room in first person, with sirens that sound from a glitched rack's direction). Art and audio asset lists for each game live in [`docs/assets/`](docs/assets/README.md). Tests: `node test_arena_kit.js`.
+Try it in **Solo & AI Bots → Arena Training Range**. Remixes built on it: **Target Range** (Classic, solo cabinet, or tick *Answer in the arena* on a Live Classic answer pad) and **Inside Job** (Saboteur, Live or Solo: tick *Inside Job* to play the server room in first person, with sirens that sound from a glitched rack's direction). **Tangle Town** is a new Live mode: a crew fixes a top-down town while a secret Tangler ruins fixes beside them (`server/modes/tangleTown.js`, tests: `node test_tangle_town.js`). Art and audio asset lists for each game live in [`docs/assets/`](docs/assets/README.md). Tests: `node test_arena_kit.js`.
 
 ## 🌟 Interactive Game Modes
 

@@ -113,6 +113,7 @@ export function registerLobbyHandlers(socket) {
         subjects: parsed.subjects,
         poolWarning,
         blunderPenalty: settings.blunderPenalty !== false, // for Hot Potato
+        ttWorld: parsed.ttWorld,
         targetDistance,
         hostParticipates,
         autoAdvance

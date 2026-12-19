@@ -163,6 +163,23 @@ export const GAME_GUIDES = {
     proTip: 'Compare who is earning AP vs. whose subsystem progress suddenly drops to spot the Saboteur cleanly!',
     controls: 'Continuous Q&A + Subsystem Patch buttons + Standup Vote'
   },
+  TANGLE_TOWN: {
+    key: 'TANGLE_TOWN',
+    title: 'Tangle Town',
+    icon: '🧶',
+    category: 'Social Deduction',
+    players: '4–12 Players',
+    duration: '6–8 Min',
+    summary: 'A crew walks a top-down town fixing inaccessible places. One secret Tangler ruins fixes right beside them, and the crew member who owns that skill is tied up for the rest of the game.',
+    steps: [
+      'Walk with the arrow keys, or pick a place in the Go-to list. Guided mode (on with screen reader mode) always offers one next step: press Enter to walk there.',
+      'At a site, press E to answer questions. First audit it, then fix it step by step. Your specialty sites clear twice as fast.',
+      'The Tangler holds T for 4 seconds next to an audited site. Anyone nearby hears a grinding sound from that direction, and anyone in sight sees who did it.',
+      'Report a tangle (R) or ring the town hall bell (B) to call a meeting. Chat reaches everyone in a meeting, but only nearby players while you walk. Then vote someone out, or skip.'
+    ],
+    proTip: 'Use the one-tap phrases like "I saw ___ at ___" in chat, and check the footprints in the evidence at each meeting.',
+    controls: 'Arrows/WASD walk · Enter next step · E work · R report · B bell · Z where am I · Q who is near · T tangle'
+  },
   BOUNDARY_BRAWL: {
     key: 'BOUNDARY_BRAWL',
     title: 'Boundary Line Brawl',
@@ -190,6 +207,7 @@ export const GAME_GUIDE_ORDER = [
   'HIGH_ROLLER',
   'FLAW_FINDER',
   'SABOTEUR',
+  'TANGLE_TOWN',
   'BOUNDARY_BRAWL'
 ];
 

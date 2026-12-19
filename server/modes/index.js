@@ -10,6 +10,7 @@ import { boundaryBrawlEngine, registerBoundaryBrawlHandlers } from './boundaryBr
 import { bossRaidEngine, registerBossRaidHandlers } from './bossRaid.js';
 import { raidRushEngine, registerRaidRushHandlers } from './raidRush.js';
 import { registerBlasterHandlers } from './blaster.js';
+import { registerTangleTownHandlers, tangleTownEngine } from './tangleTown.js';
 
 const MODE_ENGINES = {
   CLASSIC: classicEngine,
@@ -20,7 +21,8 @@ const MODE_ENGINES = {
   SABOTEUR: saboteurEngine,
   BOUNDARY_BRAWL: boundaryBrawlEngine,
   BOSS_RAID: bossRaidEngine,
-  RAID_RUSH: raidRushEngine
+  RAID_RUSH: raidRushEngine,
+  TANGLE_TOWN: tangleTownEngine
 };
 
 export const MODE_HANDLER_REGISTRARS = [
@@ -33,7 +35,8 @@ export const MODE_HANDLER_REGISTRARS = [
   registerBoundaryBrawlHandlers,
   registerBossRaidHandlers,
   registerRaidRushHandlers,
-  registerBlasterHandlers
+  registerBlasterHandlers,
+  registerTangleTownHandlers
 ];
 
 export function engineFor(room) {

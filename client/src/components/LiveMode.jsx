@@ -57,7 +57,8 @@ export default function LiveMode() {
     selectedSubjects: [],
     blunderPenalty: true,
     targetDistance: 100,
-    bossHealEvents: false
+    bossHealEvents: false,
+    ttWorld: 'both'
   });
   const [players, setPlayers] = useState([]);
   const [hostGameState, setHostGameState] = useState('LOBBY'); // LOBBY, QUESTION, REVEAL, LEADERBOARD, PODIUM

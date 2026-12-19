@@ -76,7 +76,9 @@ export function parseRoomSettings(raw, previous = {}) {
     certTrack: String(raw.certTrack || raw.track || previous.certTrack || 'all').toLowerCase(),
     sections: toList(has('sections') ? raw.sections : (has('section') ? raw.section : previous.sections)),
     subjects: toList(has('subjects') ? raw.subjects : (has('subject') ? raw.subject : previous.subjects), true),
-    bossHealEvents: has('bossHealEvents') ? Boolean(raw.bossHealEvents) : Boolean(previous.bossHealEvents)
+    bossHealEvents: has('bossHealEvents') ? Boolean(raw.bossHealEvents) : Boolean(previous.bossHealEvents),
+    // Tangle Town question source: digital accessibility, the built environment, or both
+    ttWorld: ['digital', 'built', 'both'].includes(raw.ttWorld) ? raw.ttWorld : (previous.ttWorld || 'both')
   };
 }
 
@@ -167,6 +169,7 @@ export function createModeStates({ timeLimit, targetDistance, effectivePool, fla
       turnNumber: 0,
       logs: []
     },
+    tangleTown: null, // built when a Tangle Town game starts
     raidRush: {
       stage: 'LOBBY',
       scenario: boss,
