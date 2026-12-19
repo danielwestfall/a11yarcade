@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArenaLiveRegions, ArenaSettings, useArena } from '../arena';
 import TownCanvas from './tangle/TownCanvas';
 import { createTownAudio } from './tangle/townAudio';
+import { useTownVoice } from './tangle/useTownVoice';
 import { chebyshev, describeOffset, guidedNext, panFor, siteStatus, zoneAt } from './tangle/townGeometry';
 import './tangle/tangle.css';
 
@@ -36,6 +37,8 @@ export default function TangleTownMode({ socket, role }) {
   const { announcer, settings, setSettings, politeRef, assertiveRef } = useArena();
   const audio = useMemo(() => createTownAudio(), []);
   useEffect(() => () => audio.close(), [audio]);
+  const voice = useTownVoice(isHost ? null : socket);
+  const { setPositions, setTalking } = voice;
 
   const [prefs, setPrefsState] = useState(() => ({ guided: undefined, tangleToggle: false, ...readPrefs() }));
   const setPrefs = (patch) => setPrefsState((prev) => {
@@ -65,7 +68,7 @@ export default function TangleTownMode({ socket, role }) {
   const meetingRef = useRef(null);
   const workRef = useRef(null);
   const state = useRef({});
-  useEffect(() => { state.current = { map, pub, me, view, work, guided, prefs }; });
+  useEffect(() => { state.current = { map, pub, me, view, work, guided, prefs, voiceJoined: voice.joined, talking: voice.talking }; });
   const prevOthers = useRef(new Map());
 
   const say = useCallback((text, urgent = false) => announcer.say(text, { urgent }), [announcer]);
@@ -106,6 +109,7 @@ export default function TangleTownMode({ socket, role }) {
         for (const [id, o] of seen) if (!next.has(id)) say(`${o.name} is out of sight.`);
         prevOthers.current = next;
         if (old && old.zone !== v.zone) say(`Entered ${v.zoneName}.`);
+        setPositions({ x: v.x, y: v.y }, v.others);
         setView({ ...v, at: Date.now() });
       }),
       on('tt-arrived', ({ target }) => {
@@ -137,7 +141,7 @@ export default function TangleTownMode({ socket, role }) {
       on('tt-chat-msg', (m) => {
         setChat((c) => [...c, m].slice(-60));
         audio.chat();
-        if (m.fromId !== socket.id) say(`${m.name}${m.scope === 'nearby' ? ' nearby' : ''} says: ${m.text}`);
+        if (m.fromId !== socket.id) say(`${m.name}${m.scope === 'nearby' ? ' nearby' : ''} ${m.caption ? 'said aloud' : 'says'}: ${m.text}`);
       }),
       on('tt-meeting', (d) => {
         setPub(d); setWork(null); setResult(null); setMyVote(null); setMeetingResult(null);
@@ -160,7 +164,7 @@ export default function TangleTownMode({ socket, role }) {
       if (res?.success) { setMap(res.map); setPub(res.state); if (res.view) setView(res.view); }
     });
     return () => offs.forEach((off) => off());
-  }, [socket, audio, say, speakNext, isHost]);
+  }, [socket, audio, say, speakNext, isHost, setPositions]);
 
   // Site beacons: a soft hum from each nearby site, panned, so sites can be found by ear
   useEffect(() => {
@@ -237,6 +241,18 @@ export default function TangleTownMode({ socket, role }) {
     say(v.others.length ? v.others.map((o) => `${o.name}${o.status === 'TIED' ? ', tied up' : ''}${o.working ? ', working' : ''}, ${describeOffset(v, o)}`).join('. ') : 'No one is in sight.');
   };
 
+  // Push-to-talk: hold V or the Talk button, or press once to start and again to stop
+  const talkDown = () => {
+    if (state.current.prefs.tangleToggle) setTalking(!state.current.talking);
+    else setTalking(true);
+  };
+  const talkUp = () => { if (!state.current.prefs.tangleToggle) setTalking(false); };
+  const joinVoice = async () => {
+    audio.unlock();
+    if (await voice.join()) say(`Voice is on. Hold V or the Talk button to speak${state.current.prefs.tangleToggle ? ', or press it once to start and once to stop' : ''}. During play only people who can see you hear you.`);
+  };
+  const leaveVoice = () => { voice.leave(); say('Voice is off.'); };
+
   const onStageKey = (e) => {
     const { pub: p, me: mine, prefs: pr } = state.current;
     if (!p || p.status !== 'TT_PLAY') return;
@@ -244,6 +260,7 @@ export default function TangleTownMode({ socket, role }) {
     const dirs = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
     if (dirs[k]) { e.preventDefault(); move(...dirs[k]); return; }
     if (e.repeat) return;
+    if (k === 'KeyV' && state.current.voiceJoined) { e.preventDefault(); talkDown(); return; }
     const act = {
       KeyE: doWork, Space: doWork, KeyR: doReport, KeyB: ringBell, KeyZ: whereAmI, KeyQ: whoIsNear, KeyN: speakNext,
       Escape: () => { socket.emit('tt-stop'); say('Stopped.'); },
@@ -256,6 +273,7 @@ export default function TangleTownMode({ socket, role }) {
     }
   };
   const onStageKeyUp = (e) => {
+    if (e.code === 'KeyV' && state.current.voiceJoined) talkUp();
     if (e.code === 'KeyT' && state.current.me?.isTangler && !state.current.prefs.tangleToggle) tangleCancel();
   };
 
@@ -288,7 +306,7 @@ export default function TangleTownMode({ socket, role }) {
       <ol className="tt-chat__log" role="log" aria-label="Chat messages">
         {chat.length === 0 && <li className="tt-muted">No messages yet.</li>}
         {chat.map((m) => (
-          <li key={m.id}><Marker color={m.color} shape={m.shape} /> <strong>{m.name}</strong>{m.scope === 'nearby' ? ' (nearby)' : ''}: {m.text}</li>
+          <li key={m.id}><Marker color={m.color} shape={m.shape} /> <strong>{m.name}</strong>{m.scope === 'nearby' ? ' (nearby)' : ''}{m.caption ? <> <span aria-label="said aloud" title="Voice caption">🎙</span></> : ''}: {m.text}</li>
         ))}
       </ol>
       {myStatus === 'ACTIVE' ? (
@@ -330,6 +348,50 @@ export default function TangleTownMode({ socket, role }) {
       ) : (
         <p className="tt-muted">You can read chat, but tied-up and voted-out players cannot post.</p>
       )}
+    </section>
+  );
+
+  const voiceMuted = myStatus !== 'ACTIVE';
+  const hearers = voice.lists.speakTo.length;
+  const voicePanel = (
+    <section className="tt-panel tt-voice" aria-labelledby="tt-voice-title">
+      <h3 id="tt-voice-title">Voice <span className="tt-scope">{meeting ? 'Everyone (meeting)' : 'Nearby only'}</span></h3>
+      {!voice.joined ? (
+        <>
+          <p className="tt-muted">Push-to-talk voice. During play only players who can see you hear you; in meetings everyone does. Tied-up and voted-out players are muted.</p>
+          <button type="button" className="tt-btn" onClick={joinVoice}>Join voice</button>
+        </>
+      ) : (
+        <>
+          {voiceMuted ? (
+            <p className="tt-muted" role="status">{myStatus === 'TIED' ? 'You are tied up, so your microphone is muted. You can still listen.' : 'You are out of the game, so your microphone is muted.'}</p>
+          ) : (
+            <button
+              type="button"
+              className={`tt-btn tt-btn--main tt-talk${voice.talking ? ' is-on' : ''}`}
+              aria-pressed={voice.talking}
+              onPointerDown={talkDown}
+              onPointerUp={talkUp}
+              onPointerLeave={() => { if (voice.talking && !prefs.tangleToggle) talkUp(); }}
+              onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); talkDown(); } }}
+              onKeyUp={(e) => { if (e.key === ' ' || e.key === 'Enter') talkUp(); }}
+            >
+              {voice.talking ? '🎙 Talking…' : prefs.tangleToggle ? 'Talk (V): press to start' : 'Hold to talk (V)'}
+            </button>
+          )}
+          <p className="tt-muted" aria-live="polite">
+            {voiceMuted ? `${voice.lists.hearFrom.length} voices in range.` : `${hearers} ${hearers === 1 ? 'player' : 'players'} can hear you. ${voice.peerCount} connected.`}
+          </p>
+          {voice.captionsSupported && (
+            <label className="arena-settings__row" htmlFor="tt-captions">
+              <input id="tt-captions" type="checkbox" checked={voice.captionOn} onChange={(e) => voice.toggleCaptions(e.target.checked)} />
+              Caption what I say into chat, for players who read instead of listen
+            </label>
+          )}
+          <button type="button" className="tt-btn tt-btn--ghost" onClick={leaveVoice}>Leave voice</button>
+        </>
+      )}
+      {voice.error && <p className="tt-error" role="alert">{voice.error}</p>}
     </section>
   );
 
@@ -445,7 +507,7 @@ export default function TangleTownMode({ socket, role }) {
         <p className="tt-panel" role="status">{meetingResult.ejectedName ? `${meetingResult.ejectedName} was voted out. ${meetingResult.wasTangler ? 'They were the Tangler!' : 'They were not the Tangler.'}` : 'No one was voted out.'}</p>
       )}
       {!finished && (meeting ? (
-        <div className="tt-grid">{meetingPanel}{chatPanel}</div>
+        <div className="tt-grid">{meetingPanel}<div>{voicePanel}{chatPanel}</div></div>
       ) : (
         <div className="tt-grid">
           <div>
@@ -455,7 +517,7 @@ export default function TangleTownMode({ socket, role }) {
               tabIndex={0}
               role="application"
               aria-roledescription="town map"
-              aria-label="Tangle Town. Arrow keys or W A S D walk. Enter walks to your next step, N says it, E works at a site, R reports a tangle, B rings the bell, Z says where you are, Q says who is near, Escape stops walking."
+              aria-label="Tangle Town. Arrow keys or W A S D walk. Enter walks to your next step, N says it, E works at a site, R reports a tangle, B rings the bell, Z says where you are, Q says who is near, V is push-to-talk once voice is on, Escape stops walking."
               onKeyDown={onStageKey}
               onKeyUp={onStageKeyUp}
               onPointerDown={() => audio.unlock()}
@@ -510,6 +572,7 @@ export default function TangleTownMode({ socket, role }) {
             )}
           </div>
           <div>
+            {voicePanel}
             {chatPanel}
             {notes.length > 0 && (
               <section className="tt-panel">
