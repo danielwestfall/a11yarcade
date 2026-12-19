@@ -8,6 +8,7 @@ import { gameStorage } from '../storage.js';
 import { rooms } from '../rooms.js';
 import { shuffleFisherYates } from '../lib/sanitize.js';
 import { filterQuestionPool } from '../roomFactory.js';
+import { registerBlasterRoutes } from './blasterRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FEEDBACK_LOG_PATH = path.join(__dirname, '..', '..', 'data', 'feedback_log.json');
@@ -32,6 +33,7 @@ function writeFeedbackLog(entries) {
 
 
 export function registerRoutes(app) {
+  registerBlasterRoutes(app);
   // REST Endpoints
   app.get('/api/health', (req, res) => {
     res.json({
