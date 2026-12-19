@@ -26,6 +26,53 @@ function drawShape(g, shape, x, y, r) {
   else { g.arc(x, y, r * 0.9, 0, Math.PI * 2); }
 }
 
+// Server room backdrop: rows of racks with status lights, scrolled with heading. Lights hold still in reduced motion.
+const LED = ['#22c55e', '#38bdf8', '#facc15'];
+function drawServerRoom(g, W, H, horizon, heading, fov, now) {
+  const wall = g.createLinearGradient(0, 0, 0, horizon);
+  wall.addColorStop(0, '#050a18');
+  wall.addColorStop(1, '#13204a');
+  g.fillStyle = wall;
+  g.fillRect(0, 0, W, horizon);
+  const step = Math.PI / 12; // a rack every 15 degrees all the way round
+  const pxPerRad = W / fov;
+  const rackW = step * pxPerRad * 0.82;
+  const rackH = horizon * 0.72;
+  const first = Math.floor((heading - fov / 2) / step) - 1;
+  const last = Math.ceil((heading + fov / 2) / step) + 1;
+  const tick = Math.floor(now / 450);
+  for (let i = first; i <= last; i += 1) {
+    const x = W / 2 + (i * step - heading) * pxPerRad - rackW / 2;
+    g.fillStyle = '#0a1124';
+    g.fillRect(x, horizon - rackH, rackW, rackH);
+    g.strokeStyle = '#26365f';
+    g.lineWidth = 2;
+    g.strokeRect(x, horizon - rackH, rackW, rackH);
+    const rows = 9;
+    for (let r = 0; r < rows; r += 1) {
+      const y = horizon - rackH + (r + 0.6) * (rackH / rows);
+      g.fillStyle = '#16213f';
+      g.fillRect(x + rackW * 0.1, y - rackH / rows * 0.3, rackW * 0.8, rackH / rows * 0.5);
+      const k = ((i * 7 + r * 3 + tick) % 5 + 5) % 5;
+      if (k < 3) {
+        g.fillStyle = LED[k];
+        g.fillRect(x + rackW * 0.78, y - 2, Math.max(3, rackW * 0.06), 4);
+      }
+    }
+  }
+  const floor = g.createLinearGradient(0, horizon, 0, H);
+  floor.addColorStop(0, '#111a33');
+  floor.addColorStop(1, '#04060d');
+  g.fillStyle = floor;
+  g.fillRect(0, horizon, W, H - horizon);
+  g.strokeStyle = 'rgba(56,189,248,0.18)';
+  g.lineWidth = 1;
+  for (let j = 1; j < 7; j += 1) {
+    const y = horizon + (H - horizon) * ((j / 7) ** 1.6);
+    g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
+  }
+}
+
 function wrapText(g, text, maxW) {
   const words = String(text).split(/\s+/);
   const lines = [];
@@ -54,7 +101,8 @@ const ArenaStage = forwardRef(function ArenaStage({
   sonar = true,
   disabled = false,
   label = 'Arena',
-  hint
+  hint,
+  scene = 'skyline'
 }, ref) {
   const canvasRef = useRef(null);
   const wrapRef = useRef(null);
@@ -217,14 +265,14 @@ const ArenaStage = forwardRef(function ArenaStage({
         }
       }
 
-      draw(focus);
+      draw(focus, now);
       const inSight = l.find((t) => inCone(relativeAngle(t.bearing, headingRef.current), cone));
       const s = `${label}. ${l.length} target${l.length === 1 ? '' : 's'} left.${inSight ? ` ${inSight.label} is in your sights.` : ''}`;
       if (s !== lastSummary) { lastSummary = s; setSummary(s); }
       raf = requestAnimationFrame(frame);
     };
 
-    const draw = (focus) => {
+    const draw = (focus, now) => {
       const cv = canvasRef.current;
       if (!cv) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -241,7 +289,9 @@ const ArenaStage = forwardRef(function ArenaStage({
       // Sky panorama: one image width = 180 degrees, scrolled with heading
       const horizon = H * 0.62;
       const sky = skyRef.current;
-      if (sky) {
+      if (scene === 'serverRoom') {
+        drawServerRoom(g, W, H, horizon, heading, fov, reducedMotion ? 0 : now);
+      } else if (sky) {
         const tileW = (sky.width / sky.height) * horizon;
         const pxPerRad = W / fov;
         const span = Math.PI;
@@ -257,11 +307,13 @@ const ArenaStage = forwardRef(function ArenaStage({
         g.fillStyle = grad;
         g.fillRect(0, 0, W, horizon);
       }
-      const ground = g.createLinearGradient(0, horizon, 0, H);
-      ground.addColorStop(0, '#3a2a4a');
-      ground.addColorStop(1, '#140d22');
-      g.fillStyle = ground;
-      g.fillRect(0, horizon, W, H - horizon);
+      if (scene !== 'serverRoom') {
+        const ground = g.createLinearGradient(0, horizon, 0, H);
+        ground.addColorStop(0, '#3a2a4a');
+        ground.addColorStop(1, '#140d22');
+        g.fillStyle = ground;
+        g.fillRect(0, horizon, W, H - horizon);
+      }
 
       // Targets
       const r = Math.min(W, H) * 0.1;
@@ -291,7 +343,7 @@ const ArenaStage = forwardRef(function ArenaStage({
         }
         // label plate (full strength even when fixed, so it stays readable)
         g.globalAlpha = 1;
-        const lines = wrapText(g, t.done ? `Fixed: ${t.label}` : t.label, r * 3.4);
+        const lines = wrapText(g, t.done ? (t.doneLabel || `Fixed: ${t.label}`) : t.label, r * 3.4);
         const lh = font * 1.2;
         const pw = Math.max(...lines.map((ln) => g.measureText(ln).width)) + font;
         const py = horizon + r * 0.25;
@@ -339,7 +391,7 @@ const ArenaStage = forwardRef(function ArenaStage({
 
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [audio, cone, disabled, fov, label, sonar]);
+  }, [audio, cone, disabled, fov, label, sonar, scene, reducedMotion]);
 
   const layoutHint = LAYOUTS[layout]?.label || '';
   const keysFor = (action) => [...keyIndex].filter(([, a]) => a === action).map(([c]) => keyLabel(c));

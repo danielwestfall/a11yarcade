@@ -157,7 +157,8 @@ export const GAME_GUIDES = {
     steps: [
       'Answer individualized questions to earn Action Points (AP), then spend AP to patch Authentication, Nav, Forms, or Contrast.',
       'Watch the terminal logs! The secret Saboteur can spend AP to inject regressions or freeze a teammate.',
-      'Call an Emergency Standup to debate and vote out the suspected Saboteur before the launch timer hits zero.'
+      'Call an Emergency Standup to debate and vote out the suspected Saboteur before the launch timer hits zero.',
+      'Inside Job: tick the Inside Job box to play the server room in first person. Blast racks to patch them, consoles to audit players, and the alarm twice for a standup. A siren sounds from any rack that gets glitched.'
     ],
     proTip: 'Compare who is earning AP vs. whose subsystem progress suddenly drops to spot the Saboteur cleanly!',
     controls: 'Continuous Q&A + Subsystem Patch buttons + Standup Vote'

@@ -12,6 +12,14 @@ import {
   Radio
 } from 'lucide-react';
 import { soundManager } from '../utils/sound';
+import InsideJobArena from './InsideJobArena';
+import { readInsideJob, saveInsideJob } from '../arena';
+
+// Wrap a Socket.IO ack in a promise for the Inside Job arena
+const emitAck = (socket, event, payload) => new Promise((resolve) => {
+  if (payload === undefined) socket.emit(event, resolve);
+  else socket.emit(event, payload, resolve);
+});
 
 export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
   const [stage, setStage] = useState('DRILL'); // 'DRILL', 'STANDUP', 'PODIUM'
@@ -42,6 +50,13 @@ export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
 
   // Final Podium
   const [finalData, setFinalData] = useState(null);
+
+  // Inside Job: play the drill phase as a first-person server room (saved per device)
+  const [insideJob, setInsideJobState] = useState(readInsideJob);
+  const setInsideJob = (on) => {
+    setInsideJobState(on);
+    saveInsideJob(on);
+  };
 
   useEffect(() => {
     if (!socket) return;
@@ -600,6 +615,13 @@ export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
         </div>
       </div>
 
+      <label className="inside-job-toggle" htmlFor="inside-job-toggle">
+        <input id="inside-job-toggle" type="checkbox" checked={insideJob} onChange={(e) => setInsideJob(e.target.checked)} />
+        Inside Job: play the server room in first person
+      </label>
+
+      {!insideJob && (
+        <>
       {/* Action Center (Spend AP) */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem', marginBottom: '1.25rem' }}>
         <button
@@ -690,6 +712,8 @@ export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
           </button>
         </div>
       )}
+        </>
+      )}
 
       {/* Fast-Fire Drill Question Box */}
       {currentQuestion ? (
@@ -761,6 +785,31 @@ export default function SaboteurMode({ socket, role, roomPin, onLeave }) {
         <div className="card" style={{ textAlign: 'center', padding: '2rem' }}>
           <p style={{ color: '#94a3b8' }}>Fetching next fast-fire question...</p>
         </div>
+      )}
+
+      {insideJob && (
+        <InsideJobArena
+          racks={subsystems}
+          crew={players.filter((p) => p.id !== socket?.id).map((p) => ({ id: p.id, name: p.nickname, avatar: p.avatar, isFrozen: p.isFrozen }))}
+          ap={ap}
+          isSaboteur={isSaboteur}
+          onPatch={async (subsystemId, isSabotage) => {
+            const res = await emitAck(socket, 'sab-apply-patch', { subsystemId, isSabotage });
+            if (res?.success) setAp(res.remainingAP);
+            return { ok: Boolean(res?.success), error: res?.error, ap: res?.remainingAP };
+          }}
+          onAudit={async (targetPlayerId) => {
+            const res = await emitAck(socket, 'sab-run-audit-ping', { targetPlayerId });
+            if (!res?.success) return { ok: false, error: res?.error };
+            setAp(res.remainingAP);
+            return { ok: true, report: { name: res.targetNickname, avatar: res.targetAvatar, accuracy: res.accuracy, suspicion: res.suspicion, answersCount: res.answersCount } };
+          }}
+          onStandup={async () => {
+            const res = await emitAck(socket, 'sab-call-standup');
+            if (res?.success) { setAp(res.remainingAP); soundManager.playEmergencyAlarm(); }
+            return { ok: Boolean(res?.success), error: res?.error };
+          }}
+        />
       )}
 
       {/* Audit Ping Modal */}
