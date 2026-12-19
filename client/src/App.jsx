@@ -3,6 +3,7 @@ import A11yHeader from './components/A11yHeader';
 import SoloArcadeHub from './components/SoloArcadeHub';
 import ErrorBoundary from './components/ErrorBoundary';
 import FeedbackModal from './components/FeedbackModal';
+import HeadlineGameBanner from './components/HeadlineGameBanner';
 import { Users, GraduationCap, Trophy, BookOpen, Library, Bot, Loader2 } from 'lucide-react';
 import { soundManager } from './utils/sound';
 
@@ -161,6 +162,9 @@ export default function App() {
 
       {/* Global Header & A11y Toolbar */}
       <A11yHeader />
+
+      {/* Headline game: A11y-blaster */}
+      <HeadlineGameBanner />
 
       {/* Primary Navigation Landmark containing WAI-ARIA Tablist */}
       <nav aria-label="Primary Game Mode">
