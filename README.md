@@ -18,6 +18,16 @@
 * **Launch it for the whole room**: In a Live Meeting Mode lobby, the host chooses *Launch A11y-blaster for everyone*. Players in the lobby, and anyone who joins later, get a *Join A11y-blaster* link that drops them into the host's city (it waits up to a minute for the host to arrive). Blaster opens in a new tab, so the Arcade lobby stays open for the next game.
 * Lives at `/blaster/` (source in `client/public/blaster/`) and is featured at the top of the Arcade home screen. Tests: `node test_blaster_relay.js` and `node test_blaster_api.js`.
 
+## 🎯 Arena Kit (`client/src/arena/`)
+Shared building blocks for A11y-blaster-style minigames, so every party game can move into a first-person arena without re-solving accessibility:
+* `ArenaStage`: targets in a ring around the player; turn, *Next target*, blast and scan, by key or on-screen button. Dual-coded targets (shape + color + label), edge arrows for targets out of view.
+* `audio`: sonar beacon that pans toward the target, sounds muffled when it's behind you and double-pings when a blast will hit, plus hit, miss and fix effects. Honors the Arcade's mute and volume.
+* `announcer` + `ArenaLiveRegions`: polite and urgent live regions, with an optional game voice that stays off in screen reader mode.
+* `keymaps`: Standard, left hand, right hand and two-switch layouts, with safe rebinding (Escape and Tab are never taken).
+* `arming`: A11y-blaster's anti-misclick guard for answer choices.
+* `useArena` + `ArenaSettings`: per-player settings saved once for every arena game: screen reader mode (aim snaps, every move announced), sonar, voice and key layout. Reduced motion turns in steps.
+Try it in **Solo & AI Bots → Arena Training Range**. Tests: `node test_arena_kit.js`.
+
 ## 🌟 Interactive Game Modes
 
 ### 1. 🥔 Mode A: The Hot Potato Syndicate (Take or Pass)

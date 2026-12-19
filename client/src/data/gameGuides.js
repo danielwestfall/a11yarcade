@@ -2,6 +2,22 @@
 // Used by SoloArcadeHub, Live Setup/Lobby, and the Anonymous Group Vote modal.
 
 export const GAME_GUIDES = {
+  ARENA_RANGE: {
+    key: 'ARENA_RANGE',
+    title: 'Arena Training Range',
+    icon: '🔫',
+    category: 'Solo Warm-Up',
+    players: '1 Player',
+    duration: '1–3 Min',
+    summary: 'A preview of the A11y-blaster-style arena: six barriers stand all around you. Find each one and blast it into a fix.',
+    steps: [
+      'Click or Tab into the arena so it hears your keys.',
+      'Turn with the arrow keys, or press T (Next target) to aim straight at the next barrier. The sonar pans toward it and double-pings when a blast will hit.',
+      'Press Space to blast. Q scans and tells you where every barrier is.'
+    ],
+    proTip: 'Using a screen reader? Turn on Screen reader mode in Arena settings: aim snaps to each target and every move is announced.',
+    controls: 'Arrows or A/D turn • T next target • Space blast • Q scan • E repeat • One-hand and two-switch layouts in settings'
+  },
   RAID_RUSH: {
     key: 'RAID_RUSH',
     title: 'MMO Raid Rush',

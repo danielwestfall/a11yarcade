@@ -154,6 +154,22 @@ const SOLO_CABINETS = [
     description: 'Jump into a fast-paced 3-minute MMO Boss Fight alongside 3 AI Raid Class squadmates! Switch classes on the fly to shatter shields, heal Squad HP, and trigger 2× Overdrive.',
     difficulty: '★★★★☆',
     mode: 'RAID_RUSH'
+  },
+  {
+    code: 'CABINET 09',
+    tag: '[ARENA KIT // PREVIEW]',
+    tagColor: '#fde68a',
+    accent: '#facc15',
+    iconBg: 'rgba(250, 204, 21, 0.12)',
+    btnBg: '#854d0e',
+    btnBorder: '#facc15',
+    btnColor: '#ffffff',
+    emoji: '🔫',
+    title: 'Arena Training Range',
+    subtitle: 'A11Y-BLASTER ARENA PREVIEW',
+    description: 'Six barriers stand all around you. Turn, follow the sonar and blast each one into a fix. A first look at the arena the party games are moving to.',
+    difficulty: '★☆☆☆☆',
+    mode: 'ARENA_RANGE'
   }
 ];
 
