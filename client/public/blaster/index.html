@@ -1923,7 +1923,7 @@ function mpName(){return mpClean(S.mpName)||'Player'}
 function mpSay(t){const el=$('mpStatus');if(el&&el.textContent!==t)el.textContent=t}
 // Co-op transport: inside A11y Arcade, rooms run through the Arcade's own server (arcade-net.js).
 // If that server isn't there (the game opened from a plain static host), fall back to PeerJS.
-let MPNET='';
+let MPNET='',MPWANT='',MPWAIT=0;
 function mpScript(src,ok){return new Promise((res,no)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>ok()?res():no(new Error('missing'));s.onerror=()=>no(new Error('blocked'));document.head.append(s)})}
 async function mpLoad(){if(MPNET)return;
   try{if(typeof window.io!=='function')await mpScript('/socket.io/socket.io.js',()=>typeof window.io==='function');if(!window.ArcadePeer)await mpScript('arcade-net.js',()=>!!window.ArcadePeer);MPNET='arcade';return}catch(e){}
@@ -1957,7 +1957,7 @@ function mpSend(m){if(!MP.ready)return;if(MP.host){for(const L of MP.links.value
 function mpSendOthers(m,except){for(const[id,L]of MP.links)if(id!==except&&L.ready)mpSendTo(L.c,m)}
 function mpRoster(){if(!MP.host)return;const l=[[0,mpName()],...[...MP.links].filter(([,L])=>L.named).map(([id,L])=>[id,L.name])];for(const[id,L]of MP.links)if(L.ready)mpSendTo(L.c,{t:'roster',you:id,l})}
 async function mpHost(){if(MP.peer)return;mpSay('Opening a room…');try{await mpLoad()}catch(e){mpSay(MPFAIL);return}MP.host=true;MP.myId=0;MP.tries=0;mpOpenRoom()}
-function mpOpenRoom(){MP.code=mpCode();let peer;try{peer=mpPeer(MPPRE+MP.code.toLowerCase())}catch(e){mpSay(MPFAIL);mpReset(true);return}MP.peer=peer;mpUI();
+function mpOpenRoom(){MP.code=MPWANT||mpCode();MPWANT='';let peer;try{peer=mpPeer(MPPRE+MP.code.toLowerCase())}catch(e){mpSay(MPFAIL);mpReset(true);return}MP.peer=peer;mpUI();
   peer.on('open',()=>{MP.ready=true;mpSay(`Your room code is ${MP.code}, spelled ${MP.code.split('').join(' ')}. Up to ${MPMAX-1} friends can join: they choose Play with friends and enter it, or open the invite link. You can start playing while they join.`);mpUI()});
   peer.on('connection',c=>mpLink(c));
   peer.on('error',e=>{const ty=e&&e.type;if(ty==='unavailable-id'&&MP.tries++<3){try{peer.destroy()}catch(_){}MP.peer=null;mpOpenRoom();return}if(ty==='peer-unavailable')return;if(MP.links.size)return;mpSay(['network','server-error','socket-error','socket-closed','browser-incompatible'].includes(ty)?MPFAIL:'The room closed. Choose Host a game to open a new one.');mpReset(true)})}
@@ -1973,7 +1973,7 @@ async function mpJoin(){if(MP.peer)return;const code=($('mpCodeIn').value||'').t
   peer.on('open',()=>{let c;try{c=peer.connect(MPPRE+code.toLowerCase(),{reliable:true})}catch(e){}if(!c)return;MP.conn=c;
     c.on('open',()=>{MP.ready=true;clearTimeout(MP.timer);mpSendTo(c,{t:'hi',name:mpName()});mpSay(`Connected to room ${code}. Getting the city…`);mpUI()});
     c.on('data',d=>{try{mpRecv(d)}catch(e){console.error(e)}});c.on('close',()=>{if(MP.conn===c)mpGone()});c.on('error',()=>{})});
-  peer.on('error',e=>{if(MP.ready)return;const ty=e&&e.type;mpSay(ty==='peer-unavailable'?`I couldn't find room ${code}. Check the code, and that your friend still has the room open.`:MPFAIL);mpReset(true)});
+  peer.on('error',e=>{if(MP.ready)return;const ty=e&&e.type;if(ty==='peer-unavailable'&&MPWAIT>Date.now()){mpSay(`Waiting for the host to open room ${code}. I'll keep trying for a minute.`);mpReset(true);setTimeout(()=>{if(!MP.peer)mpJoin()},3000);return}mpSay(ty==='peer-unavailable'?`I couldn't find room ${code}. Check the code, and that your friend still has the room open.`:MPFAIL);mpReset(true)});
   clearTimeout(MP.timer);MP.timer=setTimeout(()=>{if(!MP.rostered&&MP.peer&&!MP.host){mpSay(`No answer from room ${code}. Check the code, and that your friend still has the room open.`);mpReset(true)}},15000)}
 const mpPos=(m,x,y,a,v)=>{if(!mpFin(x,0,N)||!mpFin(y,0,N)||!mpFin(a,-1e4,1e4))return;v=v==='indoor'?'indoor':'city';const was=m.v;
   if(!m.live||v!==m.v||Math.hypot(x-m.x,y-m.y)>3){m.x=x;m.y=y}m.tx=x;m.ty=y;m.a=a;if(m.live&&was&&was!==v)info(`${m.name} went ${v==='indoor'?'into the indoor complex':'out to the city'}.`);m.v=v;m.live=true};
@@ -2078,7 +2078,14 @@ function mpGone(){if(!MP.conn&&!MP.peer)return;const host=MP.mates.get(0),nm=hos
   if(was){info(`${nm} closed the room, so the game is just yours now. Keep playing, or join another room.`);mpSay(`${nm}, the host, left, so the room closed. Host or join a room to play together again.`)}}
 function mpLeave(){const had=mpOn(),host=MP.host;mpSend({t:'bye'});setTimeout(()=>{mpReset(true);mpSay(had?(host?'You closed the room.':'You left the room.'):'Room closed.')},60)}
 function mpOpen(){MP.from=state==='title'?'title':'pause';$('mpNameIn').value=S.mpName||'';mpUI();$('mpDlg').showModal();(mpOn()&&MP.mates.size?$('mpPlayBtn'):MP.peer?$('mpCloseBtn'):$('mpNameIn')).focus()}
-function mpInvite(){try{const q=new URLSearchParams(location.search),c=(q.get('room')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5)return;mpOpen();$('mpCodeIn').value=c;mpSay(`Invite loaded for room ${c}. Type your name if you like, then choose Join.`);$('mpJoinBtn').focus()}catch(e){}}
+// Invite links. ?room=CODE pre-fills the code. From A11y Arcade's Live Meeting Mode, ?host=CODE opens
+// that room right away and ?room=CODE&join=1 joins it, waiting up to a minute for the host. &name= fills your name.
+function mpInvite(){try{const q=new URLSearchParams(location.search),cc=v=>(v||'').toUpperCase().replace(/[^A-Z0-9]/g,''),c=cc(q.get('room')),h=cc(q.get('host')),nm=mpClean(q.get('name'));
+  if(nm&&(c.length===5||h.length===5)){S.mpName=nm;saveS()}
+  if(h.length===5){MPWANT=h;mpOpen();mpHost();return}
+  if(c.length!==5)return;mpOpen();$('mpCodeIn').value=c;
+  if(q.get('join')==='1'){MPWAIT=Date.now()+60000;mpJoin();return}
+  mpSay(`Invite loaded for room ${c}. Type your name if you like, then choose Join.`);$('mpJoinBtn').focus()}catch(e){}}
 $('mpBtn').onclick=mpOpen;$('mpBtn2').onclick=mpOpen;$('mpHostBtn').onclick=mpHost;$('mpJoinBtn').onclick=mpJoin;
 $('mpCodeIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();mpJoin()}});
 $('mpNameIn').addEventListener('input',()=>{S.mpName=mpClean($('mpNameIn').value);saveS();if(MP.host)mpRoster();else if(MP.ready)mpSendTo(MP.conn,{t:'hi',name:mpName()});mpUI()});

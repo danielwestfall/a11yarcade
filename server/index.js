@@ -10,6 +10,7 @@ import { registerLobbyHandlers } from './socket/lobby.js';
 import { registerSocialHandlers } from './socket/social.js';
 import { registerHostControlHandlers } from './socket/hostControls.js';
 import { registerGameVoteHandlers } from './socket/gameVote.js';
+import { registerBlasterLaunchHandlers } from './socket/blasterLaunch.js';
 import { MODE_HANDLER_REGISTRARS } from './modes/index.js';
 
 process.on('uncaughtException', (err) => {
@@ -32,6 +33,7 @@ const HANDLER_REGISTRARS = [
   registerHostControlHandlers,
   registerSocialHandlers,
   registerGameVoteHandlers,
+  registerBlasterLaunchHandlers,
   ...MODE_HANDLER_REGISTRARS
 ];
 

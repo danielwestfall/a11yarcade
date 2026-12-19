@@ -86,7 +86,29 @@ async function run() {
     assert.equal((await ask(outsider, 'blaster:host', { roomId: 'a11yblaster-abcde' })).ok, true, 'room id free again');
     console.log('✓ host leaving closes the room and frees the code');
 
-    for (const s of [host, g2, outsider]) s.disconnect();
+    // Live Meeting Mode launch: host-only, shared with players already in the room and late joiners
+    const arcadeHost = await connect();
+    const created = await ask(arcadeHost, 'create-room', { gameMode: 'CLASSIC' });
+    assert.equal(created.success, true, 'arcade room created');
+    const early = await connect();
+    assert.equal((await ask(early, 'join-room', { pin: created.pin, nickname: 'Early' })).success, true);
+    assert.equal((await ask(early, 'launch-blaster', {})).success, false, 'players cannot launch');
+    const earlyHeard = next(early, 'blaster-launched');
+    const launched = await ask(arcadeHost, 'launch-blaster', {});
+    assert.equal(launched.success, true);
+    assert.match(launched.code, /^[A-HJKMNP-Z2-9]{5}$/, 'blaster-style room code');
+    assert.equal((await earlyHeard).code, launched.code, 'player in room told');
+    assert.equal((await ask(arcadeHost, 'launch-blaster', {})).code, launched.code, 'launching again keeps the code');
+    const late = await connect();
+    const lateHeard = next(late, 'blaster-launched');
+    await ask(late, 'join-room', { pin: created.pin, nickname: 'Late' });
+    assert.equal((await lateHeard).code, launched.code, 'late joiner told');
+    const ended = next(early, 'blaster-ended');
+    await ask(arcadeHost, 'end-blaster', {});
+    await ended;
+    console.log('✓ Live Meeting Mode launch reaches current and late players');
+
+    for (const s of [host, g2, outsider, arcadeHost, early, late]) s.disconnect();
     console.log('\nAll A11y-blaster relay tests passed.');
   } catch (e) {
     failed = true;

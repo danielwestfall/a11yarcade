@@ -15,6 +15,7 @@
 * **Co-op for up to 10 players**: One player hosts and shares a 5-character room code. Rooms run through the Arcade's own Socket.IO server (`server/modes/blaster.js`), so they work on networks that block peer-to-peer.
 * **Arcade exam banks & study hub**: In Settings, *Question source* swaps the barrier quizzes for CPACC, WAS or ADS questions from the Arcade banks. The server grades each answer (`/api/blaster/check`), so answer keys never reach the page early, and misses land in Missed Questions under your Arcade name.
 * **Leaderboard**: Finish a city and save your score (100 per barrier fixed, 50 per correct answer) to the weekly and all-time boards. Names registered with a passcode need it.
+* **Launch it for the whole room**: In a Live Meeting Mode lobby, the host chooses *Launch A11y-blaster for everyone*. Players in the lobby, and anyone who joins later, get a *Join A11y-blaster* link that drops them into the host's city (it waits up to a minute for the host to arrive). Blaster opens in a new tab, so the Arcade lobby stays open for the next game.
 * Lives at `/blaster/` (source in `client/public/blaster/`) and is featured at the top of the Arcade home screen. Tests: `node test_blaster_relay.js` and `node test_blaster_api.js`.
 
 ## 🌟 Interactive Game Modes

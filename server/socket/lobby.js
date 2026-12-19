@@ -1,5 +1,6 @@
 // Room sessions: create, reclaim, join, stop hosting and disconnect handling
 import crypto from 'crypto';
+import { sendBlasterLaunchTo } from './blasterLaunch.js';
 import { HOST_RECONNECT_GRACE_MS, MAX_ROOMS } from '../config.js';
 import { checkAuthRateLimit, checkPinGuessBudget, getClientIp, safeAck } from '../lib/security.js';
 import { clearRoomTimers, generatePin, humanPlayers, io, remapSocketKeyedState, rooms, syncAiCadets } from '../rooms.js';
@@ -310,6 +311,7 @@ socket.on('join-room', (rawPayload, callback) => {
 
       // Each mode re-sends whatever private/in-flight state a rejoining player needs
       engineFor(room).onPlayerRejoined?.(room, socket, restoredPlayer);
+      sendBlasterLaunchTo(socket, room);
       return;
     }
 
@@ -345,6 +347,7 @@ socket.on('join-room', (rawPayload, callback) => {
 
     // Broadcast sanitized public player list
     io.to(cleanPin).emit('player-list-update', sanitizePlayerList(room));
+    sendBlasterLaunchTo(socket, room);
   });
 
 socket.on('stop-hosting', (callback) => {

@@ -26,6 +26,7 @@ import HostLeaderboardScreen from './live/HostLeaderboardScreen';
 import HostPodiumScreen from './live/HostPodiumScreen';
 import PlayerJoinForm from './live/PlayerJoinForm';
 import PlayerLobbyScreen from './live/PlayerLobbyScreen';
+import BlasterLaunchCard from './live/BlasterLaunchCard';
 import PlayerAnswerPad from './live/PlayerAnswerPad';
 import PlayerSubmittedScreen from './live/PlayerSubmittedScreen';
 import PlayerRoundResult from './live/PlayerRoundResult';
@@ -113,6 +114,8 @@ export default function LiveMode() {
 
   // Screen reader announcer
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
+  const [blasterCode, setBlasterCode] = useState(null);
+  const [blasterBusy, setBlasterBusy] = useState(false);
 
   // Live Taunts & Winner Celebration Overlays
   const [activeTaunt, setActiveTaunt] = useState(null);
@@ -292,6 +295,11 @@ export default function LiveMode() {
         });
       }
     });
+
+    newSocket.on('blaster-launched', ({ code } = {}) => {
+      if (typeof code === 'string' && /^[A-Z0-9]{5}$/.test(code)) setBlasterCode(code);
+    });
+    newSocket.on('blaster-ended', () => setBlasterCode(null));
 
     newSocket.on('game-mode-changed', ({ gameMode: newMode }) => {
       setGameMode(newMode);
@@ -884,6 +892,7 @@ export default function LiveMode() {
     setRole(null);
     setHostGameState('LOBBY');
     setPlayerState('JOIN_FORM');
+    setBlasterCode(null);
     setRoomPin('');
     setPlayers([]);
     setCurrentQuestionData(null);
@@ -902,6 +911,21 @@ export default function LiveMode() {
   // ==========================================
   // VIEW RENDERER (Wrapped in Root Accessible Status Region)
   // ==========================================
+  const handleLaunchBlaster = () => {
+    if (!socket || blasterBusy) return;
+    setBlasterBusy(true);
+    socket.emit('launch-blaster', {}, (res) => {
+      setBlasterBusy(false);
+      if (res && res.success) setBlasterCode(res.code);
+      else setLiveAnnouncement((res && res.error) || 'Could not open an A11y-blaster room.');
+    });
+  };
+
+  const handleEndBlaster = () => {
+    if (!socket) return;
+    socket.emit('end-blaster', {}, () => setBlasterCode(null));
+  };
+
   const renderViewContent = () => {
     if (!role) {
     return <LiveSetupView allAvailableSections={allAvailableSections} allAvailableSubjects={allAvailableSubjects} availableQuestions={availableQuestions} errorMessage={errorMessage} handleClearSections={handleClearSections} handleClearSubjects={handleClearSubjects} handleHostCreateRoom={handleHostCreateRoom} handlePlayerJoin={handlePlayerJoin} handleSelectAllSections={handleSelectAllSections} handleSelectAllSubjects={handleSelectAllSubjects} handleSelectGameMode={handleSelectGameMode} handleToggleSection={handleToggleSection} handleToggleSubject={handleToggleSubject} hostSettings={hostSettings} onOpenGuide={setGuideMode} playerAvatar={playerAvatar} playerHeldCerts={playerHeldCerts} playerNickname={playerNickname} playerPinInput={playerPinInput} setHostSettings={setHostSettings} setPlayerAvatar={setPlayerAvatar} setPlayerNickname={setPlayerNickname} setPlayerPinInput={setPlayerPinInput} setUserPasscode={setUserPasscode} togglePlayerHeldCert={togglePlayerHeldCert} userPasscode={userPasscode} />;
@@ -913,7 +937,10 @@ export default function LiveMode() {
   if (role === 'HOST') {
     // 2A: Host Lobby Screen (Stitch Neo-Arcade Architecture)
     if (hostGameState === 'LOBBY') {
-      return <HostLobbyView availableQuestions={availableQuestions} copiedLink={copiedLink} gameMode={gameMode} handleCopyInviteLink={handleCopyInviteLink} handleHostStartGame={handleHostStartGame} handleSelectGameMode={handleSelectGameMode} handleStartGameVote={handleStartGameVote} handleUpdateSettings={handleUpdateSettings} hostSettings={hostSettings} onOpenGuide={setGuideMode} players={players} qrDataUrl={qrDataUrl} roomPin={roomPin} roomSettings={roomSettings} setHostSettings={setHostSettings} setLiveAnnouncement={setLiveAnnouncement} setPlayers={setPlayers} setShowQrModal={setShowQrModal} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} showQrModal={showQrModal} socket={socket} />;
+      return <>
+        <BlasterLaunchCard role="HOST" code={blasterCode} nickname={playerNickname || 'Host'} onLaunch={handleLaunchBlaster} onEnd={handleEndBlaster} busy={blasterBusy} />
+        <HostLobbyView availableQuestions={availableQuestions} copiedLink={copiedLink} gameMode={gameMode} handleCopyInviteLink={handleCopyInviteLink} handleHostStartGame={handleHostStartGame} handleSelectGameMode={handleSelectGameMode} handleStartGameVote={handleStartGameVote} handleUpdateSettings={handleUpdateSettings} hostSettings={hostSettings} onOpenGuide={setGuideMode} players={players} qrDataUrl={qrDataUrl} roomPin={roomPin} roomSettings={roomSettings} setHostSettings={setHostSettings} setLiveAnnouncement={setLiveAnnouncement} setPlayers={setPlayers} setShowQrModal={setShowQrModal} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} showQrModal={showQrModal} socket={socket} />
+      </>;
     }
 
     // Route to specialized Game Mode views with local ErrorBoundary + Suspense so Host Command Deck stays mounted
@@ -1098,6 +1125,10 @@ export default function LiveMode() {
       <HowToPlayModal modeKey={guideMode} onClose={() => setGuideMode(null)} />
       {<HostSettingsModal allAvailableSections={allAvailableSections} allAvailableSubjects={allAvailableSubjects} availableQuestions={availableQuestions} handleClearSections={handleClearSections} handleClearSubjects={handleClearSubjects} handleReturnToLobby={handleReturnToLobby} handleSelectAllSections={handleSelectAllSections} handleSelectGameMode={handleSelectGameMode} handleToggleSection={handleToggleSection} handleToggleSubject={handleToggleSubject} handleUpdateSettings={handleUpdateSettings} hostGameState={hostGameState} hostSettings={hostSettings} roomPin={roomPin} setShowSettingsModal={setShowSettingsModal} setShowStopHostingConfirm={setShowStopHostingConfirm} settingsModalRef={settingsModalRef} showSettingsModal={showSettingsModal} />}
       {<StopHostingConfirmModal handleStopHosting={handleStopHosting} roomPin={roomPin} setShowStopHostingConfirm={setShowStopHostingConfirm} showStopHostingConfirm={showStopHostingConfirm} stopModalRef={stopModalRef} />}
+      {/* Players see the host's A11y-blaster invite in every game's lobby, outside a live question */}
+      {role === 'PLAYER' && blasterCode && playerState !== 'QUESTION' && playerState !== 'JOIN_FORM' && (
+        <BlasterLaunchCard role="PLAYER" code={blasterCode} nickname={playerNickname} />
+      )}
       {renderViewContent()}
     </>
   );
