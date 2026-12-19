@@ -47,3 +47,5 @@
 .tt-tangling { color: #fdba74; font-weight: 800; }
 .tt-wait { max-width: 640px; margin: 0 auto; padding: 1.25rem; }
 .tt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tt-talk { width: 100%; min-height: 3rem; font-size: 1.1rem; }
+.tt-talk.is-on { background: var(--arcade-yellow, #facc15); color: #111; }

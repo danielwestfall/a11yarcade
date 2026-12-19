@@ -4,7 +4,7 @@ import assert from 'assert/strict';
 import { EventEmitter } from 'events';
 import fs from 'fs';
 import { bindIo, rooms } from './server/rooms.js';
-import { registerTangleTownHandlers, tangleTownEngine, buildChatText, buildQuestionPools, isBuiltQuestion, pickSites, __test } from './server/modes/tangleTown.js';
+import { registerTangleTownHandlers, tangleTownEngine, buildChatText, voiceLists, iceServers, buildQuestionPools, isBuiltQuestion, pickSites, __test } from './server/modes/tangleTown.js';
 import { TILES, TOWN_W, TOWN_H, SITES, BELL, SPAWN, findPath, isWalkable, zoneAt, standingSpotNear } from './server/modes/tangleTownMap.js';
 import { createModeStates, createPlayerState } from './server/roomFactory.js';
 
@@ -168,6 +168,35 @@ assert.match((await sa.ask('tt-chat', { text: 'help' })).error, /can read chat b
 assert.match((await sa.ask('tt-report', {})).error, /cannot report/);
 console.log('✓ tangle, witnesses, tie-up and limits');
 
+// ---- Voice: proximity during play, tied-up players muted
+for (const p of room.players.values()) await sockets[p.id].ask('tt-voice-join', {});
+assert.ok(iceServers().length >= 1);
+let vl = voiceLists(room, a);
+assert.equal(vl.canSpeak, false, 'tied-up players cannot speak');
+assert.equal(vl.speakTo.length, 0);
+assert.ok(vl.hearFrom.includes(near.id), 'tied-up players can still hear people nearby');
+vl = voiceLists(room, near);
+assert.ok(!vl.hearFrom.includes(a.id), 'nobody hears a tied-up player');
+assert.ok(!vl.speakTo.includes(far.id) && !vl.hearFrom.includes(far.id), 'voice does not reach players out of sight');
+sent.length = 0;
+near.tt.voiceKey = null;
+__test.pushVoiceLists(room);
+assert.ok(lastTo(near.id, 'tt-voice-lists'), 'lists are pushed to each voice player');
+__test.pushVoiceLists(room);
+assert.equal(allTo(near.id, 'tt-voice-lists').length, 1, 'unchanged lists are not re-sent');
+sockets[near.id].emit('tt-voice-signal', { to: far.id, data: { sdp: 'x' } });
+assert.equal(lastTo(far.id, 'tt-voice-signal').from, near.id, 'signaling is relayed');
+sockets[near.id].emit('tt-voice-signal', { to: far.id, data: { blob: 'x'.repeat(13000) } });
+assert.equal(allTo(far.id, 'tt-voice-signal').length, 1, 'oversized signals are dropped');
+sent.length = 0;
+sockets[a.id].emit('tt-voice-caption', { text: 'I am stuck' });
+assert.equal(lastTo(near.id, 'tt-chat-msg'), undefined, 'tied-up players cannot caption-talk either');
+near.tt.captionAt = 0;
+sockets[near.id].emit('tt-voice-caption', { text: 'I see the tangle' });
+assert.equal(lastTo(a.id, 'tt-chat-msg').caption, true, 'captions reach nearby listeners');
+assert.equal(lastTo(far.id, 'tt-chat-msg'), undefined, 'captions do not reach far players');
+console.log('✓ voice lists, relay and captions');
+
 // ---- Report, meeting chat, vote out the Tangler
 const ns = sockets[near.id];
 assert.equal((await ns.ask('tt-report', {})).success, true);
@@ -176,6 +205,8 @@ assert.ok(lastTo(pin, 'tt-meeting').meeting.evidence.footprints.length > 0, 'evi
 near.tt.chatAt = 0;
 await ns.ask('tt-chat', { phrase: 'SUS', playerId: tangler.id });
 assert.ok(lastTo(pin, 'tt-chat-msg'), 'meeting chat reaches the whole room');
+vl = voiceLists(room, far);
+assert.ok(vl.hearFrom.includes(near.id) && !vl.hearFrom.includes(a.id), 'in meetings everyone hears active players, never tied-up ones');
 assert.match((await sa.ask('tt-vote', { suspectId: tangler.id })).error, /Only active/);
 for (const p of [...room.players.values()].filter((x) => x.tt.status === 'ACTIVE')) {
   await sockets[p.id].ask('tt-vote', { suspectId: p.id === tangler.id ? near.id : tangler.id });

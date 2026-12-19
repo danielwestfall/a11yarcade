@@ -258,6 +258,7 @@ function tick(room) {
   if (!t || room.status === STATUS.PODIUM) return;
   t.tickCount += 1;
   const now = Date.now();
+  if (t.tickCount % 4 === 0) pushVoiceLists(room);
   const second = t.tickCount % Math.round(1000 / TT.TICK_MS) === 0;
 
   if (room.status === STATUS.PLAY) {
@@ -526,6 +527,57 @@ export function buildChatText(room, payload) {
   return { text, phrase: null };
 }
 
+// ---------------------------------------------------------------- voice
+// Peer-to-peer push-to-talk. The server relays signaling and tells each player who may hear them
+// (speakTo) and whom they may hear (hearFrom). Honest clients gate both sides, so a tied-up or
+// voted-out player is muted for everyone, and during play voice only reaches players in sight.
+
+export function iceServers() {
+  try {
+    if (process.env.TT_ICE_SERVERS) {
+      const list = JSON.parse(process.env.TT_ICE_SERVERS);
+      if (Array.isArray(list) && list.length) return list;
+    }
+  } catch { /* fall back */ }
+  const list = [{ urls: 'stun:stun.l.google.com:19302' }];
+  if (process.env.TURN_URL) {
+    list.push({ urls: process.env.TURN_URL, username: process.env.TURN_USERNAME || '', credential: process.env.TURN_CREDENTIAL || '' });
+  }
+  return list;
+}
+
+// Who can hear whom right now
+export function voiceLists(room, p) {
+  const empty = { canSpeak: false, speakTo: [], hearFrom: [] };
+  if (!p?.tt || !p.tt.voice) return empty;
+  const meeting = room.status === STATUS.MEETING || room.status === STATUS.RESULT;
+  const play = room.status === STATUS.PLAY;
+  if (!meeting && !play) return empty;
+  const others = ttPlayers(room).filter((o) => o.id !== p.id && o.tt.voice && o.tt.status !== 'LEFT');
+  const hears = (speaker, listener) => {
+    if (speaker.tt.status !== 'ACTIVE') return false;
+    if (meeting) return true;
+    if (listener.tt.status === 'EJECTED') return false;
+    return canSee(speaker.tt, listener.tt);
+  };
+  return {
+    canSpeak: p.tt.status === 'ACTIVE',
+    speakTo: others.filter((o) => hears(p, o)).map((o) => o.id),
+    hearFrom: others.filter((o) => hears(o, p)).map((o) => o.id)
+  };
+}
+
+function pushVoiceLists(room) {
+  for (const p of ttPlayers(room)) {
+    if (!p.tt.voice) continue;
+    const lists = voiceLists(room, p);
+    const key = JSON.stringify(lists);
+    if (key === p.tt.voiceKey) continue;
+    p.tt.voiceKey = key;
+    io.to(p.id).emit('tt-voice-lists', lists);
+  }
+}
+
 // ---------------------------------------------------------------- socket handlers
 
 function ctx(socket) {
@@ -762,6 +814,70 @@ export function registerTangleTownHandlers(socket) {
     safeAck(cb, { success: true });
   });
 
+  socket.on('tt-voice-join', (raw, cb) => {
+    const { room, p } = ctx(socket);
+    if (!p) return fail(cb, 'Not in this game.');
+    p.tt.voice = true;
+    p.tt.voiceKey = null;
+    const peers = ttPlayers(room).filter((o) => o.id !== p.id && o.tt.voice).map((o) => o.id);
+    for (const id of peers) io.to(id).emit('tt-voice-peer', { id: p.id, name: p.nickname, joined: true });
+    safeAck(cb, { success: true, iceServers: iceServers(), peers });
+    pushVoiceLists(room);
+  });
+
+  socket.on('tt-voice-leave', () => {
+    const { room, p } = ctx(socket);
+    if (!p?.tt.voice) return;
+    p.tt.voice = false;
+    for (const o of ttPlayers(room)) if (o.id !== p.id && o.tt.voice) io.to(o.id).emit('tt-voice-peer', { id: p.id, joined: false });
+    pushVoiceLists(room);
+  });
+
+  // Relay WebRTC offers, answers and candidates between two voice players in the same game
+  socket.on('tt-voice-signal', (raw) => {
+    const { room, p } = ctx(socket);
+    if (!p?.tt.voice || !raw || typeof raw !== 'object') return;
+    const to = room.players.get(raw.to);
+    if (!to?.tt?.voice || to.id === p.id) return;
+    const data = raw.data;
+    if (!data || typeof data !== 'object') return;
+    const size = JSON.stringify(data).length;
+    if (size > 12000) return;
+    const now = Date.now();
+    p.tt.sigWindow = (p.tt.sigWindow || []).filter((at) => now - at < 1000);
+    if (p.tt.sigWindow.length > 60) return;
+    p.tt.sigWindow.push(now);
+    io.to(to.id).emit('tt-voice-signal', { from: p.id, data });
+  });
+
+  // Live captions of what someone says, delivered to exactly the people who can hear them
+  socket.on('tt-voice-caption', (raw) => {
+    const { room, p } = ctx(socket);
+    if (!p?.tt.voice || p.tt.status !== 'ACTIVE') return;
+    const text = buildChatText(room, { text: raw?.text })?.text;
+    if (!text) return;
+    const now = Date.now();
+    if (now - (p.tt.captionAt || 0) < 500) return;
+    p.tt.captionAt = now;
+    const msg = {
+      id: `${now}-c${p.id.slice(-4)}`, fromId: p.id, name: p.nickname, color: p.tt.color, colorName: p.tt.colorName,
+      shape: p.tt.shape, text, phrase: null, caption: true, at: now,
+      scope: room.status === STATUS.PLAY ? 'nearby' : 'meeting'
+    };
+    const { speakTo } = voiceLists(room, p);
+    const listeners = new Set(speakTo);
+    // Captions also reach listeners who read along without voice turned on
+    for (const o of ttPlayers(room)) {
+      if (o.id === p.id) continue;
+      const meeting = room.status !== STATUS.PLAY;
+      if (meeting || (o.tt.status !== 'EJECTED' && canSee(p.tt, o.tt))) listeners.add(o.id);
+    }
+    if (room.status === STATUS.MEETING && room.tangleTown.meeting) room.tangleTown.meeting.chat.push(msg);
+    for (const id of listeners) io.to(id).emit('tt-chat-msg', msg);
+    io.to(p.id).emit('tt-chat-msg', msg);
+    if (room.status !== STATUS.PLAY) io.to(room.hostSocketId).emit('tt-chat-msg', msg);
+  });
+
   // Full snapshot on demand (screen reader "where am I", reconnects)
   socket.on('tt-sync', (raw, cb) => {
     const { room, p } = ctx(socket);
@@ -785,4 +901,4 @@ export const tangleTownEngine = {
 };
 
 // Exposed for tests
-export const __test = { tick, canSee, meterOf, settleMeeting, startMeeting, completeTangle, checkWin, viewFor, publicState, STATUS };
+export const __test = { tick, pushVoiceLists, canSee, meterOf, settleMeeting, startMeeting, completeTangle, checkWin, viewFor, publicState, STATUS };
