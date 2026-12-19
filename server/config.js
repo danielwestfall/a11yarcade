@@ -82,7 +82,8 @@ export const VALID_GAME_MODES = new Set([
   'BOUNDARY_BRAWL',
   'BOSS_RAID',
   'RAID_RUSH',
-  'TANGLE_TOWN'
+  'TANGLE_TOWN',
+  'STREET_SPRINT'
 ]);
 
 export const MAX_ROOMS = 250;

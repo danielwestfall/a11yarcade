@@ -126,5 +126,16 @@ export const ARCADE_CABINETS = [
     icon: '🧶',
     tag: '[SOCIAL DEDUCTION]',
     color: '#f97316'
+  },
+  {
+    id: 'STREET_SPRINT',
+    num: '11',
+    title: 'Street Sprint',
+    subtitle: 'RACE THE DOWNTOWN LOOP',
+    domain: 'All IAAP Domains (CPACC · WAS · ADS)',
+    desc: 'Drive in-car or top-down, dodge obstacles, draft and fire nitro. At every curve the whole field gets the same question: the fastest right answer takes the inside line and the lead.',
+    icon: '🏁',
+    tag: '[REAL-TIME RACE]',
+    color: '#eab308'
   }
 ];

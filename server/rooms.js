@@ -50,6 +50,10 @@ export function clearRoomTimers(room) {
     clearInterval(room.timer);
     room.timer = null;
   }
+  if (room.streetSprint?.phaseTimer) {
+    clearTimeout(room.streetSprint.phaseTimer);
+    room.streetSprint.phaseTimer = null;
+  }
   if (room.tangleTown?.resultTimer) {
     clearTimeout(room.tangleTown.resultTimer);
     room.tangleTown.resultTimer = null;
@@ -234,6 +238,7 @@ export function remapSocketKeyedState(room, oldId, newId) {
   moveMapKey(room.saboteur?.activeStandup?.votes);
   moveMapKey(room.gameVote?.votes);
   if (room.saboteur && room.saboteur.saboteurId === oldId) room.saboteur.saboteurId = newId;
+  if (room.streetSprint?.curve) moveMapKey(room.streetSprint.curve.answers);
   if (room.tangleTown) {
     if (room.tangleTown.tanglerId === oldId) room.tangleTown.tanglerId = newId;
     moveMapKey(room.tangleTown.meeting?.votes);

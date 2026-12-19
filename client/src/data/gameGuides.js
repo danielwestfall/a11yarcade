@@ -180,6 +180,23 @@ export const GAME_GUIDES = {
     proTip: 'Use the one-tap phrases like "I saw ___ at ___" in chat, and check the footprints in the evidence at each meeting.',
     controls: 'Arrows/WASD walk · Enter next step · E work · R report · B bell · Z where am I · Q who is near · T tangle'
   },
+  STREET_SPRINT: {
+    key: 'STREET_SPRINT',
+    title: 'Street Sprint',
+    icon: '🏁',
+    category: 'Real-Time Race',
+    players: '2–12 Players',
+    duration: '3–5 Min',
+    summary: 'Race a downtown loop in an in-car or top-down view. At every curve the whole field gets the same question, and the fastest right answer takes the inside line and the lead.',
+    steps: [
+      'Your car drives itself. Change lanes with the left and right arrows to miss potholes, cones and parked vans. Obstacles beep from the lane they are in, faster as they get close. Turn on steering assist to dodge automatically.',
+      'Tuck in behind another car in the same lane to draft and go faster. Press the up arrow or space to burn nitro.',
+      'At each question curve the race pauses and everyone gets the same question. The fastest right answer takes the inside line and the lead, other right answers gain ground and earn nitro, and wrong answers run wide.',
+      'Press C to switch between the in-car and top-down views at any time. The questions set in the lobby are the number of question curves.'
+    ],
+    proTip: 'Speed matters only if you are right: a wrong answer sends you wide, so read the whole question before you lock in.',
+    controls: 'Left/Right lanes · Up or Space nitro · 1–4 answer · C view · Z where am I · Q who is near · X road ahead'
+  },
   BOUNDARY_BRAWL: {
     key: 'BOUNDARY_BRAWL',
     title: 'Boundary Line Brawl',
@@ -208,6 +225,7 @@ export const GAME_GUIDE_ORDER = [
   'FLAW_FINDER',
   'SABOTEUR',
   'TANGLE_TOWN',
+  'STREET_SPRINT',
   'BOUNDARY_BRAWL'
 ];
 
