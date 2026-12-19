@@ -1,6 +1,10 @@
 // Central registry for custom retro-arcade game banners & Accessibility Boss portraits
 
 export const GAME_ARTWORK = {
+  ARENA_RANGE: {
+    src: '/blaster/assets/skyline.jpg',
+    alt: 'Sunset city skyline from the A11y-blaster arena'
+  },
   CLASSIC: {
     src: '/games/game-classic.webp',
     alt: 'Retro arcade trivia battle stage with four glowing geometric buzzers'

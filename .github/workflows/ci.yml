@@ -35,6 +35,7 @@ jobs:
           npm --prefix server install
           node test_blaster_relay.js
           node test_blaster_api.js
+          node test_arena_kit.js
 
       - name: Build client production bundle
         run: npm --prefix client run build
