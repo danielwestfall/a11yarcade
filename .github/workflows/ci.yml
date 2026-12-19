@@ -27,6 +27,12 @@ jobs:
         run: |
           node --check server/index.js
           node --check server/storage.js
+          node --check server/modes/blaster.js
+
+      - name: A11y-blaster co-op relay test
+        run: |
+          npm --prefix server install
+          node test_blaster_relay.js
 
       - name: Build client production bundle
         run: npm --prefix client run build

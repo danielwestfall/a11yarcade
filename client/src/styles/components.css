@@ -779,3 +779,98 @@ body.font-system .question-stem {
     grid-template-columns: 1fr;
   }
 }
+
+/* Headline game banner (A11y-blaster) */
+.headline-game {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--bg-surface-elevated);
+  border: 2px solid var(--arcade-yellow);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.headline-game__art {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.headline-game__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.headline-game__eyebrow {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headline-game__title {
+  margin: 0.15rem 0 0.35rem;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+}
+
+.headline-game__tag {
+  margin: 0 0 0.6rem;
+  color: var(--text-secondary);
+}
+
+.headline-game__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.headline-game__features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.headline-game__play {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  background: var(--arcade-yellow);
+  color: var(--on-arcade-yellow);
+  border: 2px solid var(--arcade-yellow);
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 0 0 #a16207;
+}
+
+.headline-game__play:hover {
+  filter: brightness(1.08);
+}
+
+.headline-game__play:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .headline-game {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headline-game__art {
+    width: 88px;
+    height: 88px;
+  }
+}
