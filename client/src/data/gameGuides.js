@@ -2,6 +2,22 @@
 // Used by SoloArcadeHub, Live Setup/Lobby, and the Anonymous Group Vote modal.
 
 export const GAME_GUIDES = {
+  TARGET_RANGE: {
+    key: 'TARGET_RANGE',
+    title: 'Target Range',
+    icon: '🎯',
+    category: 'Arena Remix',
+    players: '1 Player solo, or any Live Classic player',
+    duration: '3–5 Min',
+    summary: 'Classic Kahoot Clash, blaster style: the four answers stand around you as targets. Blast the right one, fast.',
+    steps: [
+      'The question is read out and its answers rise as numbered, shape-coded targets around you.',
+      'Turn, or press T to aim straight at the next answer. The sonar double-pings when you are on target.',
+      'Press Space to blast your answer. Number keys 1 to 4 answer directly too. Faster hits earn more points.'
+    ],
+    proTip: 'In a Live Meeting Classic game, tick "Answer in the arena" on your answer pad to play every question this way.',
+    controls: 'Arrows turn • T next answer • Space blast • 1–4 answer • Q reads all answers'
+  },
   ARENA_RANGE: {
     key: 'ARENA_RANGE',
     title: 'Arena Training Range',

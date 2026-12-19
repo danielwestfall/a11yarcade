@@ -7,3 +7,4 @@ export { useArena } from './useArena';
 export { createArmingGuard } from './arming';
 export * from './geometry';
 export { ACTIONS, LAYOUTS, buildKeyIndex, rebind, keyLabel } from './keymaps';
+export { default as TargetRangeBoard } from './TargetRangeBoard';

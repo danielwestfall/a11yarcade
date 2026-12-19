@@ -19,6 +19,7 @@ const SoloBoundaryBrawl = lazy(() => import('./components/SoloBoundaryBrawl'));
 const SoloBossRaid = lazy(() => import('./components/SoloBossRaid'));
 const SoloRaidRush = lazy(() => import('./components/SoloRaidRush'));
 const ArenaTrainingRange = lazy(() => import('./components/ArenaTrainingRange'));
+const SoloTargetRange = lazy(() => import('./components/SoloTargetRange'));
 const MockExamMode = lazy(() => import('./components/MockExamMode'));
 const WeeklyLeaderboard = lazy(() => import('./components/WeeklyLeaderboard'));
 const MissedQuestionsReview = lazy(() => import('./components/MissedQuestionsReview'));
@@ -239,6 +240,7 @@ export default function App() {
                   {soloSubMode === 'BOSS_RAID' && <SoloBossRaid onBack={() => setSoloSubMode('MENU')} />}
                   {soloSubMode === 'RAID_RUSH' && <SoloRaidRush onBack={() => setSoloSubMode('MENU')} />}
                   {soloSubMode === 'ARENA_RANGE' && <ArenaTrainingRange onBack={() => setSoloSubMode('MENU')} />}
+                  {soloSubMode === 'TARGET_RANGE' && <SoloTargetRange onBack={() => setSoloSubMode('MENU')} />}
                 </>
               )}
             </div>

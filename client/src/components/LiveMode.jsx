@@ -531,6 +531,8 @@ export default function LiveMode() {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable) return;
       if (document.querySelector('[aria-modal="true"]')) return;
+      // The arena answer board handles its own keys (A/D turn, T aims, F blasts)
+      if (e.target?.closest?.('.arena')) return;
       const key = e.key.toUpperCase();
       let choiceId = null;
       if (key === '1' || key === 'A' || key === 'T') choiceId = 'A';

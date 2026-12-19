@@ -1,6 +1,10 @@
 // Central registry for custom retro-arcade game banners & Accessibility Boss portraits
 
 export const GAME_ARTWORK = {
+  TARGET_RANGE: {
+    src: '/blaster/assets/skyline.jpg',
+    alt: 'Sunset city skyline where answer targets rise in the Target Range arena'
+  },
   ARENA_RANGE: {
     src: '/blaster/assets/skyline.jpg',
     alt: 'Sunset city skyline from the A11y-blaster arena'

@@ -26,7 +26,8 @@ Shared building blocks for A11y-blaster-style minigames, so every party game can
 * `keymaps`: Standard, left hand, right hand and two-switch layouts, with safe rebinding (Escape and Tab are never taken).
 * `arming`: A11y-blaster's anti-misclick guard for answer choices.
 * `useArena` + `ArenaSettings`: per-player settings saved once for every arena game: screen reader mode (aim snaps, every move announced), sonar, voice and key layout. Reduced motion turns in steps.
-Try it in **Solo & AI Bots → Arena Training Range**. Tests: `node test_arena_kit.js`.
+* `TargetRangeBoard`: a question's answers stand around you as targets; blast the right one (number keys still answer).
+Try it in **Solo & AI Bots → Arena Training Range**. Remixes built on it: **Target Range** (Classic, solo cabinet, or tick *Answer in the arena* on a Live Classic answer pad). Tests: `node test_arena_kit.js`.
 
 ## 🌟 Interactive Game Modes
 
