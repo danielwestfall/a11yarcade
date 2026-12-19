@@ -14,6 +14,15 @@ import { getQuestionsByTrack, selectDiverseRoundQuestions } from '../utils/quest
 import { recordQuestionAttempt } from '../utils/learnerProfile';
 import QuestionMascotCompanion from './QuestionMascotCompanion';
 import ThemeMascotBanner from './ThemeMascotBanner';
+import InsideJobArena from './InsideJobArena';
+import { readInsideJob, saveInsideJob, SERVER_RACKS } from '../arena';
+
+const freshRacks = () => SERVER_RACKS.map((r) => ({ ...r, progress: 0 }));
+const pickRack = (racks, filter) => {
+  const pool = racks.filter(filter);
+  const list = pool.length ? pool : racks;
+  return list[Math.floor(Math.random() * list.length)];
+};
 
 
 const AI_CREW = [
@@ -51,6 +60,14 @@ export default function SoloSaboteur({ onBack }) {
   // Final Outcome
   const [finalOutcome, setFinalOutcome] = useState(null);
 
+  // Inside Job: the first-person server room. Racks track their own integrity for the glitch sirens.
+  const [racks, setRacks] = useState(freshRacks);
+  const [insideJob, setInsideJobState] = useState(readInsideJob);
+  const setInsideJob = (on) => { setInsideJobState(on); saveInsideJob(on); };
+  const nudgeRack = (id, delta) => setRacks((prev) => prev.map((r) => (r.id === id ? { ...r, progress: Math.max(0, Math.min(100, r.progress + delta)) } : r)));
+  const racksRef = useRef(racks);
+  useEffect(() => { racksRef.current = racks; }, [racks]);
+
   // Refs to keep interval ticks free of side effects inside React state updaters
   const crewRef = useRef(crew);
   const complianceRef = useRef(compliancePercent);
@@ -82,6 +99,7 @@ export default function SoloSaboteur({ onBack }) {
     setCompliancePercent(0);
     setServerTimeLeft(150);
     setPlayerAp(0);
+    setRacks(freshRacks());
     setTerminalLogs([
       { text: '🖥️ System Boot: Corporate Accessibility Subsystems Online.', type: 'info' },
       { text: '⚠️ Threat Warning: Rogue Saboteur detected on internal network.', type: 'alarm' }
@@ -113,6 +131,7 @@ export default function SoloSaboteur({ onBack }) {
           if (isSab && Math.random() < 0.6) {
             const nextCp = Math.max(0, complianceRef.current - 5);
             setCompliancePercent(nextCp);
+            nudgeRack(pickRack(racksRef.current, (r) => r.progress > 0).id, -5);
             setTerminalLogs((logs) => [
               ...logs.slice(-8),
               { text: `⚠️ [SYSTEM GLITCH] Subsystem integrity destabilized (-5%)!`, type: 'glitch' }
@@ -126,6 +145,7 @@ export default function SoloSaboteur({ onBack }) {
             );
             const nextCp = Math.min(100, complianceRef.current + 5);
             setCompliancePercent(nextCp);
+            nudgeRack(pickRack(racksRef.current, (r) => r.progress < 100).id, 20);
             setTerminalLogs((logs) => [
               ...logs.slice(-8),
               { text: `✓ ${randomBot.name} applied a compliance patch (+5%)`, type: 'patch' }
@@ -171,9 +191,11 @@ export default function SoloSaboteur({ onBack }) {
   };
 
   // Player applies patch
-  const handleApplyPatch = (isSabotage = false) => {
-    if (playerAp < 2) return;
+  const handleApplyPatch = (isSabotage = false, rackId = null) => {
+    if (playerAp < 2) return { ok: false, error: 'You need 2 AP.' };
     setPlayerAp(ap => ap - 2);
+    const rack = rackId || pickRack(racksRef.current, (r) => (isSabotage ? r.progress > 0 : r.progress < 100)).id;
+    nudgeRack(rack, isSabotage ? -5 : 20);
 
     if (isSabotage) {
       soundManager.playSabotageGlitch();
@@ -196,16 +218,16 @@ export default function SoloSaboteur({ onBack }) {
         { text: `✓ You applied a compliance patch (+5% Compliance)`, type: 'patch' }
       ]);
     }
+    return { ok: true, ap: playerAp - 2 };
   };
 
   // Player runs audit ping
   const handleRunAuditPing = (targetBotId) => {
-    if (playerAp < 3) return;
+    if (playerAp < 3) return { ok: false, error: 'You need 3 AP.' };
+    const target = crew.find(b => b.id === targetBotId);
+    if (!target) return { ok: false, error: 'That crewmate is not here.' };
     setPlayerAp(ap => ap - 3);
     soundManager.playAuditPing();
-
-    const target = crew.find(b => b.id === targetBotId);
-    if (!target) return;
 
     const isSab = target.id === hiddenSaboteurId;
     const suspicion = isSab ? 'HIGH' : (target.accuracy > 0.8 ? 'LOW' : 'MEDIUM');
@@ -222,16 +244,18 @@ export default function SoloSaboteur({ onBack }) {
       ...logs.slice(-8),
       { text: `📡 Audit Ping scanned ${target.name}: Accuracy ${accuracy}% (${suspicion} Suspicion)`, type: 'audit' }
     ]);
+    return { ok: true, report: { name: target.name, avatar: target.avatar, suspicion, accuracy } };
   };
 
   // Call Emergency Standup
   const handleCallStandup = () => {
-    if (playerAp < 4) return;
+    if (playerAp < 4) return { ok: false, error: 'You need 4 AP.' };
     setPlayerAp(ap => ap - 4);
     soundManager.playEmergencyAlarm();
     setStage('STANDUP');
     setVotedSuspectId(null);
     setStandupOutcomeMessage(null);
+    return { ok: true };
   };
 
   // Vote during Standup
@@ -505,7 +529,23 @@ export default function SoloSaboteur({ onBack }) {
         </div>
       </div>
 
-      {/* Action Center */}
+      <label className="inside-job-toggle" htmlFor="solo-inside-job-toggle">
+        <input id="solo-inside-job-toggle" type="checkbox" checked={insideJob} onChange={(e) => setInsideJob(e.target.checked)} />
+        Inside Job: play the server room in first person
+      </label>
+
+      {insideJob ? (
+        <InsideJobArena
+          racks={racks}
+          crew={crew.map((b) => ({ id: b.id, name: b.name, avatar: b.avatar, isFrozen: b.isFrozen }))}
+          ap={playerAp}
+          isSaboteur={roleSelect === 'SABOTEUR'}
+          onPatch={(rackId, isSabotage) => handleApplyPatch(isSabotage, rackId)}
+          onAudit={handleRunAuditPing}
+          onStandup={handleCallStandup}
+        />
+      ) : (
+        // Action Center
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.6rem', marginBottom: '1.25rem' }}>
         <button
           type="button"
@@ -589,6 +629,7 @@ export default function SoloSaboteur({ onBack }) {
           </button>
         )}
       </div>
+      )}
 
       {/* Main Grid: Drill on Left, Feed on Right */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.25rem' }}>

@@ -88,6 +88,16 @@ export function createArenaAudio() {
       [523, 659, 784, 1046].forEach((f, i) => tone({ f, t: 0.12, v: 0.16, pan, type: 'triangle', delay: i * 0.07 }));
     },
     hurt() { tone({ f: 160, f2: 70, t: 0.25, v: 0.22, type: 'sawtooth', lp: 1200 }); },
+    // Alarm from a direction: a two-tone siren, muffled when it comes from behind
+    alarm(rel = 0) {
+      const r = wrapAngle(rel);
+      const behind = Math.abs(r) > Math.PI / 2;
+      const pan = panFor(r);
+      [0, 0.22, 0.44].forEach((d) => {
+        tone({ f: 988, t: 0.11, v: 0.2, pan, type: 'square', delay: d, lp: behind ? 1100 : 2600 });
+        tone({ f: 740, t: 0.11, v: 0.2, pan, type: 'square', delay: d + 0.11, lp: behind ? 1100 : 2600 });
+      });
+    },
     turnTick(pan = 0) { tone({ f: 1400, t: 0.02, v: 0.05, pan, type: 'square' }); },
     close() { try { ctx?.close(); } catch { /* ignore */ } ctx = null; }
   };

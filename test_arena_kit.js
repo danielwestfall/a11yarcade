@@ -4,6 +4,7 @@ import assert from 'assert/strict';
 import { clockOf, describeDirection, inCone, nextTargetFrom, panFor, relativeAngle, ringBearings, wrapAngle } from './client/src/arena/geometry.js';
 import { ACTIONS, LAYOUTS, buildKeyIndex, rebind } from './client/src/arena/keymaps.js';
 import { createArmingGuard } from './client/src/arena/arming.js';
+import { layoutServerRoom, SERVER_RACKS, shortRackName } from './client/src/arena/serverRoom.js';
 
 const PI = Math.PI;
 const close = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ≈ ${b}`);
@@ -71,5 +72,19 @@ assert.equal(g.accept(), true, 'fresh press after unlock counts');
 g.close();
 assert.equal(g.accept(), false);
 console.log('✓ arming guard');
+
+// Inside Job server room: every item gets its own slot, the alarm is behind you
+for (const crewCount of [0, 1, 3, 7, 11]) {
+  const crew = Array.from({ length: crewCount }, (_, i) => `p${i}`);
+  const room = layoutServerRoom(SERVER_RACKS.map((r) => r.id), crew);
+  const all = [room.alarm, ...Object.values(room.racks), ...Object.values(room.crew)];
+  assert.equal(all.length, SERVER_RACKS.length + crewCount + 1);
+  const minGap = Math.min(...all.flatMap((a, i) => all.slice(i + 1).map((b) => Math.abs(relativeAngle(a, b)))));
+  assert.ok(minGap > 0.3, `items are spread apart with ${crewCount} crew (gap ${minGap.toFixed(2)})`);
+  assert.ok(Math.abs(room.alarm) > PI * 0.7, 'alarm stands behind the player');
+}
+assert.equal(shortRackName('Authentication & SSO (WCAG 3.3.8)'), 'Authentication');
+assert.equal(shortRackName('Color Contrast & Semantics (WCAG 1.4.3)'), 'Color Contrast');
+console.log('✓ inside job server room');
 
 console.log('\nAll arena kit tests passed.');

@@ -8,3 +8,6 @@ export { createArmingGuard } from './arming';
 export * from './geometry';
 export { ACTIONS, LAYOUTS, buildKeyIndex, rebind, keyLabel } from './keymaps';
 export { default as TargetRangeBoard } from './TargetRangeBoard';
+export {
+  AUDIT_COST, layoutServerRoom, PATCH_COST, readInsideJob, saveInsideJob, SERVER_RACKS, shortRackName, STANDUP_COST
+} from './serverRoom';
