@@ -5,6 +5,7 @@ Each arena game has its own asset list in this folder. The lists say what art an
 | Game | Remix of | List |
 | --- | --- | --- |
 | Inside Job | Saboteur in the Server Room | [inside-job.md](inside-job.md) |
+| Tangle Town | New mode (crew vs. a secret Tangler) | [tangle-town.md](tangle-town.md) |
 
 ## Rules for every asset
 

@@ -60,6 +60,7 @@ socket.on('change-game-mode', (rawPayload, callback) => {
       domain: parsed.domain,
       sections: parsed.sections,
       subjects: parsed.subjects,
+      ttWorld: parsed.ttWorld,
       poolWarning
     };
 

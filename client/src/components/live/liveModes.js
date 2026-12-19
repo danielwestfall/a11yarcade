@@ -9,7 +9,8 @@ export const MODE_LOADERS = {
   SABOTEUR: () => import('../SaboteurMode'),
   BOUNDARY_BRAWL: () => import('../BoundaryBrawlMode'),
   BOSS_RAID: () => import('../BossRaidMode'),
-  RAID_RUSH: () => import('../RaidRushMode')
+  RAID_RUSH: () => import('../RaidRushMode'),
+  TANGLE_TOWN: () => import('../TangleTownMode')
 };
 
 const HotPotatoMode = lazy(MODE_LOADERS.HOT_POTATO);
@@ -20,6 +21,7 @@ const SaboteurMode = lazy(MODE_LOADERS.SABOTEUR);
 const BoundaryBrawlMode = lazy(MODE_LOADERS.BOUNDARY_BRAWL);
 const BossRaidMode = lazy(MODE_LOADERS.BOSS_RAID);
 const RaidRushMode = lazy(MODE_LOADERS.RAID_RUSH);
+const TangleTownMode = lazy(MODE_LOADERS.TANGLE_TOWN);
 
 export const MODE_COMPONENTS = {
   HOT_POTATO: HotPotatoMode,
@@ -29,5 +31,6 @@ export const MODE_COMPONENTS = {
   SABOTEUR: SaboteurMode,
   BOUNDARY_BRAWL: BoundaryBrawlMode,
   BOSS_RAID: BossRaidMode,
-  RAID_RUSH: RaidRushMode
+  RAID_RUSH: RaidRushMode,
+  TANGLE_TOWN: TangleTownMode
 };

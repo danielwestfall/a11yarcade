@@ -239,6 +239,23 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
                 </label>
               )}
 
+              {gameMode === 'TANGLE_TOWN' && (
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.82rem', fontFamily: "'Space Mono', monospace", color: '#cbd5e1' }}>
+                  <span>Question source:</span>
+                  <select
+                    id="lobby-tt-world"
+                    className="input-field"
+                    style={{ padding: '0.25rem 0.5rem', fontSize: '0.82rem', width: 'auto', minHeight: '44px' }}
+                    value={hostSettings.ttWorld || 'both'}
+                    onChange={(e) => handleUpdateSettings({ ttWorld: e.target.value })}
+                  >
+                    <option value="both">Digital and built environment</option>
+                    <option value="digital">Digital accessibility only</option>
+                    <option value="built">Built environment only (CPACC)</option>
+                  </select>
+                </label>
+              )}
+
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', fontFamily: "'Space Mono', monospace", color: availableQuestions.length === 0 ? '#ef4444' : availableQuestions.length < hostSettings.questionCount ? '#f59e0b' : '#10b981' }}>
                 <span>{availableQuestions.length === 0 ? '🔴' : availableQuestions.length < hostSettings.questionCount ? '⚠️' : '🟢'}</span>
                 <span>{availableQuestions.length} Qs Pool</span>

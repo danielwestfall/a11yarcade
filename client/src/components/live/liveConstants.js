@@ -115,5 +115,16 @@ export const ARCADE_CABINETS = [
     icon: '⚔️',
     tag: '[PURE CO-OP MMO]',
     color: '#10b981'
+  },
+  {
+    id: 'TANGLE_TOWN',
+    num: '10',
+    title: 'Tangle Town',
+    subtitle: 'CREW VS. THE SECRET TANGLER',
+    domain: 'Digital + Built Environment (CPACC · WAS · ADS)',
+    desc: 'Walk a top-down town fixing inaccessible places while one secret Tangler ruins fixes right beside you. Catch them in the act, report tangles and vote them out before the crew is tied up.',
+    icon: '🧶',
+    tag: '[SOCIAL DEDUCTION]',
+    color: '#f97316'
   }
 ];
