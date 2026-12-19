@@ -13,7 +13,9 @@
 * **First-person barrier blasting**: Roam a city and an indoor public complex and blast stairs-only doors, keyboard-trap pop-ups, missing captions and dozens more barriers into fixes. Every fix lands in a field guide with its WCAG 2.2 or ADA Standards citation.
 * **Push-the-boundaries accessibility**: Screen reader mode with a running inner monologue, a spatial sonar beacon, one-hand and two-switch key layouts, fully remappable keys, gamepad and touch controls.
 * **Co-op for up to 10 players**: One player hosts and shares a 5-character room code. Rooms run through the Arcade's own Socket.IO server (`server/modes/blaster.js`), so they work on networks that block peer-to-peer.
-* Lives at `/blaster/` (source in `client/public/blaster/`) and is featured at the top of the Arcade home screen. Test the relay with `node test_blaster_relay.js`.
+* **Arcade exam banks & study hub**: In Settings, *Question source* swaps the barrier quizzes for CPACC, WAS or ADS questions from the Arcade banks. The server grades each answer (`/api/blaster/check`), so answer keys never reach the page early, and misses land in Missed Questions under your Arcade name.
+* **Leaderboard**: Finish a city and save your score (100 per barrier fixed, 50 per correct answer) to the weekly and all-time boards. Names registered with a passcode need it.
+* Lives at `/blaster/` (source in `client/public/blaster/`) and is featured at the top of the Arcade home screen. Tests: `node test_blaster_relay.js` and `node test_blaster_api.js`.
 
 ## 🌟 Interactive Game Modes
 

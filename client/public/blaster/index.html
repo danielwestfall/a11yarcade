@@ -80,7 +80,7 @@ kbd{font:inherit;font-weight:700}
 #keyTable{width:100%;border-collapse:collapse;font-size:16px}#keyTable th,#keyTable td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bdr)}#keyTable td:last-child{white-space:nowrap}#keyTable .nokey{color:#ffb347;font-style:italic}.keywrap{max-height:52vh;overflow:auto}
 #bossbar{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(56vw,460px);text-align:center;font-weight:800;font-size:15px;color:#fff;text-shadow:0 2px 0 #000}#bossbar[hidden]{display:none}#bossbar .bb{height:12px;border:2px solid #fff;border-radius:8px;background:#000;overflow:hidden;margin-top:3px}#bossfill{display:block;height:100%;background:#e5254d;width:100%}
 #mpflag{display:none;font-size:14px;font-weight:700;color:#06040f;background:#3ff0ff;border-radius:6px;padding:0 8px;margin-top:4px;width:max-content}
-#mpDlg label{display:block;margin:8px 0}#mpDlg input{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--bdr);background:#0e0a20;color:#fff;margin-left:6px}#mpCodeIn{text-transform:uppercase;letter-spacing:.2em;width:7.5em}
+#mpDlg label{display:block;margin:8px 0}.arcsave{border-top:2px solid var(--bdr);margin-top:12px;padding-top:4px}.arcsave h3{margin:8px 0 4px}.arcsave label{display:block;margin:8px 0}.arcsave input{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--bdr);background:#0e0a20;color:#fff;margin-left:6px}#mpDlg input{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid var(--bdr);background:#0e0a20;color:#fff;margin-left:6px}#mpCodeIn{text-transform:uppercase;letter-spacing:.2em;width:7.5em}
 #apflag{display:none;font-size:14px;font-weight:700;color:var(--ink);background:var(--mint);border-radius:6px;padding:0 8px;margin-top:4px;width:max-content}
 #tr{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:8px;pointer-events:auto}
 #msgs{--mb:20px;position:absolute;left:50%;bottom:var(--mb);max-height:calc(50% - 58px - var(--mb));overflow:hidden;justify-content:flex-end;transform:translateX(-50%);width:min(92%,660px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
@@ -294,6 +294,7 @@ dialog::backdrop{background:rgba(10,6,24,.72)}
           <p class="hint full" id="keysHint"></p>
           <label class="full">Barriers and questions <select id="sCats"><option value="both">Both built environment and web</option><option value="phys">Built environment only</option><option value="web">Web only</option></select></label>
           <label class="full">Quiz questions <select id="sQLevel"><option value="everyday">Everyday: who a barrier blocks and how to fix it</option><option value="pro">Pro: adds exact ADA and WCAG measurements</option></select></label>
+          <label class="full" id="sQBankRow" hidden>Question source <select id="sQBank"><option value="barrier">Barrier questions: about the barrier you just fixed</option><option value="cpacc">A11y Arcade CPACC exam bank</option><option value="was">A11y Arcade WAS exam bank</option><option value="ads">A11y Arcade ADS exam bank</option><option value="all">A11y Arcade: all three exam banks</option></select></label>
           <label class="full">Mode <select id="sMode"><option value="chill">Chill: pop-ups can't hurt you</option><option value="classic">Classic: pop-ups drain patience</option><option value="hard">Hard: pop-ups bite and each barrier ends with a quiz</option></select></label>
           <label class="full">Aim <select id="sAimMode"><option value="free">Free: you aim up and down</option><option value="auto">Auto: up and down aims itself</option><option value="flat">Left and right only (best with a screen reader)</option></select></label>
           <label><input type="checkbox" id="sMono"> Inner monologue: spoken directions</label>
@@ -344,6 +345,14 @@ dialog::backdrop{background:rgba(10,6,24,.72)}
   <p id="winBest" role="status"></p>
   <p>Every barrier is fixed. Everybody's in. Heck yes.</p>
   <div class="row"><button id="roamBtn" class="primary" type="button">Keep roaming</button><button id="againBtn" type="button">Play a new city</button><button id="swapVenueBtn" type="button">Play indoor complex</button><button id="dailyBtn2" type="button">Race today's city</button><button id="copyBtn" type="button">Copy summary</button></div>
+  <form id="arcSave" class="arcsave" hidden>
+    <h3 id="arcSaveH">Save to the A11y Arcade leaderboard</h3>
+    <p class="hint">Fixed barriers score 100 points each and correct quiz answers 50.</p>
+    <label>Your name <input id="arcNick" maxlength="18" autocomplete="nickname"></label>
+    <label id="arcPinRow" hidden>Arcade passcode <input id="arcPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <button id="arcSaveBtn" type="submit">Save my score</button>
+    <p id="arcSaveMsg" role="status"></p>
+  </form>
   <details id="winGuideWrap"><summary>Field guide: what you fixed and why it matters</summary><div id="winGuide" class="guide"></div></details>
 </dialog>
 
@@ -369,7 +378,7 @@ dialog::backdrop{background:rgba(10,6,24,.72)}
   <div id="quizOpts" class="opts" role="group" aria-labelledby="quizQ"></div>
   <p id="quizRes" tabindex="-1"></p>
   <div class="row"><button id="quizGo" class="primary" type="button" aria-describedby="quizRes" hidden>Continue</button></div>
-  <p class="hint">The answers unlock a moment after the question opens, so a stray blast can't pick one. Then press 1, 2 or 3 to answer. Esc skips for now.</p>
+  <p class="hint">The answers unlock a moment after the question opens, so a stray blast can't pick one. Then press the number of your answer. Esc skips for now.</p>
 </dialog>
 
 <script>
@@ -385,11 +394,11 @@ function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(see
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MORE=matchMedia('(prefers-contrast: more)').matches;
 const COARSE=matchMedia('(pointer: coarse)').matches;
-const S={boss:'team',traffic:'on',size:'classic',mpName:'',venue:'city',voice:true,sonar:true,aim:true,map:true,reduced:RM,contrast:MORE,touch:COARSE,mode:'chill',speed:'normal',timer:true,colors:'standard',big:false,aimMode:'free',mono:false,sr:false,music:0.6,sfx:0.8,cats:'both',qlevel:'everyday',compass:false,snap:false,arrows:true,duck:true,district:false,turnSens:1,mouseSens:1,keys:'standard',tmove:'stick',stickX:'turn',voiceName:'',voiceRate:1};
+const S={boss:'team',traffic:'on',size:'classic',mpName:'',venue:'city',voice:true,sonar:true,aim:true,map:true,reduced:RM,contrast:MORE,touch:COARSE,mode:'chill',speed:'normal',timer:true,colors:'standard',big:false,aimMode:'free',mono:false,sr:false,music:0.6,sfx:0.8,cats:'both',qlevel:'everyday',qbank:'barrier',compass:false,snap:false,arrows:true,duck:true,district:false,turnSens:1,mouseSens:1,keys:'standard',tmove:'stick',stickX:'turn',voiceName:'',voiceRate:1};
 const isIndoor=()=>S.venue==='indoor';
 try{Object.assign(S,JSON.parse(localStorage.getItem('a11yblaster-settings')||'{}'))}catch(e){}
 const saveS=()=>{try{localStorage.setItem('a11yblaster-settings',JSON.stringify(S))}catch(e){}};
-const SET=[['sBoss','boss'],['sTraffic','traffic'],['sSize','size'],['sTMove','tmove'],['sStickX','stickX'],['sVoiceName','voiceName'],['sVoiceRate','voiceRate'],['sVenue','venue'],['sVoice','voice'],['sSonar','sonar'],['sAim','aim'],['sMap','map'],['sReduced','reduced'],['sContrast','contrast'],['sTouch','touch'],['sMode','mode'],['sSpeed','speed'],['sTimer','timer'],['sColors','colors'],['sBig','big'],['sAimMode','aimMode'],['sMono','mono'],['sMusic','music'],['sSfx','sfx'],['sCats','cats'],['sQLevel','qlevel'],['sCompass','compass'],['sSnap','snap'],['sArrows','arrows'],['sDuck','duck'],['sDistrict','district'],['sTurnSens','turnSens'],['sMouseSens','mouseSens'],['sKeys','keys']];
+const SET=[['sBoss','boss'],['sTraffic','traffic'],['sSize','size'],['sTMove','tmove'],['sStickX','stickX'],['sVoiceName','voiceName'],['sVoiceRate','voiceRate'],['sVenue','venue'],['sVoice','voice'],['sSonar','sonar'],['sAim','aim'],['sMap','map'],['sReduced','reduced'],['sContrast','contrast'],['sTouch','touch'],['sMode','mode'],['sSpeed','speed'],['sTimer','timer'],['sColors','colors'],['sBig','big'],['sAimMode','aimMode'],['sMono','mono'],['sMusic','music'],['sSfx','sfx'],['sCats','cats'],['sQLevel','qlevel'],['sQBank','qbank'],['sCompass','compass'],['sSnap','snap'],['sArrows','arrows'],['sDuck','duck'],['sDistrict','district'],['sTurnSens','turnSens'],['sMouseSens','mouseSens'],['sKeys','keys']];
 function syncSliders(){for(const[id,k]of[['sMusic','music'],['sSfx','sfx']]){const el=$(id),v=Math.round((+S[k]||0)*100)+'%';if(el)el.setAttribute('aria-valuetext',v);const o=$(id+'Val');if(o)o.textContent=v}for(const[id,k]of[['sTurnSens','turnSens'],['sMouseSens','mouseSens'],['sVoiceRate','voiceRate']]){const el=$(id),v=(+S[k]||1).toFixed(1)+'x';if(el)el.setAttribute('aria-valuetext',v.replace('x',' times'));const o=$(id+'Val');if(o)o.textContent=v}}
 function syncVenueBtns(){
   const ind=isIndoor(),ib=$('indoorBtn'),db=$('dailyBtn'),sb=$('startBtn'),ab=$('againBtn'),db2=$('dailyBtn2'),sw=$('swapVenueBtn');
@@ -1302,21 +1311,60 @@ function pickQuiz(k,cat){let pool=qList(k,qOk);
   if(!pool.length)pool=TYPES.filter(t=>t.cat===cat&&t.k!==k).flatMap(t=>qList(t.k,qOk));
   if(!pool.length){usedQ=new Set();pool=qList(k,qOk);if(!pool.length)pool=qList(k,()=>true)}
   const[a,i]=pool[Math.floor(Math.random()*pool.length)];usedQ.add(a+':'+i);return QUIZ[a][i]}
-function askQuiz(s){const qz=pickQuiz(s.type.k,s.type.cat);
+function askQuiz(s){if(ARC.ok&&S.qbank!=='barrier'){askBankQuiz(s);return}
+  const qz=pickQuiz(s.type.k,s.type.cat);
   const opts=qz.a.map((t,i)=>({t,ok:i===0}));for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+  showQuiz(s,qz,opts)}
+function showQuiz(s,qz,opts){
   quiz={s,qz,opts,answered:false,right:false};state='quiz';ap=null;setAP();turnTo=null;lockOn=null;clearKeys();unlockMouse();
   $('quizWhat').textContent=s.type.name;$('quizQ').textContent=qz.q;$('quizRes').textContent='';$('quizGo').hidden=true;
   const box=$('quizOpts');box.innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-disabled','true');b.textContent=`${i+1}. ${o.t}`;b.onclick=()=>{if(quizReady&&quizArmed)answerQuiz(i)};box.append(b)});
-  quizReady=false;quizArmed=false;speak(qz.q);$('quizDlg').showModal();const firstBtn=box.querySelector('button');if(firstBtn)firstBtn.focus();
+  quizReady=false;quizArmed=false;speak(qz.q);if(!$('quizDlg').open)$('quizDlg').showModal();const firstBtn=box.querySelector('button');if(firstBtn)firstBtn.focus();
   clearTimeout(quizTimer);quizTimer=setTimeout(()=>{if(!quiz||quiz.answered)return;quizReady=true;[...box.children].forEach(b=>b.removeAttribute('aria-disabled'))},900)}
 let quizReady=false,quizArmed=false,quizTimer=0;
 /* a click or key only counts if it started after the answers unlocked */
 ['pointerdown','keydown'].forEach(ev=>$('quizDlg').addEventListener(ev,e=>{if(e.repeat)return;quizArmed=quizReady}));
-function answerQuiz(i){if(!quiz||quiz.answered||!quizReady)return;const o=quiz.opts[i];if(!o)return;quiz.answered=true;quiz.right=o.ok;const right=quiz.opts.find(x=>x.ok);
+function answerQuiz(i){if(!quiz||quiz.answered||!quizReady)return;const o=quiz.opts[i];if(!o)return;if(quiz.qz.bank){answerBankQuiz(i);return}quiz.answered=true;quiz.right=o.ok;const right=quiz.opts.find(x=>x.ok);
   [...$('quizOpts').children].forEach((b,j)=>{b.setAttribute('aria-disabled','true');if(quiz.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('no')});
   $('quizRes').textContent=o.ok?`Correct! ${quiz.qz.why}`:`Not quite. The answer is: ${right.t}. ${quiz.qz.why} The barrier is calling in backup.`;
   if(o.ok)SFX.fix();else SFX.dmg();speak(o.ok?'Correct!':'Not quite.');
   quizReady=false;quizArmed=false;const go=$('quizGo');go.hidden=false;go.setAttribute('aria-disabled','true');go.focus();clearTimeout(quizTimer);quizTimer=setTimeout(()=>{quizReady=true;go.removeAttribute('aria-disabled')},500)}
+/* ---------- A11y Arcade link: exam-bank questions, study hub and leaderboard ----------
+   When the game runs inside A11y Arcade, quizzes can come from the Arcade's CPACC, WAS and ADS banks.
+   The server grades each answer, so answer keys never reach the page before you answer, and a miss
+   lands in the Arcade's Missed Questions study hub under your name. */
+const ARC={ok:false,used:[],asked:0,right:0,saved:false};
+function arcNick(){try{const u=JSON.parse(localStorage.getItem('a11yarcade_user')||'null');if(u&&typeof u.nickname==='string'&&u.nickname.trim())return u.nickname.trim().slice(0,18)}catch(e){}return mpClean(S.mpName)}
+function arcInit(){fetch('/api/health',{cache:'no-store'}).then(r=>{if(!r.ok)return;return r.json().then(()=>{ARC.ok=true;const row=$('sQBankRow');if(row)row.hidden=false})}).catch(()=>{})}
+async function askBankQuiz(s){
+  const qz={q:'Getting a question from the A11y Arcade exam bank…',why:'',bank:null};showQuiz(s,qz,[]);const mine=quiz;
+  let bq=null;try{const r=await fetch(`/api/blaster/question?track=${encodeURIComponent(S.qbank)}&topic=${s.type.cat==='web'?'web':'phys'}&exclude=${encodeURIComponent(ARC.used.slice(-150).join(','))}`);if(r.ok)bq=(await r.json()).question}catch(e){}
+  if(quiz!==mine)return;
+  if(!bq||!Array.isArray(bq.choices)||!bq.choices.length){const fq=pickQuiz(s.type.k,s.type.cat),o=fq.a.map((t,i)=>({t,ok:i===0}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}showQuiz(s,fq,o);return}
+  ARC.used.push(bq.id);ARC.asked++;
+  showQuiz(s,{q:bq.stem,why:'',bank:bq},bq.choices.map(c=>({t:c.text,id:c.id,ok:false})))}
+async function answerBankQuiz(i){const q=quiz,o=q.opts[i];q.answered=true;quizReady=false;quizArmed=false;
+  const btns=[...$('quizOpts').children];btns.forEach(b=>b.setAttribute('aria-disabled','true'));$('quizRes').textContent='Checking your answer…';
+  let res=null;try{const r=await fetch('/api/blaster/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:q.qz.bank.id,choice:o.id,nickname:arcNick()})});if(r.ok)res=await r.json()}catch(e){}
+  if(quiz!==q)return;
+  let msg;if(!res){q.right=true;msg="I couldn't reach the A11y Arcade to check that one, so the fix goes through."}
+  else{q.right=!!res.correct;const ans=res.answer;btns.forEach((b,j)=>{if(ans&&q.opts[j].id===ans.id){b.classList.add('ok');q.opts[j].ok=true}else if(j===i)b.classList.add('no')});
+    const why=[res.explanation,res.citation?`Source: ${res.citation}.`:''].filter(Boolean).join(' ');
+    msg=q.right?`Correct! ${why}`:`Not quite. The answer is: ${ans?ans.text.replace(/[.\s]+$/,''):'not available'}. ${why}${arcNick()?' I added it to your Missed Questions in the Arcade.':''} The barrier is calling in backup.`;
+    if(q.right)ARC.right++}
+  $('quizRes').textContent=msg;if(q.right)SFX.fix();else SFX.dmg();speak(q.right?'Correct!':'Not quite.');
+  const go=$('quizGo');go.hidden=false;go.setAttribute('aria-disabled','true');go.focus();clearTimeout(quizTimer);quizTimer=setTimeout(()=>{quizReady=true;go.removeAttribute('aria-disabled')},500)}
+function arcWinShow(){const w=$('arcSave');if(!w)return;w.hidden=!ARC.ok;if(!ARC.ok)return;ARC.saved=false;$('arcNick').value=arcNick();$('arcPinRow').hidden=true;$('arcPin').value='';$('arcSaveBtn').disabled=false;$('arcSaveMsg').textContent=''}
+async function arcSave(){if(ARC.saved)return;const nick=mpClean($('arcNick').value),msgEl=$('arcSaveMsg');
+  if(!nick){msgEl.textContent='Type a name first.';$('arcNick').focus();return}
+  const fixed=targets.filter(t=>t.fixed).length+(DIST&&DIST[otherV()]?DIST[otherV()].fixed.length:0);
+  const body={nickname:nick,fixed,total:totalAll(),right:quizRight,asked:quizRight+quizWrong};const pin=$('arcPin').value.trim();if(pin)body.pin=pin;
+  msgEl.textContent='Saving…';$('arcSaveBtn').disabled=true;
+  let r=null,j=null;try{r=await fetch('/api/blaster/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});j=await r.json()}catch(e){}
+  if(r&&r.ok&&j&&j.success){ARC.saved=true;msgEl.textContent=`Saved! ${j.score} points for ${nick} on the A11y Arcade leaderboard.`;return}
+  $('arcSaveBtn').disabled=false;
+  if(j&&j.needsPin){$('arcPinRow').hidden=false;msgEl.textContent=j.error;$('arcPin').focus();return}
+  msgEl.textContent=(j&&j.error)||"I couldn't reach the A11y Arcade. Try again in a moment."}
 function closeQuiz(){if(!quiz)return;const q=quiz;quiz=null;state='play';last=performance.now();if(document.activeElement)cv.focus();
   if(!q.answered){q.s.hp=1;info(`Question skipped. Blast the ${q.s.type.name} again when you're ready.`);return}
   if(q.right){quizRight++;fixTarget(q.s,pick(Q.right));setTimeout(auditPulse,3400)}else{quizWrong++;streak=0;startWave(q.s)}}
@@ -1650,7 +1698,7 @@ function win(){if(state!=='play')return;if(bossGate())return;state='paused';clea
   const T=playTime,mk2=vPre+S.mode+(S.cats&&S.cats!=='both'?':'+S.cats:'')+(apUsed?'+ap':'');let msg='';const prev=BEST[mk2];if(prev==null||T<prev){BEST[mk2]=T;msg=prev==null?`First ${MODEN[S.mode]} ${place} time on the board: ${fmt(T)}.`:`New best ${MODEN[S.mode]} ${place} time! You beat ${fmt(prev)}.`}else msg=`Your best ${MODEN[S.mode]} ${place} time is ${fmt(prev)}.`;
   if(apUsed)msg+=' Autopilot runs keep their own record.';
   if(daily){const k=vPre+'day:'+todayKey()+(S.cats&&S.cats!=='both'?':'+S.cats:''),d=BEST[k];if(!d||T<d.t){BEST[k]={t:T,m:S.mode};msg+=` That's your record for today's ${place}.`}else msg+=` Today's ${place} record is ${fmt(d.t)}.`}
-  saveBest();$('winBest').textContent=msg;
+  saveBest();$('winBest').textContent=msg;arcWinShow();
   const rows=[['Venue',dist?'Connected district: city and indoor complex':ind?'Indoor Public Complex':'Outdoor City'],['Barriers fixed',TA],['Best compliance streak',bestStreak],['Pop-ups closed',closed],['Time',fmt(T)],['Accuracy',acc+'%']];if(quizRight+quizWrong)rows.push(['Quiz answers',`${quizRight} right of ${quizRight+quizWrong}`]);
   $('winStat').innerHTML='';rows.forEach(([a,b])=>{const d=document.createElement('div');const bb=document.createElement('b');bb.textContent=b;d.append(a+': ',bb);$('winStat').append(d)});
   lastSummary=`A11y-blaster ${dist?'Connected District':ind?'Indoor Complex':'Outdoor City'}${daily?' ('+todayKey()+')':''} \u2014 ${MODEN[S.mode]} mode: ${TA} barriers fixed in ${fmt(T)} (${acc}% accuracy, best streak ${bestStreak}${quizRight+quizWrong?`, quiz ${quizRight}/${quizRight+quizWrong}`:''}). Everybody in! Race the same ${place}: ${challengeURL()}`;
@@ -2366,7 +2414,8 @@ async function boot(d){
   if(!ok){P.x=SPAWN.x;P.y=SPAWN.y;P.a=SPAWN.a;P.pitch=0}
   if(ok){P.x=d.x;P.y=d.y;P.a=d.a;P.pitch=d.pitch||0;P.hp=d.hp;playTime=d.time||0;shots=d.shots||0;hits=d.hits||0;closed=d.closed||0}
   if(ok)daily=!!d.daily;$('bestLine').textContent=bestLine();
-  hud();requestAnimationFrame(frame);regSW();mpInvite();
+  hud();requestAnimationFrame(frame);regSW();mpInvite();arcInit();
+  $('arcSave').addEventListener('submit',e=>{e.preventDefault();arcSave()});
   if(ok&&d.state==='play'){$('title').hidden=true;document.body.classList.add('playing');state='play';pause()}
   window.__game={los,inCone,cell,get state(){return state},P,K,get targets(){return targets},get sprites(){return sprites},get IA(){return IA},get popups(){return popups},fire,scan,status,planAP,toggleAP,get ap(){return ap},update,render,S,get map(){return map},get hmap(){return hmap},get N(){return N},get BOSS(){return BOSS},bossStart,bossGate,get cars(){return cars},trafficTick,spawnCars,walkOn,carGreen,get trafT(){return trafT},set trafT(v){trafT=v},crossTick,MP,mpRecv,mpFollow,mpFollowId,mpHere,mpOn,mpWhere,mpCall,mpWorld,mpApplyWorld,mpHost,mpJoin,mpBuddyHere,mpTick,mpLeave,get DIST(){return DIST},get seed(){return seed},swapWorld,get DOOR(){return DOOR},startGame,pause,win,left,vNeed,askQuiz,answerQuiz,closeQuiz,get quiz(){return quiz},get wave(){return wave},toggleSprint,get best(){return BEST},get IMG(){return IMG},applyS,needPitch,zoneOf,genCity,buildWorld,newCity,placeName,get SPAWN(){return SPAWN},get FOUNT(){return FOUNT},get ZONES(){return ZONES},get reach(){return reach},findRoute,routeSay,monoTick,get mono(){return mono},autoPitch,cycleAim,toggleMono,setSR,monoReset,spawnPopup,startWave,aimPop,get lockOn(){return lockOn},SFX,headingSay,pickQuiz,QUIZ,QPRO,TYPES,get DIST(){return DIST},get DOOR(){return DOOR},swapWorld,initDistrict,totalAll,otherLeft,leftHere,get perk(){return perk},get trail(){return trail},get waypoint(){return waypoint},setWaypoint,openMap,fillGuide,guideSeen,readChallenge,challengeURL,GMAT,buildGround,drawOutdoorGround,get KM(){return KM},get ACT(){return ACT},buildKM,doAct,auditPulse,grantPerks,get duckFactor(){return duckFactor},duckCue,set streak(v){streak=v},get streak(){return streak},refreshTrail,routeSrc};
 }
