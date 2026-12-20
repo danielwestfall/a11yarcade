@@ -38,6 +38,7 @@ jobs:
           node test_arena_kit.js
           node test_tangle_town.js
           node test_street_sprint.js
+          node test_boss_arena.js
 
       - name: Build client production bundle
         run: npm --prefix client run build
