@@ -12,6 +12,7 @@ import { raidRushEngine, registerRaidRushHandlers } from './raidRush.js';
 import { registerBlasterHandlers } from './blaster.js';
 import { registerTangleTownHandlers, tangleTownEngine } from './tangleTown.js';
 import { registerStreetSprintHandlers, streetSprintEngine } from './streetSprint.js';
+import { bossArenaEngine, registerBossArenaHandlers } from './bossArena.js';
 
 const MODE_ENGINES = {
   CLASSIC: classicEngine,
@@ -24,7 +25,8 @@ const MODE_ENGINES = {
   BOSS_RAID: bossRaidEngine,
   RAID_RUSH: raidRushEngine,
   TANGLE_TOWN: tangleTownEngine,
-  STREET_SPRINT: streetSprintEngine
+  STREET_SPRINT: streetSprintEngine,
+  BOSS_ARENA: bossArenaEngine
 };
 
 export const MODE_HANDLER_REGISTRARS = [
@@ -39,7 +41,8 @@ export const MODE_HANDLER_REGISTRARS = [
   registerRaidRushHandlers,
   registerBlasterHandlers,
   registerTangleTownHandlers,
-  registerStreetSprintHandlers
+  registerStreetSprintHandlers,
+  registerBossArenaHandlers
 ];
 
 export function engineFor(room) {

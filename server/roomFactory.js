@@ -171,6 +171,7 @@ export function createModeStates({ timeLimit, targetDistance, effectivePool, fla
     },
     tangleTown: null, // built when a Tangle Town game starts
     streetSprint: null, // built when a Street Sprint race starts
+    bossArena: null, // built when a Boss Arena fight starts
     raidRush: {
       stage: 'LOBBY',
       scenario: boss,

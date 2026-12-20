@@ -197,6 +197,23 @@ export const GAME_GUIDES = {
     proTip: 'Speed matters only if you are right: a wrong answer sends you wide, so read the whole question before you lock in.',
     controls: 'Left/Right lanes · Up or Space nitro · 1–4 answer · C view · Z where am I · Q who is near · X road ahead'
   },
+  BOSS_ARENA: {
+    key: 'BOSS_ARENA',
+    title: 'Boss Arena',
+    icon: '🐲',
+    category: 'Co-op Battle',
+    players: '1–12 Players',
+    duration: '3–5 Min',
+    summary: 'A top-down co-op boss battle. Move around the boss, grab question orbs, and fire your role ability with every right answer.',
+    steps: [
+      'Pick a role: Shield Breaker cracks the shield pylons, Combo Striker hits the boss up close, Medic heals and revives, and Guardian wards allies against the next hit.',
+      'Walk with the arrow keys, or press O to walk to the nearest question orb. Step onto an orb to get a question. A right answer fires your ability if you are in range, or stores a charge you fire with F.',
+      'The boss marks every attack on the floor before it lands. You hear where it is coming from and which way is safe. Press G to get to safety, or turn on auto-dodge.',
+      'Break all the shield pylons so the core takes full damage, and beat the boss before it enrages.'
+    ],
+    proTip: 'Stand where your role matters: Breakers by a pylon, Strikers next to the boss, Medics and Guardians beside the squad.',
+    controls: 'Arrows/WASD move · O orb · G safety · F fire · 1–4 answer · Z where am I · Q squad · B boss'
+  },
   BOUNDARY_BRAWL: {
     key: 'BOUNDARY_BRAWL',
     title: 'Boundary Line Brawl',
@@ -226,6 +243,7 @@ export const GAME_GUIDE_ORDER = [
   'SABOTEUR',
   'TANGLE_TOWN',
   'STREET_SPRINT',
+  'BOSS_ARENA',
   'BOUNDARY_BRAWL'
 ];
 

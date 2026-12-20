@@ -218,7 +218,7 @@ export default function HostLobbyView({ availableQuestions, copiedLink, gameMode
               )}
 
               {/* Boss Target Selector when Boss Raid or MMO Raid Rush is active */}
-              {(gameMode === 'BOSS_RAID' || gameMode === 'RAID_RUSH') && Array.isArray(bossRaidsData) && bossRaidsData.length > 0 && (
+              {(gameMode === 'BOSS_RAID' || gameMode === 'RAID_RUSH' || gameMode === 'BOSS_ARENA') && Array.isArray(bossRaidsData) && bossRaidsData.length > 0 && (
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.82rem', fontFamily: "'Space Mono', monospace", color: '#cbd5e1' }}>
                   <span>Boss:</span>
                   <select

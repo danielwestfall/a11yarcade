@@ -137,5 +137,16 @@ export const ARCADE_CABINETS = [
     icon: '🏁',
     tag: '[REAL-TIME RACE]',
     color: '#eab308'
+  },
+  {
+    id: 'BOSS_ARENA',
+    num: '12',
+    title: 'Boss Arena',
+    subtitle: 'TOP-DOWN CO-OP BOSS BATTLE',
+    domain: 'All IAAP Domains (CPACC · WAS · ADS)',
+    desc: 'Pick a role and move around the boss on a top-down arena. Grab question orbs: right answers fire your ability. Break the shield pylons, strike the core, heal and ward your squad, and step out of every telegraphed attack.',
+    icon: '🐲',
+    tag: '[CO-OP BATTLE]',
+    color: '#a855f7'
   }
 ];
