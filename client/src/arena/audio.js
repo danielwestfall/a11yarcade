@@ -99,6 +99,8 @@ export function createArenaAudio() {
       });
     },
     turnTick(pan = 0) { tone({ f: 1400, t: 0.02, v: 0.05, pan, type: 'square' }); },
+    // The context and master bus, for games that need a continuous sound (such as an engine)
+    bus() { const c = ensure(); return c ? { ctx: c, out } : null; },
     close() { try { ctx?.close(); } catch { /* ignore */ } ctx = null; }
   };
 }
